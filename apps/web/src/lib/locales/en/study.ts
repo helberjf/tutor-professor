@@ -173,6 +173,7 @@ export const STUDY_EN: Record<string, string> = {
   'Ver todas as atividades': 'See all activities',
   'Aumentar tamanho da letra': 'Increase text size',
   'Diminuir tamanho da letra': 'Decrease text size',
+  'Texto em {size} pixels': 'Text size {size} pixels',
 
   // Quiz
   'Preparando o quiz': 'Getting the quiz ready',

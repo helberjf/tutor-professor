@@ -194,6 +194,7 @@ export const CODING_EN: Record<string, string> = {
   'Resumo salvo em': 'Summary saved on',
   '— reaproveitado sem gastar créditos de IA.': '— reused without spending AI credits.',
   'Fechar resumo': 'Close summary',
+  'Sair do modo leitura': 'Exit reading mode',
   'Gerar de novo': 'Generate again',
   'Gerar novamente': 'Generate again',
   'Editar o resumo': 'Edit the summary',
