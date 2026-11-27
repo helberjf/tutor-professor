@@ -7,6 +7,7 @@ import { type AIQuizQuestion, type ProgrammingFlashcard, type ProgrammingQuestio
 import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
 import { PracticeQuestionsModal } from '@/components/questions/PracticeQuestionsModal';
 import { DeepeningMarkdown } from './DeepeningMarkdown';
+import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
@@ -35,12 +36,6 @@ type ReadingStudyStep =
   | { type: 'section'; section: ReadingSection; sectionIndex: number }
   | { type: 'quiz'; question: AIQuizQuestion; quizIndex: number };
 
-// Reading text sizes, in px. Everything inside the reading pane is sized in `em`
-// relative to the chosen step, so headings, body and code scale together instead
-// of drifting apart. Index 1 (16px) matches the previous fixed size.
-const READING_FONT_STEPS = [14, 16, 18, 21, 24] as const;
-const DEFAULT_READING_FONT_INDEX = 1;
-const READING_FONT_STORAGE_KEY = 'english-kids-tutor.reading-font-index';
 // Turning pages quickly should cost one request, not one per click.
 const READING_PROGRESS_SAVE_DELAY_MS = 800;
 
@@ -77,19 +72,6 @@ function buildCopyableReadingText(step: ReadingStudyStep, language: string): str
     `${t("Resposta correta")}: ${step.question.correct_option}`,
     step.question.explanation,
   ].join('\n\n');
-}
-
-function readStoredReadingFontIndex(): number {
-  if (typeof window === 'undefined') return DEFAULT_READING_FONT_INDEX;
-  const stored = window.localStorage.getItem(READING_FONT_STORAGE_KEY);
-  // Guard the empty case explicitly: Number(null) is 0, which is a valid index
-  // and would silently start every new reader at the smallest size.
-  if (stored === null || stored.trim() === '') return DEFAULT_READING_FONT_INDEX;
-  const raw = Number(stored);
-  if (!Number.isInteger(raw) || raw < 0 || raw >= READING_FONT_STEPS.length) {
-    return DEFAULT_READING_FONT_INDEX;
-  }
-  return raw;
 }
 
 // The topic title is already on screen, so the audio starts straight at the
@@ -1255,6 +1237,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           updatedAt={summary.updated_at}
           regenerating={loadingSummary}
           error={summaryError}
+          enableReadingMode
           onSave={handleSaveTopicSummary}
           onRegenerate={() => void openTopicSummary(true)}
           // Keep the sheet in memory so reopening is instant and free.
@@ -1303,9 +1286,7 @@ function ReadingStudyModal({
   const [deepeningLoading, setDeepeningLoading] = useState(false);
   const [deepeningCopied, setDeepeningCopied] = useState(false);
   const [stepCopy, setStepCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
-  // Starts at the default and syncs from storage after mount: reading localStorage
-  // during render would make the server and client markup disagree.
-  const [fontIndex, setFontIndex] = useState(DEFAULT_READING_FONT_INDEX);
+  const readingFont = useReadingFontSize();
   const total = steps.length;
   const safeIndex = Math.min(Math.max(currentIndex, 0), Math.max(total - 1, 0));
   const step = steps[safeIndex];
@@ -1338,28 +1319,10 @@ function ReadingStudyModal({
   }, [deepeningCopied]);
 
   useEffect(() => {
-    setFontIndex(readStoredReadingFontIndex());
-  }, []);
-
-  useEffect(() => {
     return () => {
       stopBrowserSpeech();
     };
   }, []);
-
-  const fontPx = READING_FONT_STEPS[fontIndex];
-  const canShrink = fontIndex > 0;
-  const canGrow = fontIndex < READING_FONT_STEPS.length - 1;
-
-  function changeFontIndex(delta: number) {
-    setFontIndex((current) => {
-      const next = Math.min(Math.max(current + delta, 0), READING_FONT_STEPS.length - 1);
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(READING_FONT_STORAGE_KEY, String(next));
-      }
-      return next;
-    });
-  }
 
   if (!step) return null;
 
@@ -1457,29 +1420,7 @@ function ReadingStudyModal({
             {/* Below lg the controls wrap to their own row under the title, so a
                 long title is not squeezed; close stays anchored top-right. */}
             <div className="mt-2 flex flex-nowrap items-center gap-1 order-last basis-full sm:mt-3 sm:flex-wrap sm:gap-2 lg:order-none lg:mt-0 lg:basis-auto lg:shrink-0 lg:flex-nowrap">
-              <div className="flex shrink-0 items-center rounded-xl border border-slate-200 sm:rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => changeFontIndex(-1)}
-                  disabled={!canShrink}
-                  aria-label={t("Diminuir tamanho da letra")}
-                  title={t("Diminuir tamanho da letra")}
-                  className="flex h-10 w-8 items-center justify-center rounded-l-xl text-xs font-black text-slate-600 transition hover:bg-slate-100 hover:text-primary disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-9 sm:rounded-l-2xl lg:h-10"
-                >
-                  A<span className="text-[0.6rem]">−</span>
-                </button>
-                <span className="sr-only" aria-live="polite">{`Texto em ${fontPx} pixels`}</span>
-                <button
-                  type="button"
-                  onClick={() => changeFontIndex(1)}
-                  disabled={!canGrow}
-                  aria-label={t("Aumentar tamanho da letra")}
-                  title={t("Aumentar tamanho da letra")}
-                  className="flex h-10 w-8 items-center justify-center rounded-r-xl border-l border-slate-200 text-sm font-black text-slate-600 transition hover:bg-slate-100 hover:text-primary disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-9 sm:rounded-r-2xl lg:h-10"
-                >
-                  A<span className="text-[0.6rem]">+</span>
-                </button>
-              </div>
+              <ReadingFontControls {...readingFont} />
               <button
                 type="button"
                 onClick={() => void handleSpeakCurrentStep()}
@@ -1559,7 +1500,7 @@ function ReadingStudyModal({
         {/* Every size below is in `em`, so the reader's choice scales the whole
             pane proportionally instead of only the body copy. A new scroll
             container starts each step at the top while the modal stays mounted. */}
-        <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 lg:px-12 lg:py-10" key={`${topicId}:${safeIndex}`} style={{ fontSize: `${fontPx}px` }}>
+        <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 lg:px-12 lg:py-10" key={`${topicId}:${safeIndex}`} style={{ fontSize: readingFont.fontSize }}>
           {showDeepening ? (
             <section className="mx-auto w-full max-w-[76ch]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">

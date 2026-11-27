@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Check, Copy, Loader2, Pencil, Sparkles, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, BookOpen, Check, Copy, Loader2, Pencil, Sparkles, Volume2, X } from 'lucide-react';
+import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
 import { t } from '@/lib/i18n';
+import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 
 interface SummarySheetModalProps {
   subjectName: string;
@@ -15,6 +17,7 @@ interface SummarySheetModalProps {
   /** Progress line while the subject sheet fills topic by topic. */
   progress?: string;
   error?: string;
+  enableReadingMode?: boolean;
   /** Provided only where editing has a single owner: the topic sheet. */
   onSave?: (content: string) => Promise<void>;
   /** When the stored sheet was last written, so a reused sheet reads as reused. */
@@ -78,6 +81,7 @@ export function SummarySheetModal({
   regenerating,
   progress,
   error,
+  enableReadingMode = false,
   onSave,
   updatedAt,
   maxLength = SUMMARY_MAX_LENGTH,
@@ -85,6 +89,11 @@ export function SummarySheetModal({
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [readingMode, setReadingMode] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [speechError, setSpeechError] = useState('');
+  const speechRequest = useRef(0);
+  const readingFont = useReadingFontSize();
 
   // A re-generated sheet replaces what the editor was holding.
   useEffect(() => {
@@ -92,12 +101,47 @@ export function SummarySheetModal({
     setCopied(false);
   }, [content]);
 
+  useEffect(() => {
+    if (!readingMode) return;
+    return () => {
+      speechRequest.current += 1;
+      stopBrowserSpeech();
+    };
+  }, [readingMode]);
+
   // The whole point of the sheet is being short, so show how short it came out.
   const words = content.split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.round(words / 200));
   const savedAt = updatedAt ? formatSavedAt(updatedAt) : null;
   const draftLength = draft?.length ?? 0;
   const overLimit = draftLength > maxLength;
+
+  function toggleReadingMode() {
+    setSpeaking(false);
+    setSpeechError('');
+    setReadingMode(!readingMode);
+  }
+
+  async function handleSpeak() {
+    const request = ++speechRequest.current;
+    if (speaking) {
+      stopBrowserSpeech();
+      setSpeaking(false);
+      return;
+    }
+
+    const text = content.split('\n')
+      .map((line) => line.replace(/^(?:#{1,3}|[-*])\s+/, '').replace(/\*\*/g, '').trim())
+      .filter(Boolean)
+      .map((line) => /[.!?]$/.test(line) ? line : `${line}.`)
+      .join(' ');
+    setSpeechError('');
+    setSpeaking(true);
+    const spoken = await speakWithBrowserVoice(text, 0.95, 'pt-BR').catch(() => false);
+    if (request !== speechRequest.current) return;
+    setSpeaking(false);
+    if (!spoken) setSpeechError(t("Não consegui tocar o áudio neste navegador."));
+  }
 
   async function handleCopy() {
     if (!navigator.clipboard) return;
@@ -121,10 +165,10 @@ export function SummarySheetModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="summary-sheet-title"
-      className="fixed inset-0 z-50 flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4"
+      className={`fixed inset-0 flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4 ${readingMode ? 'z-[60]' : 'z-50'}`}
     >
-      <div className="flex min-h-[100dvh] w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:min-h-0 sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
-        <header className="border-b border-slate-200 px-5 pb-4 pt-[calc(1rem_+_env(safe-area-inset-top))] sm:px-7 sm:pt-4">
+      <div className="flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
+        <header className="shrink-0 border-b border-slate-200 px-5 pb-4 pt-[calc(1rem_+_env(safe-area-inset-top))] sm:px-7 sm:pt-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-widest text-primary">{subjectName}</p>
@@ -132,9 +176,11 @@ export function SummarySheetModal({
                 {heading}
               </h2>
               <p className="mt-1 text-sm font-bold text-slate-500">
-                {t("Só o que cai na prova ·")} {scopeLabel} · {words} {t("palavras ·")} {readingMinutes} min de leitura
+                {readingMode ? scopeLabel : (
+                  <>{t("Só o que cai na prova ·")} {scopeLabel} · {words} {t("palavras ·")} {readingMinutes} min de leitura</>
+                )}
               </p>
-              {savedAt && (
+              {savedAt && !readingMode && (
                 <p className="mt-1 text-xs font-bold text-slate-400">
                   {t("Resumo salvo em")} {savedAt} {t("— reaproveitado sem gastar créditos de IA.")}
                 </p>
@@ -151,57 +197,84 @@ export function SummarySheetModal({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleCopy()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary"
-            >
-              <Copy size={15} />
-              {copied ? 'Copiado!' : t("Copiar para Notion")}
-            </button>
-            {onSave && draft === null && (
+            {enableReadingMode && draft === null && (
               <button
                 type="button"
-                onClick={() => setDraft(content)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary"
+                onClick={toggleReadingMode}
+                disabled={regenerating}
+                className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary disabled:opacity-50"
               >
-                <Pencil size={15} />
-                {t("Editar")}
+                {readingMode ? <ArrowLeft size={15} /> : <BookOpen size={15} />}
+                {readingMode ? t("Sair do modo leitura") : t("Modo leitura")}
               </button>
             )}
-            {onSave && draft !== null && (
+            {readingMode ? (
+              <>
+                <ReadingFontControls {...readingFont} />
+                <button
+                  type="button"
+                  onClick={() => void handleSpeak()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary"
+                >
+                  <Volume2 size={15} />
+                  {speaking ? t("Parar áudio") : t("Ouvir texto")}
+                </button>
+              </>
+            ) : (
               <>
                 <button
                   type="button"
-                  onClick={() => void handleSave()}
-                  disabled={saving || !draft.trim() || overLimit}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-primary-dark px-3 py-2 text-xs font-black text-white hover:bg-primary-dark disabled:opacity-50"
+                  onClick={() => void handleCopy()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary"
                 >
-                  {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
-                  {saving ? 'Salvando...' : t("Salvar")}
+                  <Copy size={15} />
+                  {copied ? 'Copiado!' : t("Copiar para Notion")}
                 </button>
+                {onSave && draft === null && (
+                  <button
+                    type="button"
+                    onClick={() => setDraft(content)}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary"
+                  >
+                    <Pencil size={15} />
+                    {t("Editar")}
+                  </button>
+                )}
+                {onSave && draft !== null && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => void handleSave()}
+                      disabled={saving || !draft.trim() || overLimit}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-primary-dark px-3 py-2 text-xs font-black text-white hover:bg-primary-dark disabled:opacity-50"
+                    >
+                      {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
+                      {saving ? 'Salvando...' : t("Salvar")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDraft(null)}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-100"
+                    >
+                      {t("Cancelar")}
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
-                  onClick={() => setDraft(null)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-100"
+                  onClick={onRegenerate}
+                  disabled={regenerating || draft !== null}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-violet-200 px-3 py-2 text-xs font-black text-violet-700 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-50"
                 >
-                  {t("Cancelar")}
+                  {regenerating ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
+                  {regenerating ? 'Gerando...' : t("Gerar de novo")}
                 </button>
               </>
             )}
-            <button
-              type="button"
-              onClick={onRegenerate}
-              disabled={regenerating || draft !== null}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-violet-200 px-3 py-2 text-xs font-black text-violet-700 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-50"
-            >
-              {regenerating ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-              {regenerating ? 'Gerando...' : t("Gerar de novo")}
-            </button>
           </div>
           {/* Editing is easy to miss, and the sheet is the reader's to own —
               they may prefer their own wording, or one written elsewhere. */}
-          {onSave && draft === null && (
+          {onSave && draft === null && !readingMode && (
             <p className="mt-3 rounded-2xl bg-sky-50 px-4 py-2 text-xs font-bold leading-5 text-sky-800">
               {t("Dica: toque em")} <span className="font-black">{t("Editar")}</span> {t("para escrever o resumo do seu jeito — ou colar um que você fez em outro lugar, como o ChatGPT. O que você salvar é o que passa a valer aqui e no resumo da matéria.")}
             </p>
@@ -215,10 +288,16 @@ export function SummarySheetModal({
           {error && (
             <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700">{error}</p>
           )}
+          {speechError && (
+            <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700">{speechError}</p>
+          )}
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 pt-6 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] sm:px-8 sm:pb-6 lg:px-12 lg:py-10">
-          <article className="mx-auto w-full max-w-[72ch]">
+        <main
+          className="min-h-0 flex-1 overflow-y-auto px-5 pt-6 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] sm:px-8 sm:pb-6 lg:px-12 lg:py-10"
+          style={readingMode ? { fontSize: readingFont.fontSize } : undefined}
+        >
+          <article className="mx-auto w-full max-w-[72ch] break-words">
             {draft === null ? (
               content
                 .split('\n')
