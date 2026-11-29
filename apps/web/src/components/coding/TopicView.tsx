@@ -10,6 +10,7 @@ import { DeepeningMarkdown } from './DeepeningMarkdown';
 import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
+import { isReadingGuideKey, splitReadingSentences } from './reading-guide';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
@@ -1293,8 +1294,41 @@ function ReadingStudyModal({
   const progress = total > 0 ? ((safeIndex + 1) / total) * 100 : 0;
   const isFirst = safeIndex === 0;
   const isLast = safeIndex + 1 >= total;
+  // The reading guide: ↓ underlines the next sentence, ↑ the previous one, so
+  // the reader keeps their place and their eyes on one line at a time.
+  const [guideSentence, setGuideSentence] = useState(-1);
+  const guideRef = useRef<HTMLSpanElement | null>(null);
+  const sectionBody = step?.type === 'section' ? step.section.body : '';
+  const bodySegments = useMemo(() => splitReadingSentences(sectionBody), [sectionBody]);
+  const sentenceCount = bodySegments.reduce((count, segment) => (segment.sentence === null ? count : count + 1), 0);
+  const guideActive = step?.type === 'section' && !showDeepening && sentenceCount > 0;
 
   useEffect(() => {
+    if (!guideActive) return;
+    function handleKey(event: KeyboardEvent) {
+      if (!isReadingGuideKey(event)) return;
+      // Past either end the arrows go back to scrolling the page, so the code
+      // example below the text can still be reached.
+      if (event.key === 'ArrowDown' && guideSentence < sentenceCount - 1) {
+        event.preventDefault();
+        setGuideSentence(guideSentence + 1);
+      } else if (event.key === 'ArrowUp' && guideSentence > 0) {
+        event.preventDefault();
+        setGuideSentence(guideSentence - 1);
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [guideActive, guideSentence, sentenceCount]);
+
+  useEffect(() => {
+    if (guideSentence < 0 || !guideRef.current) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    guideRef.current.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, [guideSentence, showDeepening]);
+
+  useEffect(() => {
+    setGuideSentence(-1);
     stopBrowserSpeech();
     setSpeaking(false);
     setSpeechError('');
@@ -1580,8 +1614,25 @@ function ReadingStudyModal({
               <h3 className="mt-2 text-[1.55em] font-black leading-tight text-slate-900">
                 {step.section.title}
               </h3>
-              <p className="mt-5 whitespace-pre-wrap text-[1em] font-medium leading-[1.8] text-slate-700">
-                {step.section.body}
+              <p data-testid="reading-body" className="mt-5 whitespace-pre-wrap text-[1em] font-medium leading-[1.8] text-slate-700">
+                {bodySegments.map((segment, index) => {
+                  if (segment.sentence === null || segment.sentence !== guideSentence) {
+                    return <span key={index}>{segment.text}</span>;
+                  }
+                  return (
+                    <span
+                      key={index}
+                      ref={guideRef}
+                      aria-current="true"
+                      className="text-slate-900 underline decoration-primary decoration-[0.14em] underline-offset-[0.35em] [box-decoration-break:clone]"
+                    >
+                      {segment.text}
+                    </span>
+                  );
+                })}
+              </p>
+              <p className="mt-4 hidden text-[0.72em] font-bold text-slate-400 lg:block">
+                {t("Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo.")}
               </p>
               {step.section.code_example && (
                 <div className="mt-6 overflow-hidden rounded-2xl">
