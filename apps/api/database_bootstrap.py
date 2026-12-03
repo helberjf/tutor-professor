@@ -516,6 +516,9 @@ def _validate_table_shape(
 _LATER_OPTIONAL_COLUMNS = {
     "objective": {"study_scope", "study_analysis", "analysis_workflow"},
     "programmingtopic": {"reading_progress"},
+    "programmingsubject": {"exam_date"},
+    "childprofile": {"daily_reading_goal"},
+    "studyday": {"reading_parts"},
 }
 
 

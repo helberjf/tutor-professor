@@ -474,4 +474,63 @@ export const STUDY_EN: Record<string, string> = {
   'Resumo de estudos': 'Study summary',
   'Acompanhe ritmo, sequência, desempenho e tudo que foi estudado hoje em uma única visão.':
     'Follow your pace, streak, performance and everything studied today in a single view.',
+
+  // Study motivation: daily goal, exam countdown, year heatmap, reminder
+  'Seu ritmo de estudo': 'Your study rhythm',
+  'Carregando': 'Loading',
+  'Meta de leitura de hoje': "Today's reading goal",
+  'Mudar': 'Change',
+  'partes': 'parts',
+  'Meta batida! O dia já conta para a sequência.': 'Goal reached! Today already counts for your streak.',
+  'Falta 1 parte. Cada “Próximo” na leitura conta.': '1 part to go. Every “Next” while reading counts.',
+  'Faltam {count} partes. Cada “Próximo” na leitura conta.': '{count} parts to go. Every “Next” while reading counts.',
+  'Quantas partes de aula você quer ler por dia? Bater a meta conta para a sequência.':
+    'How many lesson parts do you want to read per day? Reaching the goal counts for your streak.',
+  'Sem meta': 'No goal',
+  'Cancelar': 'Cancel',
+  'Salvar': 'Save',
+  'Não consegui salvar a meta. Tente de novo.': 'Could not save the goal. Try again.',
+  'Não consegui salvar a data. Tente de novo.': 'Could not save the date. Try again.',
+  'Contagem para a prova': 'Exam countdown',
+  'Matéria': 'Subject',
+  'Data da prova': 'Exam date',
+  'Remover data': 'Remove date',
+  'Crie uma matéria em': 'Create a subject in',
+  'Estudos': 'Study',
+  'para marcar a data da prova dela.': 'to set its exam date.',
+  'Marque a data da prova e veja quantos dias faltam e quantos tópicos por dia fecham a matéria.':
+    'Set the exam date to see how many days are left and how many topics per day finish the subject.',
+  'Definir data da prova': 'Set exam date',
+  'Datas': 'Dates',
+  'Hoje!': 'Today!',
+  'Amanhã': 'Tomorrow',
+  '{count} dias': '{count} days',
+  '{done} de {total} tópicos estudados': '{done} of {total} topics studied',
+  'tudo estudado, agora é revisar': 'all studied, now review',
+  '1 tópico por dia fecha a matéria': '1 topic per day finishes the subject',
+  '{count} tópicos por dia fecham a matéria': '{count} topics per day finish the subject',
+  'Seu ano de estudo': 'Your year of study',
+  '1 dia estudado': '1 day studied',
+  '{count} dias estudados': '{count} days studied',
+  '{date}: {activities} atividades, {parts} partes lidas': '{date}: {activities} activities, {parts} parts read',
+  'menos': 'less',
+  'mais': 'more',
+  'Me lembrar à noite se eu não tiver estudado': "Remind me in the evening if I haven't studied",
+  'Horário do lembrete': 'Reminder time',
+  'As notificações estão bloqueadas neste navegador. Libere nas configurações do site.':
+    'Notifications are blocked in this browser. Allow them in the site settings.',
+  'O aviso aparece neste aparelho quando o app estiver aberto a partir desse horário.':
+    'The reminder shows on this device when the app is open from that time on.',
+  'Hora de estudar': 'Time to study',
+  'Sua sequência de 1 dia termina à meia-noite. Bora estudar um pouco?':
+    'Your 1-day streak ends at midnight. How about a little study?',
+  'Sua sequência de {count} dias termina à meia-noite. Bora estudar um pouco?':
+    'Your {count}-day streak ends at midnight. How about a little study?',
+  'Falta 1 parte para a meta de leitura de hoje.': "1 part left for today's reading goal.",
+  'Faltam {count} partes para a meta de leitura de hoje.': "{count} parts left for today's reading goal.",
+  'Você ainda não estudou hoje. Que tal começar uma sequência nova?':
+    "You haven't studied today yet. How about starting a new streak?",
+  'Meta do dia batida! 🎉': "Today's goal reached! 🎉",
+  'Meta do dia batida': "Today's goal reached",
+  'Meta do dia: {read}/{goal}': "Today's goal: {read}/{goal}",
 };

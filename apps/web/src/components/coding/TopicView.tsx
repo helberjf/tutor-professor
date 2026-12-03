@@ -14,6 +14,7 @@ import { isReadingGuideKey, splitReadingSentences } from './reading-guide';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
+import { ReadingGoalBadge, useReadingGoal } from './reading-goal';
 import { useCurriculumApi, useCurriculumTrack } from './curriculum-context';
 
 interface Props {
@@ -42,12 +43,15 @@ const READING_PROGRESS_SAVE_DELAY_MS = 800;
 
 function normalizeReadingProgress(progress: TopicReadingProgress | null | undefined, total: number): TopicReadingProgress {
   const stepIndex = progress?.step_index ?? 0;
+  const normalizedStep = Number.isInteger(stepIndex) && stepIndex > 0 && stepIndex < total ? stepIndex : 0;
+  const maxStep = progress?.max_step ?? stepIndex;
   return {
     // Content can be shorter than when the position was saved; start over then.
-    step_index: Number.isInteger(stepIndex) && stepIndex > 0 && stepIndex < total ? stepIndex : 0,
+    step_index: normalizedStep,
     favorites: [...new Set(progress?.favorites ?? [])]
       .filter((index) => Number.isInteger(index) && index >= 0 && index < total)
       .sort((a, b) => a - b),
+    max_step: Math.max(Number.isInteger(maxStep) ? maxStep : 0, normalizedStep),
   };
 }
 
@@ -324,7 +328,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
 
   function handleReadingStepChange(index: number) {
     setReadingStepIndex(index);
-    saveReadingProgress({ ...readingProgress, step_index: index });
+    saveReadingProgress({ ...readingProgress, step_index: index, max_step: Math.max(readingProgress.max_step ?? 0, index) });
   }
 
   function toggleReadingFavorite(index: number) {
@@ -1213,6 +1217,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           currentIndex={readingStepIndex}
           quizState={quizState}
           favorites={readingProgress.favorites}
+          maxStep={readingProgress.max_step ?? 0}
           onStepChange={handleReadingStepChange}
           onToggleFavorite={toggleReadingFavorite}
           onQuizAnswer={handleQuizAnswer}
@@ -1258,6 +1263,7 @@ function ReadingStudyModal({
   currentIndex,
   quizState,
   favorites,
+  maxStep,
   onStepChange,
   onToggleFavorite,
   onQuizAnswer,
@@ -1271,6 +1277,7 @@ function ReadingStudyModal({
   currentIndex: number;
   quizState: QuizState;
   favorites: number[];
+  maxStep: number;
   onStepChange: (index: number) => void;
   onToggleFavorite: (index: number) => void;
   onQuizAnswer: (qIdx: number, option: string, question: AIQuizQuestion) => void;
@@ -1288,6 +1295,7 @@ function ReadingStudyModal({
   const [deepeningCopied, setDeepeningCopied] = useState(false);
   const [stepCopy, setStepCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
   const readingFont = useReadingFontSize();
+  const readingGoal = useReadingGoal(maxStep);
   const total = steps.length;
   const safeIndex = Math.min(Math.max(currentIndex, 0), Math.max(total - 1, 0));
   const step = steps[safeIndex];
@@ -1438,6 +1446,7 @@ function ReadingStudyModal({
                 <span className="hidden font-bold normal-case tracking-normal text-slate-500 lg:inline">
                   {' · '}{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}
                 </span>
+                <ReadingGoalBadge goal={readingGoal} className="ml-2 hidden lg:inline-flex" />
               </p>
               <h2
                 id="reading-study-title"
@@ -1446,8 +1455,9 @@ function ReadingStudyModal({
               >
                 {topicTitle}
               </h2>
-              <p className="mt-0.5 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
-                {safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
+                <span>{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}</span>
+                <ReadingGoalBadge goal={readingGoal} />
               </p>
             </div>
 

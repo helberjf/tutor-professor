@@ -222,6 +222,8 @@ class ChildProfile(SQLModel, table=True):
     voice_preference: str = "af_bella"
     auto_audio: bool = True
     target_language: str = "English"
+    # Lesson parts to read per day; None means no daily goal was set.
+    daily_reading_goal: Optional[int] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class Lesson(SQLModel, table=True):
@@ -322,6 +324,9 @@ class StudyDay(SQLModel, table=True):
     # stays optional: a child who answered the queue has studied, whether or not
     # anybody typed a line about it.
     auto_completed_at: Optional[datetime] = Field(default=None)
+    # Lesson parts read for the first time on this day (None counts as 0). It
+    # is what the daily reading goal is measured against.
+    reading_parts: Optional[int] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
@@ -425,6 +430,8 @@ class ProgrammingSubject(SQLModel, table=True):
     track: str = Field(default="programming", max_length=20, index=True)
     # The discipline a general subject belongs to; empty for programming.
     discipline_id: Optional[int] = Field(default=None, foreign_key="studydiscipline.id", index=True)
+    # The day of the exam this subject prepares for, behind the countdown.
+    exam_date: Optional[date] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 

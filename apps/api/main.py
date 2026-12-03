@@ -202,6 +202,12 @@ from schemas.schemas import (
     DiverseDayUpdateSchema,
     DiverseSubjectSchema,
     StudyDashboardSchema,
+    StudyExamCountdownSchema,
+    StudyHeatmapDaySchema,
+    StudyMotivationSchema,
+    StudyMotivationSubjectSchema,
+    UpdateDailyReadingGoalSchema,
+    UpdateSubjectExamDateSchema,
     StudyDaySchema,
     StudyDayUpdateSchema,
     StudyLogAnalysisCreateSchema,
@@ -3399,6 +3405,221 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
         last_study_date=last_study_date,
         question_metrics=build_question_subject_metrics(session=session, child_id=child_id),
     )
+
+
+# One "Próximo" press moves one part; a debounced save can carry a few. A jump
+# across the whole lesson from the parts list is not reading, so it is capped.
+MAX_READING_PARTS_PER_SAVE = 10
+STUDY_HEATMAP_DAYS = 371
+
+
+def record_reading_parts(
+    session: Session,
+    *,
+    child: ChildProfile,
+    subject: ProgrammingSubject,
+    parts: int,
+) -> None:
+    """Count lesson parts read for the first time today towards the daily goal.
+
+    Crossing the goal writes one study event, so a day spent only reading keeps
+    the streak, the heatmap and the objectives moving like any other study.
+    """
+
+    parts = min(parts, MAX_READING_PARTS_PER_SAVE)
+    if parts <= 0:
+        return
+    child_id = child.id or 0
+    today = activity_today()
+    now = datetime.utcnow()
+    day = get_study_day_record(session=session, child_id=child_id, target_date=today)
+    if day is None:
+        day = StudyDay(child_id=child_id, study_date=today, created_at=now, updated_at=now)
+    before = day.reading_parts or 0
+    day.reading_parts = before + parts
+    day.updated_at = now
+    session.add(day)
+
+    goal = child.daily_reading_goal
+    if goal and before < goal <= day.reading_parts:
+        add_daily_activity(
+            session,
+            child_id=child_id,
+            activity_type=curriculum_activity_type(subject, "coding_topic"),
+            activity_title=f"Meta de leitura do dia: {goal} partes",
+            result_details={
+                "reading_goal": goal,
+                "subject_id": subject.id,
+                "subject_name": subject.name,
+            },
+        )
+
+
+def build_study_heatmap(
+    session: Session,
+    *,
+    child_id: int,
+    today: date,
+    coding_enabled: bool,
+) -> list[StudyHeatmapDaySchema]:
+    start = today - timedelta(days=STUDY_HEATMAP_DAYS - 1)
+    activities: dict[date, int] = {}
+    for activity_date, activity_type, result_details in session.exec(
+        select(
+            DailyActivity.activity_date,
+            DailyActivity.activity_type,
+            DailyActivity.result_details,
+        ).where(
+            DailyActivity.child_id == child_id,
+            DailyActivity.activity_date >= start,
+            DailyActivity.activity_date <= today,
+        )
+    ).all():
+        if normalized_activity_type(activity_type, result_details, coding_enabled=coding_enabled) is None:
+            continue
+        activities[activity_date] = activities.get(activity_date, 0) + 1
+
+    parts: dict[date, int] = {}
+    for record in session.exec(
+        select(StudyDay).where(
+            StudyDay.child_id == child_id,
+            StudyDay.study_date >= start,
+            StudyDay.study_date <= today,
+        )
+    ).all():
+        if record.reading_parts:
+            parts[record.study_date] = record.reading_parts
+        # A day closed by writing or by a finished session is a studied day
+        # even when no event was logged for it, as the streak already says.
+        if (record.studied_text or "").strip() or record.auto_completed_at is not None:
+            activities[record.study_date] = max(activities.get(record.study_date, 0), 1)
+
+    return [
+        StudyHeatmapDaySchema(
+            date=day,
+            activities=activities.get(day, 0),
+            reading_parts=parts.get(day, 0),
+        )
+        for day in sorted(set(activities) | set(parts))
+    ]
+
+
+def build_exam_countdowns(
+    session: Session,
+    subjects: list[ProgrammingSubject],
+    today: date,
+) -> list[StudyExamCountdownSchema]:
+    upcoming = [
+        subject for subject in subjects
+        if subject.exam_date is not None and subject.exam_date >= today and subject.id is not None
+    ]
+    if not upcoming:
+        return []
+    totals: dict[int, int] = {}
+    done: dict[int, int] = {}
+    for subject_id, status in session.exec(
+        select(ProgrammingTopic.subject_id, ProgrammingTopic.status).where(
+            ProgrammingTopic.subject_id.in_([subject.id for subject in upcoming])
+        )
+    ).all():
+        totals[subject_id] = totals.get(subject_id, 0) + 1
+        if str(getattr(status, "value", status)) in {"studied", "mastered"}:
+            done[subject_id] = done.get(subject_id, 0) + 1
+
+    countdowns = []
+    for subject in sorted(upcoming, key=lambda item: (item.exam_date, item.name)):
+        subject_id = subject.id or 0
+        days_left = (subject.exam_date - today).days
+        total = totals.get(subject_id, 0)
+        finished = done.get(subject_id, 0)
+        remaining = max(total - finished, 0)
+        # On the exam day itself there is one day left to use, not zero.
+        study_days = max(days_left, 1)
+        countdowns.append(
+            StudyExamCountdownSchema(
+                subject_id=subject_id,
+                subject_name=subject.name,
+                exam_date=subject.exam_date,
+                days_left=days_left,
+                topics_total=total,
+                topics_done=finished,
+                topics_per_day=-(-remaining // study_days) if remaining else 0,
+            )
+        )
+    return countdowns
+
+
+@app.get("/api/study/motivation", response_model=StudyMotivationSchema)
+def get_study_motivation(request: Request, session: Session = Depends(get_session)) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    today = activity_today()
+    coding_enabled = account_has_coding_enabled(request, session)
+    streak_days, last_study_date = compute_active_study_streak(
+        session, child_id, coding_enabled=coding_enabled
+    )
+    today_record = get_study_day_record(session=session, child_id=child_id, target_date=today)
+    parts_today = (today_record.reading_parts or 0) if today_record else 0
+    goal = child.daily_reading_goal
+    subjects = list(
+        session.exec(
+            select(ProgrammingSubject)
+            .where(ProgrammingSubject.child_id == child_id)
+            .order_by(ProgrammingSubject.name)
+        ).all()
+    )
+    if not coding_enabled:
+        subjects = [subject for subject in subjects if subject_track(subject) == GENERAL_TRACK]
+
+    return StudyMotivationSchema(
+        today=today,
+        study_streak_count=streak_days,
+        studied_today=last_study_date == today,
+        reading_parts_today=parts_today,
+        daily_reading_goal=goal,
+        goal_met_today=bool(goal and parts_today >= goal),
+        exams=build_exam_countdowns(session, subjects, today),
+        subjects=[
+            StudyMotivationSubjectSchema(id=subject.id or 0, name=subject.name, exam_date=subject.exam_date)
+            for subject in subjects
+        ],
+        heatmap=build_study_heatmap(
+            session, child_id=child_id, today=today, coding_enabled=coding_enabled
+        ),
+    )
+
+
+@app.put("/api/study/motivation/goal", response_model=StudyMotivationSchema)
+def update_daily_reading_goal(
+    payload: UpdateDailyReadingGoalSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child.daily_reading_goal = payload.daily_reading_goal
+    session.add(child)
+    session.commit()
+    return get_study_motivation(request=request, session=session)
+
+
+@app.put("/api/study/subjects/{subject_id}/exam-date", response_model=StudyMotivationSchema)
+def update_subject_exam_date(
+    subject_id: int,
+    payload: UpdateSubjectExamDateSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    subject = session.get(ProgrammingSubject, subject_id)
+    if subject is None or subject.child_id != child.id:
+        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
+    subject.exam_date = payload.exam_date
+    session.add(subject)
+    session.commit()
+    return get_study_motivation(request=request, session=session)
 
 
 @app.get("/api/study/day/{study_date}", response_model=StudyDaySchema)
@@ -9149,10 +9370,23 @@ def update_coding_topic(
         topic.ai_content = payload.ai_content
     if payload.reading_progress is not None:
         progress = payload.reading_progress
+        previous_progress = topic.reading_progress if isinstance(topic.reading_progress, dict) else {}
+        previous_max = to_nonnegative_int(
+            previous_progress.get("max_step", previous_progress.get("step_index", 0))
+        )
         topic.reading_progress = {
             "step_index": progress.step_index,
             "favorites": sorted(set(progress.favorites)),
+            # The furthest part ever reached, kept server side so paging back and
+            # forth does not count the same parts twice towards the daily goal.
+            "max_step": max(previous_max, progress.step_index),
         }
+        record_reading_parts(
+            session,
+            child=child,
+            subject=subject,
+            parts=progress.step_index - previous_max,
+        )
     # Turning a page is not editing the topic, so it must not reorder "recent".
     if payload.model_dump(exclude_unset=True).keys() - {"reading_progress"}:
         topic.updated_at = datetime.utcnow()
