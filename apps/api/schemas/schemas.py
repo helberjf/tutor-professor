@@ -439,6 +439,49 @@ class StudyDashboardSchema(BaseModel):
     question_metrics: List[QuestionSubjectMetricsSchema] = Field(default_factory=list)
 
 
+class StudyExamCountdownSchema(BaseModel):
+    subject_id: int
+    subject_name: str
+    exam_date: date
+    days_left: int
+    topics_total: int
+    topics_done: int
+    # Topics still to study per remaining day, rounded up; 0 when all are done.
+    topics_per_day: int
+
+
+class StudyMotivationSubjectSchema(BaseModel):
+    id: int
+    name: str
+    exam_date: Optional[date] = None
+
+
+class StudyHeatmapDaySchema(BaseModel):
+    date: date
+    activities: int = 0
+    reading_parts: int = 0
+
+
+class StudyMotivationSchema(BaseModel):
+    today: date
+    study_streak_count: int = 0
+    studied_today: bool = False
+    reading_parts_today: int = 0
+    daily_reading_goal: Optional[int] = None
+    goal_met_today: bool = False
+    exams: List[StudyExamCountdownSchema] = Field(default_factory=list)
+    subjects: List[StudyMotivationSubjectSchema] = Field(default_factory=list)
+    heatmap: List[StudyHeatmapDaySchema] = Field(default_factory=list)
+
+
+class UpdateDailyReadingGoalSchema(BaseModel):
+    daily_reading_goal: Optional[int] = Field(default=None, ge=1, le=200)
+
+
+class UpdateSubjectExamDateSchema(BaseModel):
+    exam_date: Optional[date] = None
+
+
 class DiverseLessonBlockSchema(BaseModel):
     id: str = Field(min_length=1, max_length=80)
     title: str = Field(min_length=1, max_length=80)
@@ -833,6 +876,9 @@ class UpdateProgrammingSubjectSchema(BaseModel):
 class TopicReadingProgressSchema(BaseModel):
     step_index: int = Field(default=0, ge=0, le=500)
     favorites: list[int] = Field(default_factory=list, max_length=500)
+    # The furthest part reached. Read-only for the client: the server keeps its
+    # own value, which is what the daily reading goal counts from.
+    max_step: Optional[int] = Field(default=None, ge=0, le=500)
 
 
 class ProgrammingTopicSchema(FromAttributesModel):

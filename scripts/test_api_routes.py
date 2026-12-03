@@ -2250,7 +2250,7 @@ async def run() -> None:
         )
         assert_status(bookmark_response, 200, "save the reading bookmark")
         bookmarked_topic = bookmark_response.json()
-        if bookmarked_topic["reading_progress"] != {"step_index": 5, "favorites": [2, 8]}:
+        if bookmarked_topic["reading_progress"] != {"step_index": 5, "favorites": [2, 8], "max_step": 5}:
             raise AssertionError(f"expected a deduplicated, sorted bookmark, got {bookmarked_topic['reading_progress']}")
         if bookmarked_topic["updated_at"] != coding_topic["updated_at"]:
             raise AssertionError("turning a page must not count as editing the topic")

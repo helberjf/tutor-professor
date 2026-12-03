@@ -478,6 +478,34 @@ export interface StudyDashboard {
   question_metrics: QuestionSubjectMetrics[];
 }
 
+export interface StudyExamCountdown {
+  subject_id: number;
+  subject_name: string;
+  exam_date: string;
+  days_left: number;
+  topics_total: number;
+  topics_done: number;
+  topics_per_day: number;
+}
+
+export interface StudyHeatmapDay {
+  date: string;
+  activities: number;
+  reading_parts: number;
+}
+
+export interface StudyMotivation {
+  today: string;
+  study_streak_count: number;
+  studied_today: boolean;
+  reading_parts_today: number;
+  daily_reading_goal: number | null;
+  goal_met_today: boolean;
+  exams: StudyExamCountdown[];
+  subjects: Array<{ id: number; name: string; exam_date: string | null }>;
+  heatmap: StudyHeatmapDay[];
+}
+
 export interface QuestionSubjectMetrics {
   subject_id: number;
   subject_name: string;
@@ -1393,6 +1421,8 @@ export interface ProgrammingTopic {
 export interface TopicReadingProgress {
   step_index: number;
   favorites: number[];
+  /** Furthest part reached; the server keeps its own copy for the daily goal. */
+  max_step?: number | null;
 }
 
 export interface ProgrammingFlashcard {
@@ -2296,6 +2326,18 @@ export const api = {
       body: JSON.stringify({ level }),
     }),
   getStudyDashboard: () => fetchAPI<StudyDashboard>('/api/study/dashboard'),
+  // ── What keeps the student going: exam countdown, daily goal, heatmap ──────
+  getStudyMotivation: () => fetchAPI<StudyMotivation>('/api/study/motivation'),
+  setDailyReadingGoal: (dailyReadingGoal: number | null) =>
+    fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
+      method: 'PUT',
+      body: JSON.stringify({ daily_reading_goal: dailyReadingGoal }),
+    }),
+  setSubjectExamDate: (subjectId: number, examDate: string | null) =>
+    fetchAPI<StudyMotivation>(`/api/study/subjects/${subjectId}/exam-date`, {
+      method: 'PUT',
+      body: JSON.stringify({ exam_date: examDate }),
+    }),
   // ── One study queue, resumable ─────────────────────────────────────────────
   getStudyResume: (scope?: 'curriculum') =>
     fetchAPI<StudyResume>(`/api/study/resume${scope ? `?scope=${scope}` : ''}`),

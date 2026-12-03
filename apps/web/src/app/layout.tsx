@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import './globals.css';
 import { AuthGate } from '@/components/auth-gate';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
+import { StudyReminder } from '@/components/study-reminder';
 import { Navbar } from '@/components/navbar';
 import { BottomNav } from '@/components/bottom-nav';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -113,6 +114,7 @@ export default function RootLayout({
         <LocaleScript />
         <ThemeScript />
         <ServiceWorkerRegistrar />
+        <StudyReminder />
         <LocaleProvider>
           <SkipLink />
           <ThemeProvider>
