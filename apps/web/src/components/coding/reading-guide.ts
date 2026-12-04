@@ -33,3 +33,15 @@ export function isReadingGuideKey(event: KeyboardEvent): boolean {
   if (!target) return true;
   return !(target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 }
+
+/**
+ * → and ← turn the page in the reading modal: the next or previous part. Not
+ * while typing, and not with a modifier (Alt+← is the browser's back).
+ */
+export function readingStepKey(event: KeyboardEvent): 'next' | 'previous' | null {
+  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return null;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return null;
+  const target = event.target as HTMLElement | null;
+  if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return null;
+  return event.key === 'ArrowRight' ? 'next' : 'previous';
+}

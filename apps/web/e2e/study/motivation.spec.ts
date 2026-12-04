@@ -40,7 +40,7 @@ test('modo foco pede objetivo, guarda pensamentos e pergunta o resultado no fim'
   await expect(goalDialog).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Anotar um pensamento para depois' }).click();
-  await page.getByLabel('Pensamento para depois').fill('responder o e-mail do banco');
+  await page.getByLabel('Pensamento para depois', { exact: true }).fill('responder o e-mail do banco');
   await page.getByRole('button', { name: 'Guardar pensamento' }).click();
   await expect(page.getByText('responder o e-mail do banco')).toBeVisible();
 
@@ -63,3 +63,53 @@ test('modo foco pede objetivo, guarda pensamentos e pergunta o resultado no fim'
   await page.reload();
   await expect(page.getByText(/Foco: 1 de 1 objetivos cumpridos/)).toBeVisible();
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`na leitura a lâmpada fica no rodapé e a leitura ocupa a tela toda em ${viewport.width}px`, async ({ page, account, api }) => {
+    await page.setViewportSize(viewport);
+    expect((await api.put('/api/account/modules', { data: { modules: { coding: true } } })).ok()).toBeTruthy();
+    const subject = await (await api.post('/api/coding/subjects', { data: { name: 'Leitura E2E' } })).json();
+    const topic = await (await api.post(`/api/coding/subjects/${subject.id}/topics`, { data: { title: 'IAM', generate_ai: false } })).json();
+    const body = 'Uma policy é um documento JSON que diz quem pode fazer o quê em qual recurso. '.repeat(40);
+    expect((await api.put(`/api/coding/topics/${topic.id}`, {
+      data: { ai_content: { sections: [{ title: 'Policies', body }, { title: 'Avaliação', body }], quiz: [], flashcards: [] } },
+    })).ok()).toBeTruthy();
+
+    await signIn(page, account);
+    await page.goto(`/study?tab=coding&subject_id=${subject.id}&topic_id=${topic.id}`);
+    await expect(page.getByRole('button', { name: 'Iniciar estudo', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Iniciar', exact: true }).first().click();
+    await page.getByLabel('Objetivo do pomodoro').fill('Ler IAM');
+    await page.getByRole('button', { name: 'Começar foco' }).click();
+
+    await page.getByRole('button', { name: 'Iniciar estudo', exact: true }).click();
+    const reader = page.getByRole('dialog', { name: 'IAM' });
+
+    // The panel fills the viewport: no margin and no rounded card around it.
+    const panel = await reader.locator('> div').first().boundingBox();
+    expect(panel).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height });
+
+    // The bulb sits in the footer, between the buttons, below the text.
+    const bulb = reader.getByRole('button', { name: 'Anotar um pensamento para depois' });
+    await expect(bulb).toBeVisible();
+    await expect(reader.locator('footer').getByRole('button', { name: 'Anotar um pensamento para depois' })).toHaveCount(1);
+    const bulbBox = await bulb.boundingBox();
+    const mainBox = await reader.locator('main').boundingBox();
+    expect(bulbBox!.y).toBeGreaterThanOrEqual(mainBox!.y + mainBox!.height - 1);
+    await page.screenshot({ path: test.info().outputPath(`leitura-${viewport.width}.png`) });
+
+    // → turns to the next part and ← back; the daily count follows the same path as "Próximo".
+    await page.keyboard.press('ArrowRight');
+    await expect(reader.getByRole('heading', { name: 'Avaliação', exact: true })).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(reader.getByRole('heading', { name: 'Avaliação', exact: true })).toBeVisible();
+    await expect(reader).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(reader.getByRole('heading', { name: 'Policies', exact: true })).toBeVisible();
+
+    // The box opens upwards and still fits on the screen.
+    await bulb.click();
+    await expect(page.getByLabel('Pensamento para depois', { exact: true })).toBeInViewport();
+    await page.screenshot({ path: test.info().outputPath(`leitura-caixa-${viewport.width}.png`) });
+  });
+}
