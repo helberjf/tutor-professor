@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
 import { ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, Copy, FileText, Loader2, Plus, RotateCcw, Sparkles, Star, Trash2, Upload, Volume2, X } from 'lucide-react';
@@ -10,7 +11,7 @@ import { DeepeningMarkdown } from './DeepeningMarkdown';
 import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
-import { isReadingGuideKey, splitReadingSentences } from './reading-guide';
+import { isReadingGuideKey, readingStepKey, splitReadingSentences } from './reading-guide';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
@@ -1366,6 +1367,24 @@ function ReadingStudyModal({
     };
   }, []);
 
+  // → next part, ← previous part. The last part is only finished with the
+  // "Concluir" button, so a stray key press never closes the lesson.
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      const direction = readingStepKey(event);
+      if (!direction) return;
+      if (direction === 'next' && !isLast) {
+        event.preventDefault();
+        onStepChange(safeIndex + 1);
+      } else if (direction === 'previous' && !isFirst) {
+        event.preventDefault();
+        onStepChange(safeIndex - 1);
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isFirst, isLast, onStepChange, safeIndex]);
+
   if (!step) return null;
 
   async function handleSpeakCurrentStep() {
@@ -1426,14 +1445,17 @@ function ReadingStudyModal({
     else onStepChange(safeIndex + 1);
   }
 
-  return (
+  // Portalled to <body>: inside the page a transformed or scrolled
+  // ancestor shifted the "fixed" sheet and let the header peek through.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="reading-study-title"
-      className="fixed inset-0 z-[60] flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4"
+      className="fixed inset-0 z-[60] flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80"
     >
-      <div className="relative flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
+      {/* Reading takes the whole screen: no margin, no rounded card. */}
+      <div className="relative flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900">
         {/* Phones stack title, controls and progress; on a computer the title,
             the step count and the controls share one row so the lesson keeps
             the height. */}
@@ -1643,7 +1665,7 @@ function ReadingStudyModal({
                 })}
               </p>
               <p className="mt-4 hidden text-[0.72em] font-bold text-slate-400 lg:block">
-                {t("Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo.")}
+                {t("Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo, e → e ← para mudar de parte.")}
               </p>
               {step.section.code_example && (
                 <div className="mt-6 overflow-hidden rounded-2xl">
@@ -1661,23 +1683,26 @@ function ReadingStudyModal({
           )}
         </main>
 
-        <footer className="shrink-0 border-t border-slate-200 dialog-sheet px-3 pt-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] sm:rounded-b-3xl sm:px-7 sm:pt-4 sm:pb-4">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between sm:gap-3">
+        <footer className="shrink-0 border-t border-slate-200 dialog-sheet px-3 pt-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pt-4 sm:pb-4">
+          <div className="flex items-center gap-2 sm:justify-between sm:gap-3">
             <button
               type="button"
               onClick={goPrevious}
               disabled={isFirst}
               aria-label={t("Etapa anterior do estudo")}
-              className="flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-black text-slate-600 sm:flex-none hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
               <ChevronLeft className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
               {t("Anterior")}
             </button>
+            {/* The focus light bulb (FocusTracker) docks here during a pomodoro,
+                between the buttons, so it never covers the text. */}
+            <div id="focus-bulb-slot" className="relative shrink-0 empty:hidden" />
             <button
               type="button"
               onClick={goNext}
               aria-label={t("Próxima etapa do estudo")}
-              className="flex items-center justify-center gap-1 rounded-xl bg-primary-dark px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-primary-dark sm:flex-none px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
               {isLast ? 'Concluir' : 'Próximo'}
               {!isLast && <ChevronRight className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />}
@@ -1685,7 +1710,8 @@ function ReadingStudyModal({
           </div>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

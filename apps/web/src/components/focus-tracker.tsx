@@ -44,12 +44,18 @@ function pomodoroPhase(focus: FocusSessionState): { phase: Phase; finished: bool
  * a focus pomodoro runs, keeps a box for stray thoughts, and when the pomodoro
  * ends asks whether the goal set before it was met.
  */
+/** Where the reading modal (TopicView) offers the bulb a place in its footer. */
+const BULB_SLOT_ID = 'focus-bulb-slot';
+
 export function FocusTracker() {
   const [focus, setFocus] = useState<FocusSessionState | null>(null);
   const [phase, setPhase] = useState<Phase>('none');
   const [boxOpen, setBoxOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [mounted, setMounted] = useState(false);
+  // The reading modal's footer slot, when a lesson is open: the bulb docks
+  // there instead of floating over the text.
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   const syncTimer = useRef<number | null>(null);
   const creating = useRef(false);
 
@@ -89,6 +95,15 @@ export function FocusTracker() {
       window.removeEventListener(FOCUS_SESSION_CHANGED_EVENT, refresh);
       window.removeEventListener('storage', refresh);
     };
+  }, []);
+
+  // Follow the reading modal opening and closing.
+  useEffect(() => {
+    const find = () => setSlot(document.getElementById(BULB_SLOT_ID));
+    find();
+    const observer = new MutationObserver(find);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, []);
 
   // Count the absences while the focus clock is running.
@@ -268,10 +283,17 @@ export function FocusTracker() {
     );
   }
 
+  // Docked between "Anterior" and "Próximo" in a lesson; elsewhere a corner
+  // above the bottom navigation. The box always opens upwards from the bulb.
+  const docked = slot !== null && slot.isConnected;
   return createPortal(
-    <div className="fixed bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] left-1/2 z-[70] -translate-x-1/2 md:bottom-24">
+    <div className={docked ? 'relative' : 'fixed bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] right-3 z-[70] md:bottom-24 md:right-6'}>
       {boxOpen ? (
-        <div className="dialog-sheet w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3 shadow-2xl" role="dialog" aria-label={t('Caixa de pensamentos')}>
+        <div
+          className={`dialog-sheet absolute bottom-full z-[70] mb-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3 shadow-2xl ${docked ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}
+          role="dialog"
+          aria-label={t('Caixa de pensamentos')}
+        >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               {focus.goal ? (
@@ -313,23 +335,23 @@ export function FocusTracker() {
             <p className="mt-2 text-[0.7rem] font-semibold text-slate-400">{t('Eles aparecem de novo quando o pomodoro acabar.')}</p>
           )}
         </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setBoxOpen(true)}
-          title={t('Anotar um pensamento para depois')}
-          aria-label={t('Anotar um pensamento para depois')}
-          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-600 shadow-lg hover:bg-amber-100"
-        >
-          <Lightbulb size={18} />
-          {focus.thoughts.length > 0 ? (
-            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-700 px-1 text-[0.65rem] font-black text-white">
-              {focus.thoughts.length}
-            </span>
-          ) : null}
-        </button>
-      )}
+      ) : null}
+      <button
+        type="button"
+        onClick={() => setBoxOpen((open) => !open)}
+        aria-expanded={boxOpen}
+        title={t('Anotar um pensamento para depois')}
+        aria-label={t('Anotar um pensamento para depois')}
+        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-600 shadow-lg hover:bg-amber-100"
+      >
+        <Lightbulb size={18} />
+        {focus.thoughts.length > 0 ? (
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-700 px-1 text-[0.65rem] font-black text-white">
+            {focus.thoughts.length}
+          </span>
+        ) : null}
+      </button>
     </div>,
-    document.body,
+    docked && slot ? slot : document.body,
   );
 }

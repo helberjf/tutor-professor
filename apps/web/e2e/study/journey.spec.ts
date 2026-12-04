@@ -67,7 +67,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await goalDialog.getByLabel('Objetivo do pomodoro').fill('Revisar condições de IAM');
     await goalDialog.getByRole('button', { name: 'Começar foco' }).click();
     await page.getByRole('button', { name: 'Anotar um pensamento para depois' }).click();
-    await page.getByLabel('Pensamento para depois').fill('pagar o boleto');
+    await page.getByLabel('Pensamento para depois', { exact: true }).fill('pagar o boleto');
     await page.getByRole('button', { name: 'Guardar pensamento' }).click();
     await expect(page.getByText('pagar o boleto')).toBeVisible();
 

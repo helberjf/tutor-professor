@@ -12,6 +12,7 @@ for (const path of ['/login', '/study', '/objectives', '/study-log']) {
 }
 
 test('mobile: o painel de ritmo da home cabe na tela, com o mapa rolando por dentro', async ({ page, account }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, account);
   await page.goto('/');
   await expect(page.getByText('Seu ritmo de estudo', { exact: true })).toBeVisible();
@@ -36,7 +37,7 @@ test('mobile: o modo foco abre o objetivo e a lâmpada sem sair da viewport', as
   const bulb = page.getByRole('button', { name: 'Anotar um pensamento para depois' });
   await expect(bulb).toBeInViewport();
   await bulb.click();
-  await expect(page.getByLabel('Pensamento para depois')).toBeInViewport();
+  await expect(page.getByLabel('Pensamento para depois', { exact: true })).toBeInViewport();
   const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width + 1);
 });
