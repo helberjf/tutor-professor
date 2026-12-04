@@ -67,7 +67,7 @@ from services.modules import (
     is_module_enabled,
     resolve_modules,
 )
-from models.database import AdminFlashcard, AppConfig, AuthToken, BillingEvent, Book, BookPage, ChildLessonProgress, ChildProfile, CodingDay, CodingDeckConfig, CodingReviewItem, DailyActivity, DiverseDay, LeetCodeMethod, Lesson, LessonItem, LessonQuestion, ProgrammingFlashcard, ProgrammingQuestion, Exam, ExamAttempt, ExamAttemptAnswer, ExamQuestion, Objective, ObjectiveItem, ProgrammingSubject, ProgrammingTopic, QuizAttempt, ReviewItem, StudyDay, StudyDiscipline, StudyLogAnalysis, StudyLogEntry, StudyPlan, StudyQuestion, StudyResume, StudySession, Subscription, UsageRecord, User, UserAISettings, UserSession
+from models.database import AdminFlashcard, AppConfig, AuthToken, BillingEvent, Book, BookPage, ChildLessonProgress, ChildProfile, CodingDay, CodingDeckConfig, CodingReviewItem, DailyActivity, DiverseDay, LeetCodeMethod, Lesson, LessonItem, LessonQuestion, ProgrammingFlashcard, ProgrammingQuestion, Exam, ExamAttempt, ExamAttemptAnswer, ExamQuestion, FocusSession, Objective, ObjectiveItem, ProgrammingSubject, ProgrammingTopic, QuizAttempt, ReviewItem, StudyDay, StudyDiscipline, StudyLogAnalysis, StudyLogEntry, StudyPlan, StudyQuestion, StudyResume, StudySession, Subscription, UsageRecord, User, UserAISettings, UserSession
 from schemas.schemas import (
     AdminAICreditsSchema,
     AdminUserReviewSchema,
@@ -206,6 +206,13 @@ from schemas.schemas import (
     StudyHeatmapDaySchema,
     StudyMotivationSchema,
     StudyMotivationSubjectSchema,
+    StudyReadinessDomainSchema,
+    StudyReadinessSchema,
+    StudyReadinessTopicSchema,
+    StudyWeekSchema,
+    FocusSessionSchema,
+    CreateFocusSessionSchema,
+    UpdateFocusSessionSchema,
     UpdateDailyReadingGoalSchema,
     UpdateSubjectExamDateSchema,
     StudyDaySchema,
@@ -3290,13 +3297,13 @@ def build_question_subject_metrics(session: Session, child_id: int) -> list[Ques
     return metrics
 
 
-def compute_study_streak(
+def studied_dates(
     session: Session,
     child_id: int,
     *,
     coding_enabled: bool = True,
-) -> tuple[int, date | None]:
-    """Consecutive days studied, counting days closed by doing rather than writing.
+) -> set[date]:
+    """Every day the learner studied, by doing rather than writing.
 
     A day held up only by activities the account cannot see does not count: the
     streak has to be explainable by the same feed the learner is looking at.
@@ -3323,20 +3330,80 @@ def compute_study_streak(
         ).all()
         if normalized_activity_type(activity_type, result_details, coding_enabled=coding_enabled) is not None
     )
-    study_dates = sorted(studied, reverse=True)
+    return studied
+
+
+def study_week(day: date) -> tuple[int, int]:
+    """The Monday-to-Sunday week a day falls in; one day off is forgiven per week."""
+
+    iso = day.isocalendar()
+    return (iso[0], iso[1])
+
+
+@dataclass
+class StudyStreak:
+    days: int
+    last_study_date: date | None
+    # Days missed that did not break the streak, at most one per week.
+    frozen_days: list[date]
+
+
+def walk_study_streak(studied: set[date], today: date) -> StudyStreak:
+    """Consecutive studied days ending at the latest one, forgiving one missed day a week.
+
+    Missing a single day is what makes most people give up on a streak, so one
+    lone gap per Monday-to-Sunday week is bridged. Two missed days in a row, or
+    a second gap in the same week, still end it. A frozen day is not counted as
+    studied. Today is never a miss: the day is not over.
+    """
+
+    study_dates = sorted((day for day in studied if day <= today), reverse=True)
     if not study_dates:
-        return 0, None
+        return StudyStreak(0, None, [])
 
     streak = 1
-    expected_date = study_dates[0] - timedelta(days=1)
-    for study_date in study_dates[1:]:
-        if study_date == expected_date:
+    frozen: list[date] = []
+    used_weeks: set[tuple[int, int]] = set()
+    cursor = study_dates[0] - timedelta(days=1)
+    earliest = study_dates[-1]
+    while cursor >= earliest:
+        if cursor in studied:
             streak += 1
-            expected_date -= timedelta(days=1)
-        elif study_date < expected_date:
+        elif (cursor - timedelta(days=1)) in studied and study_week(cursor) not in used_weeks:
+            used_weeks.add(study_week(cursor))
+            frozen.append(cursor)
+        else:
             break
+        cursor -= timedelta(days=1)
+    return StudyStreak(streak, study_dates[0], frozen)
 
-    return streak, study_dates[0]
+
+def active_study_streak(studied: set[date], today: date) -> StudyStreak:
+    """The streak as it stands today: alive while the last miss can still be forgiven."""
+
+    streak = walk_study_streak(studied, today)
+    if streak.last_study_date is None:
+        return streak
+    gap = (today - streak.last_study_date).days
+    if gap <= 1:
+        return streak
+    yesterday = today - timedelta(days=1)
+    used_weeks = {study_week(day) for day in streak.frozen_days}
+    if gap == 2 and study_week(yesterday) not in used_weeks:
+        return StudyStreak(streak.days, streak.last_study_date, [yesterday, *streak.frozen_days])
+    return StudyStreak(0, streak.last_study_date, [])
+
+
+def compute_study_streak(
+    session: Session,
+    child_id: int,
+    *,
+    coding_enabled: bool = True,
+) -> tuple[int, date | None]:
+    streak = walk_study_streak(
+        studied_dates(session, child_id, coding_enabled=coding_enabled), activity_today()
+    )
+    return streak.days, streak.last_study_date
 
 
 def compute_active_study_streak(
@@ -3345,13 +3412,10 @@ def compute_active_study_streak(
     *,
     coding_enabled: bool,
 ) -> tuple[int, date | None]:
-    streak_days, last_study_date = compute_study_streak(
-        session, child_id, coding_enabled=coding_enabled
+    streak = active_study_streak(
+        studied_dates(session, child_id, coding_enabled=coding_enabled), activity_today()
     )
-    yesterday = activity_today() - timedelta(days=1)
-    if last_study_date is None or last_study_date < yesterday:
-        return 0, last_study_date
-    return streak_days, last_study_date
+    return streak.days, streak.last_study_date
 
 
 @app.get("/api/progress", response_model=StudyProgressSchema)
@@ -3549,6 +3613,217 @@ def build_exam_countdowns(
     return countdowns
 
 
+READINESS_DEFAULT_PASSING_PERCENT = 72
+READINESS_RECENT_EXAM_DAYS = 60
+
+
+def _percent(part: int, whole: int) -> int:
+    return int(round(part * 100 / whole)) if whole else 0
+
+
+def build_readiness(
+    session: Session,
+    *,
+    child_id: int,
+    subjects: list[ProgrammingSubject],
+    today: date,
+) -> list[StudyReadinessSchema]:
+    """How close each exam subject looks to a pass, and what to study next.
+
+    The score blends three honest signals, each measured against the pass mark:
+    the recent mock exams (half the weight when there are any), the accuracy on
+    practice questions and how much of the subject has been studied at all.
+    With no answers yet, coverage alone cannot claim more than half.
+    """
+
+    by_id = {subject.id: subject for subject in subjects if subject.id is not None}
+    exams = session.exec(
+        select(Exam).where(Exam.child_id == child_id, Exam.subject_id.in_(list(by_id)))
+    ).all() if by_id else []
+    exam_by_subject: dict[int, Exam] = {}
+    attempts_by_exam: dict[int, list[ExamAttempt]] = {}
+    if exams:
+        for attempt in session.exec(
+            select(ExamAttempt)
+            .where(
+                ExamAttempt.child_id == child_id,
+                ExamAttempt.exam_id.in_([exam.id for exam in exams]),
+                ExamAttempt.status == "finished",
+            )
+            .order_by(ExamAttempt.finished_at.desc())
+        ).all():
+            attempts_by_exam.setdefault(attempt.exam_id, []).append(attempt)
+        for exam in exams:
+            current = exam_by_subject.get(exam.subject_id or 0)
+            # The exam the learner actually sat most recently speaks for the subject.
+            if current is None or (
+                attempts_by_exam.get(exam.id or 0) and not attempts_by_exam.get(current.id or 0)
+            ):
+                exam_by_subject[exam.subject_id or 0] = exam
+
+    recent_cutoff = datetime.utcnow() - timedelta(days=READINESS_RECENT_EXAM_DAYS)
+
+    def sat_recently(subject: ProgrammingSubject) -> bool:
+        exam = exam_by_subject.get(subject.id or 0)
+        sittings = attempts_by_exam.get(exam.id or 0, []) if exam else []
+        return any((attempt.finished_at or datetime.min) >= recent_cutoff for attempt in sittings)
+
+    # Subjects with an exam ahead, or a mock exam sat in the last two months.
+    wanted = [
+        subject for subject in subjects
+        if (subject.exam_date is not None and subject.exam_date >= today) or sat_recently(subject)
+    ]
+    if not wanted:
+        return []
+
+    subject_ids = [subject.id for subject in wanted]
+    topics_by_subject: dict[int, list[ProgrammingTopic]] = {}
+    for topic in session.exec(
+        select(ProgrammingTopic)
+        .where(ProgrammingTopic.subject_id.in_(subject_ids))
+        .order_by(ProgrammingTopic.order_index, ProgrammingTopic.id)
+    ).all():
+        topics_by_subject.setdefault(topic.subject_id, []).append(topic)
+    practice: dict[int, tuple[int, int]] = {}
+    for topic_id, attempts, correct in session.exec(
+        select(
+            ProgrammingQuestion.topic_id,
+            func.sum(ProgrammingQuestion.attempt_count),
+            func.sum(ProgrammingQuestion.correct_count),
+        )
+        .where(ProgrammingQuestion.subject_id.in_(subject_ids), ProgrammingQuestion.child_id == child_id)
+        .group_by(ProgrammingQuestion.topic_id)
+    ).all():
+        practice[topic_id] = (int(attempts or 0), int(correct or 0))
+
+    results = []
+    for subject in sorted(wanted, key=lambda item: (item.exam_date or date.max, item.name)):
+        topics = topics_by_subject.get(subject.id or 0, [])
+        done = [topic for topic in topics if str(getattr(topic.status, "value", topic.status)) in {"studied", "mastered"}]
+        coverage = _percent(len(done), len(topics))
+        answers = sum(practice.get(topic.id or 0, (0, 0))[0] for topic in topics)
+        correct = sum(practice.get(topic.id or 0, (0, 0))[1] for topic in topics)
+        accuracy = _percent(correct, answers) if answers else None
+
+        exam = exam_by_subject.get(subject.id or 0)
+        passing = exam.passing_percent if exam else READINESS_DEFAULT_PASSING_PERCENT
+        sittings = attempts_by_exam.get(exam.id or 0, []) if exam else []
+        recent = [attempt for attempt in sittings[:3] if attempt.score_percent is not None]
+        domains: dict[str, list[int]] = {}
+        for attempt in recent:
+            for name, counts in (attempt.domain_breakdown or {}).items():
+                if not isinstance(counts, dict):
+                    continue
+                bucket = domains.setdefault(str(name), [0, 0])
+                bucket[0] += to_nonnegative_int(counts.get("correct"))
+                bucket[1] += to_nonnegative_int(counts.get("total"))
+
+        def against_pass(value: int) -> float:
+            return min(value / passing, 1.0) if passing else 0.0
+
+        coverage_part = coverage / 100
+        if recent:
+            exam_avg = sum(attempt.score_percent or 0 for attempt in recent) / len(recent)
+            practice_part = against_pass(accuracy) if accuracy is not None else against_pass(int(exam_avg))
+            blended = 0.5 * against_pass(int(round(exam_avg))) + 0.3 * practice_part + 0.2 * coverage_part
+        elif accuracy is not None:
+            blended = 0.6 * against_pass(accuracy) + 0.4 * coverage_part
+        else:
+            blended = 0.5 * coverage_part
+
+        weak = sorted(
+            (
+                topic for topic in topics
+                if practice.get(topic.id or 0, (0, 0))[0] >= 3
+                and _percent(practice[topic.id or 0][1], practice[topic.id or 0][0]) < passing
+            ),
+            key=lambda topic: _percent(practice[topic.id or 0][1], practice[topic.id or 0][0]),
+        )
+        skip_ids = {topic.id for topic in done} | {topic.id for topic in weak}
+        unstudied = [topic for topic in topics if topic.id not in skip_ids]
+        next_topics = []
+        for topic in [*weak, *unstudied][:3]:
+            attempts_count, correct_count = practice.get(topic.id or 0, (0, 0))
+            next_topics.append(
+                StudyReadinessTopicSchema(
+                    topic_id=topic.id or 0,
+                    title=topic.title,
+                    status=str(getattr(topic.status, "value", topic.status)),
+                    attempts=attempts_count,
+                    accuracy_percent=_percent(correct_count, attempts_count) if attempts_count else None,
+                )
+            )
+
+        results.append(
+            StudyReadinessSchema(
+                subject_id=subject.id or 0,
+                subject_name=subject.name,
+                study_tab=curriculum_study_tab(subject),
+                score=int(round(blended * 100)),
+                coverage_percent=coverage,
+                practice_accuracy_percent=accuracy,
+                practice_answers=answers,
+                exam_name=exam.name if exam else None,
+                passing_percent=passing,
+                last_exam_score=recent[0].score_percent if recent else None,
+                exam_attempts=len(sittings),
+                domains=[
+                    StudyReadinessDomainSchema(name=name, correct=counts[0], total=counts[1], percent=_percent(*counts))
+                    for name, counts in sorted(domains.items(), key=lambda item: _percent(*item[1]))
+                    if counts[1]
+                ],
+                next_topics=next_topics,
+            )
+        )
+    return results
+
+
+def build_study_week(
+    session: Session,
+    *,
+    child_id: int,
+    start: date,
+    end: date,
+    studied: set[date],
+    coding_enabled: bool,
+) -> StudyWeekSchema:
+    """Totals for one Monday-to-Sunday week, up to `end` (today for the current one)."""
+
+    days = [record for record in session.exec(
+        select(StudyDay).where(
+            StudyDay.child_id == child_id,
+            StudyDay.study_date >= start,
+            StudyDay.study_date <= end,
+        )
+    ).all()]
+    activities = sum(
+        count_activities_by_date(
+            session,
+            child_id=child_id,
+            dates=[start + timedelta(days=offset) for offset in range((end - start).days + 1)],
+            coding_enabled=coding_enabled,
+        ).values()
+    )
+    focus = session.exec(
+        select(FocusSession).where(
+            FocusSession.child_id == child_id,
+            FocusSession.study_date >= start,
+            FocusSession.study_date <= end,
+            FocusSession.ended_at.is_not(None),
+        )
+    ).all()
+    return StudyWeekSchema(
+        start=start,
+        study_days=sum(1 for day in studied if start <= day <= end),
+        reading_parts=sum(record.reading_parts or 0 for record in days),
+        activities=activities,
+        pomodoros=sum(record.pomodoro_count or 0 for record in days),
+        focus_sessions=len(focus),
+        focus_goals_met=sum(1 for item in focus if item.outcome == "done"),
+        focus_leaves=sum(item.leave_count for item in focus),
+    )
+
+
 @app.get("/api/study/motivation", response_model=StudyMotivationSchema)
 def get_study_motivation(request: Request, session: Session = Depends(get_session)) -> StudyMotivationSchema:
     require_parent_session(request, session)
@@ -3556,9 +3831,8 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
     child_id = child.id or 0
     today = activity_today()
     coding_enabled = account_has_coding_enabled(request, session)
-    streak_days, last_study_date = compute_active_study_streak(
-        session, child_id, coding_enabled=coding_enabled
-    )
+    studied = studied_dates(session, child_id, coding_enabled=coding_enabled)
+    streak = active_study_streak(studied, today)
     today_record = get_study_day_record(session=session, child_id=child_id, target_date=today)
     parts_today = (today_record.reading_parts or 0) if today_record else 0
     goal = child.daily_reading_goal
@@ -3571,11 +3845,15 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
     )
     if not coding_enabled:
         subjects = [subject for subject in subjects if subject_track(subject) == GENERAL_TRACK]
+    week_start = today - timedelta(days=today.weekday())
+    frozen_this_week = any(study_week(day) == study_week(today) for day in streak.frozen_days)
 
     return StudyMotivationSchema(
         today=today,
-        study_streak_count=streak_days,
-        studied_today=last_study_date == today,
+        study_streak_count=streak.days,
+        streak_frozen_days=sorted(streak.frozen_days, reverse=True),
+        freeze_available_this_week=not frozen_this_week,
+        studied_today=today in studied,
         reading_parts_today=parts_today,
         daily_reading_goal=goal,
         goal_met_today=bool(goal and parts_today >= goal),
@@ -3587,7 +3865,115 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
         heatmap=build_study_heatmap(
             session, child_id=child_id, today=today, coding_enabled=coding_enabled
         ),
+        this_week=build_study_week(
+            session, child_id=child_id, start=week_start, end=today,
+            studied=studied, coding_enabled=coding_enabled,
+        ),
+        last_week=build_study_week(
+            session, child_id=child_id, start=week_start - timedelta(days=7),
+            end=week_start - timedelta(days=1), studied=studied, coding_enabled=coding_enabled,
+        ),
+        readiness=build_readiness(session, child_id=child_id, subjects=subjects, today=today),
     )
+
+
+def _focus_session_schema(record: FocusSession) -> FocusSessionSchema:
+    return FocusSessionSchema(
+        id=record.id or 0,
+        study_date=record.study_date,
+        goal=record.goal,
+        planned_seconds=record.planned_seconds,
+        started_at=record.started_at,
+        ended_at=record.ended_at,
+        leave_count=record.leave_count,
+        away_seconds=record.away_seconds,
+        outcome=record.outcome,  # type: ignore[arg-type]
+        thoughts=list(record.thoughts or []),
+    )
+
+
+def _owned_focus_session(session: Session, child: ChildProfile, focus_id: int) -> FocusSession:
+    record = session.get(FocusSession, focus_id)
+    if record is None or record.child_id != child.id:
+        raise HTTPException(status_code=404, detail="Sessão de foco não encontrada.")
+    return record
+
+
+@app.get("/api/study/focus-sessions", response_model=list[FocusSessionSchema])
+def list_focus_sessions(request: Request, session: Session = Depends(get_session)) -> list[FocusSessionSchema]:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    since = activity_today() - timedelta(days=6)
+    records = session.exec(
+        select(FocusSession)
+        .where(FocusSession.child_id == child.id, FocusSession.study_date >= since)
+        .order_by(FocusSession.started_at.desc())
+    ).all()
+    return [_focus_session_schema(record) for record in records]
+
+
+@app.post("/api/study/focus-sessions", response_model=FocusSessionSchema, status_code=201)
+def create_focus_session(
+    payload: CreateFocusSessionSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> FocusSessionSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    record = FocusSession(
+        child_id=child.id or 0,
+        study_date=activity_today(),
+        goal=payload.goal.strip(),
+        planned_seconds=payload.planned_seconds,
+        thoughts=[],
+    )
+    session.add(record)
+    session.commit()
+    session.refresh(record)
+    return _focus_session_schema(record)
+
+
+@app.put("/api/study/focus-sessions/{focus_id}", response_model=FocusSessionSchema)
+def update_focus_session(
+    focus_id: int,
+    payload: UpdateFocusSessionSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> FocusSessionSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    record = _owned_focus_session(session, child, focus_id)
+    if payload.leave_count is not None:
+        record.leave_count = payload.leave_count
+    if payload.away_seconds is not None:
+        record.away_seconds = payload.away_seconds
+    if payload.thoughts is not None:
+        record.thoughts = [thought.strip() for thought in payload.thoughts if thought.strip()]
+    if payload.outcome is not None:
+        record.outcome = payload.outcome
+    newly_ended = bool(payload.ended) and record.ended_at is None
+    if newly_ended:
+        record.ended_at = datetime.utcnow()
+        # A finished pomodoro is study time like any other, so it keeps the
+        # streak and the objectives moving; the time away is not counted.
+        add_daily_activity(
+            session,
+            child_id=child.id or 0,
+            activity_type="study",
+            activity_title=f"Foco: {record.goal}" if record.goal else "Pomodoro de foco",
+            activity_id=record.id,
+            activity_date=record.study_date,
+            duration_seconds=max(record.planned_seconds - record.away_seconds, 0),
+            result_details={
+                "focus_session_id": record.id,
+                "leave_count": record.leave_count,
+                "outcome": record.outcome,
+            },
+        )
+    session.add(record)
+    session.commit()
+    session.refresh(record)
+    return _focus_session_schema(record)
 
 
 @app.put("/api/study/motivation/goal", response_model=StudyMotivationSchema)

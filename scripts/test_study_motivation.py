@@ -11,7 +11,7 @@ import asyncio
 import os
 import sys
 import tempfile
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +28,7 @@ os.environ["GEMINI_API_KEY"] = ""
 sys.path.insert(0, str(API_DIR))
 
 import httpx  # noqa: E402
+from sqlmodel import Session as DbSession  # noqa: E402
 
 import main  # noqa: E402
 from account_approval_support import approve_all_accounts, enable_all_modules  # noqa: E402
@@ -158,7 +159,127 @@ async def run() -> None:
         )
         require(missing.status_code == 404, "another subject cannot be dated")
 
+        await focus_sessions(client, headers)
+        await readiness(client, headers, subject["id"], topic_ids)
+
+    streak_freeze()
     print("Study motivation checks passed.")
+
+
+def streak_freeze() -> None:
+    """One missed day a week is bridged; two in a row, or two in a week, end it."""
+
+    monday = date(2026, 11, 30)  # a Monday
+    day = lambda offset: monday + timedelta(days=offset)  # noqa: E731
+
+    # Mon, Tue, (Wed missed), Thu: Wednesday is frozen, the streak is 3.
+    streak = main.walk_study_streak({day(0), day(1), day(3)}, day(3))
+    require(streak.days == 3 and streak.frozen_days == [day(2)], f"one gap is bridged: {streak}")
+
+    # Two missed days in a row end it.
+    streak = main.walk_study_streak({day(0), day(3)}, day(3))
+    require(streak.days == 1 and streak.frozen_days == [], f"two in a row break it: {streak}")
+
+    # A second gap in the same week ends it at the second gap.
+    streak = main.walk_study_streak({day(0), day(2), day(4)}, day(4))
+    require(streak.days == 2 and streak.frozen_days == [day(3)], f"second gap in a week: {streak}")
+
+    # Gaps in different weeks are both bridged (Sun of last week, Wed of this).
+    streak = main.walk_study_streak({day(-2), day(0), day(1), day(3)}, day(3))
+    require(streak.days == 4 and len(streak.frozen_days) == 2, f"one per week: {streak}")
+
+    # Today unstudied is not a miss; yesterday missed is frozen while today lasts.
+    alive = main.active_study_streak({day(0), day(1)}, day(3))
+    require(alive.days == 2 and alive.frozen_days == [day(2)], f"yesterday is forgiven: {alive}")
+    dead = main.active_study_streak({day(0), day(2)}, day(4))
+    require(dead.days == 0, f"a second miss this week ends it: {dead}")
+    gone = main.active_study_streak({day(0)}, day(3))
+    require(gone.days == 0, f"two missed days end it: {gone}")
+
+
+async def focus_sessions(client, headers) -> None:
+    created = await client.post(
+        "/api/study/focus-sessions", headers=headers, json={"goal": "  Terminar IAM  ", "planned_seconds": 1500}
+    )
+    require(created.status_code == 201, f"creating a focus session failed: {created.text}")
+    focus = created.json()
+    require(focus["goal"] == "Terminar IAM" and focus["ended_at"] is None, f"{focus}")
+
+    before = (await client.get("/api/study/motivation", headers=headers)).json()
+    updated = await client.put(
+        f"/api/study/focus-sessions/{focus['id']}",
+        headers=headers,
+        json={"leave_count": 3, "away_seconds": 90, "thoughts": ["responder e-mail", "  "]},
+    )
+    require(updated.json()["thoughts"] == ["responder e-mail"], f"blank thoughts are dropped: {updated.text}")
+    too_long = await client.put(
+        f"/api/study/focus-sessions/{focus['id']}", headers=headers, json={"thoughts": ["x" * 301]}
+    )
+    require(too_long.status_code == 422, "an overlong thought is rejected")
+    ended = await client.put(
+        f"/api/study/focus-sessions/{focus['id']}", headers=headers, json={"outcome": "done", "ended": True}
+    )
+    require(ended.json()["ended_at"] and ended.json()["outcome"] == "done", f"{ended.text}")
+    # Ending twice does not log the pomodoro twice.
+    await client.put(f"/api/study/focus-sessions/{focus['id']}", headers=headers, json={"ended": True})
+
+    after = (await client.get("/api/study/motivation", headers=headers)).json()
+    week = after["this_week"]
+    require(week["focus_sessions"] == 1 and week["focus_goals_met"] == 1 and week["focus_leaves"] == 3, f"{week}")
+    require(
+        week["activities"] == before["this_week"]["activities"] + 1,
+        f"a finished focus pomodoro is one study event: {before['this_week']} -> {week}",
+    )
+    require(after["last_week"]["focus_sessions"] == 0, f"{after['last_week']}")
+    require(after["freeze_available_this_week"], "nothing was frozen this week")
+
+    listed = (await client.get("/api/study/focus-sessions", headers=headers)).json()
+    require([item["id"] for item in listed] == [focus["id"]], f"{listed}")
+    missing = await client.put("/api/study/focus-sessions/999999", headers=headers, json={"ended": True})
+    require(missing.status_code == 404, "another learner's session is not reachable")
+
+
+async def readiness(client, headers, subject_id: int, topic_ids: list[int]) -> None:
+    # No exam date and no mock exam: the subject is not assessed.
+    state = (await client.get("/api/study/motivation", headers=headers)).json()
+    require(state["readiness"] == [], f"no exam, no readiness: {state['readiness']}")
+
+    await client.put(
+        f"/api/study/subjects/{subject_id}/exam-date",
+        headers=headers,
+        json={"exam_date": (TODAY + timedelta(days=30)).isoformat()},
+    )
+    with DbSession(main.engine) as db:
+        child_id = db.get(main.ProgrammingSubject, subject_id).child_id
+        # Lambda: 1 of 4 right, the weakest; DynamoDB: 4 of 5.
+        for topic_id, attempts, correct in ((topic_ids[1], 4, 1), (topic_ids[2], 5, 4)):
+            db.add(main.ProgrammingQuestion(
+                topic_id=topic_id, subject_id=subject_id, child_id=child_id, question="Q?",
+                question_key=f"k{topic_id}", options=["a", "b"], correct_option="a", explanation="e",
+                attempt_count=attempts, correct_count=correct, error_count=attempts - correct,
+            ))
+        exam = main.Exam(child_id=child_id, subject_id=subject_id, code="DVA-C02", name="Simulado DVA", passing_percent=72)
+        db.add(exam)
+        db.commit()
+        db.refresh(exam)
+        db.add(main.ExamAttempt(
+            exam_id=exam.id, child_id=child_id, status="finished", finished_at=datetime.utcnow(),
+            question_count=10, correct_count=6, score_percent=60, passed=False,
+            domain_breakdown={"Security": {"total": 4, "correct": 1}, "Development": {"total": 6, "correct": 5}},
+        ))
+        db.commit()
+
+    state = (await client.get("/api/study/motivation", headers=headers)).json()
+    require(len(state["readiness"]) == 1, f"{state['readiness']}")
+    ready = state["readiness"][0]
+    require(ready["coverage_percent"] == 25, f"1 of 4 topics studied: {ready}")
+    require(ready["practice_answers"] == 9 and ready["practice_accuracy_percent"] == 56, f"{ready}")
+    require(ready["last_exam_score"] == 60 and ready["passing_percent"] == 72 and ready["exam_attempts"] == 1, f"{ready}")
+    require([domain["name"] for domain in ready["domains"]] == ["Security", "Development"], "weakest domain first")
+    require(ready["next_topics"][0]["topic_id"] == topic_ids[1], f"weakest topic first: {ready['next_topics']}")
+    require(topic_ids[0] not in [topic["topic_id"] for topic in ready["next_topics"]], "a studied topic is not next")
+    # 0.5*60/72 + 0.3*56/72 + 0.2*0.25 = 0.4167 + 0.2333 + 0.05 = 0.70
+    require(ready["score"] == 70, f"blended score: {ready['score']}")
 
 
 if __name__ == "__main__":
