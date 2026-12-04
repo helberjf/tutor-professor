@@ -1434,7 +1434,6 @@ function ReadingStudyModal({
       className="fixed inset-0 z-[60] flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4"
     >
       <div className="relative flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
-        <PomodoroCorner embedded />
         {/* Phones stack title, controls and progress; on a computer the title,
             the step count and the controls share one row so the lesson keeps
             the height. */}
@@ -1487,6 +1486,8 @@ function ReadingStudyModal({
                 <span className="whitespace-nowrap">{t("Aprofundar com IA")}</span>
               </button>
             </div>
+
+            <PomodoroCorner embedded />
 
             {/* Star and copy sit beside close so the mobile controls row keeps
                 its labelled buttons on one line. */}
