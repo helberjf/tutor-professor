@@ -24,7 +24,7 @@ function readCorner(): CornerState | null {
   }
 }
 
-/** Contagem minúscula e quase invisível no canto superior direito enquanto o pomodoro roda. */
+/** Contagem translúcida no canto superior direito enquanto o pomodoro roda. */
 export function PomodoroCorner({ embedded = false }: { embedded?: boolean }) {
   const [corner, setCorner] = useState<CornerState | null>(null);
 
@@ -49,7 +49,7 @@ export function PomodoroCorner({ embedded = false }: { embedded?: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none z-[9999] select-none font-mono text-[18px] leading-none ${embedded ? 'absolute right-2 top-0' : 'fixed right-1.5 top-px'} tabular-nums text-slate-500/60 [text-shadow:0_0_2px_rgba(15,23,42,0.35)] dark:text-slate-300/50`}
+      className={`pointer-events-none z-[9999] select-none font-mono leading-none ${embedded ? 'shrink-0 self-center text-[24px] sm:text-[36px]' : 'fixed right-2 top-[4.25rem] text-[36px]'} tabular-nums text-slate-500/60 [text-shadow:0_0_2px_rgba(15,23,42,0.35)] dark:text-slate-300/50`}
     >
       {corner.mode === 'break' ? '☕ ' : ''}
       {formatTimer(corner.seconds)}
