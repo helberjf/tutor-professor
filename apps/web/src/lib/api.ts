@@ -494,9 +494,54 @@ export interface StudyHeatmapDay {
   reading_parts: number;
 }
 
+export interface StudyWeek {
+  start: string;
+  study_days: number;
+  reading_parts: number;
+  activities: number;
+  pomodoros: number;
+  focus_sessions: number;
+  focus_goals_met: number;
+  focus_leaves: number;
+}
+
+export interface StudyReadiness {
+  subject_id: number;
+  subject_name: string;
+  study_tab: string;
+  score: number;
+  coverage_percent: number;
+  practice_accuracy_percent: number | null;
+  practice_answers: number;
+  exam_name: string | null;
+  passing_percent: number | null;
+  last_exam_score: number | null;
+  exam_attempts: number;
+  domains: Array<{ name: string; correct: number; total: number; percent: number }>;
+  next_topics: Array<{ topic_id: number; title: string; status: string; attempts: number; accuracy_percent: number | null }>;
+}
+
+export interface FocusSession {
+  id: number;
+  study_date: string;
+  goal: string;
+  planned_seconds: number;
+  started_at: string;
+  ended_at: string | null;
+  leave_count: number;
+  away_seconds: number;
+  outcome: 'done' | 'partial' | 'not' | null;
+  thoughts: string[];
+}
+
 export interface StudyMotivation {
   today: string;
   study_streak_count: number;
+  streak_frozen_days: string[];
+  freeze_available_this_week: boolean;
+  this_week: StudyWeek | null;
+  last_week: StudyWeek | null;
+  readiness: StudyReadiness[];
   studied_today: boolean;
   reading_parts_today: number;
   daily_reading_goal: number | null;
@@ -2332,6 +2377,19 @@ export const api = {
     fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
       method: 'PUT',
       body: JSON.stringify({ daily_reading_goal: dailyReadingGoal }),
+    }),
+  createFocusSession: (goal: string, plannedSeconds: number) =>
+    fetchAPI<FocusSession>('/api/study/focus-sessions', {
+      method: 'POST',
+      body: JSON.stringify({ goal, planned_seconds: plannedSeconds }),
+    }),
+  updateFocusSession: (
+    id: number,
+    payload: { leave_count?: number; away_seconds?: number; thoughts?: string[]; outcome?: 'done' | 'partial' | 'not'; ended?: boolean },
+  ) =>
+    fetchAPI<FocusSession>(`/api/study/focus-sessions/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
     }),
   setSubjectExamDate: (subjectId: number, examDate: string | null) =>
     fetchAPI<StudyMotivation>(`/api/study/subjects/${subjectId}/exam-date`, {

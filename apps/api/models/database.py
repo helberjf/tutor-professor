@@ -330,6 +330,27 @@ class StudyDay(SQLModel, table=True):
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
+class FocusSession(SQLModel, table=True):
+    """One pomodoro of focus: what it was for, how often the learner left, how it went."""
+
+    __table_args__ = (Index("ix_focussession_child_id_study_date", "child_id", "study_date"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    child_id: int = Field(foreign_key="childprofile.id", index=True)
+    study_date: date
+    goal: str = Field(default="", max_length=200)
+    planned_seconds: int = Field(default=1500)
+    started_at: datetime = Field(default_factory=datetime.utcnow)
+    ended_at: Optional[datetime] = Field(default=None)
+    # Times the learner switched to another tab or app while the timer ran.
+    leave_count: int = Field(default=0)
+    away_seconds: int = Field(default=0)
+    # done | partial | not, answered when the pomodoro ends; None until then.
+    outcome: Optional[str] = Field(default=None, max_length=20)
+    # Thoughts parked during the session to deal with afterwards.
+    thoughts: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
 class AudioCache(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     text_hash: str = Field(index=True)

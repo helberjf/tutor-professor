@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BellRing, BookOpenCheck, CalendarClock, Check, Loader2, Pencil, X } from 'lucide-react';
+import { BellRing, BookOpenCheck, CalendarClock, Check, Gauge, Loader2, Pencil, Snowflake, TrendingDown, TrendingUp, X } from 'lucide-react';
 
-import { api, type StudyHeatmapDay, type StudyMotivation } from '@/lib/api';
+import { api, type StudyHeatmapDay, type StudyMotivation, type StudyReadiness, type StudyWeek } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
 import {
   STUDY_REMINDER_CHANGED_EVENT,
@@ -49,7 +49,14 @@ export function StudyMotivationPanel() {
         <DailyGoalCard state={state} onChange={setState} />
         <ExamCard state={state} onChange={setState} />
       </div>
+      {state.readiness.length > 0 ? (
+        <div className="mt-3 grid gap-3">
+          {state.readiness.map((item) => <ReadinessCard key={item.subject_id} readiness={item} />)}
+        </div>
+      ) : null}
+      {state.this_week && state.last_week ? <WeekSummary thisWeek={state.this_week} lastWeek={state.last_week} /> : null}
       <StudyHeatmap days={state.heatmap} today={state.today} />
+      <StreakFreezeNote state={state} />
       <ReminderToggle />
     </section>
   );
@@ -520,5 +527,157 @@ function ReminderToggle() {
         </p>
       ) : null}
     </div>
+  );
+}
+
+function readinessTone(score: number): { bar: string; label: string } {
+  if (score >= 85) return { bar: 'bg-emerald-500', label: t('Pronto para a prova') };
+  if (score >= 65) return { bar: 'bg-sky-500', label: t('Quase lá') };
+  if (score >= 40) return { bar: 'bg-amber-500', label: t('No caminho') };
+  return { bar: 'bg-rose-500', label: t('Começando') };
+}
+
+function topicHref(readiness: StudyReadiness, topicId: number): string {
+  return readiness.study_tab === 'coding'
+    ? `/study?tab=coding&subject_id=${readiness.subject_id}&topic_id=${topicId}`
+    : `/study?tab=${readiness.study_tab}`;
+}
+
+/** How close the subject looks to a pass, and the topics to study next. */
+function ReadinessCard({ readiness }: { readiness: StudyReadiness }) {
+  const tone = readinessTone(readiness.score);
+  const weakDomain = readiness.domains.find((domain) => domain.percent < (readiness.passing_percent ?? 72));
+  return (
+    <div className="rounded-2xl border border-slate-200 p-3 sm:p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="flex items-center gap-2 text-sm font-black text-slate-700">
+          <Gauge size={16} className="text-sky-600" aria-hidden />
+          {tf('Prontidão: {name}', { name: readiness.subject_name })}
+        </p>
+        <p className="text-xs font-bold text-slate-500">{tone.label}</p>
+      </div>
+      <p className="mt-2 text-2xl font-black text-slate-800">{readiness.score}%</p>
+      <div
+        className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
+        role="progressbar"
+        aria-valuenow={readiness.score}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={tf('Prontidão: {name}', { name: readiness.subject_name })}
+      >
+        <div className={`h-full rounded-full transition-all duration-700 ${tone.bar}`} style={{ width: `${readiness.score}%` }} />
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
+        <li>{tf('{percent}% da matéria estudada', { percent: readiness.coverage_percent })}</li>
+        <li>
+          {readiness.practice_accuracy_percent === null
+            ? t('nenhuma questão respondida')
+            : tf('{percent}% de acerto em {count} respostas', { percent: readiness.practice_accuracy_percent, count: readiness.practice_answers })}
+        </li>
+        {readiness.last_exam_score !== null ? (
+          <li>{tf('último simulado: {score}% (aprova com {passing}%)', { score: readiness.last_exam_score, passing: readiness.passing_percent ?? 72 })}</li>
+        ) : null}
+      </ul>
+      {weakDomain ? (
+        <p className="mt-2 text-xs font-bold text-amber-700">
+          {tf('Domínio mais fraco nos simulados: {name} ({percent}%)', { name: weakDomain.name, percent: weakDomain.percent })}
+        </p>
+      ) : null}
+      {readiness.next_topics.length > 0 ? (
+        <div className="mt-3">
+          <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-400">{t('Estude a seguir')}</p>
+          <ul className="mt-1 grid gap-1">
+            {readiness.next_topics.map((topic) => (
+              <li key={topic.topic_id}>
+                <Link
+                  href={topicHref(readiness, topic.topic_id)}
+                  className="flex min-h-10 items-center justify-between gap-2 rounded-xl px-2 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-primary"
+                >
+                  <span className="truncate">{topic.title}</span>
+                  <span className="shrink-0 text-xs font-semibold text-slate-400">
+                    {topic.accuracy_percent !== null
+                      ? tf('{percent}% de acerto', { percent: topic.accuracy_percent })
+                      : t('ainda não estudado')}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="mt-2 text-[0.7rem] font-semibold text-slate-400">
+        {t('Mistura simulados recentes, acerto nas questões e quanto da matéria já foi estudado, sempre contra a nota de aprovação.')}
+      </p>
+    </div>
+  );
+}
+
+const WEEK_ROWS: Array<{ key: keyof StudyWeek; label: string }> = [
+  { key: 'study_days', label: 'Dias estudados' },
+  { key: 'reading_parts', label: 'Partes lidas' },
+  { key: 'pomodoros', label: 'Pomodoros' },
+  { key: 'activities', label: 'Atividades' },
+];
+
+/** This week against the last one, so progress (or a slide) is visible early. */
+function WeekSummary({ thisWeek, lastWeek }: { thisWeek: StudyWeek; lastWeek: StudyWeek }) {
+  const goalsRate = thisWeek.focus_sessions ? Math.round((thisWeek.focus_goals_met / thisWeek.focus_sessions) * 100) : null;
+  const leavesPerSession = thisWeek.focus_sessions ? (thisWeek.focus_leaves / thisWeek.focus_sessions).toFixed(1) : null;
+  return (
+    <div className="mt-3 rounded-2xl border border-slate-200 p-3 sm:p-4">
+      <p className="text-sm font-black text-slate-700">{t('Esta semana x semana passada')}</p>
+      <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {WEEK_ROWS.map(({ key, label }) => {
+          const now = Number(thisWeek[key]);
+          const before = Number(lastWeek[key]);
+          const Icon = now >= before ? TrendingUp : TrendingDown;
+          return (
+            <div key={key} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
+              <dt className="text-[0.7rem] font-bold text-slate-500">{t(label)}</dt>
+              <dd className="flex items-baseline gap-1.5">
+                <span className="text-xl font-black text-slate-800">{now}</span>
+                <span className={`flex items-center gap-0.5 text-xs font-bold ${now >= before ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  <Icon size={12} aria-hidden />
+                  {tf('antes {count}', { count: before })}
+                </span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      {goalsRate !== null ? (
+        <p className="mt-2 text-xs font-semibold text-slate-500">
+          {tf('Foco: {met} de {total} objetivos cumpridos ({rate}%), {leaves} saídas da tela por pomodoro.', {
+            met: thisWeek.focus_goals_met,
+            total: thisWeek.focus_sessions,
+            rate: goalsRate,
+            leaves: leavesPerSession ?? '0',
+          })}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function formatShortDay(value: string): string {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: '2-digit' });
+}
+
+/** The weekly day off: whether it is still available and which days it saved. */
+function StreakFreezeNote({ state }: { state: StudyMotivation }) {
+  const saved = state.streak_frozen_days;
+  return (
+    <p className="mt-3 flex items-start gap-2 text-xs font-semibold text-slate-500">
+      <Snowflake size={14} className="mt-0.5 shrink-0 text-sky-500" aria-hidden />
+      <span>
+        {state.freeze_available_this_week
+          ? t('Folga da semana disponível: faltar um dia não quebra a sequência.')
+          : t('Folga desta semana já usada: faltar mais um dia quebra a sequência.')}
+        {saved.length > 0
+          ? ` ${tf('A folga salvou a sequência em: {days}.', { days: saved.slice(0, 3).map(formatShortDay).join(', ') })}`
+          : ''}
+      </span>
+    </p>
   );
 }

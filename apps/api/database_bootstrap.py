@@ -520,6 +520,10 @@ _LATER_OPTIONAL_COLUMNS = {
     "childprofile": {"daily_reading_goal"},
     "studyday": {"reading_parts"},
 }
+# Whole tables that arrived after the baseline (focussession in 0045). A
+# create_all schema from before them is still a known shape; the migration that
+# owns each table creates it when it is missing.
+_LATER_OPTIONAL_TABLES = {"focussession"}
 
 
 def _validate_known_shape(
@@ -527,13 +531,15 @@ def _validate_known_shape(
 ) -> None:
     inspector = inspect(bind)
     actual_tables = set(inspector.get_table_names()) - {"alembic_version"}
-    missing_tables = set(expected_tables) - actual_tables
+    missing_tables = set(expected_tables) - actual_tables - _LATER_OPTIONAL_TABLES
     if missing_tables:
         raise UnsafeUnversionedSchema(
             "Cannot safely stamp the unversioned database: missing required tables "
             f"{sorted(missing_tables)}."
         )
     for table_name in sorted(expected_tables):
+        if table_name in _LATER_OPTIONAL_TABLES and table_name not in actual_tables:
+            continue
         expected = expected_tables[table_name]
         actual = _actual_table_shape(bind, table_name)
         # These optional fields arrived after the baseline (objective in

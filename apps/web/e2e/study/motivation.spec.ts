@@ -18,3 +18,48 @@ test('a home mostra meta diária, contagem da prova e o ano de estudo', async ({
   await page.reload();
   await expect(page.getByText('Faltam 10 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
 });
+
+test('a home mostra a semana e a folga da sequência', async ({ page, createAccount }) => {
+  const account = await createAccount({ onboarding_completed: true });
+  await signIn(page, account);
+  await page.goto('/');
+  await expect(page.getByText('Esta semana x semana passada', { exact: true })).toBeVisible();
+  await expect(page.getByText('Folga da semana disponível: faltar um dia não quebra a sequência.')).toBeVisible();
+});
+
+test('modo foco pede objetivo, guarda pensamentos e pergunta o resultado no fim', async ({ page, createAccount }) => {
+  const account = await createAccount({ onboarding_completed: true });
+  await signIn(page, account);
+  await page.goto('/study');
+
+  await page.getByRole('button', { name: 'Iniciar', exact: true }).first().click();
+  const goalDialog = page.getByRole('dialog', { name: 'O que você vai fazer nestes 25 minutos?' });
+  await expect(goalDialog).toBeVisible();
+  await goalDialog.getByLabel('Objetivo do pomodoro').fill('Ler as partes 1 a 5 de IAM');
+  await goalDialog.getByRole('button', { name: 'Começar foco' }).click();
+  await expect(goalDialog).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Anotar um pensamento para depois' }).click();
+  await page.getByLabel('Pensamento para depois').fill('responder o e-mail do banco');
+  await page.getByRole('button', { name: 'Guardar pensamento' }).click();
+  await expect(page.getByText('responder o e-mail do banco')).toBeVisible();
+
+  // Fast-forward the pomodoro to its end instead of waiting 25 minutes. Off the
+  // study page, which would write its own copy of the timer back.
+  await page.goto('/');
+  await page.evaluate(() => {
+    const key = 'english-kids-tutor:pomodoro:v1';
+    const state = JSON.parse(window.localStorage.getItem(key) ?? '{}');
+    state.endsAt = Date.now() - 1000;
+    window.localStorage.setItem(key, JSON.stringify(state));
+  });
+  const review = page.getByRole('dialog', { name: 'Pomodoro concluído' });
+  await expect(review).toBeVisible();
+  await expect(review.getByText('Ler as partes 1 a 5 de IAM')).toBeVisible();
+  await expect(review.getByText('responder o e-mail do banco')).toBeVisible();
+  await review.getByRole('button', { name: 'Sim', exact: true }).click();
+  await expect(review).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByText(/Foco: 1 de 1 objetivos cumpridos/)).toBeVisible();
+});
