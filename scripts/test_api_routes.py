@@ -42,6 +42,7 @@ import httpx  # noqa: E402
 from sqlmodel import Session  # noqa: E402
 
 import main  # noqa: E402
+from routers import coding as coding_routes  # noqa: E402
 from account_approval_support import enable_all_modules  # noqa: E402
 
 
@@ -2262,7 +2263,7 @@ async def run() -> None:
         assert_status(invalid_bookmark_response, 422, "reject a negative reading position")
 
         captured_topic_generation: dict[str, str] = {}
-        original_generate_topic_ai_content = main.generate_topic_ai_content
+        original_generate_topic_ai_content = coding_routes.generate_topic_ai_content
         try:
             def mock_generate_topic_ai_content(**kwargs):
                 captured_topic_generation["user_context"] = kwargs.get("user_context", "")
@@ -2298,14 +2299,14 @@ async def run() -> None:
                     }
                 )
 
-            main.generate_topic_ai_content = mock_generate_topic_ai_content
+            coding_routes.generate_topic_ai_content = mock_generate_topic_ai_content
             regenerated_topic_response = await client.post(
                 f"/api/coding/topics/{coding_topic['id']}/generate",
                 headers=child_headers,
                 json={"context": "refazer flashcards para iniciantes"},
             )
         finally:
-            main.generate_topic_ai_content = original_generate_topic_ai_content
+            coding_routes.generate_topic_ai_content = original_generate_topic_ai_content
         assert_status(regenerated_topic_response, 200, "regenerate coding topic content")
         regenerated_topic = regenerated_topic_response.json()
         if regenerated_topic["flashcard_count"] != 5:
