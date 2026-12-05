@@ -31,6 +31,7 @@ import httpx  # noqa: E402
 from sqlmodel import Session as DbSession  # noqa: E402
 
 import main  # noqa: E402
+from routers import coding as coding_routes  # noqa: E402
 from account_approval_support import approve_all_accounts, enable_all_modules  # noqa: E402
 
 VALID_CPF = "52998224725"
@@ -109,7 +110,7 @@ async def run() -> None:
         await read_to(client, headers, topic_ids[1], 40)
         state = (await client.get("/api/study/motivation", headers=headers)).json()
         require(
-            state["reading_parts_today"] == 2 + main.MAX_READING_PARTS_PER_SAVE,
+            state["reading_parts_today"] == 2 + coding_routes.MAX_READING_PARTS_PER_SAVE,
             f"jump not capped: {state['reading_parts_today']}",
         )
         require(state["goal_met_today"], "the goal is met once the parts reach it")
