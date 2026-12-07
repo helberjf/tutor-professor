@@ -3284,6 +3284,26 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
     )
     if not coding_enabled:
         subjects = [subject for subject in subjects if subject_track(subject) == GENERAL_TRACK]
+    # Count distinct topics explicitly completed today, restricted to this
+    # profile and its accessible subjects. A later mastery/reset cannot add one.
+    allowed_subjects = {subject.id for subject in subjects}
+    completed_topics = set()
+    for activity in session.exec(select(DailyActivity).where(
+        DailyActivity.child_id == child_id, DailyActivity.activity_date == today,
+    )).all():
+        details = activity.result_details or {}
+        subject_id = details.get("subject_id")
+        topic_id = details.get("topic_id")
+        if (activity.activity_type in ("coding_topic", "diverse")
+                and isinstance(subject_id, int) and subject_id in allowed_subjects
+                and isinstance(topic_id, int) and topic_id > 0
+                and details.get("status") in ("studied", "mastered")
+                and (details.get("reading_completed") is True
+                     or details.get("previous_status") == "not_started")):
+            completed_topics.add(topic_id)
+    topics_today = len(completed_topics)
+    goal_unit = child.daily_reading_goal_unit or "parts"
+    goal_progress = topics_today if goal_unit == "topics" else parts_today
     week_start = today - timedelta(days=today.weekday())
     frozen_this_week = any(study_week(day) == study_week(today) for day in streak.frozen_days)
 
@@ -3295,7 +3315,9 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
         studied_today=today in studied,
         reading_parts_today=parts_today,
         daily_reading_goal=goal,
-        goal_met_today=bool(goal and parts_today >= goal),
+        daily_reading_goal_unit=goal_unit,
+        topics_completed_today=topics_today,
+        goal_met_today=bool(goal and goal_progress >= goal),
         exams=build_exam_countdowns(session, subjects, today),
         subjects=[
             StudyMotivationSubjectSchema(id=subject.id or 0, name=subject.name, exam_date=subject.exam_date)
@@ -3424,6 +3446,7 @@ def update_daily_reading_goal(
     require_parent_session(request, session)
     child = get_requested_child(request=request, session=session)
     child.daily_reading_goal = payload.daily_reading_goal
+    child.daily_reading_goal_unit = payload.daily_reading_goal_unit
     session.add(child)
     session.commit()
     return get_study_motivation(request=request, session=session)

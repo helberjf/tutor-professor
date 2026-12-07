@@ -517,7 +517,7 @@ _LATER_OPTIONAL_COLUMNS = {
     "objective": {"study_scope", "study_analysis", "analysis_workflow"},
     "programmingtopic": {"reading_progress"},
     "programmingsubject": {"exam_date"},
-    "childprofile": {"daily_reading_goal"},
+    "childprofile": {"daily_reading_goal", "daily_reading_goal_unit"},
     "studyday": {"reading_parts"},
 }
 # Whole tables that arrived after the baseline (focussession in 0045). A

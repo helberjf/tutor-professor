@@ -127,6 +127,60 @@ async def run() -> None:
         today_cell = [day for day in state["heatmap"] if day["date"] == TODAY.isoformat()][0]
         require(today_cell["activities"] == 1, f"goal logged twice: {today_cell}")
 
+        # Topic mode counts distinct completed topics, never page turns.
+        response = await client.put('/api/study/motivation/goal', headers=headers,
+            json={'daily_reading_goal': 2, 'daily_reading_goal_unit': 'topics'})
+        require(response.status_code == 200, response.text)
+        require(response.json().get('daily_reading_goal_unit') == 'topics', 'topic goal unit must be saved')
+        require(response.json().get('topics_completed_today') == 0, 'parts are not completed topics')
+        require(not response.json()['goal_met_today'], 'page turns must not satisfy a topic goal')
+        await client.put(f'/api/coding/topics/{topic_ids[1]}', headers=headers, json={'status': 'studied'})
+        await client.put(f'/api/coding/topics/{topic_ids[1]}', headers=headers, json={'status': 'mastered'})
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 1 and not state['goal_met_today'], 'one topic must count once')
+        await client.put(f'/api/coding/topics/{topic_ids[1]}', headers=headers, json={'status': 'not_started'})
+        await client.put(f'/api/coding/topics/{topic_ids[1]}', headers=headers, json={'status': 'studied'})
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 1, 'resetting status must not duplicate the same topic today')
+        await client.put(f'/api/coding/topics/{topic_ids[2]}', headers=headers, json={'status': 'studied'})
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 2 and state['goal_met_today'], 'two different topics meet the goal')
+        invalid = await client.put('/api/study/motivation/goal', headers=headers,
+            json={'daily_reading_goal': 2, 'daily_reading_goal_unit': 'invalid'})
+        require(invalid.status_code == 422, 'unknown units must be rejected')
+        # Revisions count on a new day without resetting a topic's status.
+        with DbSession(main.engine) as db:
+            for record in db.exec(main.select(main.DailyActivity)).all():
+                record.activity_date = TODAY - timedelta(days=1)
+                db.add(record)
+            db.commit()
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 0, 'daily topics reset on a new day')
+        for tid in topic_ids[1:3]:
+            for _ in range(2):
+                completed = await client.put(f'/api/coding/topics/{tid}', headers=headers,
+                    json={'reading_completed': True, 'reading_progress': {'step_index': 4, 'favorites': []}})
+                require(completed.status_code == 200, completed.text)
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 2 and state['goal_met_today'], 'revisions count once per topic and day')
+
+        # Activity metadata is free-form; unrelated/malformed notes cannot break goals.
+        with DbSession(main.engine) as db:
+            child_id = db.exec(main.select(main.ChildProfile)).first().id
+            note = main.DailyActivity(child_id=child_id, activity_date=TODAY,
+                activity_type="note", activity_title="Metadata test",
+                result_details={"subject_id": subject["id"], "topic_id": [], "status": [], "previous_status": "not_started"})
+            db.add(note)
+            db.commit()
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 2, 'unrelated activity metadata must not count as a topic')
+
+        # Restore the exam fixture and the legacy parts goal.
+        for tid in topic_ids[1:3]:
+            await client.put(f'/api/coding/topics/{tid}', headers=headers, json={'status': 'not_started'})
+        legacy = await client.put('/api/study/motivation/goal', headers=headers, json={'daily_reading_goal': 3})
+        require(legacy.json()['daily_reading_goal_unit'] == 'parts', 'legacy requests keep parts mode')
+
         # Exam countdown: 1 of 4 topics studied, 3 left over 2 days -> 2 per day.
         await client.put(f"/api/coding/topics/{topic_ids[0]}", headers=headers, json={"status": "studied"})
         exam_day = TODAY + timedelta(days=2)

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { Target } from 'lucide-react';
-
-import { api } from '@/lib/api';
+import Link from 'next/link';
+import { api, type StudyMotivation } from '@/lib/api';
+import { readingGoalProgress } from '@/lib/daily-reading-goal';
 import { t, tf } from '@/lib/i18n';
 
 export interface ReadingGoalState {
   goal: number;
+  unit: 'parts' | 'topics';
   read: number;
   reached: boolean;
   /** True only when the goal was crossed in this reading session. */
@@ -23,7 +25,7 @@ export interface ReadingGoalState {
  */
 export function useReadingGoal(maxStep: number): ReadingGoalState | null {
   const [initialMax] = useState(maxStep);
-  const [base, setBase] = useState<{ goal: number; read: number } | null>(null);
+  const [base, setBase] = useState<StudyMotivation | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -31,7 +33,7 @@ export function useReadingGoal(maxStep: number): ReadingGoalState | null {
       .getStudyMotivation()
       .then((state) => {
         if (!cancelled && state.daily_reading_goal) {
-          setBase({ goal: state.daily_reading_goal, read: state.reading_parts_today });
+          setBase(state);
         }
       })
       .catch(() => undefined);
@@ -40,10 +42,12 @@ export function useReadingGoal(maxStep: number): ReadingGoalState | null {
     };
   }, []);
 
-  if (!base) return null;
-  const read = base.read + Math.max(0, maxStep - initialMax);
-  const reached = read >= base.goal;
-  return { goal: base.goal, read, reached, justReached: reached && base.read < base.goal };
+  if (!base || !base.daily_reading_goal) return null;
+  const read = readingGoalProgress(base, maxStep - initialMax);
+  const goal = base.daily_reading_goal;
+  const reached = read >= goal;
+  return { goal, unit: base.daily_reading_goal_unit ?? 'parts', read, reached,
+    justReached: reached && readingGoalProgress(base) < goal };
 }
 
 export function ReadingGoalBadge({ goal, className = '' }: { goal: ReadingGoalState | null; className?: string }) {
@@ -52,16 +56,20 @@ export function ReadingGoalBadge({ goal, className = '' }: { goal: ReadingGoalSt
     ? goal.justReached
       ? t('Meta do dia batida! 🎉')
       : t('Meta do dia batida')
-    : tf('Meta do dia: {read}/{goal}', { read: goal.read, goal: goal.goal });
+    : goal.unit === 'topics'
+      ? tf('Meta do dia: {read}/{goal} tópicos', { read: goal.read, goal: goal.goal })
+      : tf('Meta do dia: {read}/{goal}', { read: goal.read, goal: goal.goal });
   return (
-    <span
-      role="status"
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-black normal-case tracking-normal ${
-        goal.reached ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-50 text-sky-700'
-      } ${className}`}
-    >
-      <Target size={12} aria-hidden />
-      {label}
-    </span>
+    <Link href="/dashboard#daily-reading-goal" title={t('Alterar meta diária no dashboard')}>
+      <span
+        role="status"
+        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.7rem] font-black normal-case tracking-normal ${
+          goal.reached ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-50 text-sky-700'
+        } ${className}`}
+      >
+        <Target size={12} aria-hidden />
+        {label}
+      </span>
+    </Link>
   );
 }

@@ -195,7 +195,7 @@ def record_reading_parts(
     session.add(day)
 
     goal = child.daily_reading_goal
-    if goal and before < goal <= day.reading_parts:
+    if child.daily_reading_goal_unit != "topics" and goal and before < goal <= day.reading_parts:
         add_daily_activity(
             session,
             child_id=child_id,
@@ -1545,6 +1545,8 @@ def update_coding_topic(
         if payload.status not in VALID_TOPIC_STATUSES:
             raise HTTPException(status_code=422, detail="Status inválido. Use: not_started, studied, mastered.")
         topic.status = payload.status
+    if payload.reading_completed and topic.status == "not_started":
+        topic.status = "studied"
     if payload.notes is not None:
         topic.notes = payload.notes
     if payload.ai_content is not None:
@@ -1556,7 +1558,7 @@ def update_coding_topic(
             previous_progress.get("max_step", previous_progress.get("step_index", 0))
         )
         topic.reading_progress = {
-            "step_index": progress.step_index,
+            "step_index": 0 if payload.reading_completed else progress.step_index,
             "favorites": sorted(set(progress.favorites)),
             # The furthest part ever reached, kept server side so paging back and
             # forth does not count the same parts twice towards the daily goal.
@@ -1577,7 +1579,7 @@ def update_coding_topic(
     # leave no trace at all: the day's log and the heatmap stayed empty for it.
     # Only forward moves are logged, so correcting a status back does not write
     # a second event.
-    if topic.status != previous_status and topic.status in TOPIC_STATUS_PROGRESS_LABELS:
+    if payload.reading_completed or (topic.status != previous_status and topic.status in TOPIC_STATUS_PROGRESS_LABELS):
         add_daily_activity(
             session,
             child_id=child.id or 0,
@@ -1593,6 +1595,7 @@ def update_coding_topic(
                 "topic_name": topic.title,
                 "status": topic.status,
                 "previous_status": previous_status,
+                "reading_completed": payload.reading_completed,
             },
         )
     # The "Controle de estudos" lists every studied topic, so it follows the

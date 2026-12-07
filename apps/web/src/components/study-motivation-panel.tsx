@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BellRing, BookOpenCheck, CalendarClock, Check, Gauge, Loader2, Pencil, Snowflake, TrendingDown, TrendingUp, X } from 'lucide-react';
+import { BellRing, CalendarClock, Check, Gauge, Loader2, Pencil, Snowflake, TrendingDown, TrendingUp } from 'lucide-react';
 
 import { api, type StudyHeatmapDay, type StudyMotivation, type StudyReadiness, type StudyWeek } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
@@ -13,7 +13,7 @@ import {
   type StudyReminderPrefs,
 } from '@/lib/study-reminder';
 
-const GOAL_OPTIONS = [3, 5, 10, 15, 20, 30];
+import { DailyGoalCard } from './daily-reading-goal';
 const REMINDER_HOURS = [18, 19, 20, 21, 22];
 const HEATMAP_WEEKS = 53;
 
@@ -61,121 +61,6 @@ export function StudyMotivationPanel() {
       <StreakFreezeNote state={state} />
       <ReminderToggle />
     </section>
-  );
-}
-
-function DailyGoalCard({ state, onChange }: { state: StudyMotivation; onChange: (next: StudyMotivation) => void }) {
-  const [editing, setEditing] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const goal = state.daily_reading_goal;
-  const read = state.reading_parts_today;
-  const percent = goal ? Math.min(100, Math.round((read / goal) * 100)) : 0;
-
-  async function save(next: number | null) {
-    setSaving(true);
-    setError('');
-    try {
-      onChange(await api.setDailyReadingGoal(next));
-      setEditing(false);
-    } catch {
-      setError(t('Não consegui salvar a meta. Tente de novo.'));
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <div className="rounded-2xl border border-slate-200 p-3 sm:p-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-black text-slate-700">
-          <BookOpenCheck size={16} className="text-emerald-600" aria-hidden />
-          {t('Meta de leitura de hoje')}
-        </p>
-        {goal && !editing ? (
-          <button
-            type="button"
-            onClick={() => setEditing(true)}
-            className="flex min-h-9 items-center gap-1 rounded-xl px-2 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-primary"
-          >
-            <Pencil size={13} aria-hidden /> {t('Mudar')}
-          </button>
-        ) : null}
-      </div>
-
-      {goal && !editing ? (
-        <>
-          <p className="mt-2 text-2xl font-black text-slate-800">
-            {read}
-            <span className="text-base font-bold text-slate-400"> / {goal} {t('partes')}</span>
-          </p>
-          <div
-            className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
-            role="progressbar"
-            aria-valuenow={percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={t('Meta de leitura de hoje')}
-          >
-            <div
-              className={`h-full rounded-full transition-all duration-700 ${state.goal_met_today ? 'bg-emerald-500' : 'bg-gradient-to-r from-sky-400 to-emerald-500'}`}
-              style={{ width: `${percent}%` }}
-            />
-          </div>
-          <p className="mt-2 text-xs font-semibold text-slate-500">
-            {state.goal_met_today
-              ? t('Meta batida! O dia já conta para a sequência.')
-              : goal - read === 1
-                ? t('Falta 1 parte. Cada “Próximo” na leitura conta.')
-                : tf('Faltam {count} partes. Cada “Próximo” na leitura conta.', { count: goal - read })}
-          </p>
-        </>
-      ) : (
-        <div className="mt-2">
-          <p className="text-xs font-semibold text-slate-500">
-            {t('Quantas partes de aula você quer ler por dia? Bater a meta conta para a sequência.')}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {GOAL_OPTIONS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                disabled={saving}
-                onClick={() => void save(option)}
-                className={`min-h-10 min-w-10 rounded-xl border-2 px-3 text-sm font-black transition disabled:opacity-50 ${
-                  option === goal
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-200 text-slate-600 hover:border-primary hover:text-primary'
-                }`}
-              >
-                {option}
-              </button>
-            ))}
-            {goal ? (
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => void save(null)}
-                className="min-h-10 rounded-xl px-3 text-xs font-bold text-slate-500 hover:bg-slate-100 disabled:opacity-50"
-              >
-                {t('Sem meta')}
-              </button>
-            ) : null}
-            {editing ? (
-              <button
-                type="button"
-                onClick={() => setEditing(false)}
-                aria-label={t('Cancelar')}
-                className="flex min-h-10 min-w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100"
-              >
-                <X size={16} />
-              </button>
-            ) : null}
-          </div>
-        </div>
-      )}
-      {error ? <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{error}</p> : null}
-    </div>
   );
 }
 
