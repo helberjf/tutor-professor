@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { DailyReadingGoal } from '@/components/daily-reading-goal';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { api, type StudyDashboard, ApiError } from '@/lib/api';
@@ -156,6 +157,8 @@ export default function DashboardPage() {
         {error && <p role="alert" className="rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
 
         <StudyStartSection />
+
+        <DailyReadingGoal />
 
         <ObjectivesProgressCard />
 

@@ -218,6 +218,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   const [additionalFlashcardError, setAdditionalFlashcardError] = useState('');
   const [additionalFlashcardSuccess, setAdditionalFlashcardSuccess] = useState('');
   const [showReadingStudy, setShowReadingStudy] = useState(false);
+  const [completingReading, setCompletingReading] = useState(false);
+  const [readingCompletionError, setReadingCompletionError] = useState('');
   const [readingStepIndex, setReadingStepIndex] = useState(0);
   // Kept apart from `topic`: a status or notes response must not roll back a
   // page turn that is still waiting to be saved.
@@ -328,11 +330,13 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   useEffect(() => flushReadingProgress, [flushReadingProgress]);
 
   function handleReadingStepChange(index: number) {
+    if (completingReading) return;
     setReadingStepIndex(index);
     saveReadingProgress({ ...readingProgress, step_index: index, max_step: Math.max(readingProgress.max_step ?? 0, index) });
   }
 
   function toggleReadingFavorite(index: number) {
+    if (completingReading) return;
     const favorites = readingProgress.favorites.includes(index)
       ? readingProgress.favorites.filter((item) => item !== index)
       : [...readingProgress.favorites, index].sort((a, b) => a - b);
@@ -619,22 +623,42 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   }
 
   function handleStartReadingStudy(index = savedReadingStepIndex) {
+    setReadingCompletionError('');
     if (!topic.ai_content || readingStudySteps.length === 0) return;
     handleReadingStepChange(Math.min(Math.max(index, 0), readingStudySteps.length - 1));
     setShowReadingStudy(true);
   }
 
   function handleCloseReadingStudy() {
+    if (completingReading) return;
     setShowReadingStudy(false);
     flushReadingProgress();
   }
 
-  function handleFinishReadingStudy() {
-    setShowReadingStudy(false);
-    // A finished lesson starts from the top next time; stars stay.
-    saveReadingProgress({ ...readingProgress, step_index: 0 }, true);
-    if (topic.status === 'not_started') {
-      void handleSetStatus('studied');
+  async function handleFinishReadingStudy() {
+    if (completingReading) return;
+    setCompletingReading(true);
+    setReadingCompletionError('');
+    if (readingProgressTimer.current !== null) window.clearTimeout(readingProgressTimer.current);
+    pendingReadingProgress.current = null;
+    try {
+      // One save records the final pages and completion, including re-reading.
+      // The server restarts the bookmark while retaining the furthest part.
+      const updated = await curriculum.updateCodingTopic(topic.id, {
+        reading_progress: readingProgress,
+        reading_completed: true,
+        status: topic.status === 'not_started' ? 'studied' : topic.status,
+      });
+      const progress = updated.reading_progress ?? { ...readingProgress, step_index: 0 };
+      setReadingProgress(progress);
+      onReadingProgressChange?.(topic.id, progress);
+      setTopic(updated);
+      onTopicUpdated(updated);
+      setShowReadingStudy(false);
+    } catch {
+      setReadingCompletionError(t('Não consegui registrar a conclusão. Tente novamente.'));
+    } finally {
+      setCompletingReading(false);
     }
   }
 
@@ -1223,7 +1247,9 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           onToggleFavorite={toggleReadingFavorite}
           onQuizAnswer={handleQuizAnswer}
           onClose={handleCloseReadingStudy}
-          onFinish={handleFinishReadingStudy}
+          onFinish={() => void handleFinishReadingStudy()}
+          completing={completingReading}
+          completionError={readingCompletionError}
         />
       )}
       {questionPracticeOpen && loadedQuestionTopicId === topic.id && questions.length > 0 && (
@@ -1270,6 +1296,8 @@ function ReadingStudyModal({
   onQuizAnswer,
   onClose,
   onFinish,
+  completing = false,
+  completionError = '',
 }: {
   topicId: number;
   subjectName: string;
@@ -1284,6 +1312,8 @@ function ReadingStudyModal({
   onQuizAnswer: (qIdx: number, option: string, question: AIQuizQuestion) => void;
   onClose: () => void;
   onFinish: () => void;
+  completing?: boolean;
+  completionError?: string;
 }) {
   const curriculum = useCurriculumApi();
   const [speaking, setSpeaking] = useState(false);
@@ -1567,6 +1597,7 @@ function ReadingStudyModal({
         {/* Every size below is in `em`, so the reader's choice scales the whole
             pane proportionally instead of only the body copy. A new scroll
             container starts each step at the top while the modal stays mounted. */}
+        {completionError ? <p role="alert" className="shrink-0 px-5 py-2 text-sm font-bold text-rose-600">{completionError}</p> : null}
         <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 lg:px-12 lg:py-10" key={`${topicId}:${safeIndex}`} style={{ fontSize: readingFont.fontSize }}>
           {showDeepening ? (
             <section className="mx-auto w-full max-w-[76ch]">
@@ -1702,9 +1733,10 @@ function ReadingStudyModal({
               type="button"
               onClick={goNext}
               aria-label={t("Próxima etapa do estudo")}
+              disabled={completing}
               className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-primary-dark sm:flex-none px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
-              {isLast ? 'Concluir' : 'Próximo'}
+              {completing ? t('Salvando...') : isLast ? 'Concluir' : 'Próximo'}
               {!isLast && <ChevronRight className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />}
             </button>
           </div>

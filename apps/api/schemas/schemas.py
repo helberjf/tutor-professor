@@ -515,6 +515,8 @@ class StudyMotivationSchema(BaseModel):
     studied_today: bool = False
     reading_parts_today: int = 0
     daily_reading_goal: Optional[int] = None
+    daily_reading_goal_unit: Literal["parts", "topics"] = "parts"
+    topics_completed_today: int = 0
     goal_met_today: bool = False
     exams: List[StudyExamCountdownSchema] = Field(default_factory=list)
     subjects: List[StudyMotivationSubjectSchema] = Field(default_factory=list)
@@ -552,6 +554,7 @@ class UpdateFocusSessionSchema(BaseModel):
 
 class UpdateDailyReadingGoalSchema(BaseModel):
     daily_reading_goal: Optional[int] = Field(default=None, ge=1, le=200)
+    daily_reading_goal_unit: Literal["parts", "topics"] = "parts"
 
 
 class UpdateSubjectExamDateSchema(BaseModel):
@@ -987,6 +990,7 @@ class GenerateCourseOutlineSchema(BaseModel):
 
 
 class UpdateProgrammingTopicSchema(BaseModel):
+    reading_completed: bool = False
     title: Optional[str] = Field(default=None, min_length=1, max_length=200)
     order_index: Optional[int] = None
     status: Optional[Literal["not_started", "studied", "mastered"]] = None

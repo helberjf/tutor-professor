@@ -224,6 +224,7 @@ class ChildProfile(SQLModel, table=True):
     target_language: str = "English"
     # Lesson parts to read per day; None means no daily goal was set.
     daily_reading_goal: Optional[int] = Field(default=None)
+    daily_reading_goal_unit: Optional[str] = Field(default=None, max_length=16)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class Lesson(SQLModel, table=True):

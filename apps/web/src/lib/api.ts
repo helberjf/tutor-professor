@@ -545,6 +545,8 @@ export interface StudyMotivation {
   studied_today: boolean;
   reading_parts_today: number;
   daily_reading_goal: number | null;
+  daily_reading_goal_unit: 'parts' | 'topics';
+  topics_completed_today: number;
   goal_met_today: boolean;
   exams: StudyExamCountdown[];
   subjects: Array<{ id: number; name: string; exam_date: string | null }>;
@@ -2262,7 +2264,7 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
       fetchAPI<ProgrammingTopic>(`${base}/subjects/${subjectId}/topics`, { method: 'POST', body: JSON.stringify(payload) }),
     generateCodingTopic: (subjectId: number) =>
       fetchAPI<ProgrammingTopic>(`${base}/subjects/${subjectId}/topics/generate`, { method: 'POST' }),
-    updateCodingTopic: (id: number, payload: { title?: string; order_index?: number; status?: string; notes?: string; ai_content?: object; reading_progress?: TopicReadingProgress }) =>
+    updateCodingTopic: (id: number, payload: { title?: string; order_index?: number; status?: string; notes?: string; ai_content?: object; reading_progress?: TopicReadingProgress; reading_completed?: boolean }) =>
       fetchAPI<ProgrammingTopic>(`${base}/topics/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
     deleteCodingTopic: (id: number) =>
       fetchAPI<void>(`${base}/topics/${id}`, { method: 'DELETE' }),
@@ -2373,10 +2375,10 @@ export const api = {
   getStudyDashboard: () => fetchAPI<StudyDashboard>('/api/study/dashboard'),
   // ── What keeps the student going: exam countdown, daily goal, heatmap ──────
   getStudyMotivation: () => fetchAPI<StudyMotivation>('/api/study/motivation'),
-  setDailyReadingGoal: (dailyReadingGoal: number | null) =>
+  setDailyReadingGoal: (dailyReadingGoal: number | null, unit: 'parts' | 'topics' = 'parts') =>
     fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
       method: 'PUT',
-      body: JSON.stringify({ daily_reading_goal: dailyReadingGoal }),
+      body: JSON.stringify({ daily_reading_goal: dailyReadingGoal, daily_reading_goal_unit: unit }),
     }),
   createFocusSession: (goal: string, plannedSeconds: number) =>
     fetchAPI<FocusSession>('/api/study/focus-sessions', {
