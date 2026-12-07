@@ -45,12 +45,14 @@ export function StudyMotivationPanel() {
   return (
     <section className="mt-3 rounded-[1.5rem] border-2 border-white/80 bg-white/85 p-4 shadow-[0_8px_24px_rgba(14,165,233,0.08)] sm:mt-4 sm:p-5">
       <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t('Seu ritmo de estudo')}</p>
-      <div className="grid gap-3 md:grid-cols-2">
+      {/* Grid items default to min-width: auto, so any long word inside one
+          would stretch the column past the screen; [&>*]:min-w-0 caps them. */}
+      <div className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
         <DailyGoalCard state={state} onChange={setState} />
         <ExamCard state={state} onChange={setState} />
       </div>
       {state.readiness.length > 0 ? (
-        <div className="mt-3 grid gap-3">
+        <div className="mt-3 grid gap-3 [&>*]:min-w-0">
           {state.readiness.map((item) => <ReadinessCard key={item.subject_id} readiness={item} />)}
         </div>
       ) : null}
@@ -342,7 +344,7 @@ function ExamCard({ state, onChange }: { state: StudyMotivation; onChange: (next
                   <span className="text-2xl font-black text-slate-800">
                     {exam.days_left === 0 ? t('Hoje!') : exam.days_left === 1 ? t('Amanhã') : tf('{count} dias', { count: exam.days_left })}
                   </span>
-                  <span className="truncate text-sm font-bold text-slate-600">{exam.subject_name}</span>
+                  <span className="min-w-0 break-words text-sm font-bold text-slate-600">{exam.subject_name}</span>
                   <span className="text-xs font-semibold text-slate-400">· {formatExamDate(exam.exam_date)}</span>
                 </p>
                 <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -548,10 +550,10 @@ function ReadinessCard({ readiness }: { readiness: StudyReadiness }) {
   const tone = readinessTone(readiness.score);
   const weakDomain = readiness.domains.find((domain) => domain.percent < (readiness.passing_percent ?? 72));
   return (
-    <div className="rounded-2xl border border-slate-200 p-3 sm:p-4">
+    <div className="min-w-0 rounded-2xl border border-slate-200 p-3 sm:p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-black text-slate-700">
-          <Gauge size={16} className="text-sky-600" aria-hidden />
+        <p className="flex min-w-0 items-center gap-2 break-words text-sm font-black text-slate-700">
+          <Gauge size={16} className="shrink-0 text-sky-600" aria-hidden />
           {tf('Prontidão: {name}', { name: readiness.subject_name })}
         </p>
         <p className="text-xs font-bold text-slate-500">{tone.label}</p>
@@ -591,9 +593,11 @@ function ReadinessCard({ readiness }: { readiness: StudyReadiness }) {
               <li key={topic.topic_id}>
                 <Link
                   href={topicHref(readiness, topic.topic_id)}
-                  className="flex min-h-10 items-center justify-between gap-2 rounded-xl px-2 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-primary"
+                  className="flex min-h-10 flex-col items-start justify-between gap-0.5 rounded-xl px-2 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-primary sm:flex-row sm:items-center sm:gap-2"
                 >
-                  <span className="truncate">{topic.title}</span>
+                  {/* Without min-w-0 a flex item never shrinks below its text, and
+                      one long topic title widened the whole home on a phone. */}
+                  <span className="line-clamp-2 min-w-0 max-w-full break-words sm:flex-1" title={topic.title}>{topic.title}</span>
                   <span className="shrink-0 text-xs font-semibold text-slate-400">
                     {topic.accuracy_percent !== null
                       ? tf('{percent}% de acerto', { percent: topic.accuracy_percent })

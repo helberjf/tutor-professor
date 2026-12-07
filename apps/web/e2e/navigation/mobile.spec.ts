@@ -26,6 +26,35 @@ test('mobile: o painel de ritmo da home cabe na tela, com o mapa rolando por den
   expect(scroll.left).toBeGreaterThanOrEqual(scroll.max - 1);
 });
 
+test('mobile: títulos longos na prontidão e na contagem quebram linha em vez de alargar a home', async ({ page, account }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await signIn(page, account);
+  // A fresh account has no subject, so the real response is widened with the
+  // long AWS topic titles that pushed the home sideways on a phone.
+  const name = 'DVA-C02 — Revisão Sol 6.1';
+  await page.route('**/api/study/motivation', async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.exams = [{ subject_id: 1, subject_name: name, days_left: 30, exam_date: '2027-01-05', topics_done: 18, topics_total: 34 }];
+    body.readiness = [{
+      subject_id: 1, subject_name: name, score: 77, coverage_percent: 53, practice_accuracy_percent: 67,
+      practice_answers: 3, last_exam_score: null, passing_percent: 72, domains: [],
+      next_topics: [
+        { topic_id: 19, title: '19. STS e roles: credenciais temporárias, trust policy e acesso entre contas', accuracy_percent: null },
+        { topic_id: 20, title: '20. Cognito: user pools, identity pools, tokens e autorização de APIs', accuracy_percent: 50 },
+      ],
+    }];
+    await route.fulfill({ response, json: body });
+  });
+  await page.goto('/');
+  await expect(page.getByText(`Prontidão: ${name}`, { exact: true })).toBeVisible();
+  const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width + 1);
+  const longTopic = page.getByRole('link', { name: /20\. Cognito/ });
+  await longTopic.scrollIntoViewIfNeeded();
+  await expect(longTopic).toBeInViewport({ ratio: 1 });
+});
+
 test('mobile: o modo foco abre o objetivo e a lâmpada sem sair da viewport', async ({ page, account }) => {
   await signIn(page, account);
   await page.goto('/study');
