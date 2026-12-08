@@ -1,3 +1,4 @@
+import { requireDailyReadingGoalSupport, DailyReadingGoalUnavailableError } from '@/lib/daily-reading-goal';
 import {
   clearSavedApiBaseUrl,
   getApiBaseUrl,
@@ -2374,12 +2375,23 @@ export const api = {
     }),
   getStudyDashboard: () => fetchAPI<StudyDashboard>('/api/study/dashboard'),
   // ── What keeps the student going: exam countdown, daily goal, heatmap ──────
-  getStudyMotivation: () => fetchAPI<StudyMotivation>('/api/study/motivation'),
-  setDailyReadingGoal: (dailyReadingGoal: number | null, unit: 'parts' | 'topics' = 'parts') =>
-    fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
+  getStudyMotivation: async () => requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation')),
+  setDailyReadingGoal: async (dailyReadingGoal: number | null, unit: 'parts' | 'topics' = 'parts') => {
+    requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation'));
+    const saved = await fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
       method: 'PUT',
       body: JSON.stringify({ daily_reading_goal: dailyReadingGoal, daily_reading_goal_unit: unit }),
-    }),
+    });
+    try {
+      requireDailyReadingGoalSupport(saved);
+      if (saved.daily_reading_goal !== dailyReadingGoal || saved.daily_reading_goal_unit !== unit) {
+        throw new DailyReadingGoalUnavailableError();
+      }
+    } catch {
+      throw new DailyReadingGoalUnavailableError('O servidor não confirmou a meta escolhida. Recarregue a página e confira a configuração.');
+    }
+    return saved;
+  },
   createFocusSession: (goal: string, plannedSeconds: number) =>
     fetchAPI<FocusSession>('/api/study/focus-sessions', {
       method: 'POST',

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpenCheck, Loader2, Pencil } from 'lucide-react';
 import { api, type StudyMotivation } from '@/lib/api';
-import { readingGoalProgress } from '@/lib/daily-reading-goal';
+import { readingGoalProgress, DailyReadingGoalUnavailableError } from '@/lib/daily-reading-goal';
 import { t, tf } from '@/lib/i18n';
 
 type GoalUnit = 'parts' | 'topics';
@@ -13,13 +13,19 @@ const GOAL_CHANGED = 'daily-reading-goal-changed';
 export function DailyReadingGoal() {
   const [state, setState] = useState<StudyMotivation | null>(null);
   const [failed, setFailed] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let cancelled = false;
     const refresh = () => {
       api.getStudyMotivation().then(next => {
         if (!cancelled) { setState(next); setFailed(false); }
-      }).catch(() => { if (!cancelled) setFailed(true); });
+      }).catch(error => {
+        if (!cancelled) {
+          setFailed(true);
+          setLoadError(error instanceof DailyReadingGoalUnavailableError ? error.message : 'Não consegui carregar a meta diária.');
+        }
+      });
     };
     refresh();
     window.addEventListener('focus', refresh);
@@ -34,7 +40,7 @@ export function DailyReadingGoal() {
     <section id="daily-reading-goal" className="scroll-mt-6 rounded-3xl border-2 border-slate-100 bg-white p-4 sm:p-5" aria-label={t('Meta diária')}>
       {failed ? (
         <div role="alert" className="text-sm font-bold text-rose-700">
-          <p>{t('Não consegui carregar a meta diária.')}</p>
+          <p>{t(loadError)}</p>
           <button type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1); }} className="mt-2 min-h-10 rounded-xl border px-3">{t('Tentar novamente')}</button>
         </div>
       ) : state ? <DailyGoalCard state={state} onChange={setState} /> : (
@@ -64,8 +70,8 @@ export function DailyGoalCard({ state, onChange }: { state: StudyMotivation; onC
       onChange(await api.setDailyReadingGoal(next, unit));
       setEditing(false);
       window.dispatchEvent(new Event(GOAL_CHANGED));
-    } catch {
-      setError(t('Não consegui salvar a meta. Tente de novo.'));
+    } catch (error) {
+      setError(t(error instanceof DailyReadingGoalUnavailableError ? error.message : 'Não consegui salvar a meta. Tente de novo.'));
     } finally { setSaving(false); }
   }
 

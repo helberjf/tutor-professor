@@ -196,6 +196,15 @@ afrouxe os valores da tabela em §5.
 
 ### Publicando a API (o push na main **não** faz isso)
 
+Para metas por tópicos, publique a API com a migration `0046` aplicada antes de
+usar o frontend novo. Confirme no `/openapi.json` que
+`UpdateDailyReadingGoalSchema` inclui `daily_reading_goal_unit`,
+`StudyMotivationSchema` inclui `topics_completed_today` e
+`UpdateProgrammingTopicSchema` inclui `reading_completed`. A API antiga responde
+200 ao salvar a meta, mas ignora a unidade desconhecida e grava o número como
+partes. A existência da rota e um `/health` saudável não comprovam compatibilidade.
+
+
 Um push na `main` sobe os projetos de frontend; a API é deploy explícito. Rode
 sempre de uma árvore que esteja exatamente no commit que você quer publicar:
 
