@@ -17,3 +17,14 @@ assert.equal(readingGoalProgress({ ...state, daily_reading_goal_unit: 'parts' },
 assert.equal(readingGoalProgress({ ...state, daily_reading_goal_unit: undefined }, 3), 21, 'legacy states use parts');
 assert.equal(readingGoalProgress({ ...state, daily_reading_goal_unit: 'parts' }, -2), 18, 'going backwards never removes progress');
 console.log('Daily reading goal progress checks passed.');
+
+const { requireDailyReadingGoalSupport } = mod.exports;
+assert.equal(typeof requireDailyReadingGoalSupport, 'function', 'old servers must not silently treat topic goals as parts');
+assert.throws(() => requireDailyReadingGoalSupport({ daily_reading_goal: 2, reading_parts_today: 12 }), /atualizado/);
+assert.throws(() => requireDailyReadingGoalSupport({ ...state, topics_completed_today: undefined }), /atualizado/);
+assert.throws(() => requireDailyReadingGoalSupport({ ...state, daily_reading_goal_unit: 'unknown' }), /atualizado/);
+assert.equal(requireDailyReadingGoalSupport(state), state);
+assert.equal(requireDailyReadingGoalSupport({ ...state, daily_reading_goal_unit: 'parts' }).daily_reading_goal_unit, 'parts');
+console.log('Outdated reading goal server checks passed.');
+
+assert.equal(new mod.exports.DailyReadingGoalUnavailableError('A confirmação falhou. Confira a meta salva.').message, 'A confirmação falhou. Confira a meta salva.', 'post-write failures cannot claim that the goal was unchanged');

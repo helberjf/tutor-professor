@@ -610,4 +610,6 @@ export const STUDY_EN: Record<string, string> = {
   "Meta do dia: {read}/{goal} tópicos": "Today's goal: {read}/{goal} topics",
   "Falta 1 tópico para a meta de hoje.": "One topic left for today's goal.",
   "Faltam {count} tópicos para a meta de hoje.": "{count} topics left for today's goal.",
+  'O servidor precisa ser atualizado para usar metas por tópicos. A meta não foi alterada.': 'The server needs an update to support topic goals. Your goal was not changed.',
+  'O servidor não confirmou a meta escolhida. Recarregue a página e confira a configuração.': 'The server did not confirm the chosen goal. Reload the page and check your settings.',
 };

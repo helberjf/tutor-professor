@@ -87,3 +87,28 @@ test('a leitura só fecha a meta por tópicos ao concluir os dois tópicos', asy
   await page.goto('/dashboard');
   await expect(page.getByRole('region', { name: 'Meta diária', exact: true }).getByText('Meta batida! O dia já conta para a sequência.')).toBeVisible();
 });
+
+
+test('uma API antiga não pode salvar uma meta por tópicos como partes', async ({ page, createAccount }) => {
+  const account = await createAccount({ onboarding_completed: true });
+  await signIn(page, account);
+  await page.goto('/dashboard');
+  const goal = page.getByRole('region', { name: 'Meta diária', exact: true });
+  await goal.getByLabel('Medir a meta por').selectOption('topics');
+  let writes = 0;
+  await page.route('**/api/study/motivation', async route => {
+    const response = await route.fetch();
+    const old = await response.json();
+    delete old.daily_reading_goal_unit;
+    delete old.topics_completed_today;
+    await route.fulfill({ response, json: old });
+  });
+  await page.route('**/api/study/motivation/goal', async route => {
+    writes++;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ daily_reading_goal: 2, reading_parts_today: 10 }) });
+  });
+  await goal.getByRole('button', { name: '2', exact: true }).click();
+  await expect(goal.getByRole('alert')).toHaveText('O servidor precisa ser atualizado para usar metas por tópicos. A meta não foi alterada.');
+  expect(writes).toBe(0);
+  await expect(goal.getByLabel('Medir a meta por')).toHaveValue('topics');
+});
