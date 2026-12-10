@@ -224,6 +224,18 @@ def _topic_flashcard_fallback_lock(topic_id: int) -> Iterator[None]:
         yield
 
 
+_exam_operation_locks: dict[tuple, threading.Lock] = {}
+_exam_operation_locks_guard = threading.Lock()
+
+
+@contextmanager
+def _exam_operation_lock(*parts: object) -> Iterator[None]:
+    with _exam_operation_locks_guard:
+        lock = _exam_operation_locks.setdefault(tuple(parts), threading.Lock())
+    with lock:
+        yield
+
+
 @contextmanager
 def _generation_lock(session: Session, namespace: str, *parts: object) -> Iterator[None]:
     """Serialise a read-check-then-insert section across every instance.
@@ -246,6 +258,9 @@ def _generation_lock(session: Session, namespace: str, *parts: object) -> Iterat
             "topic_question": _topic_question_fallback_lock,
             "topic_flashcard": _topic_flashcard_fallback_lock,
             "book_page": _book_page_lock,
+            "exam_question": _exam_operation_lock,
+            "exam_paper": _exam_operation_lock,
+            "exam_attempt": _exam_operation_lock,
         }[namespace]
         with fallback(*parts):
             yield

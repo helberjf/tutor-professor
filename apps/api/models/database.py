@@ -532,6 +532,25 @@ class Exam(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
+class ExamPaper(SQLModel, table=True):
+    """A resumable, source-frozen competition paper, prepared before the clock starts."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    exam_id: int = Field(foreign_key="exam.id", index=True)
+    child_id: int = Field(foreign_key="childprofile.id", index=True)
+    status: str = Field(default="planned", max_length=20)
+    question_count: int
+    duration_minutes: int
+    context: str = Field(default="", max_length=2000)
+    plan: list = Field(default_factory=list, sa_column=Column(JSON))
+    sources: list = Field(default_factory=list, sa_column=Column(JSON))
+    question_ids: list = Field(default_factory=list, sa_column=Column(JSON))
+    generation_token: Optional[str] = Field(default=None, max_length=40)
+    generation_started_at: Optional[datetime] = None
+    error: Optional[str] = Field(default=None, max_length=1000)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+
 class ExamQuestion(SQLModel, table=True):
     """Exam-style question: 4-6 options and one *or more* correct answers.
 
@@ -543,6 +562,7 @@ class ExamQuestion(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
     exam_id: int = Field(foreign_key="exam.id", index=True)
+    paper_id: Optional[int] = Field(default=None, foreign_key="exampaper.id", index=True)
     domain: str = Field(min_length=1, max_length=120, index=True)
     question: str = Field(min_length=1, max_length=1000)
     question_key: str = Field(min_length=1, max_length=64)
@@ -552,6 +572,8 @@ class ExamQuestion(SQLModel, table=True):
     explanation: str = Field(min_length=1, max_length=2000)
     reference_url: Optional[str] = Field(default=None, max_length=500)
     difficulty: str = Field(default="medium", max_length=20)
+    option_explanations: dict = Field(default_factory=dict, sa_column=Column(JSON))
+    source_excerpt: Optional[str] = Field(default=None, sa_column=Column(Text))
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 
@@ -561,6 +583,9 @@ class ExamAttempt(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     exam_id: int = Field(foreign_key="exam.id", index=True)
     child_id: int = Field(foreign_key="childprofile.id", index=True)
+    mode: str = Field(default="standard", max_length=20)
+    paper_id: Optional[int] = Field(default=None, foreign_key="exampaper.id", index=True)
+    duration_minutes: Optional[int] = None
     status: str = Field(default="in_progress", max_length=20)  # in_progress | finished | expired
     started_at: datetime = Field(default_factory=datetime.utcnow)
     finished_at: Optional[datetime] = Field(default=None)
