@@ -6,6 +6,7 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 import { formatClock } from '@/components/questions/use-countdown';
 import type { ExamAttemptResult } from '@/lib/api';
 import { t } from '@/lib/i18n';
+import { ExamGenerationForm } from './ExamGenerationForm';
 
 /**
  * The result screen. The percentage is the headline: it is the number that tells
@@ -32,6 +33,7 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
         <main className="flex-1 overflow-y-auto px-5 pb-8 pt-[calc(2rem_+_env(safe-area-inset-top))] sm:px-8 sm:pt-8">
           <section className="text-center">
             <p className="text-xs font-black uppercase tracking-widest text-slate-400">{exam.name}</p>
+            <p className="mt-2 text-sm font-bold text-indigo-700">{t(attempt.mode === 'competition' ? 'Prova estilo concurso' : 'Prova normal')}</p>
             <p
               id="exam-result-title"
               className={`mt-3 text-6xl font-black tabular-nums ${passed ? 'text-emerald-600' : 'text-amber-600'}`}
@@ -52,10 +54,12 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
             </p>
             {attempt.duration_seconds !== null && (
               <p className="mt-3 text-sm font-bold text-slate-500">
-                {t("Tempo usado:")} {formatClock(attempt.duration_seconds)} de {formatClock(exam.duration_minutes * 60)}
+                {t("Tempo usado:")} {formatClock(attempt.duration_seconds)}{attempt.duration_minutes != null && <> {t('de')} {formatClock(attempt.duration_minutes * 60)}</>}
               </p>
             )}
           </section>
+
+          <ExamGenerationForm examId={exam.id} mistakesCount={missed.length} attemptId={attempt.id} />
 
           {showDomains && (
             <section className="mt-8">
@@ -113,6 +117,8 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
                         {t("Correta:")} {item.question.correct_options.join(' · ')}
                       </p>
                       <p className="mt-3 leading-relaxed text-slate-600">{item.question.explanation}</p>
+                      {Object.entries(item.question.option_explanations ?? {}).length > 0 && <dl className="mt-3 space-y-2 text-sm">{Object.entries(item.question.option_explanations).map(([option, reason]) => <div key={option}><dt className="font-bold text-slate-800">{option}</dt><dd className="text-slate-600">{reason}</dd></div>)}</dl>}
+                      {item.question.source_excerpt && <blockquote className="mt-3 border-l-4 border-indigo-200 pl-3 text-sm text-slate-600"><p className="font-bold">{t('Trecho do material de apoio')}</p>{item.question.source_excerpt}</blockquote>}
                       {item.question.reference_url && (
                         <a
                           href={item.question.reference_url}

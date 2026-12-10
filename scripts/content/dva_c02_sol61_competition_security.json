@@ -1,0 +1,425 @@
+[
+  {
+    "topic_order": 18,
+    "domain": "Security",
+    "question": "Uma equipe permite criar funções Lambda usando somente a role AppLeitura, já existente. A trust policy dessa role já aceita Lambda. O deploy não deve permitir associar a role Administrador nem passar AppLeitura a outros serviços. Quais controles devem compor a concessão iam:PassRole do pipeline? Selecione DUAS respostas.",
+    "options": [
+      "Exigir iam:PassedToService igual a lambda.amazonaws.com.",
+      "Usar Resource * e limitar apenas lambda:CreateFunction ao nome da função.",
+      "Conceder sts:AssumeRole em AppLeitura ao pipeline no lugar de iam:PassRole.",
+      "Adicionar AppLeitura à permissions boundary do pipeline como uma ação permitida.",
+      "Restringir Resource ao ARN de AppLeitura."
+    ],
+    "correct_options": [
+      "Restringir Resource ao ARN de AppLeitura.",
+      "Exigir iam:PassedToService igual a lambda.amazonaws.com."
+    ],
+    "response_type": "multiple",
+    "explanation": "PassRole controla a associação da role ao serviço. O ARN limita qual role pode ser passada e PassedToService limita o serviço destinatário. A confiança necessária para Lambda executar a função já foi configurada.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Exigir iam:PassedToService igual a lambda.amazonaws.com.": "Correta: impede usar essa concessão para passar a role a outro serviço.",
+      "Usar Resource * e limitar apenas lambda:CreateFunction ao nome da função.": "Incorreta: restringir a função não limita os ARNs das roles em PassRole.",
+      "Conceder sts:AssumeRole em AppLeitura ao pipeline no lugar de iam:PassRole.": "Incorreta: assumir uma role e associá-la a um serviço são operações distintas.",
+      "Adicionar AppLeitura à permissions boundary do pipeline como uma ação permitida.": "Incorreta: uma boundary limita permissões e não concede PassRole; roles também não são nomes de ações.",
+      "Restringir Resource ao ARN de AppLeitura.": "Correta: limita a role que o pipeline pode associar."
+    },
+    "source_excerpt": "• limite o Resource de iam:PassRole às roles que o desenvolvedor pode usar;\n• use a condição iam:PassedToService (por exemplo, lambda.amazonaws.com)."
+  },
+  {
+    "topic_order": 18,
+    "domain": "Security",
+    "question": "Uma role de aplicação tem Allow para dynamodb:UpdateItem na tabela Estoque. Sua permissions boundary permite UpdateItem nessa tabela, e a session policy também permite. Uma SCP aplicável contém Deny explícito para UpdateItem. Não há resource policy concedendo acesso. O desenvolvedor precisa restaurar essa operação mantendo o modelo de governança. Qual diagnóstico orienta a correção?",
+    "options": [
+      "A SCP bloqueia a operação; um Allow adicional na role não supera esse Deny.",
+      "Adicionar AdministratorAccess à role supera o limite da SCP.",
+      "Remover a session policy elimina o Deny da SCP.",
+      "O Allow da boundary autoriza a operação independentemente da SCP."
+    ],
+    "correct_options": [
+      "A SCP bloqueia a operação; um Allow adicional na role não supera esse Deny."
+    ],
+    "response_type": "single",
+    "explanation": "Todos os limites mencionados permitem a ação, exceto a SCP, que a nega explicitamente. O time responsável precisa revisar esse Deny dentro da governança; ampliar concessões da role não resolve.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "A SCP bloqueia a operação; um Allow adicional na role não supera esse Deny.": "Correta: o Deny explícito aplicável prevalece.",
+      "Adicionar AdministratorAccess à role supera o limite da SCP.": "Incorreta: AdministratorAccess não supera Deny explícito.",
+      "Remover a session policy elimina o Deny da SCP.": "Incorreta: remover um limite de sessão não altera a SCP.",
+      "O Allow da boundary autoriza a operação independentemente da SCP.": "Incorreta: boundaries não concedem acesso nem sobrepõem SCPs."
+    },
+    "source_excerpt": "Um Deny explícito em qualquer policy aplicável vence sempre."
+  },
+  {
+    "topic_order": 18,
+    "domain": "Security",
+    "question": "Um portal usa ABAC comparando a tag projeto das roles com a dos recursos. Um teste mostrou que um desenvolvedor consegue alterar sua própria tag projeto para o valor de outra equipe e acessar os recursos dela. A comparação das tags funciona como projetado. Qual mudança corrige a origem da elevação de privilégio?",
+    "options": [
+      "Criar uma session policy que conceda acesso administrativo quando as tags coincidirem.",
+      "Controlar as operações de alteração de tags das identidades e dos recursos, restringindo chaves e valores autorizados.",
+      "Trocar StringEquals por StringLike com * na comparação de projeto.",
+      "Adicionar Allow para todos os recursos cujo nome contenha projeto."
+    ],
+    "correct_options": [
+      "Controlar as operações de alteração de tags das identidades e dos recursos, restringindo chaves e valores autorizados."
+    ],
+    "response_type": "single",
+    "explanation": "O atributo usado como base da autorização precisa de proteção. Restringir quem altera tags, inclusive com aws:RequestTag e aws:TagKeys onde aplicáveis, impede que o usuário fabrique a condição para obter acesso.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Criar uma session policy que conceda acesso administrativo quando as tags coincidirem.": "Incorreta: session policies só limitam e não concedem administração.",
+      "Controlar as operações de alteração de tags das identidades e dos recursos, restringindo chaves e valores autorizados.": "Correta: protege os atributos que determinam o acesso.",
+      "Trocar StringEquals por StringLike com * na comparação de projeto.": "Incorreta: curingas ampliam correspondências e não impedem alterar tags.",
+      "Adicionar Allow para todos os recursos cujo nome contenha projeto.": "Incorreta: conceder acesso por nomes não corrige a alteração indevida das tags."
+    },
+    "source_excerpt": "Para que o ABAC funcione, controle quem pode alterar tags (aws:RequestTag, aws:TagKeys), senão alguém se dá acesso trocando a tag."
+  },
+  {
+    "topic_order": 18,
+    "domain": "Security",
+    "question": "Um bucket privado tem uma bucket policy que nega requisições sem HTTPS com aws:SecureTransport=false. Uma role da mesma conta faz GetObject por HTTPS, mas não tem Allow para a leitura em nenhuma policy; não há outros bloqueios. Qual alteração restaura a leitura sem reduzir a proteção de transporte?",
+    "options": [
+      "Remover o Deny de transporte, pois qualquer Deny bloqueia também conexões HTTPS.",
+      "Adicionar à policy da role um Allow de s3:GetObject apenas para os objetos autorizados, preservando o Deny de transporte.",
+      "Adicionar apenas s3:ListBucket, pois listar o bucket concede automaticamente a leitura de todos os objetos.",
+      "Conceder sts:AssumeRole na própria role, sem adicionar permissão para o objeto."
+    ],
+    "correct_options": [
+      "Adicionar à policy da role um Allow de s3:GetObject apenas para os objetos autorizados, preservando o Deny de transporte."
+    ],
+    "response_type": "single",
+    "explanation": "O Deny condicionado a HTTP não concede acesso por HTTPS. A role precisa de um Allow para a operação e o escopo, mantendo a proteção contra transporte inseguro.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Remover o Deny de transporte, pois qualquer Deny bloqueia também conexões HTTPS.": "A condição limita esse Deny ao transporte inseguro; a chamada HTTPS não satisfaz a condição e continua precisando de uma concessão.",
+      "Adicionar à policy da role um Allow de s3:GetObject apenas para os objetos autorizados, preservando o Deny de transporte.": "O Deny condicionado a HTTP não concede acesso por HTTPS. A role precisa de um Allow para a operação e o escopo, mantendo a proteção contra transporte inseguro.",
+      "Adicionar apenas s3:ListBucket, pois listar o bucket concede automaticamente a leitura de todos os objetos.": "ListBucket e GetObject são operações distintas e têm escopos de recursos diferentes.",
+      "Conceder sts:AssumeRole na própria role, sem adicionar permissão para o objeto.": "Assumir uma role não cria permissões de leitura que ela não possui."
+    },
+    "source_excerpt": "1. Por padrão, tudo é negado (deny implícito).\n2. Um Deny explícito em qualquer policy aplicável vence sempre.\n3. Sem Deny, é preciso um Allow em uma policy que conceda permissão (identidade ou recurso).\n4. Boundaries, SCPs e session policies precisam também permitir a ação. A permissão efetiva é a interseção: o que a identidade concede E o que cada limite permite."
+  },
+  {
+    "topic_order": 19,
+    "domain": "Security",
+    "question": "Um job da conta A deve assumir a role Importador na conta B para escrever dados. A permissions policy de Importador já concede as escritas necessárias. Não há Deny nem limites adicionais. Quais permissões completam a autorização para assumir a role entre essas contas? Selecione DUAS respostas.",
+    "options": [
+      "Trust policy da role do job permitindo que Importador assuma o job.",
+      "Session policy no AssumeRole concedendo escritas que Importador não possui.",
+      "Trust policy de Importador confiando na role exata do job da conta A.",
+      "Policy da role do job permitindo sts:AssumeRole no ARN de Importador.",
+      "iam:PassRole no ARN de Importador para o job."
+    ],
+    "correct_options": [
+      "Trust policy de Importador confiando na role exata do job da conta A.",
+      "Policy da role do job permitindo sts:AssumeRole no ARN de Importador."
+    ],
+    "response_type": "multiple",
+    "explanation": "Para esse AssumeRole entre contas, a conta destino precisa confiar na identidade de origem e a identidade de origem precisa de autorização para assumir a role destino. A autorização das escritas posteriores pertence a Importador e já existe.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Trust policy da role do job permitindo que Importador assuma o job.": "Incorreta: inverte a direção da confiança necessária.",
+      "Session policy no AssumeRole concedendo escritas que Importador não possui.": "Incorreta: session policies restringem a sessão e não aumentam as permissões da role.",
+      "Trust policy de Importador confiando na role exata do job da conta A.": "Correta: autoriza a identidade externa na confiança da role destino.",
+      "Policy da role do job permitindo sts:AssumeRole no ARN de Importador.": "Correta: concede a chamada STS no lado de origem.",
+      "iam:PassRole no ARN de Importador para o job.": "Incorreta: PassRole associa roles a serviços, não autoriza esse AssumeRole."
+    },
+    "source_excerpt": "a trust policy da role precisa confiar em quem chama, e quem chama precisa de permissão sts:AssumeRole para o ARN da role"
+  },
+  {
+    "topic_order": 19,
+    "domain": "Security",
+    "question": "Um fornecedor opera a mesma role em sua própria conta para atender centenas de clientes. Cada cliente autoriza essa role a assumir uma role local. Um teste mostra que o fornecedor aceita um ARN de destino enviado pelo cliente e pode acessar a conta de outro cliente. Qual mudança impede essa confusão na relação entre fornecedor e cliente?",
+    "options": [
+      "O fornecedor atribui um ExternalId único por cliente, envia o valor correspondente ao cliente atendido e cada trust policy exige esse valor.",
+      "Cada cliente escolhe RoleSessionName livremente e a trust policy permite qualquer nome.",
+      "O fornecedor envia sempre o mesmo ExternalId público a todos os clientes.",
+      "O cliente concede iam:PassRole ao fornecedor em todas as suas roles."
+    ],
+    "correct_options": [
+      "O fornecedor atribui um ExternalId único por cliente, envia o valor correspondente ao cliente atendido e cada trust policy exige esse valor."
+    ],
+    "response_type": "single",
+    "explanation": "O valor precisa vincular a requisição ao cliente que o fornecedor está atendendo. Com um ExternalId distinto e exigido na trust policy, um ARN de outra conta não passa com o valor do cliente solicitante.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "O fornecedor atribui um ExternalId único por cliente, envia o valor correspondente ao cliente atendido e cada trust policy exige esse valor.": "Correta: faz a vinculação por cliente e evita o confused deputy descrito.",
+      "Cada cliente escolhe RoleSessionName livremente e a trust policy permite qualquer nome.": "Incorreta: um nome de sessão livre não comprova qual cliente está sendo atendido.",
+      "O fornecedor envia sempre o mesmo ExternalId público a todos os clientes.": "Incorreta: um identificador comum não distingue os clientes.",
+      "O cliente concede iam:PassRole ao fornecedor em todas as suas roles.": "Incorreta: PassRole não resolve a escolha indevida do alvo de AssumeRole."
+    },
+    "source_excerpt": "cada cliente recebe do fornecedor um ExternalId único, e a trust policy da role exige esse valor:"
+  },
+  {
+    "topic_order": 19,
+    "domain": "Security",
+    "question": "Um pipeline externo à AWS substituiu chaves IAM permanentes por OIDC. O provedor já existe, mas a trust policy da role aceita qualquer token do provedor. Somente o repositório equipe/pagamentos na branch de produção deve publicar. Qual ajuste reduz o acesso ao contexto autorizado?",
+    "options": [
+      "Validar apenas RoleSessionName no código do pipeline, mantendo a confiança ampla.",
+      "Restringir na trust policy os claims sub ao repositório e branch autorizados e aud ao público esperado, usando AssumeRoleWithWebIdentity.",
+      "Gravar uma access key na variável de ambiente e manter a trust policy genérica como contingência.",
+      "Usar GetSessionToken com o JWT OIDC como SessionToken."
+    ],
+    "correct_options": [
+      "Restringir na trust policy os claims sub ao repositório e branch autorizados e aud ao público esperado, usando AssumeRoleWithWebIdentity."
+    ],
+    "response_type": "single",
+    "explanation": "A confiança no provedor identifica o emissor, mas ainda precisa restringir quais workloads desse emissor podem assumir a role. Condições sobre sub e aud realizam esse controle na própria autorização STS.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Validar apenas RoleSessionName no código do pipeline, mantendo a confiança ampla.": "Incorreta: um nome escolhido pelo pipeline não substitui condições verificadas na trust policy.",
+      "Restringir na trust policy os claims sub ao repositório e branch autorizados e aud ao público esperado, usando AssumeRoleWithWebIdentity.": "Correta: restringe o token aos atributos do workload autorizado.",
+      "Gravar uma access key na variável de ambiente e manter a trust policy genérica como contingência.": "Incorreta: reintroduz credenciais permanentes e não fecha a confiança ampla.",
+      "Usar GetSessionToken com o JWT OIDC como SessionToken.": "Incorreta: GetSessionToken não é a troca de token OIDC por credenciais da role."
+    },
+    "source_excerpt": "Crie uma role cuja trust policy confia nesse provedor federado e tem condições sobre o token, como o repositório e a branch (claim sub), e o público (aud)."
+  },
+  {
+    "topic_order": 20,
+    "domain": "Security",
+    "question": "Uma API implementa a própria validação de access tokens do Cognito. Ela já verifica assinatura com JWKS, expiração e iss do pool esperado. Um teste usa um token válido do mesmo pool, emitido para outro app client, e o endpoint o aceita. A API deve aceitar somente access tokens do seu client. Quais verificações adicionais são necessárias? Selecione DUAS respostas.",
+    "options": [
+      "Aceitar aud de qualquer ID token como substituto de client_id.",
+      "Trocar a verificação de assinatura por decodificação base64url.",
+      "Exigir que o refresh token tenha os mesmos escopos do access token.",
+      "Exigir client_id igual ao app client esperado.",
+      "Exigir token_use igual a access."
+    ],
+    "correct_options": [
+      "Exigir client_id igual ao app client esperado.",
+      "Exigir token_use igual a access."
+    ],
+    "response_type": "multiple",
+    "explanation": "Além de assinatura, expiração e emissor, o backend deve verificar o tipo esperado e o client destinatário. Para access tokens o campo é client_id. O iss também deve ser validado; ele não substitui a identificação do client dentro do mesmo pool.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Aceitar aud de qualquer ID token como substituto de client_id.": "Incorreta: ID token e access token têm propósitos e campos de público distintos.",
+      "Trocar a verificação de assinatura por decodificação base64url.": "Incorreta: decodificar não prova autenticidade nem integridade.",
+      "Exigir que o refresh token tenha os mesmos escopos do access token.": "Incorreta: refresh tokens servem à renovação, não a essa validação de acesso à API.",
+      "Exigir client_id igual ao app client esperado.": "Correta: rejeita o access token emitido para outro app client.",
+      "Exigir token_use igual a access.": "Correta: impede aceitar um token de outro tipo no lugar do access token."
+    },
+    "source_excerpt": "4. O tipo do token (token_use igual a id ou access, conforme o que você espera).\n5. O público: aud (ID token) ou client_id (access token) igual ao seu app client."
+  },
+  {
+    "topic_order": 20,
+    "domain": "Security",
+    "question": "Um aplicativo autenticado obtém credenciais por identity pool. A role autenticada permite PutObject em fotos-app/usuarios/* e o frontend usa o identity id do usuário na chave. Um teste altera essa chave no navegador e grava no prefixo de outra identidade. Qual correção impõe o isolamento na autorização?",
+    "options": [
+      "Confiar no prefixo escolhido pelo frontend, pois uma credencial temporária impede alterar parâmetros do SDK.",
+      "Restringir o Resource da role ao prefixo usuarios/${cognito-identity.amazonaws.com:sub}/*.",
+      "Renomear a role autenticada para conter o nome de cada usuário, sem mudar a policy.",
+      "Usar o ID token diretamente como access key do S3, removendo o identity pool."
+    ],
+    "correct_options": [
+      "Restringir o Resource da role ao prefixo usuarios/${cognito-identity.amazonaws.com:sub}/*."
+    ],
+    "response_type": "single",
+    "explanation": "A variável da policy vincula a permissão à identidade do identity pool e impõe o prefixo no IAM, mesmo com um cliente modificado.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Confiar no prefixo escolhido pelo frontend, pois uma credencial temporária impede alterar parâmetros do SDK.": "Credenciais temporárias não tornam confiáveis os parâmetros enviados pelo cliente; a autorização precisa limitar o recurso.",
+      "Restringir o Resource da role ao prefixo usuarios/${cognito-identity.amazonaws.com:sub}/*.": "A variável da policy vincula a permissão à identidade do identity pool e impõe o prefixo no IAM, mesmo com um cliente modificado.",
+      "Renomear a role autenticada para conter o nome de cada usuário, sem mudar a policy.": "O nome da role não restringe as chaves S3 autorizadas por um Resource amplo.",
+      "Usar o ID token diretamente como access key do S3, removendo o identity pool.": "O ID token é um JWT de identidade, não uma access key AWS; não substitui a autorização IAM do S3."
+    },
+    "source_excerpt": "Variáveis de policy restringem cada usuário aos próprios recursos:"
+  },
+  {
+    "topic_order": 20,
+    "domain": "Security",
+    "question": "O tenant de um usuário mudou no cadastro interno. O sistema personaliza ID tokens por uma Lambda e quer que o próximo login ou renovação reflita o tenant atual. Um ID token já emitido ainda contém o tenant antigo. Qual desenho é correto?",
+    "options": [
+      "Reescrever o payload do JWT no navegador e conservar a assinatura original.",
+      "Executar Pre sign-up a cada chamada da API para alterar retroativamente todos os tokens emitidos.",
+      "Consultar o tenant autorizado em Pre token generation para o novo ID token e não presumir atualização das claims de um JWT já emitido.",
+      "Guardar a senha do cadastro como claim para que o frontend gere o próximo token sem Cognito."
+    ],
+    "correct_options": [
+      "Consultar o tenant autorizado em Pre token generation para o novo ID token e não presumir atualização das claims de um JWT já emitido."
+    ],
+    "response_type": "single",
+    "explanation": "O gatilho atua na geração de novos tokens; o novo ID token pode refletir o cadastro atual, enquanto o JWT anterior é um artefato assinado e não é reescrito automaticamente.",
+    "difficulty": "medium",
+    "option_explanations": {
+      "Reescrever o payload do JWT no navegador e conservar a assinatura original.": "Alterar o payload invalida a assinatura; o cliente não pode modificar claims de um token já assinado.",
+      "Executar Pre sign-up a cada chamada da API para alterar retroativamente todos os tokens emitidos.": "Pre sign-up atua no cadastro, não na emissão de cada token nem em tokens já entregues.",
+      "Consultar o tenant autorizado em Pre token generation para o novo ID token e não presumir atualização das claims de um JWT já emitido.": "O gatilho atua na geração de novos tokens; o novo ID token pode refletir o cadastro atual, enquanto o JWT anterior é um artefato assinado e não é reescrito automaticamente.",
+      "Guardar a senha do cadastro como claim para que o frontend gere o próximo token sem Cognito.": "Claims são legíveis e não devem conter segredos; o frontend não deve fabricar tokens assinados pelo pool."
+    },
+    "source_excerpt": "• Pre token generation: acrescentar, alterar ou remover claims dos tokens (por exemplo, incluir o tenant do usuário).\n• Custom message: personalizar e-mails e SMS de verificação.\n• Define, Create e Verify auth challenge: fluxos de autenticação customizados (código por e-mail, CAPTCHA, login sem senha).\n• User migration: migrar usuários de um sistema antigo no primeiro login, validando a senha antiga."
+  },
+  {
+    "topic_order": 21,
+    "domain": "Security",
+    "question": "Uma aplicação implementa envelope encryption para relatórios grandes. Depois de GenerateDataKey, ela usa Plaintext em AES-GCM. O armazenamento já preserva o arquivo cifrado, IV, tag e contexto não secreto. Quais ações devem completar o ciclo de escrita para permitir leitura futura sem persistir a chave em claro? Selecione DUAS respostas.",
+    "options": [
+      "Apagar a data key em texto claro da memória após a criptografia.",
+      "Guardar Plaintext em uma variável de ambiente para descriptografar depois.",
+      "Descartar CiphertextBlob, pois o ARN da KMS key permite regenerar a mesma data key.",
+      "Substituir GenerateDataKey por Encrypt enviando o relatório inteiro de 80 MB.",
+      "Guardar o CiphertextBlob da data key junto aos metadados do relatório."
+    ],
+    "correct_options": [
+      "Guardar o CiphertextBlob da data key junto aos metadados do relatório.",
+      "Apagar a data key em texto claro da memória após a criptografia."
+    ],
+    "response_type": "multiple",
+    "explanation": "Na leitura, KMS Decrypt recupera a data key a partir de sua cópia cifrada, sujeita às permissões e ao contexto. A cópia em claro serve apenas à operação local e deve ser descartada após o uso.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Apagar a data key em texto claro da memória após a criptografia.": "Correta: evita persistir ou manter desnecessariamente a chave em claro.",
+      "Guardar Plaintext em uma variável de ambiente para descriptografar depois.": "Incorreta: persiste a chave em claro e expõe o material que protege o arquivo.",
+      "Descartar CiphertextBlob, pois o ARN da KMS key permite regenerar a mesma data key.": "Incorreta: GenerateDataKey não é uma regeneração determinística a partir do ARN.",
+      "Substituir GenerateDataKey por Encrypt enviando o relatório inteiro de 80 MB.": "Incorreta: Encrypt direto aceita no máximo 4 KB, não um relatório desse tamanho.",
+      "Guardar o CiphertextBlob da data key junto aos metadados do relatório.": "Correta: preserva a cópia que poderá ser descriptografada pelo KMS."
+    },
+    "source_excerpt": "3. Apague a data key em texto claro da memória.\n4. Guarde os dados criptografados junto com a data key criptografada."
+  },
+  {
+    "topic_order": 21,
+    "domain": "Security",
+    "question": "A role Auditora da conta B recebe s3:GetObject para objetos SSE-KMS na conta A, e a bucket policy também autoriza essa role. A customer managed key na conta A não permite a conta B, e Auditora não tem ações KMS. Sem assumir outra role e sem ampliar administração da chave, qual configuração completa a leitura?",
+    "options": [
+      "Adicionar kms:Decrypt somente à policy IAM da Auditora e manter a key policy inalterada.",
+      "Conceder kms:* à conta B na key policy e remover a policy IAM da Auditora.",
+      "Permitir kms:Decrypt à Auditora na key policy da conta A e na policy IAM da Auditora no ARN exato da chave.",
+      "Permitir kms:Decrypt somente na bucket policy, pois ela também controla a chave."
+    ],
+    "correct_options": [
+      "Permitir kms:Decrypt à Auditora na key policy da conta A e na policy IAM da Auditora no ARN exato da chave."
+    ],
+    "response_type": "single",
+    "explanation": "A autorização do objeto e a da chave são independentes. No uso KMS entre contas são obrigatórios o Allow na key policy de origem e o Allow IAM para a identidade externa; Decrypt basta para a necessidade de leitura descrita.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Adicionar kms:Decrypt somente à policy IAM da Auditora e manter a key policy inalterada.": "Incorreta: o Allow IAM externo sozinho não supera a ausência de confiança na key policy.",
+      "Conceder kms:* à conta B na key policy e remover a policy IAM da Auditora.": "Incorreta: kms:* é excessivo e a autorização IAM na conta B continua necessária.",
+      "Permitir kms:Decrypt à Auditora na key policy da conta A e na policy IAM da Auditora no ARN exato da chave.": "Correta: completa os dois lados da autorização KMS com a ação necessária.",
+      "Permitir kms:Decrypt somente na bucket policy, pois ela também controla a chave.": "Incorreta: bucket policy não concede uso da KMS key."
+    },
+    "source_excerpt": "1. Na conta A, a key policy permite o principal da conta B (a conta ou uma role específica) nas ações necessárias.\n2. Na conta B, a policy IAM da identidade permite as mesmas ações no ARN da chave da conta A."
+  },
+  {
+    "topic_order": 21,
+    "domain": "Security",
+    "question": "Um serviço cifra uma data key com EncryptionContext {tenant: alfa, documento: r17}. Um atacante troca no banco o campo tenant para beta e tenta Decrypt usando {tenant: beta, documento: r17}. A role tem kms:Decrypt, e não há outro bloqueio de policy. Como o serviço deve interpretar essa tentativa?",
+    "options": [
+      "O Decrypt funciona, pois contexto só adiciona informações de log.",
+      "O Decrypt funciona se o ARN da KMS key for explicitamente informado.",
+      "O Decrypt deve receber o contexto em branco para ignorar a diferença de tenant.",
+      "O Decrypt falha porque o contexto precisa ser o mesmo vinculado à cifra; contexto também não deve conter segredos."
+    ],
+    "correct_options": [
+      "O Decrypt falha porque o contexto precisa ser o mesmo vinculado à cifra; contexto também não deve conter segredos."
+    ],
+    "response_type": "single",
+    "explanation": "O contexto é autenticado com a cifra e precisa ser reproduzido na descriptografia. O vínculo ajuda a impedir interpretar dados de um tenant como dados de outro, mas a aplicação ainda precisa construir o contexto a partir de informações autorizadas. Ele é visível em logs e não serve para guardar segredos.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "O Decrypt funciona, pois contexto só adiciona informações de log.": "Incorreta: além de auditoria, contexto participa do vínculo criptográfico.",
+      "O Decrypt funciona se o ARN da KMS key for explicitamente informado.": "Incorreta: especificar a chave não elimina a exigência do contexto original.",
+      "O Decrypt deve receber o contexto em branco para ignorar a diferença de tenant.": "Incorreta: omitir o contexto não ignora um contexto usado na criptografia.",
+      "O Decrypt falha porque o contexto precisa ser o mesmo vinculado à cifra; contexto também não deve conter segredos.": "Correta: a diferença no contexto impede descriptografar a cifra original."
+    },
+    "source_excerpt": "Encryption context é um conjunto de pares chave-valor não secretos enviado no Encrypt ou GenerateDataKey. Ele fica vinculado ao texto cifrado: o Decrypt só funciona com o mesmo contexto."
+  },
+  {
+    "topic_order": 21,
+    "domain": "Security",
+    "question": "Um serviço troca manualmente alias/arquivos da chave K1 para K2 e começa a cifrar novos documentos com K2. Os documentos antigos guardam data keys cifradas por K1. A equipe pretende excluir K1 porque o alias já aponta para K2. Qual avaliação evita perda de dados?",
+    "options": [
+      "Manter K1 disponível para as cifras antigas ou migrá-las antes da exclusão; mudar o alias não recriptografa dados existentes.",
+      "Excluir K1 imediatamente, pois todo Decrypt resolve o alias atual e usa K2.",
+      "Aguardar somente a propagação do alias: o KMS migra automaticamente os CiphertextBlob antigos.",
+      "Habilitar rotação automática em K2 para incorporar o material de K1."
+    ],
+    "correct_options": [
+      "Manter K1 disponível para as cifras antigas ou migrá-las antes da exclusão; mudar o alias não recriptografa dados existentes."
+    ],
+    "response_type": "single",
+    "explanation": "O alias é um apontador amigável para a chave usada em novas operações. Ele não muda qual chave protege uma cifra existente. A exclusão de K1 tornaria irrecuperáveis os dados que ainda dependem dela; uma migração pode usar ReEncrypt conforme o formato e as permissões.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Manter K1 disponível para as cifras antigas ou migrá-las antes da exclusão; mudar o alias não recriptografa dados existentes.": "Correta: preserva a chave necessária aos dados antigos ou exige migração prévia.",
+      "Excluir K1 imediatamente, pois todo Decrypt resolve o alias atual e usa K2.": "Incorreta: K2 não passa a descriptografar cifras de K1 pela mudança de alias.",
+      "Aguardar somente a propagação do alias: o KMS migra automaticamente os CiphertextBlob antigos.": "Incorreta: alterar alias não dispara migração de cifras.",
+      "Habilitar rotação automática em K2 para incorporar o material de K1.": "Incorreta: a rotação de K2 mantém materiais de K2, não importa os de K1."
+    },
+    "source_excerpt": "Depois de excluída, os dados criptografados com ela ficam irrecuperáveis."
+  },
+  {
+    "topic_order": 22,
+    "domain": "Security",
+    "question": "Uma Lambda de rotação já executou createSecret, setSecret e testSecret com sucesso. A versão nova está AWSPENDING; a antiga continua AWSCURRENT. Os clientes usam GetSecretValue sem VersionStage e cache limitado. Quais ações correspondem à conclusão correta da rotação? Selecione DUAS respostas.",
+    "options": [
+      "Apagar AWSCURRENT antes de testSecret para obrigar os clientes a usar a senha nova.",
+      "Trocar a KMS key do segredo para fazer AWSPENDING virar a versão padrão.",
+      "Em finishSecret, mover AWSCURRENT para a versão nova validada.",
+      "Manter a versão anterior identificada por AWSPREVIOUS após a conclusão.",
+      "Alterar todos os clientes para ler AWSPENDING permanentemente."
+    ],
+    "correct_options": [
+      "Em finishSecret, mover AWSCURRENT para a versão nova validada.",
+      "Manter a versão anterior identificada por AWSPREVIOUS após a conclusão."
+    ],
+    "response_type": "multiple",
+    "explanation": "A conclusão publica a versão testada promovendo seu rótulo para AWSCURRENT, que é a leitura padrão. A versão anterior recebe AWSPREVIOUS. Os clientes não devem tratar a versão pendente como a versão publicada.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Apagar AWSCURRENT antes de testSecret para obrigar os clientes a usar a senha nova.": "Incorreta: antecipa a publicação antes do teste e pode interromper leitores.",
+      "Trocar a KMS key do segredo para fazer AWSPENDING virar a versão padrão.": "Incorreta: criptografia KMS e movimentação de staging labels são mecanismos diferentes.",
+      "Em finishSecret, mover AWSCURRENT para a versão nova validada.": "Correta: publica a nova versão como padrão para os leitores.",
+      "Manter a versão anterior identificada por AWSPREVIOUS após a conclusão.": "Correta: preserva a identificação da versão anterior ao concluir a rotação.",
+      "Alterar todos os clientes para ler AWSPENDING permanentemente.": "Incorreta: AWSPENDING representa a versão ainda em processo, não a interface estável para leitores."
+    },
+    "source_excerpt": "finishSecret: move o rótulo AWSCURRENT para a nova versão; a anterior fica com AWSPREVIOUS."
+  },
+  {
+    "topic_order": 22,
+    "domain": "Security",
+    "question": "Uma equipe precisa alterar um limite numérico consumido em execução por várias Lambdas. Valores fora do esquema devem ser rejeitados antes da publicação; valores válidos que elevem erros durante a liberação devem ser revertidos automaticamente. Qual implementação cobre os dois tipos de falha?",
+    "options": [
+      "Variáveis de ambiente da Lambda atualizadas de uma vez, com JSON Schema apenas na documentação.",
+      "Secrets Manager com rotação diária para reduzir automaticamente o limite quando houver erros.",
+      "AppConfig com validador JSON Schema, implantação gradual e alarme CloudWatch associado ao rollback.",
+      "Parameter Store Advanced com expiração do parâmetro, sem observar métricas da aplicação."
+    ],
+    "correct_options": [
+      "AppConfig com validador JSON Schema, implantação gradual e alarme CloudWatch associado ao rollback."
+    ],
+    "response_type": "single",
+    "explanation": "O validador bloqueia configuração estruturalmente inválida antes da publicação. A implantação gradual com monitoramento de alarmes permite detectar impacto operacional de valores válidos e voltar à versão anterior.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Variáveis de ambiente da Lambda atualizadas de uma vez, com JSON Schema apenas na documentação.": "Incorreta: documentação não executa validação e a atualização não fornece o rollback solicitado.",
+      "Secrets Manager com rotação diária para reduzir automaticamente o limite quando houver erros.": "Incorreta: rotação de segredos não implementa implantação observada de configuração dinâmica.",
+      "AppConfig com validador JSON Schema, implantação gradual e alarme CloudWatch associado ao rollback.": "Correta: combina validação prévia e reversão baseada em saúde operacional.",
+      "Parameter Store Advanced com expiração do parâmetro, sem observar métricas da aplicação.": "Incorreta: expiração de parâmetro não oferece esse fluxo de validação e rollback por alarme."
+    },
+    "source_excerpt": "Rollback automático: se um alarme do CloudWatch disparar durante a implantação, o AppConfig volta para a versão anterior."
+  },
+  {
+    "topic_order": 22,
+    "domain": "Security",
+    "question": "Uma Lambda de leitura mantém em uma variável global a senha obtida do Secrets Manager na primeira execução. Após a rotação, apenas alguns ambientes aquecidos recebem falha de autenticação no banco; novas instâncias funcionam. A equipe quer evitar leitura remota em toda invocação. Qual ajuste trata a falha e limita chamadas ao serviço?",
+    "options": [
+      "Manter a senha em cache indefinidamente e aumentar o timeout de conexão ao banco.",
+      "Adicionar prazo ao cache e, ao falhar a autenticação, invalidá-lo e buscar AWSCURRENT antes de refazer a conexão de leitura.",
+      "Fixar VersionStage=AWSPREVIOUS em todas as instâncias para que sempre usem a senha anterior.",
+      "Copiar a senha para uma variável de ambiente e esperar que Secrets Manager atualize automaticamente a configuração da função."
+    ],
+    "correct_options": [
+      "Adicionar prazo ao cache e, ao falhar a autenticação, invalidá-lo e buscar AWSCURRENT antes de refazer a conexão de leitura."
+    ],
+    "response_type": "single",
+    "explanation": "Cache com prazo limita chamadas ao Secrets Manager, e a atualização diante de falha de autenticação permite abandonar uma senha que foi rotacionada.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Manter a senha em cache indefinidamente e aumentar o timeout de conexão ao banco.": "A senha antiga continuará inválida; um timeout maior não atualiza as credenciais em cache.",
+      "Adicionar prazo ao cache e, ao falhar a autenticação, invalidá-lo e buscar AWSCURRENT antes de refazer a conexão de leitura.": "Cache com prazo limita chamadas ao Secrets Manager, e a atualização diante de falha de autenticação permite abandonar uma senha que foi rotacionada.",
+      "Fixar VersionStage=AWSPREVIOUS em todas as instâncias para que sempre usem a senha anterior.": "A versão anterior não é a credencial atual por definição e pode deixar de autenticar após a rotação.",
+      "Copiar a senha para uma variável de ambiente e esperar que Secrets Manager atualize automaticamente a configuração da função.": "Rotação de segredo não atualiza automaticamente uma senha copiada para a configuração da Lambda."
+    },
+    "source_excerpt": "• não guarde a senha em cache para sempre: use cache com prazo e, se o login falhar, busque o valor atual de novo;\n• a função de rotação precisa alcançar o banco (normalmente, estar na mesma VPC) e o endpoint do Secrets Manager (VPC endpoint ou NAT);\n• para evitar quedas, há a estratégia de rotação com usuários alternados (dois usuários no banco, alternando a cada rotação)."
+  }
+]

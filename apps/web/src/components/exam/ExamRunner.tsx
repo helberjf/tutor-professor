@@ -107,7 +107,8 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
         <header className="border-b border-slate-200 px-5 pb-4 pt-[calc(1rem_+_env(safe-area-inset-top))] sm:px-7 sm:pt-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-widest text-indigo-600">{t("Simulado")}</p>
+              <p className="text-xs font-black uppercase tracking-widest text-indigo-600">{t(attempt.mode === 'competition' ? 'Prova estilo concurso' : 'Prova normal')}</p>
+              {attempt.duration_minutes != null && <p className="mt-1 text-xs font-bold text-slate-500">{attempt.duration_minutes} min</p>}
               <h2 id="exam-runner-title" className="mt-1 text-xl font-black leading-tight sm:text-2xl">
                 {exam.name}
               </h2>

@@ -38,6 +38,12 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from database_bootstrap import bootstrap_database
 from services.key_vault import KeyVaultError, build_key_vault, derive_fernet_key
 from services import account_data, billing_service
+from services import exam_question_generation_service as exam_generation
+from models.database import ExamPaper
+from schemas.schemas import (
+    GenerateExamQuestionsSchema, GenerateExamQuestionsResultSchema,
+    CreateExamPaperSchema, ExamPaperSchema,
+)
 from services.audio_store import AudioStoreError, build_audio_store
 from services.billing_service import (
     Entitlement,
@@ -306,6 +312,7 @@ from services.exam_service import (
     score_percent,
     study_question_to_exam_record,
     subject_exam_name,
+    validate_exam_question_batch,
 )
 from services.study_question_service import (
     QUESTIONS_PER_BATCH,
@@ -7556,6 +7563,8 @@ def _exam_question_schema(question: ExamQuestion) -> ExamQuestionSchema:
         explanation=question.explanation,
         reference_url=question.reference_url,
         difficulty=question.difficulty,
+        option_explanations=dict(question.option_explanations or {}),
+        source_excerpt=question.source_excerpt,
         created_at=question.created_at,
     )
 
@@ -7564,6 +7573,9 @@ def _exam_attempt_schema(attempt: ExamAttempt) -> ExamAttemptSchema:
     return ExamAttemptSchema(
         id=attempt.id or 0,
         exam_id=attempt.exam_id,
+        mode=attempt.mode,
+        paper_id=attempt.paper_id,
+        duration_minutes=attempt.duration_minutes,
         status=attempt.status,
         started_at=attempt.started_at,
         finished_at=attempt.finished_at,
@@ -7665,7 +7677,7 @@ def _attempt_payload(
             if answer.selected_options
         ],
         seconds_remaining=remaining_seconds(
-            attempt.started_at, exam.duration_minutes, datetime.utcnow()
+            attempt.started_at, attempt.duration_minutes or exam.duration_minutes, datetime.utcnow()
         ),
         resumed=resumed,
     )
@@ -7689,10 +7701,289 @@ def _exam_pool(session: Session, exam_id: int) -> list[ExamQuestion]:
     return list(
         session.exec(
             select(ExamQuestion)
-            .where(ExamQuestion.exam_id == exam_id)
+            .where(ExamQuestion.exam_id == exam_id, ExamQuestion.paper_id.is_(None))
             .order_by(ExamQuestion.id)
         ).all()
     )
+
+
+def _exam_mistakes(session: Session, exam_id: int, child_id: int, attempt_id: int | None = None) -> list[dict]:
+    if attempt_id is not None:
+        attempt = _require_attempt(session, attempt_id, child_id)
+        if attempt.exam_id != exam_id:
+            raise HTTPException(status_code=404, detail="Tentativa não encontrada neste simulado.")
+        if attempt.status != "finished":
+            raise HTTPException(status_code=422, detail="Encerre a tentativa antes de gerar questões pelos erros.")
+    statement = (select(ExamAttemptAnswer, ExamQuestion, ExamAttempt)
+        .join(ExamQuestion, ExamQuestion.id == ExamAttemptAnswer.exam_question_id)
+        .join(ExamAttempt, ExamAttempt.id == ExamAttemptAnswer.attempt_id)
+        .where(ExamAttempt.exam_id == exam_id, ExamAttempt.child_id == child_id,
+               ExamAttempt.status == "finished", ExamQuestion.exam_id == exam_id)
+        .order_by(ExamAttempt.finished_at, ExamAttempt.id, ExamAttemptAnswer.order_index))
+    if attempt_id is not None:
+        statement = statement.where(ExamAttempt.id == attempt_id)
+    records = []
+    for order, (answer, question, attempt) in enumerate(session.exec(statement).all()):
+        records.append(dict(question_id=question.id, correct=answer.correct, order=order,
+            question=question.question, domain=question.domain,
+            selected_options=list(answer.selected_options or []),
+            correct_options=list(question.correct_options or []), explanation=question.explanation))
+    return exam_generation.select_mistakes(records)
+
+
+def _exam_sources(session: Session, exam: Exam) -> list[dict]:
+    """Never silently omit a registered topic or replace missing material by its title."""
+    if exam.subject_id:
+        subject = session.get(ProgrammingSubject, exam.subject_id)
+        if subject is None or subject.child_id != exam.child_id:
+            raise HTTPException(status_code=404, detail="Matéria não encontrada.")
+        topics = session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject.id)
+                              .order_by(ProgrammingTopic.order_index, ProgrammingTopic.id)).all()
+        sources = []
+        for topic in topics:
+            if topic.ai_content:
+                # A source is the lesson, not its already answered quiz/cards.
+                # Including them needlessly inflated every generation request.
+                material = topic.ai_content
+                if isinstance(material, dict) and isinstance(material.get("sections"), list):
+                    material = {"title": material.get("title", topic.title), "sections": material["sections"]}
+                content = json.dumps(material, ensure_ascii=False)
+                label = f"Aula: {topic.title} (conteúdo salvo em {topic.updated_at.date().isoformat()})"
+            else:
+                content = "\n".join(v for v in [topic.summary, topic.notes] if v)
+                label = f"Resumo e notas: {topic.title}"
+            sources.append(dict(domain=" ".join(topic.title.split()), source_label=label, content=content))
+        if sources:
+            return sources
+    # Legacy English/free subjects and standalone certification banks have only
+    # their saved items as sources. Explicitly disclose this narrower base.
+    grouped: dict[str, list[str]] = {}
+    for question in _exam_pool(session, exam.id or 0):
+        grouped.setdefault(question.domain, []).append(
+            question.question + "\nResposta: " + "; ".join(question.correct_options or []) + "\n" + question.explanation)
+    return [dict(domain=domain, source_label=f"Acervo salvo: {domain} (sem edital vinculado)", content="\n\n".join(blocks))
+            for domain, blocks in grouped.items()]
+
+
+def _paper_schema(paper: ExamPaper) -> ExamPaperSchema:
+    return ExamPaperSchema(id=paper.id or 0, exam_id=paper.exam_id, status=paper.status,
+        question_count=paper.question_count, duration_minutes=paper.duration_minutes,
+        generated_count=len(paper.question_ids or []), plan=paper.plan or [], error=paper.error, created_at=paper.created_at)
+
+
+def _require_exam_paper(session: Session, exam_id: int, paper_id: int, child_id: int) -> ExamPaper:
+    _require_exam(session, exam_id, child_id)
+    paper = session.get(ExamPaper, paper_id)
+    if paper is None or paper.exam_id != exam_id or paper.child_id != child_id:
+        raise HTTPException(status_code=404, detail="Preparação de prova não encontrada.")
+    return paper
+
+
+def _exam_provider(user_session: UserSession, session: Session) -> Callable:
+    """Admit and meter EACH generation/review, including bounded retries."""
+    user_id = user_session.user_id
+    def generate(**kwargs) -> str:
+        config = _get_user_ai_config(user_session, session)
+        if config is None:
+            raise HTTPException(status_code=422, detail="Configure sua chave de IA em Configurações para gerar questões.")
+        reserved, refund = _reserve_objective_analysis_credit(user_id, session, config)
+        kwargs["ai_config"] = reserved
+        try:
+            return exam_generation._service.generate_json_text(**kwargs)
+        except Exception:
+            if refund:
+                refund()
+            raise
+    return generate
+
+
+@app.post("/api/exams/{exam_id}/questions/generate", response_model=GenerateExamQuestionsResultSchema)
+def generate_exam_questions(exam_id: int, payload: GenerateExamQuestionsSchema, request: Request,
+                            session: Session = Depends(get_session)) -> GenerateExamQuestionsResultSchema:
+    user_session = require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    exam = _require_exam(session, exam_id, child_id)
+    if payload.attempt_id is not None and payload.mode != "mistakes":
+        raise HTTPException(status_code=422, detail="A tentativa de referência só é usada no modo de erros.")
+    mistakes = _exam_mistakes(session, exam_id, child_id, payload.attempt_id) if payload.mode == "mistakes" else []
+    if payload.mode == "mistakes" and not mistakes:
+        raise HTTPException(status_code=422, detail="Ainda não há erros de tentativas encerradas nesta preparação. Gere novas questões.")
+    sources = _exam_sources(session, exam)
+    existing = [q.question for q in _exam_pool(session, exam_id)]
+    name, domains = exam.name, list(exam.domains or [])
+    session.rollback()
+    try:
+        raw = exam_generation.generate_practice_batch(subject_name=name, sources=sources, count=payload.count,
+            existing_questions=existing, mistakes=mistakes, context=payload.context, ai_config=None, domains=domains,
+            generate=_exam_provider(user_session, session))
+        session.rollback()
+        with _generation_lock(session, "exam_question", exam_id):
+            _require_exam(session, exam_id, child_id)
+            current = _exam_pool(session, exam_id)
+            validated = validate_exam_question_batch(raw, domains=domains, existing_questions=[q.question for q in current])
+            for q in validated:
+                session.add(ExamQuestion(exam_id=exam_id, **q.__dict__))
+            session.commit()
+        return GenerateExamQuestionsResultSchema(created=len(validated), pool_size=len(current) + len(validated))
+    except ValueError as exc:
+        session.rollback()
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        session.rollback()
+        raise HTTPException(status_code=502, detail="Falha ao gerar questões. Tente novamente.") from exc
+    except IntegrityError as exc:
+        session.rollback()
+        raise HTTPException(status_code=409, detail="O acervo mudou e a geração repetiu uma questão. Tente novamente.") from exc
+
+
+@app.get("/api/exams/{exam_id}/papers", response_model=list[ExamPaperSchema])
+def list_exam_papers(exam_id: int, request: Request, session: Session = Depends(get_session)) -> list[ExamPaperSchema]:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    _require_exam(session, exam_id, child.id or 0)
+    papers = session.exec(select(ExamPaper).where(ExamPaper.exam_id == exam_id, ExamPaper.child_id == child.id)
+                          .order_by(ExamPaper.created_at.desc(), ExamPaper.id.desc()).limit(20)).all()
+    return [_paper_schema(p) for p in papers]
+
+
+@app.post("/api/exams/{exam_id}/papers", response_model=ExamPaperSchema, status_code=201)
+def create_exam_paper(exam_id: int, payload: CreateExamPaperSchema, request: Request,
+                      session: Session = Depends(get_session)) -> ExamPaperSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    exam = _require_exam(session, exam_id, child.id or 0)
+    sources = _exam_sources(session, exam)
+    try:
+        plan = exam_generation.build_coverage_plan(sources, payload.count, exam.domains)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    paper = ExamPaper(exam_id=exam_id, child_id=child.id or 0, question_count=payload.count,
+                      duration_minutes=payload.count * 3, context=payload.context, sources=sources, plan=plan)
+    session.add(paper)
+    session.commit()
+    session.refresh(paper)
+    return _paper_schema(paper)
+
+
+@app.post("/api/exams/{exam_id}/papers/{paper_id}/advance", response_model=ExamPaperSchema)
+def advance_exam_paper(exam_id: int, paper_id: int, request: Request,
+                       session: Session = Depends(get_session)) -> ExamPaperSchema:
+    user_session = require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    _require_exam_paper(session, exam_id, paper_id, child_id)
+    session.rollback()
+    token = uuid.uuid4().hex
+    # Claim a durable lease, then release the database transaction before any
+    # provider call. A crashed process can be retried after the lease expires.
+    with _generation_lock(session, "exam_paper", paper_id):
+        paper = _require_exam_paper(session, exam_id, paper_id, child_id)
+        if paper.status == "ready":
+            return _paper_schema(paper)
+        if paper.generation_token and paper.generation_started_at and paper.generation_started_at > datetime.utcnow() - timedelta(minutes=15):
+            raise HTTPException(status_code=409, detail="Esta etapa já está sendo gerada. Aguarde; se houve interrupção, tente novamente em até 15 minutos.")
+        counts: dict[str, int] = {}
+        approved = session.exec(select(ExamQuestion).where(ExamQuestion.paper_id == paper_id)).all()
+        for q in approved:
+            counts[q.domain.casefold()] = counts.get(q.domain.casefold(), 0) + 1
+        pending = next((p for p in paper.plan if counts.get(p["domain"].casefold(), 0) < p["count"]), None)
+        if pending is None:
+            raise HTTPException(status_code=409, detail="O plano da prova está inconsistente. Crie uma nova preparação.")
+        source = next(s for s in paper.sources if s["domain"] == pending["domain"])
+        count = min(5, pending["count"] - counts.get(pending["domain"].casefold(), 0))
+        context, name = paper.context, _require_exam(session, exam_id, child_id).name
+        existing = [q.question for q in session.exec(select(ExamQuestion).where(ExamQuestion.exam_id == exam_id)).all()]
+        paper.generation_token, paper.generation_started_at = token, datetime.utcnow()
+        paper.error = None
+        session.add(paper)
+        session.commit()
+    raw = None
+    error = None
+    provider_error = None
+    try:
+        raw = exam_generation.generate_competition_batch(subject_name=name, source=source, count=count,
+            existing_questions=existing, context=context, ai_config=None, generate=_exam_provider(user_session, session))
+    except (ValueError, RuntimeError) as exc:
+        error = str(exc) if isinstance(exc, ValueError) else "Falha na comunicação com a IA. Tente retomar a preparação."
+    except HTTPException as exc:
+        error, provider_error = str(exc.detail), exc
+    except Exception:
+        logger.exception("Competition paper generation failed", extra={"paper_id": paper_id})
+        error = "Não foi possível preparar esta etapa. As questões aprovadas foram preservadas. Tente retomar."
+    session.rollback()
+    with _generation_lock(session, "exam_question", exam_id):
+        session.expire_all()
+        paper = _require_exam_paper(session, exam_id, paper_id, child_id)
+        if paper.generation_token != token:
+            raise HTTPException(status_code=409, detail="Outra geração assumiu esta etapa. Recarregue a preparação.")
+        if raw is not None:
+            try:
+                all_current = session.exec(select(ExamQuestion).where(ExamQuestion.exam_id == exam_id)).all()
+                clean = validate_exam_question_batch(raw, domains=[dict(name=source["domain"], weight=1)],
+                                                    existing_questions=[q.question for q in all_current])
+                ids = list(paper.question_ids or [])
+                with session.begin_nested():
+                    for q, metadata in zip(clean, raw):
+                        row = ExamQuestion(exam_id=exam_id, paper_id=paper_id, **q.__dict__,
+                            option_explanations=metadata["option_explanations"], source_excerpt=metadata["source_excerpt"])
+                        # Randomise positions after review; never randomise option texts or keys.
+                        row.options = random.sample(row.options, len(row.options))
+                        session.add(row)
+                        session.flush()
+                        ids.append(row.id)
+                paper.question_ids = ids
+            except (ValueError, IntegrityError):
+                error = "O acervo mudou e a geração repetiu uma questão. Tente retomar esta etapa."
+        paper.generation_token, paper.generation_started_at = None, None
+        paper.error = (error or "")[:1000] or None
+        approved_now = session.exec(select(ExamQuestion).where(ExamQuestion.paper_id == paper_id)).all()
+        coverage: dict[str, int] = {}
+        for q in approved_now:
+            coverage[q.domain.casefold()] = coverage.get(q.domain.casefold(), 0) + 1
+        complete = len(paper.question_ids or []) == paper.question_count and all(
+            coverage.get(p["domain"].casefold(), 0) == p["count"] for p in paper.plan)
+        paper.status = "incomplete" if error else ("ready" if complete else "planned")
+        session.add(paper)
+        session.commit()
+        session.refresh(paper)
+        result = _paper_schema(paper)
+    if provider_error:
+        raise provider_error
+    return result
+
+
+@app.post("/api/exams/{exam_id}/papers/{paper_id}/attempts", response_model=ExamAttemptStartSchema, status_code=201)
+def start_exam_paper(exam_id: int, paper_id: int, request: Request,
+                      session: Session = Depends(get_session)) -> ExamAttemptStartSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    _require_exam_paper(session, exam_id, paper_id, child_id)
+    session.rollback()
+    with _generation_lock(session, "exam_attempt", exam_id):
+        paper = _require_exam_paper(session, exam_id, paper_id, child_id)
+        exam = _require_exam(session, exam_id, child_id)
+        active = _active_exam_attempt(session, exam_id, child_id)
+        if active:
+            if active.paper_id != paper_id:
+                raise HTTPException(status_code=409, detail="Continue e encerre a prova em andamento antes de iniciar outro modo.")
+            return _attempt_payload(session, active, exam, resumed=True)
+        if paper.status != "ready" or len(paper.question_ids or []) != paper.question_count:
+            raise HTTPException(status_code=409, detail="Conclua a elaboração e a revisão antes de iniciar a prova.")
+        questions = session.exec(select(ExamQuestion).where(ExamQuestion.paper_id == paper_id, ExamQuestion.exam_id == exam_id)).all()
+        if {q.id for q in questions} != set(paper.question_ids):
+            raise HTTPException(status_code=409, detail="As questões desta preparação estão incompletas.")
+        random.shuffle(questions)
+        attempt = ExamAttempt(exam_id=exam_id, child_id=child_id, mode="competition", paper_id=paper_id,
+                              duration_minutes=paper.duration_minutes, question_count=len(questions))
+        session.add(attempt)
+        session.flush()
+        for i, question in enumerate(questions):
+            session.add(ExamAttemptAnswer(attempt_id=attempt.id, exam_question_id=question.id, order_index=i))
+        session.commit()
+        session.refresh(attempt)
+        return _attempt_payload(session, attempt, exam, resumed=False)
 
 
 @app.get("/api/exams", response_model=list[ExamOverviewSchema])
@@ -7728,7 +8019,8 @@ def list_exams(
                 ExamAttempt.status == "finished",
             )
         ).all()
-        scores = [attempt.score_percent for attempt in attempts if attempt.score_percent is not None]
+        scores = [attempt.score_percent for attempt in attempts if attempt.score_percent is not None and attempt.mode == "standard"]
+        mistakes = _exam_mistakes(session, exam.id or 0, child.id or 0)
         open_attempt = _active_exam_attempt(session, exam.id or 0, child.id or 0)
         overviews.append(
             ExamOverviewSchema(
@@ -7737,9 +8029,13 @@ def list_exams(
                 pool_by_domain=domains,
                 best_score_percent=max(scores) if scores else None,
                 attempts_count=len(attempts),
+                mistakes_count=len(mistakes),
+                error_history=exam_generation.error_history([a.model_dump() for a in sorted(attempts, key=lambda a: a.finished_at or a.started_at)]),
                 active_attempt_id=open_attempt.id if open_attempt else None,
+                active_mode=open_attempt.mode if open_attempt else None,
+                active_paper_id=open_attempt.paper_id if open_attempt else None,
                 active_seconds_remaining=(
-                    remaining_seconds(open_attempt.started_at, exam.duration_minutes, datetime.utcnow())
+                    remaining_seconds(open_attempt.started_at, open_attempt.duration_minutes or exam.duration_minutes, datetime.utcnow())
                     if open_attempt
                     else None
                 ),
@@ -8025,10 +8321,19 @@ def start_exam_attempt(
     """
     require_parent_session(request, session)
     child = get_requested_child(request=request, session=session)
-    exam = _require_exam(session, exam_id, child.id or 0)
+    child_id = child.id or 0
+    _require_exam(session, exam_id, child_id)
+    session.rollback()
+    with _generation_lock(session, "exam_attempt", exam_id):
+        return _start_standard_exam_attempt(session, exam_id, child_id)
 
-    open_attempt = _active_exam_attempt(session, exam_id, child.id or 0)
+
+def _start_standard_exam_attempt(session: Session, exam_id: int, child_id: int) -> ExamAttemptStartSchema:
+    exam = _require_exam(session, exam_id, child_id)
+    open_attempt = _active_exam_attempt(session, exam_id, child_id)
     if open_attempt is not None:
+        if open_attempt.mode != "standard":
+            raise HTTPException(status_code=409, detail="Continue a prova estilo concurso em andamento antes de iniciar a prova normal.")
         return _attempt_payload(session, open_attempt, exam, resumed=True)
 
     pool = _exam_pool(session, exam_id)
@@ -8044,7 +8349,9 @@ def start_exam_attempt(
 
     attempt = ExamAttempt(
         exam_id=exam_id,
-        child_id=child.id or 0,
+        child_id=child_id,
+        mode="standard",
+        duration_minutes=exam.duration_minutes,
         status="in_progress",
         started_at=datetime.utcnow(),
         question_count=len(drawn),

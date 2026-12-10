@@ -31,6 +31,7 @@ from models.database import (
     ExamAttempt,
     ExamAttemptAnswer,
     ExamQuestion,
+    ExamPaper,
     LeetCodeMethod,
     Lesson,
     LessonItem,
@@ -208,6 +209,7 @@ def export_account(session: Session, user: User) -> dict[str, Any]:
         ),
         "exams": _dump(exams),
         "exam_questions": _dump(_rows(session, ExamQuestion, ExamQuestion.exam_id, exam_ids)),
+        "exam_papers": _dump(_rows(session, ExamPaper, ExamPaper.exam_id, exam_ids)),
         "exam_attempts": _dump(attempts),
         "exam_attempt_answers": _dump(
             _rows(session, ExamAttemptAnswer, ExamAttemptAnswer.attempt_id, attempt_ids)
@@ -259,6 +261,7 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     remove(ExamAttemptAnswer, ExamAttemptAnswer.attempt_id, attempt_ids)
     remove(ExamAttempt, ExamAttempt.exam_id, exam_ids)
     remove(ExamQuestion, ExamQuestion.exam_id, exam_ids)
+    remove(ExamPaper, ExamPaper.exam_id, exam_ids)
     remove(Exam, Exam.child_id, child_ids)
 
     remove(CodingReviewItem, CodingReviewItem.child_id, child_ids)

@@ -1539,6 +1539,10 @@ export interface ExamPoolDomain extends ExamDomain {
 }
 
 export interface ExamOverview {
+  active_mode: 'standard' | 'competition' | null;
+  active_paper_id: number | null;
+  mistakes_count: number;
+  error_history: { attempt_id: number; mode: 'standard' | 'competition'; finished_at: string; total: number; errors: number; error_percent: number }[];
   exam: Exam;
   pool_size: number;
   pool_by_domain: ExamPoolDomain[];
@@ -1560,6 +1564,9 @@ export interface ExamAttemptQuestion {
 }
 
 export interface ExamAttempt {
+  mode?: 'standard' | 'competition';
+  paper_id?: number | null;
+  duration_minutes?: number | null;
   id: number;
   exam_id: number;
   status: 'in_progress' | 'finished' | 'expired';
@@ -1590,6 +1597,8 @@ export interface ExamAttemptStart {
 }
 
 export interface ExamQuestionFull {
+  option_explanations: Record<string, string>;
+  source_excerpt: string | null;
   id: number;
   exam_id: number;
   domain: string;
@@ -1613,6 +1622,18 @@ export interface ExamAttemptResult {
   attempt: ExamAttempt;
   exam: Exam;
   review: ExamAttemptReviewItem[];
+}
+
+export interface ExamPaper {
+  id: number;
+  exam_id: number;
+  status: 'planned' | 'incomplete' | 'ready';
+  question_count: number;
+  duration_minutes: number;
+  generated_count: number;
+  plan: { domain: string; count: number; source_label: string }[];
+  error: string | null;
+  created_at: string;
 }
 
 /** Where a simulado's questions can come from: any subject that already has some. */
@@ -2787,6 +2808,15 @@ export const api = {
   // Programming curriculum; "Outras matérias" use createCurriculumApi('/api/general').
   ...createCurriculumApi('/api/coding'),
   getExams: () => fetchAPI<ExamOverview[]>('/api/exams'),
+  getExamPapers: (examId: number) => fetchAPI<ExamPaper[]>(`/api/exams/${examId}/papers`),
+  createExamPaper: (examId: number, payload: { count: number; context: string }) =>
+    fetchAPI<ExamPaper>(`/api/exams/${examId}/papers`, { method: 'POST', body: JSON.stringify(payload) }),
+  advanceExamPaper: (examId: number, paperId: number) =>
+    fetchAPI<ExamPaper>(`/api/exams/${examId}/papers/${paperId}/advance`, { method: 'POST' }),
+  startExamPaper: (examId: number, paperId: number) =>
+    fetchAPI<ExamAttemptStart>(`/api/exams/${examId}/papers/${paperId}/attempts`, { method: 'POST' }),
+  generateExamQuestions: (examId: number, payload: { mode: 'new' | 'mistakes'; count: number; context: string; attempt_id?: number }) =>
+    fetchAPI<{ created: number; pool_size: number }>(`/api/exams/${examId}/questions/generate`, { method: 'POST', body: JSON.stringify(payload) }),
   getExamSources: () => fetchAPI<ExamSource[]>('/api/exams/sources'),
   /** Creates the subject's simulado, or adds its new questions to the existing one. */
   createExamFromSubject: (payload: {
