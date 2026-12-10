@@ -14,6 +14,7 @@ export interface PracticeQuestion {
   options: string[];
   correct_option: string;
   explanation: string;
+  last_selected_option?: string | null;
 }
 
 export function PracticeQuestionsModal({
@@ -23,6 +24,7 @@ export function PracticeQuestionsModal({
   onAnswer,
   onClose,
   durationSeconds,
+  resumeFromHistory = false,
 }: {
   subjectName: string;
   topicTitle: string;
@@ -31,10 +33,24 @@ export function PracticeQuestionsModal({
   onClose: () => void;
   /** Timed exam when set; omit for an untimed practice session. */
   durationSeconds?: number;
+  /** Continue a topic's saved questions; explicit practice/replay sessions start fresh. */
+  resumeFromHistory?: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [index, setIndex] = useState(() => {
+    if (!resumeFromHistory) return 0;
+    const firstOpen = questions.findIndex((question) => !question.last_selected_option);
+    return firstOpen === -1 ? Math.max(0, questions.length - 1) : firstOpen;
+  });
+  const [answers, setAnswers] = useState<Record<number, string>>(() =>
+    resumeFromHistory
+      ? Object.fromEntries(
+          questions.flatMap((question) =>
+            question.last_selected_option ? [[question.id, question.last_selected_option]] : [],
+          ),
+        )
+      : {},
+  );
   const [finished, setFinished] = useState(false);
   const [attemptError, setAttemptError] = useState('');
   const [ranOutOfTime, setRanOutOfTime] = useState(false);
