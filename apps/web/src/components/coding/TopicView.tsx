@@ -1257,6 +1257,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           subjectName={subjectName}
           topicTitle={topic.title}
           questions={questions}
+          resumeFromHistory
           onAnswer={handleQuestionAttempt}
           onClose={() => setQuestionPracticeOpen(false)}
         />
