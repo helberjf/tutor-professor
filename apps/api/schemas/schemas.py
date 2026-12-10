@@ -925,6 +925,15 @@ class ExamPoolDomainSchema(BaseModel):
     target: int
 
 
+class ExamErrorHistorySchema(BaseModel):
+    attempt_id: int
+    mode: Literal["standard", "competition"]
+    finished_at: datetime
+    total: int
+    errors: int
+    error_percent: float
+
+
 class ExamOverviewSchema(BaseModel):
     exam: ExamSchema
     pool_size: int
@@ -934,6 +943,10 @@ class ExamOverviewSchema(BaseModel):
     # Set while a sitting is open, so the list offers to continue it.
     active_attempt_id: Optional[int] = None
     active_seconds_remaining: Optional[int] = None
+    active_mode: Optional[Literal["standard", "competition"]] = None
+    active_paper_id: Optional[int] = None
+    mistakes_count: int = 0
+    error_history: List[ExamErrorHistorySchema] = Field(default_factory=list)
 
 
 class ExamQuestionSchema(FromAttributesModel):
@@ -949,6 +962,8 @@ class ExamQuestionSchema(FromAttributesModel):
     explanation: str
     reference_url: Optional[str] = None
     difficulty: str
+    option_explanations: Dict[str, str] = Field(default_factory=dict)
+    source_excerpt: Optional[str] = None
     created_at: datetime
 
 
@@ -970,6 +985,9 @@ class ExamAttemptQuestionSchema(BaseModel):
 class ExamAttemptSchema(FromAttributesModel):
     id: int
     exam_id: int
+    mode: Literal["standard", "competition"] = "standard"
+    paper_id: Optional[int] = None
+    duration_minutes: Optional[int] = None
     status: str
     started_at: datetime
     finished_at: Optional[datetime] = None
@@ -1023,6 +1041,41 @@ class CreateExamSchema(BaseModel):
     passing_percent: int = Field(default=70, ge=1, le=100)
     # Empty means a general simulado: no per-domain blueprint, just the pool.
     domains: List[ExamDomainSchema] = Field(default_factory=list, max_length=12)
+
+
+class GenerateExamQuestionsSchema(BaseModel):
+    mode: Literal["new", "mistakes"] = "new"
+    count: int = Field(default=5, ge=1, le=20)
+    context: str = Field(default="", max_length=2000)
+    attempt_id: Optional[int] = Field(default=None, gt=0)
+
+
+class GenerateExamQuestionsResultSchema(BaseModel):
+    created: int
+    pool_size: int
+
+
+class CreateExamPaperSchema(BaseModel):
+    count: int = Field(default=20, ge=1, le=100)
+    context: str = Field(default="", max_length=2000)
+
+
+class ExamPaperDomainSchema(BaseModel):
+    domain: str
+    count: int
+    source_label: str
+
+
+class ExamPaperSchema(BaseModel):
+    id: int
+    exam_id: int
+    status: Literal["planned", "incomplete", "ready"]
+    question_count: int
+    duration_minutes: int
+    generated_count: int
+    plan: List[ExamPaperDomainSchema]
+    error: Optional[str] = None
+    created_at: datetime
 
 
 ExamSourceArea = Literal["coding", "general", "diverse", "english"]
