@@ -38,12 +38,12 @@ assert.match(layout, /description: 'Tutor and Professor/, 'browser metadata shou
 // click away, from the study area and from "Continuar de onde parou".
 assert.match(
   homePage,
-  /href="\/lesson"[\s\S]*?Estudar idiomas/,
+  /href="\/lesson"[\s\S]*?t\("Idiomas"\)/,
   'home page study CTA should open the lessons page',
 );
 assert.match(
   homePage,
-  /href="\/study\?tab=diverse"[\s\S]*?Página de estudos/,
+  /href="\/study\?tab=diverse"[\s\S]*?Escolher matéria/,
   'home page should open the study area on Outras Disciplinas',
 );
 assert.match(
@@ -57,6 +57,10 @@ assert.match(
   'home page should fall back to the open guided session when no saved destination is available',
 );
 assert.match(navbar, /href: '\/study'/, 'the navbar should still reach the study planner');
+assert.doesNotMatch(layout, /<BottomNav/, 'the header menu is the only global navigation on phones');
+for (const [path, label] of [['/quiz', 'Questões'], ['/exams', 'Simulados'], ['/objectives', 'Objetivos'], ['/study-log', 'Controle de estudos']]) {
+  assert.ok(navbar.includes(`href: '${path}', label: '${label}'`), `the menu should link to ${label}`);
+}
 assert.match(homePage, /Vamos aprender tudo do seu jeito/, 'home hero should represent every supported subject');
 assert.doesNotMatch(homePage, /story-dots/, 'home hero should not use the white dotted background pattern');
 assert.match(homePage, /mx-auto max-w-6xl/, 'home page should use a wider responsive shell');
