@@ -143,7 +143,10 @@ async def check_api() -> None:
 
         in_french = f"?discipline_id={french_discipline['id']}"
         in_law = f"?discipline_id={law['id']}"
-        grammar_response = await client.post(f"/api/general/subjects{in_french}", headers=headers, json={"name": "Gramática"})
+        grammar_response = await client.post(
+            f"/api/general/subjects{in_french}", headers=headers,
+            json={"name": "Gramática", "description": "Tempos verbais e concordância em francês."},
+        )
         require(grammar_response.status_code == 201, grammar_response.text)
         french = grammar_response.json()
         require(french["track"] == "general", "a subject created under /api/general/ is general")
@@ -191,6 +194,11 @@ async def check_api() -> None:
             require("Subject: Francês: Gramática" in prompt, "the AI knows it is French grammar")
             require("logical study order" in prompt, "general topics follow a logical study order")
             require("technical interview" not in prompt, "general lessons are not interview prep")
+            system_text = generate.call_args.kwargs["system_text"]
+            require("Francês: Gramática" in system_text, "system instructions anchor suggestions to the selected discipline and subject")
+            require("Tempos verbais e concordância em francês." in prompt, "topic suggestions use the subject description")
+            require("Never turn a non-programming subject into a programming lesson" in prompt, "topic suggestions must teach the discipline itself")
+            require("Ignore unrelated topics in the study history" in prompt, "old off-topic suggestions must not redirect the next lesson")
         require(topic.json()["flashcard_count"] == 5, topic.text)
 
         # ...and still refused for a programming subject.

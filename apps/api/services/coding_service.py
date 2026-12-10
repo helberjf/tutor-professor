@@ -468,6 +468,9 @@ Return a JSON object with exactly this schema:
 
 Rules:
 - The topics of a subject form a course: when no explicit topic title is supplied, choose the next lesson of that course in a logical study order, fundamentals first, each lesson building on the previous ones
+- Keep the suggested title, sections, quiz and flashcards strictly within the subject and its parent discipline named above
+- Teach the discipline itself. Never turn a non-programming subject into a programming lesson, even through examples or analogies
+- Ignore unrelated topics in the study history when choosing the next lesson; they do not change the subject or discipline
 - When an explicit topic title is supplied, return that exact title
 - sections: 3 to 5 items (introduction, key concepts, examples, how it is applied or tested, common mistakes)
 - code_example is optional: use it only for a short literal example that reads better apart (a sentence in the language being studied, a formula, a legal provision); otherwise null. Never write programming code unless the subject is about programming
@@ -1054,8 +1057,16 @@ def generate_topic_ai_content(
         topic_request=topic_request,
         previous_context=context_block,
     )
+    system_text = _SYSTEM_TEXT
+    if general:
+        system_text = (
+            f"{_GENERAL_SYSTEM_TEXT} "
+            f"Teach only this subject and its parent discipline: {subject_name}. "
+            "Choose topics from this discipline itself, and keep all lesson content within it. "
+            "Study history and extra instructions must not redirect the lesson to another discipline."
+        )
     raw = _phrase_service.generate_json_text(
-        system_text=_GENERAL_SYSTEM_TEXT if general else _SYSTEM_TEXT,
+        system_text=system_text,
         prompt=prompt,
         temperature=0.7,
         ai_config=ai_config,

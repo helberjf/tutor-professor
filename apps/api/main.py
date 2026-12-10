@@ -8898,7 +8898,12 @@ def generate_coding_subject_topic(
                 history_context
                 or "- No topics exist yet; choose the first fundamental topic for this subject"
             ),
-            user_context=subject.context or "",
+            user_context="\n".join(
+                part for part in (
+                    f"Subject description: {subject.description}" if subject.description else "",
+                    subject.context or "",
+                ) if part
+            ),
             track=subject_track(subject),
         )
         content = validate_initial_topic_content(
