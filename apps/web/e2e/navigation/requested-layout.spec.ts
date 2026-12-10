@@ -17,8 +17,8 @@ for (const [width, theme] of [[390, 'dark'], [782, 'dark'], [1440, 'dark'], [782
     await page.goto('/');
     const resume = page.getByRole('link', { name: /Continuar de onde parou/ });
     await expect(resume).toBeVisible();
-    const hero = page.locator('main > div > section').first();
     const heading = page.getByRole('heading', { name: 'Vamos aprender tudo do seu jeito' });
+    const hero = page.locator('main > div > section').filter({ has: heading });
     if (width < 1024) {
       const heroBox = await hero.boundingBox();
       const headingBox = await heading.boundingBox();

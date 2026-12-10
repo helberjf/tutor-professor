@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Flame, Layers, Library, LogIn, NotebookPen, PlayCircle, Sparkles, Target, UserPlus, WifiOff, Zap } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Layers, Library, LogIn, NotebookPen, PlayCircle, Sparkles, Target, UserPlus, WifiOff, Zap } from 'lucide-react';
 
 import { ApiError, api, type LevelAnalysis, type Progress, type StudyResume, type StudySessionState } from '@/lib/api';
 import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
 import { t } from '@/lib/i18n';
 import { StudyMotivationPanel } from '@/components/study-motivation-panel';
+import { HomeStudyProgress } from '@/components/home-study-progress';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
@@ -86,6 +87,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-6 md:px-8 md:py-10">
       <div className="mx-auto max-w-6xl">
+        {isAuthenticated && <HomeStudyProgress streak={progress?.study_streak_count} />}
 
         {/* Server notice */}
         {serverMissing && (
@@ -118,7 +120,7 @@ export default function HomePage() {
             <p className="mt-3 max-w-2xl text-base font-semibold leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-8">
               {isUnauthenticated
                 ? t("Crie sua conta gratuita e comece com lições, revisão e livros no mesmo lugar.")
-                : t("Escolha uma trilha, mantenha o ritmo e continue aprendendo com foco.")}
+                : t("Escolha uma matéria ou retome sua última aula.")}
             </p>
             </div>
 
@@ -169,28 +171,25 @@ export default function HomePage() {
                       <ArrowRight size={20} className="shrink-0" aria-hidden />
                     </Link>
                   )}
-                    <Link
-                      href="/lesson"
-                      className="home-study-action"
-                    >
-                      <BookOpen size={24} className="shrink-0 text-primary" aria-hidden />
-                      <span className="min-w-0">
-                        <span className="block text-base font-black">{t("Estudar idiomas")}</span>
-                        <span className="mt-1 block text-sm font-medium leading-5 text-slate-500">{t("Abrir página de lições")}</span>
-                      </span>
-                    </Link>
                   {/* The queue above is one sitting of cards. This is the study
                       area itself — subjects, reading, flashcards and simulados —
                       which until now was only reachable from a small card far
                       below the fold. */}
-                  <Link
+                  {!resumeDestination && <Link
                     href="/study?tab=diverse"
-                    className="home-study-action"
+                    className="home-study-action home-study-action-primary"
                   >
-                    <Layers size={24} className="shrink-0 text-primary" aria-hidden />
+                    <Layers size={24} className="shrink-0" aria-hidden />
                     <span className="min-w-0">
-                      <span className="block text-base font-black">{t("Página de estudos")}</span>
-                      <span className="mt-1 block text-sm font-medium leading-5 text-slate-500">{t("Matérias, aulas e simulados")}</span>
+                      <span className="block text-base font-black">{t("Escolher matéria")}</span>
+                      <span className="mt-1 block text-sm font-medium leading-5 text-white/85">{t("Abrir matérias e aulas")}</span>
+                    </span>
+                  </Link>}
+                  <Link href="/lesson" className="home-study-action">
+                    <BookOpen size={24} className="shrink-0 text-primary" aria-hidden />
+                    <span className="min-w-0">
+                      <span className="block text-base font-black">{t("Idiomas")}</span>
+                      <span className="mt-1 block text-sm font-medium leading-5 text-slate-500">{t("Abrir página de lições")}</span>
                     </span>
                   </Link>
                 </div>
@@ -238,14 +237,7 @@ export default function HomePage() {
             )}
 
             {/* Stats row */}
-            <div className="mt-3 grid grid-cols-3 gap-1 divide-x divide-slate-100 sm:mt-4 sm:gap-3">
-              <Link href="/dashboard" className="flex flex-col items-center gap-0.5 rounded-lg px-1 text-center hover:bg-orange-50 dark:hover:bg-orange-950/30 sm:gap-1 sm:px-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-orange-100 sm:h-8 sm:w-8">
-                  <Flame size={16} className="text-orange-600" aria-hidden />
-                </div>
-                <p className="text-lg font-black text-slate-800 sm:text-xl">{progress.study_streak_count ?? '—'}</p>
-                <p className="text-xs font-semibold text-slate-600">{t("Dias seguidos")}</p>
-              </Link>
+            <div className="mt-3 grid grid-cols-2 gap-1 divide-x divide-slate-100 sm:mt-4 sm:gap-3">
               <div className="flex flex-col items-center gap-0.5 px-1 text-center sm:gap-1 sm:px-2">
                 <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-100 sm:h-8 sm:w-8">
                   <Target size={16} className="text-emerald-600" />
@@ -268,7 +260,7 @@ export default function HomePage() {
         {isAuthenticated && <StudyMotivationPanel />}
 
         {/* Activity cards */}
-        <section className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+        <section className={`mt-4 grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 ${isAuthenticated ? 'hidden md:grid' : 'grid'}`}>
           <ActivityCard
             href={cardHref('/dashboard')}
             emoji="📊"
