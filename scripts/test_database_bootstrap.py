@@ -627,7 +627,9 @@ class DatabaseBootstrapTests(unittest.TestCase):
         self.assertLess(bootstrap_command, runner.index("uvicorn"))
 
         main = (API / "main.py").read_text(encoding="utf-8")
-        startup = main[main.index("def on_startup") : main.index("def hash_session_token")]
+        # on_startup up to the next top-level function, whatever that is.
+        startup = main[main.index("def on_startup") :]
+        startup = startup[: startup.index("\ndef ", 1)]
         self.assertLess(startup.index("bootstrap_database"), startup.index("create_db_and_tables"))
 
         # init_db builds the schema by delegating to main.on_startup (whose own

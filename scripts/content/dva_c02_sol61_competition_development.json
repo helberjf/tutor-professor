@@ -1,0 +1,518 @@
+[
+  {
+    "topic_order": 1,
+    "domain": "Development with AWS Services",
+    "question": "Uma plataforma usa três AZs de sa-east-1. O plano de continuidade agora exige recuperar o serviço mesmo quando toda essa Região estiver indisponível. A aplicação aceita uma janela de recuperação e já tem runbooks de restauração. Qual mudança atende ao novo requisito?",
+    "options": [
+      "Preparar recursos e cópias recuperáveis dos dados em outra Região.",
+      "Criar uma quarta implantação em outra AZ da mesma Região.",
+      "Separar as implantações em contas diferentes, mantendo os dados em sa-east-1.",
+      "Colocar CloudFront diante da API, mantendo o único backend e banco em sa-east-1."
+    ],
+    "correct_options": [
+      "Preparar recursos e cópias recuperáveis dos dados em outra Região."
+    ],
+    "response_type": "single",
+    "explanation": "O requisito passou de tolerar falhas de AZ para tolerar uma falha regional. Computação e dados recuperáveis precisam ser preparados em outra Região e incorporados aos runbooks. Mais AZs ou contas na Região original não dão essa independência.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Preparar recursos e cópias recuperáveis dos dados em outra Região.": "Correta: cria uma fronteira de recuperação além da falha regional prevista.",
+      "Criar uma quarta implantação em outra AZ da mesma Região.": "Incorreta: continua dependendo da Região cuja indisponibilidade completa deve ser tolerada.",
+      "Separar as implantações em contas diferentes, mantendo os dados em sa-east-1.": "Incorreta: isolamento por conta não remove a dependência regional dos dados.",
+      "Colocar CloudFront diante da API, mantendo o único backend e banco em sa-east-1.": "Incorreta: a borda não recupera operações dependentes do backend regional indisponível."
+    },
+    "source_excerpt": "Na prova: \"alta disponibilidade\" costuma significar distribuir em várias AZs; \"recuperação de desastre\" ou \"latência para usuários em outro continente\" costuma envolver outra Região."
+  },
+  {
+    "topic_order": 2,
+    "domain": "Development with AWS Services",
+    "question": "Um job TypeScript inventaria objetos S3. A CLI lista 6.400 objetos no prefixo, mas o job termina sem erro após somar os primeiros 1.000. Não há filtros nem alterações concorrentes. Qual correção garante o inventário completo com menor código de controle?",
+    "options": [
+      "Usar paginateListObjectsV2 e acumular Contents de todas as páginas.",
+      "Aumentar maxAttempts do S3Client e manter uma única chamada ListObjectsV2.",
+      "Repetir ListObjectsV2 sem token até receber menos de 1.000 objetos.",
+      "Aguardar a consistência eventual do LIST e repetir a primeira chamada."
+    ],
+    "correct_options": [
+      "Usar paginateListObjectsV2 e acumular Contents de todas as páginas."
+    ],
+    "response_type": "single",
+    "explanation": "Uma resposta bem-sucedida representa uma página, não necessariamente o prefixo completo. O paginator do SDK v3 segue os tokens e permite acumular todos os objetos sem implementar manualmente a continuação.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Usar paginateListObjectsV2 e acumular Contents de todas as páginas.": "Correta: o paginator acompanha os marcadores de continuação até o fim.",
+      "Aumentar maxAttempts do S3Client e manter uma única chamada ListObjectsV2.": "Incorreta: retries não percorrem páginas de uma resposta bem-sucedida.",
+      "Repetir ListObjectsV2 sem token até receber menos de 1.000 objetos.": "Incorreta: sem o token cada chamada volta à primeira página.",
+      "Aguardar a consistência eventual do LIST e repetir a primeira chamada.": "Incorreta: o limite observado decorre da paginação; LIST no S3 tem consistência forte."
+    },
+    "source_excerpt": "A forma segura é usar as funções paginate* do SDK v3, que seguem os marcadores até o fim em um for await. No exemplo, page.Contents ?? [] protege o caso de uma página vazia, quando Contents não vem na resposta."
+  },
+  {
+    "topic_order": 3,
+    "domain": "Development with AWS Services",
+    "question": "Uma Lambda Node.js baixa um modelo reutilizável de 400 MB e cria um cliente SDK em cada chamada. Também mantém o saldo oficial dos clientes em um Map global. A equipe quer reduzir trabalho repetido sem perder saldos ao escalar. Selecione DUAS respostas.",
+    "options": [
+      "Criar o cliente SDK fora do handler para reutilizá-lo no mesmo ambiente.",
+      "Persistir os saldos em DynamoDB e usar /tmp apenas como cache reconstruível do modelo.",
+      "Aumentar /tmp para compartilhar o saldo global entre ambientes.",
+      "Salvar os saldos em /tmp e apagar sua cópia no DynamoDB.",
+      "Manter o cliente dentro do handler porque um ambiente warm sempre recria todas as variáveis globais."
+    ],
+    "correct_options": [
+      "Criar o cliente SDK fora do handler para reutilizá-lo no mesmo ambiente.",
+      "Persistir os saldos em DynamoDB e usar /tmp apenas como cache reconstruível do modelo."
+    ],
+    "response_type": "multiple",
+    "explanation": "Clientes reutilizáveis podem ficar na inicialização, mas saldos são estado de negócio e precisam de armazenamento durável. O modelo pode ficar em /tmp quando o código consegue reconstruir o cache em ambientes novos.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Criar o cliente SDK fora do handler para reutilizá-lo no mesmo ambiente.": "Correta: a inicialização ocorre uma vez por ambiente e permite reaproveitar o cliente.",
+      "Persistir os saldos em DynamoDB e usar /tmp apenas como cache reconstruível do modelo.": "Correta: separa estado durável de arquivo temporário que pode ser baixado novamente.",
+      "Aumentar /tmp para compartilhar o saldo global entre ambientes.": "Incorreta: mais espaço não transforma armazenamento local em estado compartilhado.",
+      "Salvar os saldos em /tmp e apagar sua cópia no DynamoDB.": "Incorreta: o encerramento do ambiente eliminaria o único registro dos saldos.",
+      "Manter o cliente dentro do handler porque um ambiente warm sempre recria todas as variáveis globais.": "Incorreta: ambientes warm podem reutilizar objetos da inicialização."
+    },
+    "source_excerpt": "Nunca guarde estado que precisa durar: dados do usuário, resultado de um pedido ou contadores de negócio. O próximo evento pode cair em outro ambiente, e o ambiente pode ser encerrado sem aviso. Estado durável vai para DynamoDB, S3 ou outro armazenamento."
+  },
+  {
+    "topic_order": 3,
+    "domain": "Development with AWS Services",
+    "question": "Uma Lambda comprime arquivos pequenos. Com 512 MB ela leva 8 s, usa só 180 MB de RAM e mantém a CPU ocupada quase todo o tempo. Não há espera relevante de rede. A equipe quer reduzir duração e avaliar o custo por execução. Qual experimento é mais adequado?",
+    "options": [
+      "Testar tamanhos de memória com Lambda Power Tuning e comparar duração e GB-segundo.",
+      "Aumentar somente o timeout para acelerar a compressão.",
+      "Reduzir a memória para 256 MB porque o pico de RAM cabe nesse valor.",
+      "Aumentar apenas /tmp para disponibilizar mais CPU ao compressor."
+    ],
+    "correct_options": [
+      "Testar tamanhos de memória com Lambda Power Tuning e comparar duração e GB-segundo."
+    ],
+    "response_type": "single",
+    "explanation": "A CPU cresce com a memória configurada. Um processo limitado por CPU pode terminar mais rápido com memória maior e até custar menos; é necessário medir porque a cobrança considera memória multiplicada pelo tempo.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Testar tamanhos de memória com Lambda Power Tuning e comparar duração e GB-segundo.": "Correta: memória também controla CPU, e a medição revela o equilíbrio de custo e tempo.",
+      "Aumentar somente o timeout para acelerar a compressão.": "Incorreta: elevar o limite não acelera uma execução que já termina dentro dele.",
+      "Reduzir a memória para 256 MB porque o pico de RAM cabe nesse valor.": "Incorreta: ignora a redução correspondente de CPU, que pode aumentar duração e custo.",
+      "Aumentar apenas /tmp para disponibilizar mais CPU ao compressor.": "Incorreta: armazenamento efêmero não determina CPU."
+    },
+    "source_excerpt": "Uma função lenta por CPU (compressão, criptografia, processamento de imagem) pode ficar mais rápida e até mais barata com mais memória, porque o custo é memória × tempo."
+  },
+  {
+    "topic_order": 4,
+    "domain": "Development with AWS Services",
+    "question": "Um SDK invoca uma Lambda com RequestResponse. A chamada retorna HTTP 200, mas inclui FunctionError e um payload com errorMessage. O pedido não foi concluído. Qual comportamento o cliente deve adotar?",
+    "options": [
+      "Interpretar FunctionError como falha do código e decidir explicitamente como tratar ou repetir a operação.",
+      "Confirmar o pedido porque HTTP 200 comprova sucesso da regra de negócio.",
+      "Esperar as duas novas tentativas automáticas da fila assíncrona.",
+      "Procurar a mensagem na DLQ da função, pois toda falha síncrona vai para ela."
+    ],
+    "correct_options": [
+      "Interpretar FunctionError como falha do código e decidir explicitamente como tratar ou repetir a operação."
+    ],
+    "response_type": "single",
+    "explanation": "O chamador deve verificar FunctionError além do status HTTP. A execução ocorreu, mas terminou com erro. Na invocação síncrona, a política de recuperação pertence ao chamador; não se aplicam automaticamente as novas execuções do modelo assíncrono.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Interpretar FunctionError como falha do código e decidir explicitamente como tratar ou repetir a operação.": "Correta: HTTP 200 confirma a execução da invocação; FunctionError identifica a falha do código.",
+      "Confirmar o pedido porque HTTP 200 comprova sucesso da regra de negócio.": "Incorreta: o status da API Invoke não garante sucesso do handler.",
+      "Esperar as duas novas tentativas automáticas da fila assíncrona.": "Incorreta: RequestResponse não recebe os retries automáticos do modelo Event.",
+      "Procurar a mensagem na DLQ da função, pois toda falha síncrona vai para ela.": "Incorreta: a DLQ assíncrona não captura automaticamente falhas síncronas."
+    },
+    "source_excerpt": "Na chamada síncrona, a resposta da API Invoke tem StatusCode 200 quando a função foi executada, mesmo que o seu código tenha lançado exceção. Nesse caso, a resposta inclui FunctionError (por exemplo, Unhandled) e o payload traz errorMessage e errorType."
+  },
+  {
+    "topic_order": 5,
+    "domain": "Development with AWS Services",
+    "question": "Uma Lambda consome SQS Standard em lotes de dez mensagens. Uma mensagem inválida faz as outras nove serem processadas novamente. A função já é idempotente. A equipe quer confirmar as válidas e tentar novamente somente a inválida. Selecione DUAS respostas.",
+    "options": [
+      "Habilitar ReportBatchItemFailures no event source mapping.",
+      "Capturar erros por mensagem e retornar em batchItemFailures apenas o messageId que falhou, sem rejeitar a invocação inteira.",
+      "Retornar os receiptHandles em batchItemFailures em vez dos messageIds.",
+      "Configurar somente um destino on-failure assíncrono na função.",
+      "Aumentar MaximumBatchingWindowInSeconds para confirmar sucessos individuais automaticamente."
+    ],
+    "correct_options": [
+      "Habilitar ReportBatchItemFailures no event source mapping.",
+      "Capturar erros por mensagem e retornar em batchItemFailures apenas o messageId que falhou, sem rejeitar a invocação inteira."
+    ],
+    "response_type": "multiple",
+    "explanation": "São necessárias a configuração no ESM e a resposta do código com os messageIds das falhas. Lambda apaga os sucessos e devolve apenas as falhas para nova tentativa. Uma exceção que rejeite o lote inteiro impede o comportamento pretendido.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Habilitar ReportBatchItemFailures no event source mapping.": "Correta: habilita a interpretação da resposta parcial pelo poller.",
+      "Capturar erros por mensagem e retornar em batchItemFailures apenas o messageId que falhou, sem rejeitar a invocação inteira.": "Correta: identifica qual mensagem não deve ser apagada.",
+      "Retornar os receiptHandles em batchItemFailures em vez dos messageIds.": "Incorreta: a resposta parcial de SQS espera o messageId como itemIdentifier.",
+      "Configurar somente um destino on-failure assíncrono na função.": "Incorreta: destinos de invocação assíncrona não controlam o ESM de SQS.",
+      "Aumentar MaximumBatchingWindowInSeconds para confirmar sucessos individuais automaticamente.": "Incorreta: a janela controla a formação do lote, não sua confirmação."
+    },
+    "source_excerpt": "A Lambda apaga as mensagens bem-sucedidas e devolve à fila apenas as que você listou. As duas partes são necessárias: sem a configuração no ESM, o retorno é ignorado e o lote inteiro é tratado como sucesso."
+  },
+  {
+    "topic_order": 5,
+    "domain": "Development with AWS Services",
+    "question": "Uma Lambda consome Kinesis. Um registro malformado sempre gera exceção. A duração de execução permanece baixa, mas IteratorAge cresce e os dados posteriores do shard não avançam. Qual configuração ajuda a isolar o problema e retomar o shard, preservando informações para investigação?",
+    "options": [
+      "Ativar BisectBatchOnFunctionError, limitar tentativas e configurar um destino on-failure do ESM.",
+      "Aumentar o timeout da função e manter retries ilimitados.",
+      "Configurar apenas uma DLQ na função para invocações Event.",
+      "Criar um consumidor com LATEST para ignorar todo o backlog."
+    ],
+    "correct_options": [
+      "Ativar BisectBatchOnFunctionError, limitar tentativas e configurar um destino on-failure do ESM."
+    ],
+    "response_type": "single",
+    "explanation": "O checkpoint não avança além do lote que falha. Bisseção ajuda a localizar o registro ruim; tentativas limitadas permitem descartá-lo. O destino de falha do ESM possibilita investigar o descarte sem bloquear indefinidamente o restante do shard.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Ativar BisectBatchOnFunctionError, limitar tentativas e configurar um destino on-failure do ESM.": "Correta: isola o registro, limita repetição e preserva informações do lote descartado.",
+      "Aumentar o timeout da função e manter retries ilimitados.": "Incorreta: um erro determinístico continuará impedindo o checkpoint.",
+      "Configurar apenas uma DLQ na função para invocações Event.": "Incorreta: o ESM do stream tem política própria de falhas.",
+      "Criar um consumidor com LATEST para ignorar todo o backlog.": "Incorreta: também pula registros válidos acumulados e não preserva a análise do descarte."
+    },
+    "source_excerpt": "BisectBatchOnFunctionError: divide o lote com erro em duas metades e tenta cada uma, isolando o registro problemático."
+  },
+  {
+    "topic_order": 6,
+    "domain": "Development with AWS Services",
+    "question": "Uma Lambda passou a usar subnets privadas para acessar RDS. Desde então, GetObject no S3 expira por timeout. A VPC não tem NAT, as permissões S3 estão corretas e a empresa proíbe saída para a internet. Qual solução permite ler o bucket mantendo a restrição?",
+    "options": [
+      "Criar um gateway VPC endpoint para S3 e associá-lo às tabelas de rotas usadas pela função.",
+      "Mover a função para uma subnet pública com rota para internet gateway.",
+      "Instalar NAT gateway para encaminhar todo tráfego S3 pela internet.",
+      "Adicionar s3:GetObject à política de recurso da função."
+    ],
+    "correct_options": [
+      "Criar um gateway VPC endpoint para S3 e associá-lo às tabelas de rotas usadas pela função."
+    ],
+    "response_type": "single",
+    "explanation": "A função usa a rede da VPC. Um gateway endpoint fornece o caminho privado requerido; permissões adequadas precisam existir também no endpoint e no bucket. Permissão IAM sozinha não substitui uma rota ausente.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Criar um gateway VPC endpoint para S3 e associá-lo às tabelas de rotas usadas pela função.": "Correta: fornece caminho privado ao S3 sem NAT.",
+      "Mover a função para uma subnet pública com rota para internet gateway.": "Incorreta: Lambda em VPC não recebe IP público e não ganha saída direta com essa mudança.",
+      "Instalar NAT gateway para encaminhar todo tráfego S3 pela internet.": "Incorreta: viola a restrição de saída e é desnecessário para acesso privado ao S3.",
+      "Adicionar s3:GetObject à política de recurso da função.": "Incorreta: a política de recurso controla invocadores, não cria conectividade ao S3."
+    },
+    "source_excerpt": "Serviços AWS sem passar pela internet: VPC endpoints. Gateway endpoints para S3 e DynamoDB (sem custo por hora); interface endpoints (PrivateLink) para os demais, como SQS, Secrets Manager e KMS."
+  },
+  {
+    "topic_order": 7,
+    "domain": "Development with AWS Services",
+    "question": "Uma REST API recebe JSON, valida campos obrigatórios e usa Lambda apenas para chamar SendMessage no SQS. Não há regra de negócio no código intermediário. A equipe quer remover essa função mantendo validação antes do envio. Qual solução exige menos manutenção?",
+    "options": [
+      "Usar model e request validator no método e integração de serviço AWS com SQS por uma role IAM.",
+      "Trocar a Lambda por integração mock e manter a fila como configuração do stage.",
+      "Migrar para HTTP API e usar seus models JSON Schema equivalentes aos da REST API.",
+      "Usar HTTP proxy para SQS sem role nem assinatura de requisições."
+    ],
+    "correct_options": [
+      "Usar model e request validator no método e integração de serviço AWS com SQS por uma role IAM."
+    ],
+    "response_type": "single",
+    "explanation": "A REST API reúne model e request validator para rejeitar dados inválidos antes da integração, e integração de serviço AWS para chamar SendMessage usando uma role. A Lambda que apenas repassa dados deixa de ser necessária.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Usar model e request validator no método e integração de serviço AWS com SQS por uma role IAM.": "Correta: valida na API e chama SQS sem código de passagem.",
+      "Trocar a Lambda por integração mock e manter a fila como configuração do stage.": "Incorreta: mock responde localmente e não envia mensagem ao SQS.",
+      "Migrar para HTTP API e usar seus models JSON Schema equivalentes aos da REST API.": "Incorreta: HTTP API não oferece a validação por models da REST API.",
+      "Usar HTTP proxy para SQS sem role nem assinatura de requisições.": "Incorreta: proxy HTTP genérico não fornece por si só autorização para SendMessage."
+    },
+    "source_excerpt": "Serviço AWS: chama uma API da AWS diretamente, sem Lambda. Exemplos: SendMessage no SQS, PutItem no DynamoDB, StartExecution no Step Functions. O API Gateway usa uma role IAM para isso."
+  },
+  {
+    "topic_order": 8,
+    "domain": "Development with AWS Services",
+    "question": "Uma REST API tem cache no stage para GET /preco. O backend calcula preços pela query string moeda. Depois de uma chamada com moeda=BRL, clientes com moeda=USD recebem o valor em BRL sem invocar o backend. Qual ajuste resolve a causa preservando o cache?",
+    "options": [
+      "Adicionar moeda aos cache key parameters do método.",
+      "Adicionar moeda apenas aos access logs.",
+      "Aumentar TTL para reduzir competição pelas entradas.",
+      "Criar uma API key por cliente no mesmo usage plan."
+    ],
+    "correct_options": [
+      "Adicionar moeda aos cache key parameters do método."
+    ],
+    "response_type": "single",
+    "explanation": "Como o resultado depende da moeda, o parâmetro precisa participar da chave do cache. Limpar o cache seria apenas temporário: sem modificar a chave, a primeira moeda voltaria a contaminar as demais.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Adicionar moeda aos cache key parameters do método.": "Correta: separa entradas que representam respostas diferentes.",
+      "Adicionar moeda apenas aos access logs.": "Incorreta: logs não distinguem entradas armazenadas no cache.",
+      "Aumentar TTL para reduzir competição pelas entradas.": "Incorreta: prolonga o valor incorreto sem distinguir moedas.",
+      "Criar uma API key por cliente no mesmo usage plan.": "Incorreta: controle de uso não inclui automaticamente moeda na chave de cache."
+    },
+    "source_excerpt": "chaves de cache: por padrão, o caminho e o método. Para que respostas diferentes por parâmetro não se misturem, inclua os parâmetros de query string e headers relevantes como cache key parameters;"
+  },
+  {
+    "topic_order": 9,
+    "domain": "Development with AWS Services",
+    "question": "A tabela Pedidos já existe com pedido_id como chave. Um painel novo deve consultar frequentemente pedidos por vendedor e intervalo de data, aceitando consistência eventual. Deve exibir pedido_id, data e total, sem leituras adicionais da tabela. Selecione DUAS respostas.",
+    "options": [
+      "Criar um GSI com partition key vendedor_id e sort key data.",
+      "Projetar total no GSI, além das chaves já presentes no índice.",
+      "Criar agora um LSI cuja partition key seja vendedor_id.",
+      "Usar Scan com ProjectionExpression para cobrar somente os atributos exibidos.",
+      "Configurar ConsistentRead=true no GSI para eliminar atraso."
+    ],
+    "correct_options": [
+      "Criar um GSI com partition key vendedor_id e sort key data.",
+      "Projetar total no GSI, além das chaves já presentes no índice."
+    ],
+    "response_type": "multiple",
+    "explanation": "Igualdade por vendedor e intervalo de data são atendidos pela chave composta do GSI. Como não haverá leituras complementares, total precisa ser projetado. As chaves da tabela e do índice já fazem parte da projeção.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Criar um GSI com partition key vendedor_id e sort key data.": "Correta: fornece a nova chave e o intervalo sem recriar a tabela.",
+      "Projetar total no GSI, além das chaves já presentes no índice.": "Correta: o índice precisa conter o atributo exibido que não faz parte das chaves.",
+      "Criar agora um LSI cuja partition key seja vendedor_id.": "Incorreta: LSI mantém a partition key da tabela e só pode ser criado junto dela.",
+      "Usar Scan com ProjectionExpression para cobrar somente os atributos exibidos.": "Incorreta: projeção reduz tráfego, mas não a capacidade de leitura do Scan.",
+      "Configurar ConsistentRead=true no GSI para eliminar atraso.": "Incorreta: GSI só permite leitura eventual, já aceita pelo cenário."
+    },
+    "source_excerpt": "Projeção: quais atributos são copiados para o índice. KEYS_ONLY (só chaves), INCLUDE (chaves + atributos escolhidos) ou ALL (o item inteiro). Uma consulta no GSI só enxerga os atributos projetados; mais projeção significa mais armazenamento e mais custo de escrita."
+  },
+  {
+    "topic_order": 9,
+    "domain": "Development with AWS Services",
+    "question": "Uma tela precisa dos 20 últimos eventos de um equipamento. A tabela usa equipamento_id como partition key e instante como sort key, em formato lexicograficamente ordenável. Cada equipamento tem milhões de eventos de até 1 KB cada; não há filtros. Qual acesso minimiza leituras sem ordenar no cliente?",
+    "options": [
+      "Query com equipamento_id igual ao equipamento, ScanIndexForward=false e Limit=20, sem filtro.",
+      "Scan com filtro por equipamento_id, Limit=20 e ordenação local.",
+      "GetItem apenas com equipamento_id e ProjectionExpression para instante.",
+      "Query com condição somente instante > :zero."
+    ],
+    "correct_options": [
+      "Query com equipamento_id igual ao equipamento, ScanIndexForward=false e Limit=20, sem filtro."
+    ],
+    "response_type": "single",
+    "explanation": "A sort key já determina a ordem. Query com ScanIndexForward=false começa pelos instantes maiores. Sem filtro, Limit=20 seleciona os primeiros 20 itens desse percurso, evitando Scan e ordenação local.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Query com equipamento_id igual ao equipamento, ScanIndexForward=false e Limit=20, sem filtro.": "Correta: restringe a partição e percorre os maiores instantes primeiro.",
+      "Scan com filtro por equipamento_id, Limit=20 e ordenação local.": "Incorreta: avalia só 20 itens da tabela, que podem nem ser daquele equipamento, e não seleciona os mais recentes.",
+      "GetItem apenas com equipamento_id e ProjectionExpression para instante.": "Incorreta: GetItem exige a chave composta completa.",
+      "Query com condição somente instante > :zero.": "Incorreta: Query exige igualdade na partition key."
+    },
+    "source_excerpt": "Query: lê itens de uma única partition key, com condição opcional na sort key: =, <, <=, >, >=, BETWEEN e begins_with. O resultado vem ordenado pela sort key (ScanIndexForward=False inverte para ordem decrescente)."
+  },
+  {
+    "topic_order": 10,
+    "domain": "Development with AWS Services",
+    "question": "Dois operadores leem a versão 12 de um cadastro DynamoDB, alteram campos diferentes e enviam o documento completo. A última gravação apaga a alteração anterior. A equipe quer detectar conflitos sem bloquear leitores. Qual abordagem atende?",
+    "options": [
+      "Gravar com condição versao = :lida e incrementar versao na mesma operação; ao falhar, reler e reaplicar a alteração.",
+      "Fazer GetItem com ConsistentRead=true e depois PutItem incondicional.",
+      "Enviar os documentos em BatchWriteItem para torná-los transacionais.",
+      "Configurar TTL no atributo versao para expirar a edição anterior."
+    ],
+    "correct_options": [
+      "Gravar com condição versao = :lida e incrementar versao na mesma operação; ao falhar, reler e reaplicar a alteração."
+    ],
+    "response_type": "single",
+    "explanation": "Optimistic locking compara a versão lida na condição da escrita. A primeira gravação muda 12 para 13; a segunda falha na condição, permitindo reler e reaplicar a mudança sem sobrescrever silenciosamente o primeiro resultado.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Gravar com condição versao = :lida e incrementar versao na mesma operação; ao falhar, reler e reaplicar a alteração.": "Correta: a condição atômica detecta se outro escritor já mudou o documento.",
+      "Fazer GetItem com ConsistentRead=true e depois PutItem incondicional.": "Incorreta: leitura forte não impede escrita concorrente antes do PutItem.",
+      "Enviar os documentos em BatchWriteItem para torná-los transacionais.": "Incorreta: BatchWriteItem não fornece atomicidade conjunta nem condições de versão.",
+      "Configurar TTL no atributo versao para expirar a edição anterior.": "Incorreta: TTL exclui itens por prazo e não detecta conflitos de edição."
+    },
+    "source_excerpt": "2. Ao gravar, use ConditionExpression versao = :lida (7) e SET versao = versao + 1."
+  },
+  {
+    "topic_order": 11,
+    "domain": "Development with AWS Services",
+    "question": "Uma aplicação inicia uploads multipart de vídeos de 3 GB no S3. Usuários frequentemente fecham o navegador antes da conclusão. O armazenamento cobrado cresce sem novos objetos completos. A equipe aceita remover partes abandonadas após sete dias. Qual solução exige menos manutenção?",
+    "options": [
+      "Configurar lifecycle AbortIncompleteMultipartUpload após sete dias.",
+      "Configurar apenas expiração de versões não atuais.",
+      "Reduzir a validade das URLs pré-assinadas para apagar partes quando expirarem.",
+      "Chamar DeleteObject no nome final ao fechar o navegador, sem abortar o multipart."
+    ],
+    "correct_options": [
+      "Configurar lifecycle AbortIncompleteMultipartUpload após sete dias."
+    ],
+    "response_type": "single",
+    "explanation": "Partes multipart incompletas continuam armazenadas e cobradas. A ação específica de lifecycle aborta uploads antigos e libera suas partes. Expirar URLs ou versões de objetos não realiza esse procedimento.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Configurar lifecycle AbortIncompleteMultipartUpload após sete dias.": "Correta: remove partes de uploads incompletos no prazo definido.",
+      "Configurar apenas expiração de versões não atuais.": "Incorreta: partes de upload incompleto não são versões não atuais de objetos completos.",
+      "Reduzir a validade das URLs pré-assinadas para apagar partes quando expirarem.": "Incorreta: expiração de autorização não aborta uploads nem apaga partes armazenadas.",
+      "Chamar DeleteObject no nome final ao fechar o navegador, sem abortar o multipart.": "Incorreta: apagar a chave final não substitui AbortMultipartUpload e o fechamento pode nem ser comunicado."
+    },
+    "source_excerpt": "Uploads incompletos ficam guardados e cobrados até serem concluídos ou abortados. Crie uma regra de lifecycle AbortIncompleteMultipartUpload (por exemplo, após 7 dias)."
+  },
+  {
+    "topic_order": 12,
+    "domain": "Development with AWS Services",
+    "question": "Um worker ECS consome SQS Standard. A maioria das tarefas dura 20 s, mas algumas levam 4 min. Com visibility timeout de 30 s, trabalhos longos são recebidos por outro worker antes de terminar. Como evitar isso sem impor quatro minutos de espera a toda falha curta?",
+    "options": [
+      "Renovar periodicamente a invisibilidade da mensagem em processamento com ChangeMessageVisibility.",
+      "Aplicar DelaySeconds=240 no envio e manter visibility timeout de 30 s.",
+      "Ativar long polling de 20 s para impedir recebimentos após o timeout.",
+      "Trocar MessageId a cada tentativa para distinguir workers ativos."
+    ],
+    "correct_options": [
+      "Renovar periodicamente a invisibilidade da mensagem em processamento com ChangeMessageVisibility."
+    ],
+    "response_type": "single",
+    "explanation": "O worker pode renovar a invisibilidade usando o receipt handle atual enquanto estiver vivo. Isso acompanha a duração variável sem tornar o prazo inicial excessivamente longo. SQS Standard ainda exige idempotência para efeitos críticos.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Renovar periodicamente a invisibilidade da mensagem em processamento com ChangeMessageVisibility.": "Correta: um heartbeat acompanha tarefas longas sem elevar muito o timeout inicial de todas.",
+      "Aplicar DelaySeconds=240 no envio e manter visibility timeout de 30 s.": "Incorreta: delay ocorre antes do primeiro recebimento; não protege processamento em curso.",
+      "Ativar long polling de 20 s para impedir recebimentos após o timeout.": "Incorreta: long polling reduz respostas vazias, mas não renova invisibilidade.",
+      "Trocar MessageId a cada tentativa para distinguir workers ativos.": "Incorreta: esse identificador não estende o prazo de visibilidade da mensagem recebida."
+    },
+    "source_excerpt": "Quando o tempo de processamento varia, o consumidor pode estender a invisibilidade de uma mensagem específica com ChangeMessageVisibility (um \"heartbeat\"). Por exemplo, a cada 30 segundos de trabalho, estender por mais 60. Também é possível definir o timeout no próprio ReceiveMessage."
+  },
+  {
+    "topic_order": 13,
+    "domain": "Development with AWS Services",
+    "question": "Um tópico SNS entrega eventos a três filas SQS. Uma fila foi removida acidentalmente. O time precisa preservar futuras mensagens cuja entrega a essa assinatura falhar definitivamente. As demais filas funcionam. Onde configurar a proteção?",
+    "options": [
+      "Na assinatura SNS afetada, com redrive policy apontando para uma DLQ SQS.",
+      "Somente na redrive policy da fila removida.",
+      "Na DLQ assíncrona de uma Lambda consumidora de outra fila.",
+      "Em um filtro do tópico que mova falhas de entrega para filas saudáveis."
+    ],
+    "correct_options": [
+      "Na assinatura SNS afetada, com redrive policy apontando para uma DLQ SQS."
+    ],
+    "response_type": "single",
+    "explanation": "A DLQ da assinatura SNS captura falhas definitivas de entrega. A DLQ da fila SQS trata o estágio posterior: uma mensagem chegou, foi recebida pelo consumidor e seu processamento falhou. O problema descrito está no primeiro estágio.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Na assinatura SNS afetada, com redrive policy apontando para uma DLQ SQS.": "Correta: falhas de entrega ao assinante são tratadas pela DLQ dessa assinatura.",
+      "Somente na redrive policy da fila removida.": "Incorreta: a fila não existe e uma DLQ de processamento não recebe mensagens que nunca chegaram.",
+      "Na DLQ assíncrona de uma Lambda consumidora de outra fila.": "Incorreta: essa função não participa da falha de entrega à assinatura afetada.",
+      "Em um filtro do tópico que mova falhas de entrega para filas saudáveis.": "Incorreta: filtros são por assinatura e selecionam conteúdo; não recuperam falhas de entrega."
+    },
+    "source_excerpt": "Se a entrega falhar de vez (por exemplo, a fila foi apagada ou a política da fila nega o envio), a mensagem é descartada, a menos que a assinatura tenha uma redrive policy com uma DLQ SQS. A DLQ é configurada por assinatura."
+  },
+  {
+    "topic_order": 14,
+    "domain": "Development with AWS Services",
+    "question": "Três aplicações precisam ler integralmente um stream Kinesis, cada uma a 1,4 MB/s por shard. A escrita está dentro dos limites e as chaves são bem distribuídas. GetRecords compartilhado sofre throttling. A empresa aceita custo adicional para eliminar disputa de leitura. Qual solução atende?",
+    "options": [
+      "Registrar cada aplicação como consumidor enhanced fan-out e usar SubscribeToShard.",
+      "Aumentar workers KCL sem mudar o modo compartilhado.",
+      "Reduzir retenção de 48 h para 24 h mantendo GetRecords.",
+      "Usar KPL nos consumidores para multiplicar a vazão de GetRecords."
+    ],
+    "correct_options": [
+      "Registrar cada aplicação como consumidor enhanced fan-out e usar SubscribeToShard."
+    ],
+    "response_type": "single",
+    "explanation": "A demanda conjunta de 4,2 MB/s por shard excede os 2 MB/s compartilhados. Enhanced fan-out oferece 2 MB/s a cada consumidor por shard, atendendo individualmente aos 1,4 MB/s e removendo a competição pela mesma cota.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Registrar cada aplicação como consumidor enhanced fan-out e usar SubscribeToShard.": "Correta: cada consumidor recebe seus próprios 2 MB/s por shard.",
+      "Aumentar workers KCL sem mudar o modo compartilhado.": "Incorreta: workers adicionais não aumentam a cota compartilhada de leitura por shard.",
+      "Reduzir retenção de 48 h para 24 h mantendo GetRecords.": "Incorreta: retenção não aumenta a vazão de leitura compartilhada.",
+      "Usar KPL nos consumidores para multiplicar a vazão de GetRecords.": "Incorreta: KPL é biblioteca de produtores e não cria capacidade dedicada para consumidores."
+    },
+    "source_excerpt": "Enhanced fan-out: cada consumidor registrado recebe seus próprios 2 MB/s por shard, entregues por push (SubscribeToShard, sobre HTTP/2), com latência típica de cerca de 70 ms. Tem custo adicional."
+  },
+  {
+    "topic_order": 15,
+    "domain": "Development with AWS Services",
+    "question": "Uma análise documental pode aguardar aprovação humana por três dias. Uma aplicação externa recebe o pedido por SQS e precisa informar a decisão para retomar aquela etapa sem polling de Lambda. Selecione DUAS respostas.",
+    "options": [
+      "Usar workflow Standard com Task .waitForTaskToken enviando $$.Task.Token ao aprovador.",
+      "Fazer a aplicação externa chamar SendTaskSuccess ou SendTaskFailure com o token recebido.",
+      "Usar Express assíncrono com a Task aberta por três dias.",
+      "Usar somente request-response de SendMessage e concluir a aprovação ao receber a confirmação do SQS.",
+      "Fazer uma Lambda dormir até o aprovador alterar sua variável global."
+    ],
+    "correct_options": [
+      "Usar workflow Standard com Task .waitForTaskToken enviando $$.Task.Token ao aprovador.",
+      "Fazer a aplicação externa chamar SendTaskSuccess ou SendTaskFailure com o token recebido."
+    ],
+    "response_type": "multiple",
+    "explanation": "O callback pausa a Task sem manter uma Lambda ativa. Standard comporta dias de espera. O aprovador recebe o token e devolve sucesso ou falha com ele. Limites de espera devem ser adequados; se houver heartbeat, a aplicação precisa renová-lo.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Usar workflow Standard com Task .waitForTaskToken enviando $$.Task.Token ao aprovador.": "Correta: Standard suporta a espera longa e o token identifica a tarefa suspensa.",
+      "Fazer a aplicação externa chamar SendTaskSuccess ou SendTaskFailure com o token recebido.": "Correta: essas APIs concluem o callback e retomam o workflow.",
+      "Usar Express assíncrono com a Task aberta por três dias.": "Incorreta: Express dura no máximo cinco minutos.",
+      "Usar somente request-response de SendMessage e concluir a aprovação ao receber a confirmação do SQS.": "Incorreta: confirmação do envio não representa a decisão humana.",
+      "Fazer uma Lambda dormir até o aprovador alterar sua variável global.": "Incorreta: Lambda dura até quinze minutos e estado global não é comunicação durável entre ambientes."
+    },
+    "source_excerpt": "Callback (.waitForTaskToken): a Task envia um token para um sistema externo (por exemplo, em uma mensagem SQS ou e-mail de aprovação) e pausa. Quando o sistema termina, ele chama SendTaskSuccess (com o resultado) ou SendTaskFailure, passando o token. O token está no objeto de contexto: \"token.$\": \"$$.Task.Token\"."
+  },
+  {
+    "topic_order": 15,
+    "domain": "Development with AWS Services",
+    "question": "Um workflow Standard em JSONPath recebe {pedido, cliente}. Uma Task chama Lambda e recebe {StatusCode, Payload:{aprovado:true}}. O próximo estado deve manter pedido e cliente e ler $.validacao.aprovado sem carregar o envelope da integração. Qual configuração atende?",
+    "options": [
+      "ResultSelector com aprovado.$ apontando para $.Payload.aprovado e ResultPath igual a $.validacao.",
+      "InputPath igual a $.Payload e ResultPath igual a $.validacao.",
+      "ResultSelector com aprovado.$ apontando para $.Payload.aprovado e ResultPath igual a $.",
+      "ResultPath igual a null e OutputPath igual a $.validacao."
+    ],
+    "correct_options": [
+      "ResultSelector com aprovado.$ apontando para $.Payload.aprovado e ResultPath igual a $.validacao."
+    ],
+    "response_type": "single",
+    "explanation": "ResultSelector transforma o retorno antes de sua combinação com a entrada. ResultPath=$.validacao guarda o campo extraído em local próprio, preservando pedido e cliente. InputPath não opera no retorno e ResultPath=$ substituiria a entrada.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "ResultSelector com aprovado.$ apontando para $.Payload.aprovado e ResultPath igual a $.validacao.": "Correta: extrai o campo útil e o insere na entrada preservada.",
+      "InputPath igual a $.Payload e ResultPath igual a $.validacao.": "Incorreta: InputPath opera antes da chamada, quando Payload ainda não existe na entrada.",
+      "ResultSelector com aprovado.$ apontando para $.Payload.aprovado e ResultPath igual a $.": "Incorreta: ResultPath=$ substitui pedido e cliente pelo resultado reduzido.",
+      "ResultPath igual a null e OutputPath igual a $.validacao.": "Incorreta: null descarta o retorno; validacao não será criada."
+    },
+    "source_excerpt": "4. ResultSelector: escolhe e renomeia campos do resultado (útil para tirar só o Payload da resposta da Lambda)."
+  },
+  {
+    "topic_order": 16,
+    "domain": "Development with AWS Services",
+    "question": "CloudFront serve /catalogo com HTML diferente por Accept-Language. Uma origin request policy já encaminha esse header, mas usuários em português às vezes recebem a página em inglês armazenada por outro usuário. O cache deve continuar ativo. Qual correção resolve?",
+    "options": [
+      "Incluir Accept-Language na cache policy que define a chave de cache.",
+      "Aumentar TTL máximo mantendo o header apenas na origin request policy.",
+      "Trocar OAC por URLs pré-assinadas S3 na origem.",
+      "Encaminhar todos os cookies à origem sem alterar a cache policy."
+    ],
+    "correct_options": [
+      "Incluir Accept-Language na cache policy que define a chave de cache."
+    ],
+    "response_type": "single",
+    "explanation": "Origin request policy controla o que chega à origem. A chave de cache é definida pela cache policy. Como o HTML varia por Accept-Language, ele deve participar dessa chave para impedir reutilização de uma resposta em outro idioma.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Incluir Accept-Language na cache policy que define a chave de cache.": "Correta: distingue entradas correspondentes a idiomas diferentes.",
+      "Aumentar TTL máximo mantendo o header apenas na origin request policy.": "Incorreta: prolonga o compartilhamento incorreto sem distinguir idiomas.",
+      "Trocar OAC por URLs pré-assinadas S3 na origem.": "Incorreta: autorização da origem não modifica a chave de cache das variantes.",
+      "Encaminhar todos os cookies à origem sem alterar a cache policy.": "Incorreta: encaminhamento isolado não inclui o idioma na chave de cache."
+    },
+    "source_excerpt": "Uma origin request policy envia valores à origem sem colocá-los na chave de cache. Encaminhar um header não o coloca automaticamente na chave."
+  },
+  {
+    "topic_order": 17,
+    "domain": "Development with AWS Services",
+    "question": "Um app mobile precisa obter nome do cliente em DynamoDB e pontuação de um serviço HTTP em uma consulta, pedindo apenas os campos usados na tela. Clientes devem receber atualizações quando uma mutation mudar a pontuação. A equipe quer evitar servidor GraphQL e gestão própria de WebSockets. Qual solução atende?",
+    "options": [
+      "AppSync com schema GraphQL, resolvers para as fontes e subscriptions.",
+      "HTTP API com uma Lambda agregadora e polling periódico dos clientes.",
+      "Amplify Hosting sozinho, usando builds para consultar DynamoDB em tempo real.",
+      "Athena com SQL no S3 e URLs assinadas para cada cliente."
+    ],
+    "correct_options": [
+      "AppSync com schema GraphQL, resolvers para as fontes e subscriptions."
+    ],
+    "response_type": "single",
+    "explanation": "AppSync fornece GraphQL gerenciado. Resolvers conectam os campos às fontes DynamoDB e HTTP; o cliente escolhe o que deseja. Subscriptions notificam os clientes conectados quando mutations produzem atualizações, sem infraestrutura própria para as conexões.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "AppSync com schema GraphQL, resolvers para as fontes e subscriptions.": "Correta: combina fontes por campos e oferece atualizações por WebSocket ligadas a mutations.",
+      "HTTP API com uma Lambda agregadora e polling periódico dos clientes.": "Incorreta: exige código de agregação e polling em vez de subscriptions gerenciadas.",
+      "Amplify Hosting sozinho, usando builds para consultar DynamoDB em tempo real.": "Incorreta: Hosting entrega o front-end; um pipeline de build não é API de queries e subscriptions.",
+      "Athena com SQL no S3 e URLs assinadas para cada cliente.": "Incorreta: não combina diretamente essas fontes transacionais nem oferece mutations e subscriptions GraphQL."
+    },
+    "source_excerpt": "Subscriptions: clientes conectados por WebSocket recebem automaticamente os dados quando uma mutation acontece. É a resposta para \"atualizar painéis ou chats em tempo real com GraphQL\"."
+  }
+]

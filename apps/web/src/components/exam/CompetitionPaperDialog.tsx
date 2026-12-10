@@ -128,6 +128,7 @@ export function CompetitionPaperDialog({ exam, activeMode, activePaperId, onClos
             <button type="submit" disabled={busy} className="min-h-11 rounded-xl border border-indigo-300 px-4 font-black text-indigo-700 disabled:opacity-50">{t('Criar plano de cobertura')}</button>
           </form>
           {paper && <section className="mt-5 space-y-3" aria-labelledby="coverage-title">
+            {paper.status === 'ready' && <p className="rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">{t('Esta prova já está pronta. Fazer ou retomar não chama a IA nem consome tokens.')}</p>}
             <h3 id="coverage-title" className="font-black">{t('Cobertura e fontes')}</h3>
             <ul className="space-y-2 text-sm">{paper.plan.map((item, index) => <li key={`${item.domain}-${index}`} className="rounded-xl bg-slate-100 p-3"><strong>{item.domain} · {item.count} {t('questões')}</strong><p className="mt-1 break-words text-slate-600">{item.source_label}</p></li>)}</ul>
             <p className="text-sm font-bold">{paper.question_count} {t('questões')} · {paper.duration_minutes} min</p>

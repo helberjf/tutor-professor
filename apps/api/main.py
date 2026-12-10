@@ -73,7 +73,7 @@ from services.modules import (
     is_module_enabled,
     resolve_modules,
 )
-from models.database import AdminFlashcard, AppConfig, AuthToken, BillingEvent, Book, BookPage, ChildLessonProgress, ChildProfile, CodingDay, CodingDeckConfig, CodingReviewItem, DailyActivity, DiverseDay, LeetCodeMethod, Lesson, LessonItem, LessonQuestion, ProgrammingFlashcard, ProgrammingQuestion, Exam, ExamAttempt, ExamAttemptAnswer, ExamQuestion, Objective, ObjectiveItem, ProgrammingSubject, ProgrammingTopic, QuizAttempt, ReviewItem, StudyDay, StudyDiscipline, StudyLogAnalysis, StudyLogEntry, StudyPlan, StudyQuestion, StudyResume, StudySession, Subscription, UsageRecord, User, UserAISettings, UserSession
+from models.database import AdminFlashcard, AppConfig, AuthToken, BillingEvent, Book, BookPage, ChildLessonProgress, ChildProfile, CodingDay, CodingDeckConfig, CodingReviewItem, DailyActivity, DiverseDay, LeetCodeMethod, Lesson, LessonItem, LessonQuestion, ProgrammingFlashcard, ProgrammingQuestion, Exam, ExamAttempt, ExamAttemptAnswer, ExamQuestion, FocusSession, Objective, ObjectiveItem, ProgrammingSubject, ProgrammingTopic, QuizAttempt, ReviewItem, StudyDay, StudyDiscipline, StudyLogAnalysis, StudyLogEntry, StudyPlan, StudyQuestion, StudyResume, StudySession, Subscription, UsageRecord, User, UserAISettings, UserSession
 from schemas.schemas import (
     AdminAICreditsSchema,
     AdminUserReviewSchema,
@@ -208,6 +208,19 @@ from schemas.schemas import (
     DiverseDayUpdateSchema,
     DiverseSubjectSchema,
     StudyDashboardSchema,
+    StudyExamCountdownSchema,
+    StudyHeatmapDaySchema,
+    StudyMotivationSchema,
+    StudyMotivationSubjectSchema,
+    StudyReadinessDomainSchema,
+    StudyReadinessSchema,
+    StudyReadinessTopicSchema,
+    StudyWeekSchema,
+    FocusSessionSchema,
+    CreateFocusSessionSchema,
+    UpdateFocusSessionSchema,
+    UpdateDailyReadingGoalSchema,
+    UpdateSubjectExamDateSchema,
     StudyDaySchema,
     StudyDayUpdateSchema,
     StudyLogAnalysisCreateSchema,
@@ -397,82 +410,92 @@ from services.tts_service import resolve_language as resolve_tts_language
 from services.tutor_service import TutorService
 
 load_dotenv()
+configure_logging()
 
-BASE_DIR = Path(__file__).resolve().parent
+# Configuration, the engine, request auth and the helpers more than one area of
+# the API needs live in deps.py and learning.py, so a router in routers/ can
+# import them without importing main. They are imported back here for the
+# routes still in this file and for scripts that reach them as main.<name>.
+from deps import (  # noqa: E402
+    _advisory_key,
+    _diverse_question_locks,
+    _engine_kwargs,
+    _generation_lock,
+    _get_global_ai_config,
+    _get_user_ai_config,
+    _get_user_ai_config_for_user_id,
+    activity_date_for,
+    activity_today,
+    ADMIN_EMAIL,
+    AI_GENERATION_COST_MICROS,
+    ALLOW_GUEST_ACCESS,
+    audio_cache_dir,
+    audio_store,
+    BASE_DIR,
+    CONTENT_DIR,
+    DATABASE_URL,
+    decrypt_api_key,
+    DEFAULT_AGE_GROUP,
+    engine,
+    get_request_user_session,
+    get_requested_child,
+    get_session,
+    get_user_ai_settings_record,
+    hash_session_token,
+    key_vault,
+    logger,
+    NO_AI_CREDITS_DETAIL,
+    normalize_child_voice_preference,
+    PARENT_SESSION_COOKIE_NAME,
+    phrase_generation_service,
+    record_usage,
+    refresh_daily_ai_credits,
+    request_session_token,
+    require_parent_session,
+    SESSION_SECRET,
+    to_nonnegative_int,
+    tts_service,
+    USAGE_AI_GENERATION,
+    USAGE_AI_GENERATION_OWN_KEY,
+    user_has_ai_credit,
+    user_is_admin,
+    USER_STATUS_APPROVED,
+    USER_STATUS_REJECTED,
+)
+from learning import (  # noqa: E402
+    _DEFAULT_CODING_SUBJECTS,
+    _delete_study_log_entry,
+    _delete_subject_tree,
+    _QUESTION_OPTION_LABEL_ONLY_RE,
+    _source_log_entry,
+    add_daily_activity,
+    archived_plan_ids,
+    GENERAL_CURRICULUM_PREFIX,
+    get_study_day_record,
+    OBJECTIVE_ACTIVE,
+    OBJECTIVE_ARCHIVED,
+    objective_items_for,
+    objective_progress,
+    sorted_objectives,
+    STUDY_LOG_REVIEW_ACTIVITY_TYPE,
+    subject_track,
+    sync_objective_achievement,
+    sync_study_log_activity,
+)
+from routers.coding import router as coding_router  # noqa: E402
+
 PROJECT_ROOT = BASE_DIR.parent.parent
 
-configure_logging()
-logger = logging.getLogger(__name__)
-
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./kids_tutor.sqlite")
-
-# SESSION_SECRET hashes session tokens *and* derives the Fernet key that encrypts
-# each user's AI API key, so a known value means forgeable sessions and
-# decryptable keys. Refuse to boot with a placeholder anywhere that looks like a
-# real deployment; local SQLite development keeps working with no configuration.
-DEV_SESSION_SECRET = "development-session-secret"
-_PLACEHOLDER_SESSION_SECRETS = {
-    "",
-    DEV_SESSION_SECRET,
-    "your-super-secret-session-key",
-    "changeme",
-    "secret",
-}
-
-
-def _resolve_session_secret() -> str:
-    configured = os.getenv("SESSION_SECRET", "").strip()
-    if configured and configured.casefold() not in _PLACEHOLDER_SESSION_SECRETS:
-        return configured
-
-    app_env = os.getenv("APP_ENV", "").strip().lower()
-    looks_local = DATABASE_URL.startswith("sqlite") and app_env not in {"production", "staging"}
-    if app_env == "development" or looks_local:
-        logger.warning(
-            "SESSION_SECRET is unset or a placeholder; using the insecure development "
-            "default. Never run a real deployment like this."
-        )
-        return DEV_SESSION_SECRET
-
-    raise RuntimeError(
-        "SESSION_SECRET is unset or still a placeholder. It signs session tokens and "
-        "encrypts stored AI API keys, so it must be a unique secret in any real "
-        "deployment. Generate one with: python -c \"import secrets; "
-        "print(secrets.token_urlsafe(48))\" and set SESSION_SECRET. Set "
-        "APP_ENV=development to bypass this check locally."
-    )
-
-
-SESSION_SECRET = _resolve_session_secret()
-# Stored AI keys have their own key with its own lifetime, so SESSION_SECRET can
-# be rotated after a scare without destroying every key users saved.
-key_vault = build_key_vault(session_secret=SESSION_SECRET)
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "").strip().lower()
 ADMIN_PASSWORD_HASH = os.getenv("ADMIN_PASSWORD_HASH", "").strip()
 
 # A registered account only reaches the app once the administrator approves it.
 USER_STATUS_PENDING = "pending"
-USER_STATUS_APPROVED = "approved"
-USER_STATUS_REJECTED = "rejected"
 USER_STATUSES = (USER_STATUS_PENDING, USER_STATUS_APPROVED, USER_STATUS_REJECTED)
-PENDING_ACCOUNT_DETAIL = (
-    "Sua conta ainda está aguardando a aprovação do administrador."
-)
-REJECTED_ACCOUNT_DETAIL = "Seu acesso foi recusado pelo administrador."
-NO_AI_CREDITS_DETAIL = (
-    "Seus créditos de IA de hoje acabaram. Eles voltam amanhã, ou o administrador pode ajustar o seu limite."
-)
 
 # Password guessing brake. The window is short and clears itself: a long or
 # permanent lock would hand anyone an easy way to lock a real person out.
 MAX_FAILED_LOGINS = int(os.getenv("MAX_FAILED_LOGINS", "5"))
 LOGIN_LOCK_MINUTES = int(os.getenv("LOGIN_LOCK_MINUTES", "15"))
-# A request with no parent session used to fall back to the shared child row
-# (user_id IS NULL). For a single family on a laptop that is convenience; for a
-# hosted product it is one bucket every visitor on the internet reads and
-# writes. It is opt-in now, and off wherever the app is actually served.
-ALLOW_GUEST_ACCESS = os.getenv("ALLOW_GUEST_ACCESS", "false").lower() == "true"
-LOGIN_REQUIRED_DETAIL = "Entre na sua conta para continuar."
 
 # "manual" keeps the administrator's approval queue in front of the door;
 # "open" lets a verified e-mail in on its own, which is what self-service needs.
@@ -482,16 +505,6 @@ SIGNUP_MODE_MANUAL = "manual"
 if SIGNUP_MODE not in (SIGNUP_MODE_OPEN, SIGNUP_MODE_MANUAL):
     SIGNUP_MODE = SIGNUP_MODE_MANUAL
 
-# Activity dates are user-facing calendar dates, so they must not depend on the
-# host/container timezone. Keep timestamps in UTC and bucket activity in the
-# configured local timezone (Brazil is the product default).
-ACTIVITY_TIMEZONE_NAME = os.getenv("ACTIVITY_TIMEZONE", "America/Sao_Paulo").strip() or "UTC"
-try:
-    ACTIVITY_TIMEZONE = ZoneInfo(ACTIVITY_TIMEZONE_NAME)
-except ZoneInfoNotFoundError:
-    logger.warning("Unknown ACTIVITY_TIMEZONE=%s; falling back to UTC", ACTIVITY_TIMEZONE_NAME)
-    ACTIVITY_TIMEZONE_NAME = "UTC"
-    ACTIVITY_TIMEZONE = timezone.utc
 try:
     POMODORO_FOCUS_SECONDS = max(60, int(os.getenv("POMODORO_FOCUS_SECONDS", str(25 * 60))))
 except ValueError:
@@ -502,7 +515,6 @@ PARENT_COOKIE_SECURE = os.getenv("PARENT_COOKIE_SECURE", "false").lower() == "tr
 PARENT_COOKIE_SAMESITE = os.getenv("PARENT_COOKIE_SAMESITE", "lax").lower()
 PARENT_COOKIE_DOMAIN = os.getenv("PARENT_COOKIE_DOMAIN") or None
 PARENT_COOKIE_MAX_AGE = int(os.getenv("PARENT_COOKIE_MAX_AGE", str(60 * 60 * 24 * 7)))
-PARENT_SESSION_COOKIE_NAME = "parent_session"
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
 GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "").strip()
@@ -522,219 +534,7 @@ AI_PROVIDER_IDS = {str(provider["id"]) for provider in AI_PROVIDER_OPTIONS}
 LEGACY_FLASHCARDS_SUBJECT_OWNER_EMAIL = "helberjf@gmail.com"
 LEGACY_FLASHCARDS_SUBJECT_NAME = "flashcards antigos"
 
-_topic_flashcard_locks_guard = threading.Lock()
-_topic_flashcard_locks: dict[int, threading.Lock] = {}
-_topic_question_locks_guard = threading.Lock()
-_topic_question_locks: dict[int, threading.Lock] = {}
-_diverse_question_locks_guard = threading.Lock()
-_lesson_question_locks_guard = threading.Lock()
-_book_page_locks_guard = threading.Lock()
 
-
-class _KeyedLockEntry:
-    def __init__(self) -> None:
-        self.lock = threading.Lock()
-        self.users = 0
-
-
-_diverse_question_locks: dict[tuple[int, date], _KeyedLockEntry] = {}
-_lesson_question_locks: dict[tuple[int, int], _KeyedLockEntry] = {}
-_book_page_locks: dict[int, _KeyedLockEntry] = {}
-
-
-@contextmanager
-def _book_page_lock(book_id: int) -> Iterator[None]:
-    with _book_page_locks_guard:
-        entry = _book_page_locks.setdefault(book_id, _KeyedLockEntry())
-        entry.users += 1
-    entry.lock.acquire()
-    try:
-        yield
-    finally:
-        entry.lock.release()
-        with _book_page_locks_guard:
-            entry.users -= 1
-            if entry.users == 0:
-                _book_page_locks.pop(book_id, None)
-
-
-@contextmanager
-def _lesson_question_lock(child_id: int, lesson_id: int) -> Iterator[None]:
-    key = (child_id, lesson_id)
-    with _lesson_question_locks_guard:
-        entry = _lesson_question_locks.get(key)
-        if entry is None:
-            entry = _KeyedLockEntry()
-            _lesson_question_locks[key] = entry
-        entry.users += 1
-    entry.lock.acquire()
-    try:
-        yield
-    finally:
-        entry.lock.release()
-        with _lesson_question_locks_guard:
-            entry.users -= 1
-            if entry.users == 0 and _lesson_question_locks.get(key) is entry:
-                _lesson_question_locks.pop(key, None)
-
-
-# ── Generation locks that survive more than one process ───────────────────────
-# The locks above are exact for a single server and worthless for several: two
-# requests for the same topic landing on different instances would both pass the
-# read-check and both insert. On PostgreSQL the lock therefore lives in the
-# database. It is the transaction-scoped form on purpose — it is released by the
-# commit that ends the block, so there is no unlock path to forget and nothing
-# can be stranded on a pooled connection. (The session-scoped pg_advisory_lock
-# that database_bootstrap.py uses would be wrong here for exactly that reason.)
-ADVISORY_LOCK_TIMEOUT = os.getenv("ADVISORY_LOCK_TIMEOUT", "20s")
-
-GENERATION_LOCK_BUSY_DETAIL = (
-    "Outra geração para este item está em andamento. Tente novamente em instantes."
-)
-
-
-def _advisory_key(namespace: str, *parts: object) -> int:
-    """A stable signed bigint for pg_advisory_xact_lock.
-
-    One bigint rather than the two-int form: two ints leave no room for a
-    namespace, so lesson 7 and topic 7 would take the same lock. A collision
-    between namespaces here only means two unrelated generations wait for each
-    other, which is a slowdown rather than a wrong answer.
-    """
-
-    raw = "|".join([namespace, *(str(part) for part in parts)]).encode("utf-8")
-    return int.from_bytes(hashlib.blake2b(raw, digest_size=8).digest(), "big", signed=True)
-
-
-@contextmanager
-def _topic_question_fallback_lock(topic_id: int) -> Iterator[None]:
-    with _get_topic_question_lock(topic_id):
-        yield
-
-
-@contextmanager
-def _topic_flashcard_fallback_lock(topic_id: int) -> Iterator[None]:
-    with _get_topic_flashcard_lock(topic_id):
-        yield
-
-
-_exam_operation_locks: dict[tuple, threading.Lock] = {}
-_exam_operation_locks_guard = threading.Lock()
-
-
-@contextmanager
-def _exam_operation_lock(*parts: object) -> Iterator[None]:
-    with _exam_operation_locks_guard:
-        lock = _exam_operation_locks.setdefault(tuple(parts), threading.Lock())
-    with lock:
-        yield
-
-
-@contextmanager
-def _generation_lock(session: Session, namespace: str, *parts: object) -> Iterator[None]:
-    """Serialise a read-check-then-insert section across every instance.
-
-    Binds to the caller's own session deliberately: the lock has to be held by
-    the same transaction that does the read, the insert and the commit, or it
-    protects nothing. Callers must therefore not roll back inside the block — a
-    rollback ends the transaction and silently releases the lock.
-
-    On SQLite (tests, local development) it falls through to the in-process
-    locks, which are exact for a single process.
-    """
-
-    if session.get_bind().dialect.name != "postgresql":
-        # Resolved here rather than in a module-level dict because three of the
-        # four fallbacks are defined further down the file.
-        fallback = {
-            "lesson_question": _lesson_question_lock,
-            "diverse_question": _diverse_question_lock,
-            "topic_question": _topic_question_fallback_lock,
-            "topic_flashcard": _topic_flashcard_fallback_lock,
-            "book_page": _book_page_lock,
-            "exam_question": _exam_operation_lock,
-            "exam_paper": _exam_operation_lock,
-            "exam_attempt": _exam_operation_lock,
-        }[namespace]
-        with fallback(*parts):
-            yield
-        return
-
-    # SET LOCAL is transaction-scoped, so it is safe under transaction pooling.
-    session.execute(text("SET LOCAL lock_timeout = :timeout"), {"timeout": ADVISORY_LOCK_TIMEOUT})
-    try:
-        session.execute(
-            text("SELECT pg_advisory_xact_lock(:key)"),
-            {"key": _advisory_key(namespace, *parts)},
-        )
-    except OperationalError as exc:
-        # Waited past lock_timeout: somebody else is generating the same thing.
-        session.rollback()
-        raise HTTPException(status_code=409, detail=GENERATION_LOCK_BUSY_DETAIL) from exc
-    yield
-
-
-def _engine_kwargs(database_url: str) -> dict:
-    """Engine settings for the host this process happens to be running on.
-
-    SQLite keeps exactly the settings it always had, so local development and the
-    test scripts are unaffected. Postgres gains the two things a remote database
-    needs and a local one does not: TLS, and keepalives — a serverless instance
-    that gets frozen mid-connection leaves a half-open socket behind, and without
-    keepalives the next request inherits it and waits for the OS to give up.
-
-    The pool is deliberately a QueuePool rather than NullPool, even on
-    serverless. One request checks out two connections, one after the other —
-    the account lookup the middlewares share, then the route's own session —
-    plus one for the rate limiter's counter on a login or an AI call, so
-    NullPool would mean that many TLS handshakes on the critical path.
-    DB_POOL_MODE=null is the escape hatch if the pooler ever runs out of slots.
-
-    Its size depends on the host. A warm serverless instance serves one request
-    at a time, so pool_size=1 with a little overflow is all it can use, and a
-    shared pooler has only so many slots for every instance together. A
-    long-running server — Docker, the VPS, uvicorn on a laptop — serves many at
-    once from one process, up to the threadpool's 40 sync routes, and with a
-    pool of three they would take turns for a connection. DB_POOL_SIZE and
-    DB_MAX_OVERFLOW override either default.
-    """
-
-    if database_url.startswith("sqlite"):
-        return {"connect_args": {"check_same_thread": False}}
-
-    connect_args = {
-        # "prefer", not "require": a Postgres on the same private network — the
-        # compose stack, or one on localhost — has no TLS configured, and
-        # requiring it there would refuse to connect at all. prefer still
-        # negotiates TLS with any server that offers it, which includes every
-        # hosted provider. A deployment reaching a database across the internet
-        # should set PGSSLMODE=require so a downgrade is refused rather than
-        # silently accepted.
-        "sslmode": os.getenv("PGSSLMODE", "prefer"),
-        "connect_timeout": int(os.getenv("DB_CONNECT_TIMEOUT_SECONDS", "10")),
-        "application_name": os.getenv("DB_APPLICATION_NAME", "tutor-api"),
-        "keepalives": 1,
-        "keepalives_idle": 30,
-        "keepalives_interval": 10,
-        "keepalives_count": 3,
-    }
-    if os.getenv("DB_POOL_MODE", "queue").strip().lower() == "null":
-        return {"connect_args": connect_args, "poolclass": NullPool}
-    # The platform's own marker, the one _startup_schema_work_enabled reads too.
-    serverless = bool(os.getenv("VERCEL"))
-    return {
-        "connect_args": connect_args,
-        "pool_size": int(os.getenv("DB_POOL_SIZE", "1" if serverless else "5")),
-        "max_overflow": int(os.getenv("DB_MAX_OVERFLOW", "2" if serverless else "10")),
-        # Under the pooler's idle timeout, so a recycled connection is our
-        # choice rather than a surprise mid-query disconnect.
-        "pool_recycle": int(os.getenv("DB_POOL_RECYCLE_SECONDS", "270")),
-        "pool_timeout": int(os.getenv("DB_POOL_TIMEOUT_SECONDS", "10")),
-        "pool_pre_ping": True,
-    }
-
-
-engine = create_engine(DATABASE_URL, **_engine_kwargs(DATABASE_URL))
 app = FastAPI(title="Tutor and Professor API", version="1.0.0")
 
 # ── The account behind a request ──────────────────────────────────────────────
@@ -1027,7 +827,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-audio_cache_dir = Path(os.getenv("AUDIO_CACHE_DIR", "./audio_cache"))
 try:
     audio_cache_dir.mkdir(parents=True, exist_ok=True)
 except OSError:
@@ -1048,25 +847,9 @@ except OSError:
 # fits both: the link works in the tag and stops working soon after.
 AUDIO_URL_TTL_SECONDS = int(os.getenv("AUDIO_URL_TTL_SECONDS", str(60 * 60 * 6)))
 
-# None unless the three Supabase settings are all present, in which case every
-# audio branch falls back to the local directory.
-audio_store = build_audio_store()
-tts_service = TTSService(
-    provider=os.getenv("TTS_PROVIDER", "kokoro"),
-    default_voice=os.getenv("KOKORO_DEFAULT_VOICE", "af_bella"),
-    cache_dir=str(audio_cache_dir),
-    audio_store=audio_store,
-)
 email_service = EmailService()
-# Inside apps/api so it ships with the code. It used to live at the repository
-# root, which meant it reached neither a Vercel bundle (rooted at apps/api) nor
-# the Docker image (build context is apps/api) — and it failed silently, because
-# Path.glob on a missing directory returns nothing and the quiz feature just
-# stopped producing quizzes. CONTENT_DIR overrides it for an unusual layout.
-CONTENT_DIR = Path(os.getenv("CONTENT_DIR") or (BASE_DIR / "content"))
 content_service = ContentService(CONTENT_DIR / "quizzes")
 tutor_service = TutorService(BASE_DIR / "prompts" / "tutor_system_prompt.txt")
-phrase_generation_service = PhraseGenerationService()
 book_generation_service = BookGenerationService()
 
 
@@ -1338,24 +1121,6 @@ def _run_schema_migrations() -> None:
         conn.commit()
 
 
-def get_session():
-    with Session(engine) as session:
-        yield session
-
-
-def normalize_child_voice_preference(child: ChildProfile, session: Session | None = None) -> ChildProfile:
-    normalized_voice = tts_service.normalize_voice(child.voice_preference)
-    if child.voice_preference == normalized_voice:
-        return child
-
-    child.voice_preference = normalized_voice
-    if session is not None:
-        session.add(child)
-        session.commit()
-        session.refresh(child)
-    return child
-
-
 def normalize_existing_child_profiles() -> None:
     with Session(engine) as session:
         children = session.exec(select(ChildProfile)).all()
@@ -1446,60 +1211,6 @@ def on_startup() -> None:
     cleanup_legacy_flashcards_subject()
 
 
-def hash_session_token(token: str) -> str:
-    return hashlib.sha256(f"{SESSION_SECRET}:{token}".encode("utf-8")).hexdigest()
-
-
-def request_session_token(request: Request) -> str | None:
-    # Aceita o token por duas vias:
-    # 1) header "Authorization: Bearer <token>" — usado por celulares (iOS bloqueia
-    #    cookies cross-site entre o front na Vercel e o backend no tunnel);
-    # 2) cookie "parent_session" — mantido para o fluxo same-site (desktop/local).
-    token = None
-    auth_header = request.headers.get("authorization", "")
-    if auth_header.lower().startswith("bearer "):
-        token = auth_header[7:].strip()
-    if not token:
-        token = request.cookies.get(PARENT_SESSION_COOKIE_NAME)
-    return token or None
-
-
-def get_request_user_session(request: Request | None, session: Session) -> UserSession | None:
-    if request is None:
-        return None
-
-    token = request_session_token(request)
-    if not token:
-        return None
-
-    session_record = session.exec(
-        select(UserSession).where(UserSession.session_token_hash == hash_session_token(token))
-    ).first()
-    if session_record is None:
-        return None
-
-    if session_record.expires_at <= datetime.utcnow():
-        session.delete(session_record)
-        session.commit()
-        return None
-
-    # A logout/rejection can delete the row after the SELECT. Use a conditional
-    # UPDATE instead of leaving an ORM update pending: flushing that stale object
-    # later would raise StaleDataError rather than reject the revoked session.
-    now = datetime.utcnow()
-    touched = session.exec(
-        update(UserSession)
-        .where(UserSession.id == session_record.id, UserSession.expires_at > now)
-        .values(last_seen_at=now)
-        .execution_options(synchronize_session=False)
-    )
-    if touched.rowcount != 1:
-        session.expunge(session_record)
-        return None
-    set_committed_value(session_record, "last_seen_at", now)
-    return session_record
-
-
 def sign_audio_filename(filename: str, expires_at: int) -> str:
     payload = f"audio:{filename}:{expires_at}".encode("utf-8")
     return hmac.new(SESSION_SECRET.encode("utf-8"), payload, hashlib.sha256).hexdigest()
@@ -1540,59 +1251,6 @@ def get_request_user(request: Request | None, session: Session) -> User | None:
     if session_record is None or session_record.user_id is None:
         return None
     return session.get(User, session_record.user_id)
-
-
-def get_default_child(session: Session, user_id: int | None = None) -> ChildProfile:
-    statement = select(ChildProfile).order_by(ChildProfile.id)
-    if user_id is None:
-        statement = statement.where(ChildProfile.user_id == None)
-    else:
-        statement = statement.where(ChildProfile.user_id == user_id)
-
-    child = session.exec(statement).first()
-    if child is None:
-        if user_id is None and not ALLOW_GUEST_ACCESS:
-            # Creating an owner-less profile here is how the shared guest bucket
-            # used to appear out of nowhere. Refuse instead.
-            raise HTTPException(status_code=401, detail=LOGIN_REQUIRED_DETAIL)
-        child = ChildProfile(name="Estudante", age_group=DEFAULT_AGE_GROUP, user_id=user_id)
-        session.add(child)
-        session.commit()
-        session.refresh(child)
-    return normalize_child_voice_preference(child, session=session)
-
-
-def child_belongs_to_parent_session(child: ChildProfile, parent_session: UserSession | None) -> bool:
-    if parent_session is None:
-        return child.user_id is None
-    if parent_session.user_id is None:
-        return child.user_id is None
-    return child.user_id == parent_session.user_id
-
-
-def get_requested_child(request: Request | None, session: Session) -> ChildProfile:
-    parent_session = get_request_user_session(request=request, session=session)
-    if parent_session is None and not ALLOW_GUEST_ACCESS:
-        raise HTTPException(status_code=401, detail=LOGIN_REQUIRED_DETAIL)
-    logged_user_id = parent_session.user_id if parent_session is not None else None
-
-    if request is not None:
-        requested_header = request.headers.get("x-child-id")
-        if requested_header is not None:
-            raw_child_id = requested_header.strip()
-            if not raw_child_id.isdigit():
-                raise HTTPException(status_code=400, detail="X-Child-ID inválido.")
-            requested_child_id = int(raw_child_id)
-            selected_child = session.get(ChildProfile, requested_child_id)
-            is_accessible = selected_child is not None and child_belongs_to_parent_session(
-                selected_child,
-                parent_session,
-            )
-            if not is_accessible or selected_child is None or selected_child.id != requested_child_id:
-                raise HTTPException(status_code=404, detail="Estudante não encontrado.")
-            return normalize_child_voice_preference(selected_child, session=session)
-
-    return get_default_child(session=session, user_id=logged_user_id)
 
 
 def child_age_group(child: ChildProfile) -> str:
@@ -1761,10 +1419,6 @@ def get_lesson_items(session: Session, lesson_id: int) -> list[LessonItem]:
         select(LessonItem).where(LessonItem.lesson_id == lesson_id).order_by(LessonItem.id)
     ).all()
 
-
-# The age band a profile starts on when nobody chose one. It tunes the
-# vocabulary of generated content; the guided first run asks for it explicitly.
-DEFAULT_AGE_GROUP = os.getenv("DEFAULT_AGE_GROUP", "18+")
 
 MIN_CHILD_LEVEL = 1
 MAX_CHILD_LEVEL = 10
@@ -2240,58 +1894,6 @@ def update_streak(child: ChildProfile, now: datetime) -> None:
     child.last_activity = now
 
 
-# The topic statuses worth a line in the day's log, and how to say them. Going
-# back to "not_started" is a correction, not study, so it is absent here.
-TOPIC_STATUS_PROGRESS_LABELS = {
-    "studied": "Tópico estudado",
-    "mastered": "Tópico dominado",
-}
-
-# Which objective area each kind of activity credits. Studying is supposed to
-# move the objectives on its own, and this is the single table that says how.
-# "study" (the written day note) and "objective" itself are absent on purpose:
-# the first is not tied to any area, and the second would credit the very
-# milestone it reports.
-ACTIVITY_TYPE_TO_OBJECTIVE_AREA = {
-    "lesson": "language",
-    "quiz": "language",
-    "review": "language",
-    "exam": "exam",
-    "diverse": "diverse",
-    "chat": "language",
-    "coding": "coding",
-    "coding_review": "coding",
-    "flashcard": "coding",
-    "leetcode": "coding",
-    "coding_topic": "coding",
-}
-# An entry of the "Controle de estudos". Its area is not fixed by the type: it
-# comes from the discipline the learner filed it under, like a question's does.
-STUDY_LOG_ACTIVITY_TYPE = "study_log"
-# Answering the questions of an entry's sheet in the review mode.
-STUDY_LOG_REVIEW_ACTIVITY_TYPE = "study_log_review"
-STUDY_LOG_OBJECTIVE_AREAS = frozenset({"language", "coding", "diverse"})
-
-
-def objective_area_for_activity(activity_type: str, result_details: dict | None) -> str | None:
-    """The objective area one logged activity counts towards, if any."""
-
-    if activity_type == "question":
-        # A question carries the area it came from, because the same endpoint
-        # serves idiomas, matérias gerais and programação.
-        details = result_details if isinstance(result_details, dict) else {}
-        raw_area = str(details.get("area") or "").strip()
-        if raw_area == "coding":
-            return "coding"
-        return STUDY_QUESTION_AREA_TO_OBJECTIVE.get(raw_area)
-    if activity_type in (STUDY_LOG_ACTIVITY_TYPE, STUDY_LOG_REVIEW_ACTIVITY_TYPE):
-        # An entry, and a review of it, carry the area of the discipline it was filed under.
-        details = result_details if isinstance(result_details, dict) else {}
-        raw_area = str(details.get("area") or "").strip()
-        return raw_area if raw_area in STUDY_LOG_OBJECTIVE_AREAS else None
-    return ACTIVITY_TYPE_TO_OBJECTIVE_AREA.get(activity_type)
-
-
 def has_activity_on(session: Session, *, child_id: int, activity_type: str, day: date) -> bool:
     """Whether one kind of activity is already recorded for that day."""
 
@@ -2304,61 +1906,6 @@ def has_activity_on(session: Session, *, child_id: int, activity_type: str, day:
         )
         .limit(1)
     ).first() is not None
-
-
-def add_daily_activity(
-    session: Session,
-    *,
-    child_id: int,
-    activity_type: str,
-    activity_title: str,
-    activity_date: date | None = None,
-    activity_id: int | None = None,
-    result_score: float | None = None,
-    result_details: dict | None = None,
-    duration_seconds: int | None = None,
-) -> DailyActivity:
-    activity = DailyActivity(
-        child_id=child_id,
-        activity_date=activity_date or activity_today(),
-        activity_type=activity_type[:40],
-        activity_title=activity_title[:200],
-        activity_id=activity_id,
-        result_score=result_score,
-        result_details=result_details,
-        duration_seconds=duration_seconds,
-    )
-    session.add(activity)
-
-    # Every study event passes through here, so this is the one place that has
-    # to know that studying advances the objectives. Doing it at each of the
-    # fourteen call sites would mean the next one added forgets.
-    credit_objective_area(
-        session,
-        child_id=child_id,
-        area=objective_area_for_activity(activity_type, result_details),
-    )
-    return activity
-
-
-def activity_date_for(value: datetime | None = None) -> date:
-    """Return the local calendar date for a UTC (usually naive) timestamp."""
-
-    current = value or datetime.utcnow()
-    if current.tzinfo is None:
-        current = current.replace(tzinfo=timezone.utc)
-    return current.astimezone(ACTIVITY_TIMEZONE).date()
-
-
-def activity_today() -> date:
-    return activity_date_for()
-
-
-def to_nonnegative_int(value: object) -> int:
-    try:
-        return max(0, int(value or 0))
-    except (TypeError, ValueError):
-        return 0
 
 
 def summarize_study_activity(record: StudyDay | None) -> dict:
@@ -2464,27 +2011,6 @@ def summarize_diverse_activity(subjects: list | None) -> dict:
     }
 
 
-def review_rating_score(rating: str | None = None, correct: bool | None = None) -> float:
-    if rating == "knew":
-        return 100.0
-    if rating == "partial":
-        return 50.0
-    if rating == "unknown":
-        return 0.0
-    if correct is not None:
-        return 100.0 if correct else 0.0
-    return 0.0
-
-
-def deck_rating_score(rating: str) -> float:
-    return {
-        "again": 0.0,
-        "hard": 50.0,
-        "good": 80.0,
-        "easy": 100.0,
-    }.get(rating, 0.0)
-
-
 def build_quiz_encouragement(score: int, total_questions: int) -> str:
     if total_questions <= 0:
         return "Boa tentativa! Vamos continuar aprendendo juntos."
@@ -2545,14 +2071,6 @@ def clear_parent_session(request: Request, response: Response, session: Session)
     )
 
 
-def user_is_admin(user: User | None) -> bool:
-    return bool(user and ADMIN_EMAIL and user.email.lower() == ADMIN_EMAIL)
-
-
-def account_status_detail(status: str) -> str:
-    return REJECTED_ACCOUNT_DETAIL if status == USER_STATUS_REJECTED else PENDING_ACCOUNT_DETAIL
-
-
 def effective_user_status(user: User) -> str:
     return USER_STATUS_APPROVED if user_is_admin(user) else user.status
 
@@ -2568,33 +2086,6 @@ def build_user_response(user: User) -> UserResponseSchema:
         is_admin=user_is_admin(user),
         modules=resolve_modules(user.enabled_modules),
     )
-
-
-def user_can_use_app(user: User | None) -> bool:
-    """True once the administrator has approved the account.
-
-    The administrator is the exception: they never wait in their own queue, so a
-    fresh deployment cannot lock out the only person able to approve anyone.
-    """
-
-    if user is None:
-        return False
-    return user_is_admin(user) or user.status == USER_STATUS_APPROVED
-
-
-def require_parent_session(request: Request, session: Session) -> UserSession:
-    session_record = get_request_user_session(request=request, session=session)
-    if session_record is None:
-        raise HTTPException(status_code=401, detail="Login da área de pais obrigatório")
-    # A session may belong to the legacy shared parent password, which has no
-    # user row and so nothing to approve.
-    if session_record.user_id is not None:
-        user = session.get(User, session_record.user_id)
-        if user is None:
-            raise HTTPException(status_code=401, detail="Login da área de pais obrigatório")
-        if not user_can_use_app(user):
-            raise HTTPException(status_code=403, detail=account_status_detail(user.status))
-    return session_record
 
 
 def get_or_create_lesson_progress(
@@ -3181,15 +2672,6 @@ def sanitize_distractions(items: list[str] | None) -> list[str]:
     return cleaned
 
 
-def get_study_day_record(session: Session, child_id: int, target_date: date) -> StudyDay | None:
-    return session.exec(
-        select(StudyDay).where(
-            StudyDay.child_id == child_id,
-            StudyDay.study_date == target_date,
-        )
-    ).first()
-
-
 def count_activities_by_date(
     session: Session,
     *,
@@ -3306,13 +2788,13 @@ def build_question_subject_metrics(session: Session, child_id: int) -> list[Ques
     return metrics
 
 
-def compute_study_streak(
+def studied_dates(
     session: Session,
     child_id: int,
     *,
     coding_enabled: bool = True,
-) -> tuple[int, date | None]:
-    """Consecutive days studied, counting days closed by doing rather than writing.
+) -> set[date]:
+    """Every day the learner studied, by doing rather than writing.
 
     A day held up only by activities the account cannot see does not count: the
     streak has to be explainable by the same feed the learner is looking at.
@@ -3339,20 +2821,80 @@ def compute_study_streak(
         ).all()
         if normalized_activity_type(activity_type, result_details, coding_enabled=coding_enabled) is not None
     )
-    study_dates = sorted(studied, reverse=True)
+    return studied
+
+
+def study_week(day: date) -> tuple[int, int]:
+    """The Monday-to-Sunday week a day falls in; one day off is forgiven per week."""
+
+    iso = day.isocalendar()
+    return (iso[0], iso[1])
+
+
+@dataclass
+class StudyStreak:
+    days: int
+    last_study_date: date | None
+    # Days missed that did not break the streak, at most one per week.
+    frozen_days: list[date]
+
+
+def walk_study_streak(studied: set[date], today: date) -> StudyStreak:
+    """Consecutive studied days ending at the latest one, forgiving one missed day a week.
+
+    Missing a single day is what makes most people give up on a streak, so one
+    lone gap per Monday-to-Sunday week is bridged. Two missed days in a row, or
+    a second gap in the same week, still end it. A frozen day is not counted as
+    studied. Today is never a miss: the day is not over.
+    """
+
+    study_dates = sorted((day for day in studied if day <= today), reverse=True)
     if not study_dates:
-        return 0, None
+        return StudyStreak(0, None, [])
 
     streak = 1
-    expected_date = study_dates[0] - timedelta(days=1)
-    for study_date in study_dates[1:]:
-        if study_date == expected_date:
+    frozen: list[date] = []
+    used_weeks: set[tuple[int, int]] = set()
+    cursor = study_dates[0] - timedelta(days=1)
+    earliest = study_dates[-1]
+    while cursor >= earliest:
+        if cursor in studied:
             streak += 1
-            expected_date -= timedelta(days=1)
-        elif study_date < expected_date:
+        elif (cursor - timedelta(days=1)) in studied and study_week(cursor) not in used_weeks:
+            used_weeks.add(study_week(cursor))
+            frozen.append(cursor)
+        else:
             break
+        cursor -= timedelta(days=1)
+    return StudyStreak(streak, study_dates[0], frozen)
 
-    return streak, study_dates[0]
+
+def active_study_streak(studied: set[date], today: date) -> StudyStreak:
+    """The streak as it stands today: alive while the last miss can still be forgiven."""
+
+    streak = walk_study_streak(studied, today)
+    if streak.last_study_date is None:
+        return streak
+    gap = (today - streak.last_study_date).days
+    if gap <= 1:
+        return streak
+    yesterday = today - timedelta(days=1)
+    used_weeks = {study_week(day) for day in streak.frozen_days}
+    if gap == 2 and study_week(yesterday) not in used_weeks:
+        return StudyStreak(streak.days, streak.last_study_date, [yesterday, *streak.frozen_days])
+    return StudyStreak(0, streak.last_study_date, [])
+
+
+def compute_study_streak(
+    session: Session,
+    child_id: int,
+    *,
+    coding_enabled: bool = True,
+) -> tuple[int, date | None]:
+    streak = walk_study_streak(
+        studied_dates(session, child_id, coding_enabled=coding_enabled), activity_today()
+    )
+    return streak.days, streak.last_study_date
 
 
 def compute_active_study_streak(
@@ -3361,13 +2903,10 @@ def compute_active_study_streak(
     *,
     coding_enabled: bool,
 ) -> tuple[int, date | None]:
-    streak_days, last_study_date = compute_study_streak(
-        session, child_id, coding_enabled=coding_enabled
+    streak = active_study_streak(
+        studied_dates(session, child_id, coding_enabled=coding_enabled), activity_today()
     )
-    yesterday = activity_today() - timedelta(days=1)
-    if last_study_date is None or last_study_date < yesterday:
-        return 0, last_study_date
-    return streak_days, last_study_date
+    return streak.days, streak.last_study_date
 
 
 @app.get("/api/progress", response_model=StudyProgressSchema)
@@ -3421,6 +2960,521 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
         last_study_date=last_study_date,
         question_metrics=build_question_subject_metrics(session=session, child_id=child_id),
     )
+
+
+STUDY_HEATMAP_DAYS = 371
+
+
+def build_study_heatmap(
+    session: Session,
+    *,
+    child_id: int,
+    today: date,
+    coding_enabled: bool,
+) -> list[StudyHeatmapDaySchema]:
+    start = today - timedelta(days=STUDY_HEATMAP_DAYS - 1)
+    activities: dict[date, int] = {}
+    for activity_date, activity_type, result_details in session.exec(
+        select(
+            DailyActivity.activity_date,
+            DailyActivity.activity_type,
+            DailyActivity.result_details,
+        ).where(
+            DailyActivity.child_id == child_id,
+            DailyActivity.activity_date >= start,
+            DailyActivity.activity_date <= today,
+        )
+    ).all():
+        if normalized_activity_type(activity_type, result_details, coding_enabled=coding_enabled) is None:
+            continue
+        activities[activity_date] = activities.get(activity_date, 0) + 1
+
+    parts: dict[date, int] = {}
+    for record in session.exec(
+        select(StudyDay).where(
+            StudyDay.child_id == child_id,
+            StudyDay.study_date >= start,
+            StudyDay.study_date <= today,
+        )
+    ).all():
+        if record.reading_parts:
+            parts[record.study_date] = record.reading_parts
+        # A day closed by writing or by a finished session is a studied day
+        # even when no event was logged for it, as the streak already says.
+        if (record.studied_text or "").strip() or record.auto_completed_at is not None:
+            activities[record.study_date] = max(activities.get(record.study_date, 0), 1)
+
+    return [
+        StudyHeatmapDaySchema(
+            date=day,
+            activities=activities.get(day, 0),
+            reading_parts=parts.get(day, 0),
+        )
+        for day in sorted(set(activities) | set(parts))
+    ]
+
+
+def build_exam_countdowns(
+    session: Session,
+    subjects: list[ProgrammingSubject],
+    today: date,
+) -> list[StudyExamCountdownSchema]:
+    upcoming = [
+        subject for subject in subjects
+        if subject.exam_date is not None and subject.exam_date >= today and subject.id is not None
+    ]
+    if not upcoming:
+        return []
+    totals: dict[int, int] = {}
+    done: dict[int, int] = {}
+    for subject_id, status in session.exec(
+        select(ProgrammingTopic.subject_id, ProgrammingTopic.status).where(
+            ProgrammingTopic.subject_id.in_([subject.id for subject in upcoming])
+        )
+    ).all():
+        totals[subject_id] = totals.get(subject_id, 0) + 1
+        if str(getattr(status, "value", status)) in {"studied", "mastered"}:
+            done[subject_id] = done.get(subject_id, 0) + 1
+
+    countdowns = []
+    for subject in sorted(upcoming, key=lambda item: (item.exam_date, item.name)):
+        subject_id = subject.id or 0
+        days_left = (subject.exam_date - today).days
+        total = totals.get(subject_id, 0)
+        finished = done.get(subject_id, 0)
+        remaining = max(total - finished, 0)
+        # On the exam day itself there is one day left to use, not zero.
+        study_days = max(days_left, 1)
+        countdowns.append(
+            StudyExamCountdownSchema(
+                subject_id=subject_id,
+                subject_name=subject.name,
+                exam_date=subject.exam_date,
+                days_left=days_left,
+                topics_total=total,
+                topics_done=finished,
+                topics_per_day=-(-remaining // study_days) if remaining else 0,
+            )
+        )
+    return countdowns
+
+
+READINESS_DEFAULT_PASSING_PERCENT = 72
+READINESS_RECENT_EXAM_DAYS = 60
+
+
+def _percent(part: int, whole: int) -> int:
+    return int(round(part * 100 / whole)) if whole else 0
+
+
+def build_readiness(
+    session: Session,
+    *,
+    child_id: int,
+    subjects: list[ProgrammingSubject],
+    today: date,
+) -> list[StudyReadinessSchema]:
+    """How close each exam subject looks to a pass, and what to study next.
+
+    The score blends three honest signals, each measured against the pass mark:
+    the recent mock exams (half the weight when there are any), the accuracy on
+    practice questions and how much of the subject has been studied at all.
+    With no answers yet, coverage alone cannot claim more than half.
+    """
+
+    by_id = {subject.id: subject for subject in subjects if subject.id is not None}
+    exams = session.exec(
+        select(Exam).where(Exam.child_id == child_id, Exam.subject_id.in_(list(by_id)))
+    ).all() if by_id else []
+    exam_by_subject: dict[int, Exam] = {}
+    attempts_by_exam: dict[int, list[ExamAttempt]] = {}
+    if exams:
+        for attempt in session.exec(
+            select(ExamAttempt)
+            .where(
+                ExamAttempt.child_id == child_id,
+                ExamAttempt.exam_id.in_([exam.id for exam in exams]),
+                ExamAttempt.status == "finished",
+            )
+            .order_by(ExamAttempt.finished_at.desc())
+        ).all():
+            attempts_by_exam.setdefault(attempt.exam_id, []).append(attempt)
+        for exam in exams:
+            current = exam_by_subject.get(exam.subject_id or 0)
+            # The exam the learner actually sat most recently speaks for the subject.
+            if current is None or (
+                attempts_by_exam.get(exam.id or 0) and not attempts_by_exam.get(current.id or 0)
+            ):
+                exam_by_subject[exam.subject_id or 0] = exam
+
+    recent_cutoff = datetime.utcnow() - timedelta(days=READINESS_RECENT_EXAM_DAYS)
+
+    def sat_recently(subject: ProgrammingSubject) -> bool:
+        exam = exam_by_subject.get(subject.id or 0)
+        sittings = attempts_by_exam.get(exam.id or 0, []) if exam else []
+        return any((attempt.finished_at or datetime.min) >= recent_cutoff for attempt in sittings)
+
+    # Subjects with an exam ahead, or a mock exam sat in the last two months.
+    wanted = [
+        subject for subject in subjects
+        if (subject.exam_date is not None and subject.exam_date >= today) or sat_recently(subject)
+    ]
+    if not wanted:
+        return []
+
+    subject_ids = [subject.id for subject in wanted]
+    topics_by_subject: dict[int, list[ProgrammingTopic]] = {}
+    for topic in session.exec(
+        select(ProgrammingTopic)
+        .where(ProgrammingTopic.subject_id.in_(subject_ids))
+        .order_by(ProgrammingTopic.order_index, ProgrammingTopic.id)
+    ).all():
+        topics_by_subject.setdefault(topic.subject_id, []).append(topic)
+    practice: dict[int, tuple[int, int]] = {}
+    for topic_id, attempts, correct in session.exec(
+        select(
+            ProgrammingQuestion.topic_id,
+            func.sum(ProgrammingQuestion.attempt_count),
+            func.sum(ProgrammingQuestion.correct_count),
+        )
+        .where(ProgrammingQuestion.subject_id.in_(subject_ids), ProgrammingQuestion.child_id == child_id)
+        .group_by(ProgrammingQuestion.topic_id)
+    ).all():
+        practice[topic_id] = (int(attempts or 0), int(correct or 0))
+
+    results = []
+    for subject in sorted(wanted, key=lambda item: (item.exam_date or date.max, item.name)):
+        topics = topics_by_subject.get(subject.id or 0, [])
+        done = [topic for topic in topics if str(getattr(topic.status, "value", topic.status)) in {"studied", "mastered"}]
+        coverage = _percent(len(done), len(topics))
+        answers = sum(practice.get(topic.id or 0, (0, 0))[0] for topic in topics)
+        correct = sum(practice.get(topic.id or 0, (0, 0))[1] for topic in topics)
+        accuracy = _percent(correct, answers) if answers else None
+
+        exam = exam_by_subject.get(subject.id or 0)
+        passing = exam.passing_percent if exam else READINESS_DEFAULT_PASSING_PERCENT
+        sittings = attempts_by_exam.get(exam.id or 0, []) if exam else []
+        recent = [attempt for attempt in sittings[:3] if attempt.score_percent is not None]
+        domains: dict[str, list[int]] = {}
+        for attempt in recent:
+            for name, counts in (attempt.domain_breakdown or {}).items():
+                if not isinstance(counts, dict):
+                    continue
+                bucket = domains.setdefault(str(name), [0, 0])
+                bucket[0] += to_nonnegative_int(counts.get("correct"))
+                bucket[1] += to_nonnegative_int(counts.get("total"))
+
+        def against_pass(value: int) -> float:
+            return min(value / passing, 1.0) if passing else 0.0
+
+        coverage_part = coverage / 100
+        if recent:
+            exam_avg = sum(attempt.score_percent or 0 for attempt in recent) / len(recent)
+            practice_part = against_pass(accuracy) if accuracy is not None else against_pass(int(exam_avg))
+            blended = 0.5 * against_pass(int(round(exam_avg))) + 0.3 * practice_part + 0.2 * coverage_part
+        elif accuracy is not None:
+            blended = 0.6 * against_pass(accuracy) + 0.4 * coverage_part
+        else:
+            blended = 0.5 * coverage_part
+
+        weak = sorted(
+            (
+                topic for topic in topics
+                if practice.get(topic.id or 0, (0, 0))[0] >= 3
+                and _percent(practice[topic.id or 0][1], practice[topic.id or 0][0]) < passing
+            ),
+            key=lambda topic: _percent(practice[topic.id or 0][1], practice[topic.id or 0][0]),
+        )
+        skip_ids = {topic.id for topic in done} | {topic.id for topic in weak}
+        unstudied = [topic for topic in topics if topic.id not in skip_ids]
+        next_topics = []
+        for topic in [*weak, *unstudied][:3]:
+            attempts_count, correct_count = practice.get(topic.id or 0, (0, 0))
+            next_topics.append(
+                StudyReadinessTopicSchema(
+                    topic_id=topic.id or 0,
+                    title=topic.title,
+                    status=str(getattr(topic.status, "value", topic.status)),
+                    attempts=attempts_count,
+                    accuracy_percent=_percent(correct_count, attempts_count) if attempts_count else None,
+                )
+            )
+
+        results.append(
+            StudyReadinessSchema(
+                subject_id=subject.id or 0,
+                subject_name=subject.name,
+                study_tab=curriculum_study_tab(subject),
+                score=int(round(blended * 100)),
+                coverage_percent=coverage,
+                practice_accuracy_percent=accuracy,
+                practice_answers=answers,
+                exam_name=exam.name if exam else None,
+                passing_percent=passing,
+                last_exam_score=recent[0].score_percent if recent else None,
+                exam_attempts=len(sittings),
+                domains=[
+                    StudyReadinessDomainSchema(name=name, correct=counts[0], total=counts[1], percent=_percent(*counts))
+                    for name, counts in sorted(domains.items(), key=lambda item: _percent(*item[1]))
+                    if counts[1]
+                ],
+                next_topics=next_topics,
+            )
+        )
+    return results
+
+
+def build_study_week(
+    session: Session,
+    *,
+    child_id: int,
+    start: date,
+    end: date,
+    studied: set[date],
+    coding_enabled: bool,
+) -> StudyWeekSchema:
+    """Totals for one Monday-to-Sunday week, up to `end` (today for the current one)."""
+
+    days = [record for record in session.exec(
+        select(StudyDay).where(
+            StudyDay.child_id == child_id,
+            StudyDay.study_date >= start,
+            StudyDay.study_date <= end,
+        )
+    ).all()]
+    activities = sum(
+        count_activities_by_date(
+            session,
+            child_id=child_id,
+            dates=[start + timedelta(days=offset) for offset in range((end - start).days + 1)],
+            coding_enabled=coding_enabled,
+        ).values()
+    )
+    focus = session.exec(
+        select(FocusSession).where(
+            FocusSession.child_id == child_id,
+            FocusSession.study_date >= start,
+            FocusSession.study_date <= end,
+            FocusSession.ended_at.is_not(None),
+        )
+    ).all()
+    return StudyWeekSchema(
+        start=start,
+        study_days=sum(1 for day in studied if start <= day <= end),
+        reading_parts=sum(record.reading_parts or 0 for record in days),
+        activities=activities,
+        pomodoros=sum(record.pomodoro_count or 0 for record in days),
+        focus_sessions=len(focus),
+        focus_goals_met=sum(1 for item in focus if item.outcome == "done"),
+        focus_leaves=sum(item.leave_count for item in focus),
+    )
+
+
+@app.get("/api/study/motivation", response_model=StudyMotivationSchema)
+def get_study_motivation(request: Request, session: Session = Depends(get_session)) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    today = activity_today()
+    coding_enabled = account_has_coding_enabled(request, session)
+    studied = studied_dates(session, child_id, coding_enabled=coding_enabled)
+    streak = active_study_streak(studied, today)
+    today_record = get_study_day_record(session=session, child_id=child_id, target_date=today)
+    parts_today = (today_record.reading_parts or 0) if today_record else 0
+    goal = child.daily_reading_goal
+    subjects = list(
+        session.exec(
+            select(ProgrammingSubject)
+            .where(ProgrammingSubject.child_id == child_id)
+            .order_by(ProgrammingSubject.name)
+        ).all()
+    )
+    if not coding_enabled:
+        subjects = [subject for subject in subjects if subject_track(subject) == GENERAL_TRACK]
+    # Count distinct topics explicitly completed today, restricted to this
+    # profile and its accessible subjects. A later mastery/reset cannot add one.
+    allowed_subjects = {subject.id for subject in subjects}
+    completed_topics = set()
+    for activity in session.exec(select(DailyActivity).where(
+        DailyActivity.child_id == child_id, DailyActivity.activity_date == today,
+    )).all():
+        details = activity.result_details or {}
+        subject_id = details.get("subject_id")
+        topic_id = details.get("topic_id")
+        if (activity.activity_type in ("coding_topic", "diverse")
+                and isinstance(subject_id, int) and subject_id in allowed_subjects
+                and isinstance(topic_id, int) and topic_id > 0
+                and details.get("status") in ("studied", "mastered")
+                and (details.get("reading_completed") is True
+                     or details.get("previous_status") == "not_started")):
+            completed_topics.add(topic_id)
+    topics_today = len(completed_topics)
+    goal_unit = child.daily_reading_goal_unit or "parts"
+    goal_progress = topics_today if goal_unit == "topics" else parts_today
+    week_start = today - timedelta(days=today.weekday())
+    frozen_this_week = any(study_week(day) == study_week(today) for day in streak.frozen_days)
+
+    return StudyMotivationSchema(
+        today=today,
+        study_streak_count=streak.days,
+        streak_frozen_days=sorted(streak.frozen_days, reverse=True),
+        freeze_available_this_week=not frozen_this_week,
+        studied_today=today in studied,
+        reading_parts_today=parts_today,
+        daily_reading_goal=goal,
+        daily_reading_goal_unit=goal_unit,
+        topics_completed_today=topics_today,
+        goal_met_today=bool(goal and goal_progress >= goal),
+        exams=build_exam_countdowns(session, subjects, today),
+        subjects=[
+            StudyMotivationSubjectSchema(id=subject.id or 0, name=subject.name, exam_date=subject.exam_date)
+            for subject in subjects
+        ],
+        heatmap=build_study_heatmap(
+            session, child_id=child_id, today=today, coding_enabled=coding_enabled
+        ),
+        this_week=build_study_week(
+            session, child_id=child_id, start=week_start, end=today,
+            studied=studied, coding_enabled=coding_enabled,
+        ),
+        last_week=build_study_week(
+            session, child_id=child_id, start=week_start - timedelta(days=7),
+            end=week_start - timedelta(days=1), studied=studied, coding_enabled=coding_enabled,
+        ),
+        readiness=build_readiness(session, child_id=child_id, subjects=subjects, today=today),
+    )
+
+
+def _focus_session_schema(record: FocusSession) -> FocusSessionSchema:
+    return FocusSessionSchema(
+        id=record.id or 0,
+        study_date=record.study_date,
+        goal=record.goal,
+        planned_seconds=record.planned_seconds,
+        started_at=record.started_at,
+        ended_at=record.ended_at,
+        leave_count=record.leave_count,
+        away_seconds=record.away_seconds,
+        outcome=record.outcome,  # type: ignore[arg-type]
+        thoughts=list(record.thoughts or []),
+    )
+
+
+def _owned_focus_session(session: Session, child: ChildProfile, focus_id: int) -> FocusSession:
+    record = session.get(FocusSession, focus_id)
+    if record is None or record.child_id != child.id:
+        raise HTTPException(status_code=404, detail="Sessão de foco não encontrada.")
+    return record
+
+
+@app.get("/api/study/focus-sessions", response_model=list[FocusSessionSchema])
+def list_focus_sessions(request: Request, session: Session = Depends(get_session)) -> list[FocusSessionSchema]:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    since = activity_today() - timedelta(days=6)
+    records = session.exec(
+        select(FocusSession)
+        .where(FocusSession.child_id == child.id, FocusSession.study_date >= since)
+        .order_by(FocusSession.started_at.desc())
+    ).all()
+    return [_focus_session_schema(record) for record in records]
+
+
+@app.post("/api/study/focus-sessions", response_model=FocusSessionSchema, status_code=201)
+def create_focus_session(
+    payload: CreateFocusSessionSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> FocusSessionSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    record = FocusSession(
+        child_id=child.id or 0,
+        study_date=activity_today(),
+        goal=payload.goal.strip(),
+        planned_seconds=payload.planned_seconds,
+        thoughts=[],
+    )
+    session.add(record)
+    session.commit()
+    session.refresh(record)
+    return _focus_session_schema(record)
+
+
+@app.put("/api/study/focus-sessions/{focus_id}", response_model=FocusSessionSchema)
+def update_focus_session(
+    focus_id: int,
+    payload: UpdateFocusSessionSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> FocusSessionSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    record = _owned_focus_session(session, child, focus_id)
+    if payload.leave_count is not None:
+        record.leave_count = payload.leave_count
+    if payload.away_seconds is not None:
+        record.away_seconds = payload.away_seconds
+    if payload.thoughts is not None:
+        record.thoughts = [thought.strip() for thought in payload.thoughts if thought.strip()]
+    if payload.outcome is not None:
+        record.outcome = payload.outcome
+    newly_ended = bool(payload.ended) and record.ended_at is None
+    if newly_ended:
+        record.ended_at = datetime.utcnow()
+        # A finished pomodoro is study time like any other, so it keeps the
+        # streak and the objectives moving; the time away is not counted.
+        add_daily_activity(
+            session,
+            child_id=child.id or 0,
+            activity_type="study",
+            activity_title=f"Foco: {record.goal}" if record.goal else "Pomodoro de foco",
+            activity_id=record.id,
+            activity_date=record.study_date,
+            duration_seconds=max(record.planned_seconds - record.away_seconds, 0),
+            result_details={
+                "focus_session_id": record.id,
+                "leave_count": record.leave_count,
+                "outcome": record.outcome,
+            },
+        )
+    session.add(record)
+    session.commit()
+    session.refresh(record)
+    return _focus_session_schema(record)
+
+
+@app.put("/api/study/motivation/goal", response_model=StudyMotivationSchema)
+def update_daily_reading_goal(
+    payload: UpdateDailyReadingGoalSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child.daily_reading_goal = payload.daily_reading_goal
+    child.daily_reading_goal_unit = payload.daily_reading_goal_unit
+    session.add(child)
+    session.commit()
+    return get_study_motivation(request=request, session=session)
+
+
+@app.put("/api/study/subjects/{subject_id}/exam-date", response_model=StudyMotivationSchema)
+def update_subject_exam_date(
+    subject_id: int,
+    payload: UpdateSubjectExamDateSchema,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> StudyMotivationSchema:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    subject = session.get(ProgrammingSubject, subject_id)
+    if subject is None or subject.child_id != child.id:
+        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
+    subject.exam_date = payload.exam_date
+    session.add(subject)
+    session.commit()
+    return get_study_motivation(request=request, session=session)
 
 
 @app.get("/api/study/day/{study_date}", response_model=StudyDaySchema)
@@ -3537,17 +3591,6 @@ def _account_module_enabled(request: Request, session: Session, module_id: str) 
     return is_module_enabled(user.enabled_modules if user else None, module_id)
 
 
-def _curriculum_discipline_label(session: Session, child: ChildProfile, subject: ProgrammingSubject) -> str:
-    """The discipline a curriculum subject sits in, named the way the log names it."""
-
-    if subject_track(subject) == GENERAL_TRACK:
-        discipline = session.get(StudyDiscipline, subject.discipline_id) if subject.discipline_id else None
-        if discipline is not None and discipline.child_id == child.id:
-            return study_log_service.clean_label(discipline.name, study_log_service.MAX_DISCIPLINE_CHARS)
-        return study_log_service.clean_label(subject.name, study_log_service.MAX_DISCIPLINE_CHARS)
-    return study_log_service.programming_label(child.base_language)
-
-
 def study_log_subject_options(
     session: Session,
     request: Request,
@@ -3645,121 +3688,6 @@ def resolve_study_log_subject(
     if match is not None:
         return match.name, match.subject_id
     return name, None
-
-
-def _study_log_activity(session: Session, entry: StudyLogEntry) -> DailyActivity | None:
-    return session.exec(
-        select(DailyActivity).where(
-            DailyActivity.child_id == entry.child_id,
-            DailyActivity.activity_type == STUDY_LOG_ACTIVITY_TYPE,
-            DailyActivity.activity_id == entry.id,
-        )
-    ).first()
-
-
-def sync_study_log_activity(session: Session, entry: StudyLogEntry, child: ChildProfile) -> None:
-    """Keep the entry's line in the activity log in step with the entry.
-
-    A written entry always has one, so its time counts in the dashboard and the
-    day closes. An entry that came from a topic, a lesson or an old note gets one
-    only once the learner adds time to it: the study itself was logged when it
-    happened, and a second line for it would count it twice.
-    """
-
-    activity = _study_log_activity(session, entry)
-    wanted = entry.source in study_log_service.LEARNER_SOURCES or bool(entry.duration_minutes)
-    if not wanted:
-        if activity is not None:
-            session.delete(activity)
-        return
-    duration = entry.duration_minutes * 60 if entry.duration_minutes else None
-    title = f"Registro: {entry.title}"
-    details = {
-        "entry_id": entry.id,
-        "discipline": entry.discipline,
-        "subject": entry.subject,
-        "area": study_log_service.objective_area_for(entry.discipline, target_language=child.target_language),
-        # Read by build_activity_metrics, like every other study event's.
-        "subject_name": entry.subject or entry.discipline,
-        "topic_name": entry.title,
-    }
-    if activity is None:
-        add_daily_activity(
-            session,
-            child_id=entry.child_id,
-            activity_type=STUDY_LOG_ACTIVITY_TYPE,
-            activity_title=title,
-            activity_date=entry.studied_on,
-            activity_id=entry.id,
-            result_details=details,
-            duration_seconds=duration,
-        )
-        return
-    activity.activity_title = title[:200]
-    activity.activity_date = entry.studied_on
-    activity.duration_seconds = duration
-    activity.result_details = details
-    session.add(activity)
-
-
-def _delete_study_log_entry(session: Session, entry: StudyLogEntry) -> None:
-    activity = _study_log_activity(session, entry)
-    if activity is not None:
-        session.delete(activity)
-    session.delete(entry)
-
-
-def _source_log_entry(session: Session, child_id: int, source: str, source_id: int | None) -> StudyLogEntry | None:
-    if source_id is None:
-        return None
-    return session.exec(
-        select(StudyLogEntry).where(
-            StudyLogEntry.child_id == child_id,
-            StudyLogEntry.source == source,
-            StudyLogEntry.source_id == source_id,
-        )
-    ).first()
-
-
-def sync_topic_log_entry(
-    session: Session,
-    *,
-    child: ChildProfile,
-    subject: ProgrammingSubject,
-    topic: ProgrammingTopic,
-) -> None:
-    """A studied topic has its entry; a topic set back to "not started" loses it.
-
-    Setting it back is a correction, not study, so the entry goes too. A rename
-    reaches the entry while nobody edited its title there.
-    """
-
-    entry = _source_log_entry(session, child.id or 0, study_log_service.SOURCE_TOPIC, topic.id)
-    if topic.status not in TOPIC_STATUS_PROGRESS_LABELS:
-        if entry is not None:
-            _delete_study_log_entry(session, entry)
-        return
-    title = study_log_service.clean_label(topic.title, study_log_service.MAX_TITLE_CHARS) or "?"
-    if entry is None:
-        session.add(
-            StudyLogEntry(
-                child_id=child.id or 0,
-                studied_on=activity_today(),
-                title=title,
-                title_is_auto=True,
-                discipline=_curriculum_discipline_label(session, child, subject),
-                subject=study_log_service.clean_label(subject.name, study_log_service.MAX_SUBJECT_CHARS) or None,
-                subject_id=subject.id,
-                source=study_log_service.SOURCE_TOPIC,
-                source_id=topic.id,
-            )
-        )
-        return
-    if entry.title_is_auto and entry.title != title:
-        entry.title = title
-        entry.updated_at = datetime.utcnow()
-        session.add(entry)
-        sync_study_log_activity(session, entry, child)
 
 
 def sync_lesson_log_entry(session: Session, *, child: ChildProfile, lesson: Lesson) -> None:
@@ -5930,393 +5858,6 @@ def complete_onboarding(
     )
 
 
-_DEFAULT_CODING_SUBJECTS: dict[str, list[dict]] = {
-    "react": [
-        {"topic": "useState e useEffect", "done": False},
-        {"topic": "Componentes e props", "done": False},
-        {"topic": "Context API", "done": False},
-    ],
-    "leetcode": [
-        {"topic": "Arrays e sliding window", "done": False},
-        {"topic": "Strings e dois ponteiros", "done": False},
-        {"topic": "Hash maps", "done": False},
-    ],
-    "typescript": [
-        {"topic": "Types e interfaces", "done": False},
-        {"topic": "Generics", "done": False},
-        {"topic": "Utility types (Partial, Pick, Omit)", "done": False},
-        {"topic": "Narrowing e uniões discriminadas", "done": False},
-        {"topic": "Tipos avançados", "done": False},
-        {"topic": "Async e tratamento de erros", "done": False},
-        {"topic": "Node.js com TypeScript", "done": False},
-        {"topic": "Event loop e streams", "done": False},
-        {"topic": "API HTTP com Fastify", "done": False},
-        {"topic": "Filas em Node.js", "done": False},
-        {"topic": "BullMQ e Redis", "done": False},
-        {"topic": "Filas avançadas", "done": False},
-        {"topic": "Testes com node:test", "done": False},
-        {"topic": "Projeto final: API + worker", "done": False},
-    ],
-    "nextjs": [
-        {"topic": "App Router e layouts", "done": False},
-        {"topic": "Server Components", "done": False},
-        {"topic": "Route handlers e API", "done": False},
-    ],
-}
-
-_RESTORED_CODING_SUBJECT_DESCRIPTION = "Migrada do modo coding antigo."
-_STATIC_CODING_MODULE_BY_TOPIC: dict[tuple[str, str], str] = {
-    ("react", "usestateeuseeffect"): "react-hooks",
-    ("react", "componenteseprops"): "react-componentes",
-    ("leetcode", "arrayseslidingwindow"): "leetcode-arrays-two-pointers",
-    ("leetcode", "stringsedoisponteiros"): "leetcode-arrays-two-pointers",
-    ("typescript", "typeseinterfaces"): "typescript-tipos-basicos",
-    ("typescript", "generics"): "typescript-interfaces-e-tipos",
-    ("typescript", "utilitytypespartialpickomit"): "typescript-interfaces-e-tipos",
-    ("typescript", "narrowingeuniesdiscriminadas"): "typescript-narrowing-e-unioes",
-    ("typescript", "tiposavanados"): "typescript-tipos-avancados",
-    ("typescript", "asyncetratamentodeerros"): "typescript-async-e-erros",
-    ("typescript", "nodejscomtypescript"): "typescript-node-com-typescript",
-    ("typescript", "eventloopestreams"): "typescript-node-event-loop-e-streams",
-    ("typescript", "apihttpcomfastify"): "typescript-node-api-http",
-    ("typescript", "filasemnodejs"): "typescript-node-filas-fundamentos",
-    ("typescript", "bullmqeredis"): "typescript-node-filas-bullmq",
-    ("typescript", "filasavanadas"): "typescript-node-filas-avancadas",
-    ("typescript", "testescomnodetest"): "typescript-node-testes",
-    ("typescript", "projetofinalapiworker"): "typescript-node-projeto-final",
-}
-_ADMIN_LEARN_MODULE_CACHE: dict[str, Optional[dict]] = {}
-
-
-def _coding_seed_key(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
-
-
-def _load_admin_learn_module(slug: str) -> Optional[dict]:
-    if slug in _ADMIN_LEARN_MODULE_CACHE:
-        return _ADMIN_LEARN_MODULE_CACHE[slug]
-    learn_dir = CONTENT_DIR / "admin-learn"
-    if not learn_dir.exists():
-        _ADMIN_LEARN_MODULE_CACHE[slug] = None
-        return None
-    for module_file in learn_dir.glob("*/*.json"):
-        try:
-            data = json.loads(module_file.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if data.get("slug") == slug or module_file.stem == slug:
-            _ADMIN_LEARN_MODULE_CACHE[slug] = data
-            return data
-    _ADMIN_LEARN_MODULE_CACHE[slug] = None
-    return None
-
-
-def _first_section_code_example(sections: list[dict]) -> Optional[str]:
-    for section in sections:
-        code_example = str(section.get("code_example") or "").strip()
-        if code_example:
-            return code_example[:3000]
-    return None
-
-
-def _flashcards_from_seed_content(content: dict) -> list[dict]:
-    sections = [section for section in content.get("sections", []) if isinstance(section, dict)]
-    code_example = _first_section_code_example(sections)
-    flashcards: list[dict] = []
-    for question in content.get("quiz", []):
-        if not isinstance(question, dict):
-            continue
-        front = str(question.get("question") or "").strip()
-        correct = str(question.get("correct_option") or "").strip()
-        explanation = str(question.get("explanation") or "").strip()
-        if not front or not correct:
-            continue
-        back = f"{correct}\n\n{explanation}".strip()
-        flashcards.append({
-            "front": front[:500],
-            "back": back[:2000],
-            "code_example": code_example,
-        })
-    if flashcards:
-        return flashcards[:5]
-    for section in sections[:5]:
-        title = str(section.get("title") or "").strip()
-        body = str(section.get("body") or "").strip()
-        if title and body:
-            flashcards.append({
-                "front": title[:500],
-                "back": body[:2000],
-                "code_example": str(section.get("code_example") or "").strip()[:3000] or None,
-            })
-    return flashcards
-
-
-def _topic_content_from_admin_module(subject_name: str, topic_title: str) -> Optional[dict]:
-    module_slug = _STATIC_CODING_MODULE_BY_TOPIC.get(
-        (_coding_seed_key(subject_name), _coding_seed_key(topic_title))
-    )
-    if not module_slug:
-        return None
-    module = _load_admin_learn_module(module_slug)
-    if not module:
-        return None
-    sections = [
-        {
-            "title": str(section.get("title") or "").strip(),
-            "body": str(section.get("body") or "").strip(),
-            "code_example": str(section.get("code_example") or "").strip() or None,
-        }
-        for section in module.get("sections", [])
-        if isinstance(section, dict)
-    ]
-    quiz = [
-        {
-            "id": int(question.get("id") or index + 1),
-            "question": str(question.get("question") or "").strip(),
-            "options": [
-                str(option).strip()
-                for option in question.get("options", [])
-                if str(option).strip()
-            ],
-            "correct_option": str(question.get("correct_option") or "").strip(),
-            "explanation": str(question.get("explanation") or "").strip(),
-        }
-        for index, question in enumerate(module.get("quiz", []))
-        if isinstance(question, dict)
-    ]
-    content = {
-        "title": str(module.get("title") or topic_title).strip(),
-        "sections": [section for section in sections if section["title"] and section["body"]],
-        "quiz": [
-            question
-            for question in quiz
-            if question["question"] and question["options"] and question["correct_option"] in question["options"]
-        ],
-    }
-    content["flashcards"] = _flashcards_from_seed_content(content)
-    validated = TopicAIContentSchema.model_validate(content)
-    return validated.model_dump(exclude_none=True)
-
-
-def _fallback_topic_seed_content(subject_name: str, topic_title: str) -> dict:
-    title = topic_title.strip() or "Tópico"
-    subject = subject_name.strip() or "Programação"
-    code_example = (
-        "const studyChecklist = [\n"
-        f"  'Defina {title}',\n"
-        "  'Explique quando usar',\n"
-        "  'Pratique com um exemplo pequeno',\n"
-        "];"
-    )
-    content = {
-        "title": f"{subject}: {title}",
-        "sections": [
-            {
-                "title": "Visao geral",
-                "body": (
-                    f"{title} é um tema importante em {subject}. Comece entendendo qual problema "
-                    "ele resolve, em quais situações aparece e quais sinais mostram que esta técnica "
-                    "deve ser usada."
-                ),
-                "code_example": code_example,
-            },
-            {
-                "title": "Como praticar",
-                "body": (
-                    "Estude em três passos: escreva uma definição curta, crie um exemplo mínimo e "
-                    "explique em voz alta o que muda no código. Depois compare com um caso real do seu projeto."
-                ),
-            },
-            {
-                "title": "Armadilhas comuns",
-                "body": (
-                    "Não decore apenas a sintaxe. Foque no motivo da técnica existir, nos erros comuns "
-                    "e em como testar se a solução realmente funciona."
-                ),
-            },
-        ],
-        "quiz": [
-            {
-                "id": 1,
-                "question": f"Qual deve ser o primeiro passo ao estudar {title}?",
-                "options": [
-                    "Entender qual problema o conceito resolve",
-                    "Copiar uma solução sem testar",
-                    "Ignorar exemplos pequenos",
-                    "Usar apenas decoração de sintaxe",
-                ],
-                "correct_option": "Entender qual problema o conceito resolve",
-                "explanation": "Entender o problema torna mais fácil reconhecer quando aplicar o conceito.",
-            },
-            {
-                "id": 2,
-                "question": "Por que criar um exemplo mínimo ajuda?",
-                "options": [
-                    "Porque revela a ideia central sem distrações",
-                    "Porque substitui todos os testes",
-                    "Porque evita estudar conceitos relacionados",
-                    "Porque sempre tem a mesma resposta",
-                ],
-                "correct_option": "Porque revela a ideia central sem distrações",
-                "explanation": "Um exemplo pequeno deixa o comportamento principal visível antes de ir para casos maiores.",
-            },
-            {
-                "id": 3,
-                "question": "O que fazer depois de entender a teoria?",
-                "options": [
-                    "Praticar, testar e explicar com suas palavras",
-                    "Marcar como dominado sem exercício",
-                    "Apagar as anotacoes",
-                    "Estudar outro tema sem revisar",
-                ],
-                "correct_option": "Praticar, testar e explicar com suas palavras",
-                "explanation": "A combinação de prática, teste e explicação consolida o aprendizado.",
-            },
-        ],
-    }
-    content["flashcards"] = _flashcards_from_seed_content(content)
-    validated = TopicAIContentSchema.model_validate(content)
-    return validated.model_dump(exclude_none=True)
-
-
-def _seed_content_for_restored_topic(
-    session: Session,
-    *,
-    child_id: int,
-    subject: ProgrammingSubject,
-    topic: ProgrammingTopic,
-) -> bool:
-    if topic.ai_content:
-        return False
-
-    content = _topic_content_from_admin_module(subject.name, topic.title)
-    if content is None:
-        content = _fallback_topic_seed_content(subject.name, topic.title)
-
-    topic.ai_content = content
-    topic.updated_at = datetime.utcnow()
-    session.add(topic)
-    session.flush()
-
-    existing_flashcards = session.exec(
-        select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic.id)
-    ).all()
-    if not existing_flashcards:
-        for draft in content.get("flashcards", []):
-            if not isinstance(draft, dict):
-                continue
-            front = str(draft.get("front") or "").strip()
-            back = str(draft.get("back") or "").strip()
-            if not front or not back:
-                continue
-            flashcard = ProgrammingFlashcard(
-                topic_id=topic.id or 0,
-                subject_id=subject.id or 0,
-                child_id=child_id,
-                front=front[:500],
-                back=back[:2000],
-                code_example=str(draft.get("code_example") or "").strip()[:3000] or None,
-                created_at=datetime.utcnow(),
-            )
-            session.add(flashcard)
-            session.flush()
-            seed_coding_review_item(session, child_id, flashcard.id or 0)
-
-    return True
-
-
-def _legacy_coding_subject_name(subject_key: str) -> str:
-    mapped_names = {
-        "react": "React",
-        "leetcode": "LeetCode",
-        "typescript": "TypeScript",
-        "nextjs": "Next.js",
-        "python": "Python",
-    }
-    key = str(subject_key or "").strip()
-    if not key:
-        return "Programação"
-    normalized_key = key.lower().replace(" ", "").replace("-", "")
-    return mapped_names.get(normalized_key, key[:100])
-
-
-def _legacy_coding_topic_title(topic: object) -> str:
-    if isinstance(topic, dict):
-        value = topic.get("topic") or topic.get("title") or topic.get("name") or ""
-    else:
-        value = topic
-    return str(value or "").strip()[:200]
-
-
-def _legacy_coding_topic_done(topic: object) -> bool:
-    if not isinstance(topic, dict):
-        return False
-    return bool(topic.get("done") or topic.get("completed") or topic.get("is_completed"))
-
-
-def _legacy_coding_subjects_for_child(session: Session, child_id: int) -> dict:
-    legacy_day = session.exec(
-        select(CodingDay)
-        .where(CodingDay.child_id == child_id)
-        .order_by(CodingDay.study_date.desc(), CodingDay.updated_at.desc())
-    ).first()
-    if legacy_day is not None and legacy_day.subjects:
-        return legacy_day.subjects
-    return _DEFAULT_CODING_SUBJECTS
-
-
-def _materialize_legacy_coding_curriculum(session: Session, child_id: int) -> list[ProgrammingSubject]:
-    existing_subjects = session.exec(
-        select(ProgrammingSubject).where(ProgrammingSubject.child_id == child_id).order_by(ProgrammingSubject.id)
-    ).all()
-    if existing_subjects:
-        return existing_subjects
-
-    legacy_subjects = _legacy_coding_subjects_for_child(session, child_id)
-    if not isinstance(legacy_subjects, dict) or not legacy_subjects:
-        return []
-
-    now = datetime.utcnow()
-    for subject_key, raw_topics in legacy_subjects.items():
-        subject_name = _legacy_coding_subject_name(str(subject_key))
-        if not subject_name:
-            continue
-        subject = ProgrammingSubject(
-            child_id=child_id,
-            name=subject_name,
-            description=_RESTORED_CODING_SUBJECT_DESCRIPTION,
-            created_at=now,
-        )
-        session.add(subject)
-        session.flush()
-
-        topics = raw_topics if isinstance(raw_topics, list) else []
-        for index, raw_topic in enumerate(topics):
-            topic_title = _legacy_coding_topic_title(raw_topic)
-            if not topic_title:
-                continue
-            done = _legacy_coding_topic_done(raw_topic)
-            topic = ProgrammingTopic(
-                subject_id=subject.id or 0,
-                title=topic_title,
-                order_index=index,
-                status="studied" if done else "not_started",
-                created_at=now,
-                updated_at=now,
-            )
-            session.add(topic)
-            if done:
-                session.flush()
-                child = session.get(ChildProfile, child_id)
-                if child is not None:
-                    sync_topic_log_entry(session, child=child, subject=subject, topic=topic)
-
-    session.commit()
-    return session.exec(
-        select(ProgrammingSubject).where(ProgrammingSubject.child_id == child_id).order_by(ProgrammingSubject.id)
-    ).all()
-
-
 def _build_coding_schema(record: CodingDay | None, study_date: date) -> CodingDaySchema:
     if record is None:
         return CodingDaySchema(
@@ -6914,26 +6455,6 @@ def import_diverse_subject(
         created_at=record.created_at,
         updated_at=record.updated_at,
     )
-
-
-@contextmanager
-def _diverse_question_lock(child_id: int, study_date: date) -> Iterator[None]:
-    key = (child_id, study_date)
-    with _diverse_question_locks_guard:
-        entry = _diverse_question_locks.get(key)
-        if entry is None:
-            entry = _KeyedLockEntry()
-            _diverse_question_locks[key] = entry
-        entry.users += 1
-    entry.lock.acquire()
-    try:
-        yield
-    finally:
-        entry.lock.release()
-        with _diverse_question_locks_guard:
-            entry.users -= 1
-            if entry.users == 0 and _diverse_question_locks.get(key) is entry:
-                _diverse_question_locks.pop(key, None)
 
 
 def _ensure_diverse_question_capacity(subject: dict, lesson: dict) -> None:
@@ -7586,10 +7107,6 @@ def encrypt_api_key(api_key: str) -> str:
     return key_vault.encrypt(api_key)
 
 
-def decrypt_api_key(encrypted: str) -> str:
-    return key_vault.decrypt(encrypted)
-
-
 def mask_api_key(api_key: str) -> str:
     clean = api_key.strip()
     if len(clean) >= 8:
@@ -7641,34 +7158,6 @@ def build_ai_settings_schema(record: UserAISettings | None) -> UserAISettingsSch
     )
 
 
-def get_user_ai_settings_record(user_id: int, session: Session) -> UserAISettings | None:
-    return session.exec(select(UserAISettings).where(UserAISettings.user_id == user_id)).first()
-
-
-def _get_global_ai_config(record: UserAISettings | None = None) -> AIProviderConfig | None:
-    api_key = (os.getenv("GEMINI_API_KEY") or phrase_generation_service.api_key or "").strip()
-    if not api_key:
-        return None
-    model = (
-        (record.model if record else None)
-        or os.getenv("GEMINI_MODEL")
-        or phrase_generation_service.model
-        or AI_PROVIDER_DEFAULT_MODELS["gemini"]
-    ).strip()
-    base_url = (
-        (record.base_url if record else None)
-        or os.getenv("GEMINI_API_BASE_URL")
-        or phrase_generation_service.api_base_url
-        or None
-    )
-    return AIProviderConfig(
-        provider="gemini",
-        api_key=api_key,
-        model=model or AI_PROVIDER_DEFAULT_MODELS["gemini"],
-        base_url=base_url.rstrip("/") if base_url else None,
-    )
-
-
 def save_ai_settings_for_user(
     *,
     user_id: int,
@@ -7715,24 +7204,7 @@ def save_ai_settings_for_user(
     return record
 
 
-def user_has_ai_credit(user: User) -> bool:
-    return user.ai_unlimited or user_is_admin(user) or user.ai_credits > 0
-
-
 DEFAULT_DAILY_AI_CREDITS = 3
-
-
-def refresh_daily_ai_credits(session: Session, user: User) -> None:
-    """Refill one account once per local calendar day."""
-
-    today = activity_today()
-    if user.ai_credits_reset_date == today:
-        return
-    user.ai_credits = max(0, user.ai_daily_credit_limit)
-    user.ai_credits_used_today = 0
-    user.ai_credits_reset_date = today
-    session.add(user)
-    session.commit()
 
 
 def build_ai_credits_schema(user: User | None) -> dict:
@@ -7758,38 +7230,6 @@ def build_ai_credits_schema(user: User | None) -> dict:
         # own key costs nothing and spends no credits.
         "metered": not unlimited,
     }
-
-
-def _consume_ai_credit(user_id: int, session: Session) -> None:
-    """Charge one credit for a generation the provider actually answered.
-
-    Deliberately on the request session rather than a second one: the request
-    already holds an open write transaction (the session row's last_seen_at), so
-    a separate connection would just deadlock against it on SQLite.
-
-    Committing here also commits whatever else that session has pending, which is
-    safe at this point because every caller generates first and only then builds
-    the rows it wants to store.
-    """
-
-    user = session.get(User, user_id)
-    if user is None or user.ai_unlimited or user_is_admin(user):
-        return
-    # One UPDATE that adds to the stored values, not a read-modify-write in
-    # Python: two generations finishing together each read the same balance and
-    # the second write would drop one charge.
-    session.exec(
-        update(User)
-        .where(User.id == user_id)
-        .values(
-            ai_credits=case((User.ai_credits > 0, User.ai_credits - 1), else_=0),
-            ai_credits_used=User.ai_credits_used + 1,
-            ai_credits_used_today=User.ai_credits_used_today + 1,
-        )
-        .execution_options(synchronize_session=False)
-    )
-    session.commit()
-    session.expire(user)
 
 
 def _reserve_objective_analysis_credit(
@@ -7843,13 +7283,6 @@ def _reserve_objective_analysis_credit(
     return replace(config, on_success=record_answer), refund_before_answer
 
 
-# ── Entitlements and usage ────────────────────────────────────────────────────
-# One AI call costs a fraction of a cent, so the per-call price is stored in
-# millionths: rounding each call to a cent would turn a real monthly bill into
-# zero. This is an estimate until the provider layer reports token counts — it
-# is here so the number exists and can be corrected, rather than not existing.
-AI_GENERATION_COST_MICROS = int(os.getenv("AI_GENERATION_COST_MICROS", "3000"))
-
 # How much work one request may take on. A long-running server can afford the
 # old ceiling of ten sequential AI calls; a host that cuts the request off at 60
 # seconds cannot, and a truncated response is worse than a smaller honest one.
@@ -7895,30 +7328,6 @@ def resolve_kokoro_url(*, force_refresh: bool = False) -> str:
 
 MAX_LESSONS_PER_REQUEST = int(os.getenv("MAX_LESSONS_PER_REQUEST", "10"))
 REQUEST_TIME_BUDGET_SECONDS = int(os.getenv("REQUEST_TIME_BUDGET_SECONDS", "600"))
-USAGE_AI_GENERATION = "ai_generation"
-USAGE_AI_GENERATION_OWN_KEY = "ai_generation_own_key"
-
-
-def record_usage(
-    *,
-    session: Session,
-    user_id: int,
-    kind: str,
-    provider: str = "",
-    model: str = "",
-    cost_micros: int = 0,
-) -> None:
-    session.add(
-        UsageRecord(
-            user_id=user_id,
-            kind=kind,
-            provider=provider or "",
-            model=model or "",
-            cost_micros=cost_micros,
-            period_key=period_key(),
-        )
-    )
-    session.commit()
 
 
 def count_metered_generations(session: Session, user_id: int, *, period: str | None = None) -> int:
@@ -8006,457 +7415,11 @@ def get_entitlement(session: Session, user: User | None) -> Entitlement:
     )
 
 
-def _get_user_ai_config_for_user_id(user_id: int | None, session: Session) -> AIProviderConfig | None:
-    if user_id is None:
-        return None
-    record = get_user_ai_settings_record(user_id, session)
-    if record is None:
-        return None
-
-    if record.use_global_key:
-        # The administrator's key is the metered one, so this is where the
-        # balance is enforced. Raising rather than returning None keeps the
-        # reason accurate: callers turn a None into "configure a key", which
-        # would be the wrong thing to tell someone who simply ran out.
-        user = session.get(User, user_id)
-        if user is None:
-            return None
-        refresh_daily_ai_credits(session, user)
-        if not user_has_ai_credit(user):
-            raise HTTPException(status_code=402, detail=NO_AI_CREDITS_DETAIL)
-        config = _get_global_ai_config(record)
-        if config is None:
-            return None
-
-        def charge_platform_key() -> None:
-            _consume_ai_credit(user_id, session)
-            record_usage(
-                session=session,
-                user_id=user_id,
-                kind=USAGE_AI_GENERATION,
-                provider=config.provider,
-                model=config.model,
-                cost_micros=AI_GENERATION_COST_MICROS,
-            )
-
-        return replace(config, on_success=charge_platform_key)
-
-    try:
-        api_key = decrypt_api_key(record.api_key_encrypted)
-    except Exception:
-        return None
-
-    def note_own_key_call() -> None:
-        # Costs the platform nothing and is not counted against the plan, but
-        # recording it is what makes "how much is this account using" answerable
-        # for every account rather than only the metered ones.
-        record_usage(
-            session=session,
-            user_id=user_id,
-            kind=USAGE_AI_GENERATION_OWN_KEY,
-            provider=record.provider,
-            model=record.model,
-        )
-
-    return AIProviderConfig(
-        provider=record.provider,
-        api_key=api_key,
-        model=record.model,
-        base_url=record.base_url,
-        on_success=note_own_key_call,
-    )
-
-
-def _get_user_ai_config(session_record: UserSession | None, session: Session) -> AIProviderConfig | None:
-    """Return the stored AIProviderConfig for the current user, or None if not configured."""
-    if session_record is None:
-        return None
-    return _get_user_ai_config_for_user_id(session_record.user_id, session)
-
-
 # ── Coding Curriculum endpoints ───────────────────────────────────────────────
-
-def _get_topic_flashcard_lock(topic_id: int) -> threading.Lock:
-    with _topic_flashcard_locks_guard:
-        return _topic_flashcard_locks.setdefault(topic_id, threading.Lock())
-
-
-def _get_topic_question_lock(topic_id: int) -> threading.Lock:
-    with _topic_question_locks_guard:
-        return _topic_question_locks.setdefault(topic_id, threading.Lock())
-
-
-def _validate_topic_lesson_content(ai_content: object) -> dict:
-    if (
-        not isinstance(ai_content, dict)
-        or not isinstance(ai_content.get("sections"), list)
-        or not ai_content["sections"]
-    ):
-        raise HTTPException(
-            status_code=422,
-            detail="O tópico precisa ter seções válidas de conteúdo antes de gerar flashcards.",
-        )
-    try:
-        validated = TopicAIContentSchema.model_validate(ai_content)
-    except ValidationError as exc:
-        raise HTTPException(
-            status_code=422,
-            detail="O conteúdo da aula está malformado e precisa ser regenerado.",
-        ) from exc
-    if any(not section.title.strip() or not section.body.strip() for section in validated.sections):
-        raise HTTPException(
-            status_code=422,
-            detail="As seções da aula precisam ter título e conteúdo válidos.",
-        )
-    return validated.model_dump(exclude_none=True)
-
-
-def _topic_question_generation_content(topic: ProgrammingTopic) -> dict:
-    if isinstance(topic.ai_content, dict):
-        try:
-            return TopicAIContentSchema.model_validate(topic.ai_content).model_dump(exclude_none=True)
-        except ValidationError:
-            pass
-    fallback_body = " ".join(((topic.notes or "").strip() or topic.title).split())
-    return {
-        "sections": [
-            {
-                "title": topic.title,
-                "body": fallback_body,
-                "code_example": None,
-            }
-        ]
-    }
-
-
-def _programming_topic_schema(session: Session, topic: ProgrammingTopic) -> ProgrammingTopicSchema:
-    status = getattr(topic.status, "value", topic.status)
-    flashcard_count = len(
-        session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic.id)).all()
-    )
-    return ProgrammingTopicSchema(
-        id=topic.id or 0,
-        subject_id=topic.subject_id,
-        title=topic.title,
-        order_index=topic.order_index,
-        status=str(status),
-        ai_content=topic.ai_content,
-        notes=topic.notes,
-        created_at=topic.created_at,
-        updated_at=topic.updated_at,
-        flashcard_count=flashcard_count,
-        has_summary=bool((topic.summary or "").strip()),
-        reading_progress=_topic_reading_progress(topic),
-    )
-
-
-def _topic_reading_progress(topic: ProgrammingTopic) -> Optional[TopicReadingProgressSchema]:
-    # A malformed stored value must not break the whole topic response; the
-    # reader simply starts over.
-    try:
-        return TopicReadingProgressSchema.model_validate(topic.reading_progress) if topic.reading_progress else None
-    except ValueError:
-        return None
-
-
-def _programming_question_schema(question: ProgrammingQuestion) -> ProgrammingQuestionSchema:
-    return ProgrammingQuestionSchema(
-        id=question.id or 0,
-        topic_id=question.topic_id,
-        subject_id=question.subject_id,
-        question=question.question,
-        options=list(question.options or []),
-        correct_option=question.correct_option,
-        explanation=question.explanation,
-        attempt_count=question.attempt_count,
-        correct_count=question.correct_count,
-        error_count=question.error_count,
-        last_selected_option=question.last_selected_option,
-        last_answered_at=question.last_answered_at,
-        created_at=question.created_at,
-    )
-
-
-_QUESTION_OPTION_LABEL_ONLY_RE = re.compile(r"^[A-Da-d][\).:\-]?$")
-
-
-def _programming_question_has_usable_options(question: ProgrammingQuestion) -> bool:
-    options = [" ".join(str(option or "").split()) for option in list(question.options or [])]
-    if len(options) != 4:
-        return False
-    if any(not option or _QUESTION_OPTION_LABEL_ONLY_RE.fullmatch(option) for option in options):
-        return False
-    if len({option.casefold() for option in options}) != 4:
-        return False
-    return question.correct_option in options
-
-
-def _persist_programming_questions(
-    session: Session,
-    *,
-    child_id: int,
-    subject_id: int,
-    topic_id: int,
-    raw_questions: list[object],
-    existing_questions: list[str],
-    expected_count: int = 5,
-) -> list[ProgrammingQuestion]:
-    validated_questions = validate_programming_question_batch(
-        raw_questions,
-        expected_count=expected_count,
-        existing_questions=existing_questions,
-    )
-    now = datetime.utcnow()
-    created: list[ProgrammingQuestion] = []
-    for question in validated_questions:
-        record = ProgrammingQuestion(
-            topic_id=topic_id,
-            subject_id=subject_id,
-            child_id=child_id,
-            question=question.question,
-            question_key=programming_question_key(question.question),
-            options=question.options,
-            correct_option=question.correct_option,
-            explanation=question.explanation,
-            created_at=now,
-        )
-        session.add(record)
-        session.flush()
-        created.append(record)
-    return created
-
-
-# The same curriculum endpoints serve two lists. Programming lives under
-# /api/coding/ (the coding module); "Outras matérias" reaches the very same
-# handlers under /api/general/ (the diverse module) — see the route copy at the
-# end of this file. The prefix a request came in on says which list it means.
-GENERAL_CURRICULUM_PREFIX = "/api/general/"
-
-
-def request_curriculum_track(request: Request) -> str:
-    if request.url.path.startswith(GENERAL_CURRICULUM_PREFIX):
-        return GENERAL_TRACK
-    return PROGRAMMING_TRACK
-
-
-def subject_track(subject: ProgrammingSubject | None) -> str:
-    if subject is not None and subject.track == GENERAL_TRACK:
-        return GENERAL_TRACK
-    return PROGRAMMING_TRACK
-
-
-def curriculum_activity_type(subject: ProgrammingSubject | None, programming_type: str) -> str:
-    """Studying a general subject counts for "Outras matérias", not for programming."""
-    return "diverse" if subject_track(subject) == GENERAL_TRACK else programming_type
 
 
 def curriculum_study_tab(subject: ProgrammingSubject | None) -> str:
     return "diverse" if subject_track(subject) == GENERAL_TRACK else "coding"
-
-
-def request_discipline_id(request: Request, session: Session, child_id: int) -> int | None:
-    """The discipline a general-list request is scoped to, checked against the child.
-
-    Programming is a discipline of its own and never carries one. A general
-    request without ``discipline_id`` reaches the subjects that have none, which
-    only a database that skipped migration 0035 still holds.
-    """
-    if request_curriculum_track(request) != GENERAL_TRACK:
-        return None
-    raw = request.query_params.get("discipline_id")
-    if raw in (None, ""):
-        return None
-    try:
-        discipline_id = int(raw)
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail="Disciplina inválida.") from exc
-    discipline = session.get(StudyDiscipline, discipline_id)
-    if discipline is None or discipline.child_id != child_id:
-        raise HTTPException(status_code=404, detail="Disciplina não encontrada.")
-    return discipline_id
-
-
-def curriculum_scope(track: str, discipline_id: int | None):
-    """The WHERE clauses that pick one list of subjects: programming or one discipline."""
-    clauses = [ProgrammingSubject.track == track]
-    if track == GENERAL_TRACK:
-        clauses.append(
-            ProgrammingSubject.discipline_id == discipline_id
-            if discipline_id is not None
-            else ProgrammingSubject.discipline_id.is_(None)
-        )
-    return clauses
-
-
-def curriculum_ai_subject_name(session: Session, subject: ProgrammingSubject) -> str:
-    """How a subject is named to the AI: "Francês: Gramática", not just "Gramática".
-
-    A general subject is one part of its discipline; without the discipline the
-    model cannot tell French grammar from Portuguese grammar.
-    """
-    if subject_track(subject) == GENERAL_TRACK and subject.discipline_id:
-        discipline = session.get(StudyDiscipline, subject.discipline_id)
-        if discipline is not None and discipline.name.casefold() != subject.name.casefold():
-            return f"{discipline.name}: {subject.name}"
-    return subject.name
-
-
-CODING_SUBJECT_PAGE_SIZE = 10
-CodingSubjectSort = Literal["last_used", "created_at", "alphabetical", "relevance"]
-
-
-def _coding_subject_metrics(
-    session: Session,
-    child_id: int,
-    subject_ids: list[int],
-) -> dict[int, tuple[int, int, int]]:
-    """Load card counters in two grouped queries instead of one query per card."""
-
-    if not subject_ids:
-        return {}
-
-    topic_rows = session.exec(
-        select(
-            ProgrammingTopic.subject_id,
-            func.count(ProgrammingTopic.id),
-            func.coalesce(
-                func.sum(
-                    case(
-                        (ProgrammingTopic.status.in_(("studied", "mastered")), 1),
-                        else_=0,
-                    )
-                ),
-                0,
-            ),
-        )
-        .where(ProgrammingTopic.subject_id.in_(subject_ids))
-        .group_by(ProgrammingTopic.subject_id)
-    ).all()
-    due_rows = session.exec(
-        select(ProgrammingFlashcard.subject_id, func.count(CodingReviewItem.id))
-        .select_from(CodingReviewItem)
-        .join(
-            ProgrammingFlashcard,
-            ProgrammingFlashcard.id == CodingReviewItem.flashcard_id,
-        )
-        .where(
-            CodingReviewItem.child_id == child_id,
-            CodingReviewItem.next_review <= datetime.utcnow(),
-            ProgrammingFlashcard.subject_id.in_(subject_ids),
-        )
-        .group_by(ProgrammingFlashcard.subject_id)
-    ).all()
-
-    topic_by_subject = {
-        int(subject_id): (int(topic_count or 0), int(studied_count or 0))
-        for subject_id, topic_count, studied_count in topic_rows
-    }
-    due_by_subject = {
-        int(subject_id): int(due_count or 0)
-        for subject_id, due_count in due_rows
-    }
-    return {
-        subject_id: (
-            topic_by_subject.get(subject_id, (0, 0))[0],
-            topic_by_subject.get(subject_id, (0, 0))[1],
-            due_by_subject.get(subject_id, 0),
-        )
-        for subject_id in subject_ids
-    }
-
-
-def _coding_subject_schema(
-    subject: ProgrammingSubject,
-    metrics: tuple[int, int, int] = (0, 0, 0),
-) -> ProgrammingSubjectSchema:
-    topic_count, studied_count, due_review_count = metrics
-    return ProgrammingSubjectSchema(
-        id=subject.id or 0,
-        child_id=subject.child_id,
-        name=subject.name,
-        description=subject.description,
-        context=subject.context,
-        icon_emoji=subject.icon_emoji,
-        relevance=subject.relevance,
-        last_used_at=subject.last_used_at,
-        track=subject_track(subject),
-        discipline_id=subject.discipline_id,
-        created_at=subject.created_at,
-        topic_count=topic_count,
-        studied_count=studied_count,
-        due_review_count=due_review_count,
-    )
-
-
-def _coding_subject_schemas(
-    session: Session,
-    child_id: int,
-    subjects: list[ProgrammingSubject],
-) -> list[ProgrammingSubjectSchema]:
-    ids = [subject.id or 0 for subject in subjects]
-    metrics = _coding_subject_metrics(session, child_id, ids)
-    return [
-        _coding_subject_schema(subject, metrics.get(subject.id or 0, (0, 0, 0)))
-        for subject in subjects
-    ]
-
-
-def _coding_subject_totals(
-    session: Session, child_id: int, track: str = PROGRAMMING_TRACK, discipline_id: int | None = None
-) -> tuple[int, int, int]:
-    topic_count, studied_count = session.exec(
-        select(
-            func.count(ProgrammingTopic.id),
-            func.coalesce(
-                func.sum(
-                    case(
-                        (ProgrammingTopic.status.in_(("studied", "mastered")), 1),
-                        else_=0,
-                    )
-                ),
-                0,
-            ),
-        )
-        .select_from(ProgrammingTopic)
-        .join(
-            ProgrammingSubject,
-            ProgrammingSubject.id == ProgrammingTopic.subject_id,
-        )
-        .where(ProgrammingSubject.child_id == child_id, *curriculum_scope(track, discipline_id))
-    ).one()
-    due_review_count = session.exec(
-        select(func.count(CodingReviewItem.id))
-        .select_from(CodingReviewItem)
-        .join(
-            ProgrammingFlashcard,
-            ProgrammingFlashcard.id == CodingReviewItem.flashcard_id,
-        )
-        .join(
-            ProgrammingSubject,
-            ProgrammingSubject.id == ProgrammingFlashcard.subject_id,
-        )
-        .where(
-            CodingReviewItem.child_id == child_id,
-            CodingReviewItem.next_review <= datetime.utcnow(),
-            ProgrammingFlashcard.child_id == child_id,
-            *curriculum_scope(track, discipline_id),
-        )
-    ).one()
-    return int(topic_count or 0), int(studied_count or 0), int(due_review_count or 0)
-
-
-def _ensure_coding_subjects(session: Session, child_id: int, track: str = PROGRAMMING_TRACK) -> None:
-    # Only the programming list has a legacy per-date shape to rebuild from.
-    if track != PROGRAMMING_TRACK:
-        return
-    existing = session.exec(
-        select(ProgrammingSubject.id).where(
-            ProgrammingSubject.child_id == child_id,
-            ProgrammingSubject.track == PROGRAMMING_TRACK,
-        ).limit(1)
-    ).first()
-    if existing is None:
-        _materialize_legacy_coding_curriculum(session, child_id)
 
 
 # ── Disciplines of "Outras disciplinas" ───────────────────────────────────────
@@ -8568,843 +7531,8 @@ def delete_study_discipline(
     session.commit()
 
 
-@app.get("/api/coding/subjects", response_model=list[ProgrammingSubjectSchema])
-def list_coding_subjects(request: Request, session: Session = Depends(get_session)) -> list[ProgrammingSubjectSchema]:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    child_id = child.id or 0
-    track = request_curriculum_track(request)
-    discipline_id = request_discipline_id(request, session, child_id)
-    _ensure_coding_subjects(session, child_id, track)
-    subjects = session.exec(
-        select(ProgrammingSubject)
-        .where(ProgrammingSubject.child_id == child_id, *curriculum_scope(track, discipline_id))
-        .order_by(ProgrammingSubject.id)
-    ).all()
-    return _coding_subject_schemas(session, child_id, list(subjects))
+app.include_router(coding_router)
 
-
-@app.get("/api/coding/subjects/page", response_model=ProgrammingSubjectPageSchema)
-def page_coding_subjects(
-    request: Request,
-    page: int = Query(default=1, ge=1),
-    sort: CodingSubjectSort = Query(default="last_used"),
-    session: Session = Depends(get_session),
-) -> ProgrammingSubjectPageSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    child_id = child.id or 0
-    track = request_curriculum_track(request)
-    discipline_id = request_discipline_id(request, session, child_id)
-    _ensure_coding_subjects(session, child_id, track)
-
-    total = int(
-        session.exec(
-            select(func.count(ProgrammingSubject.id)).where(
-                ProgrammingSubject.child_id == child_id,
-                *curriculum_scope(track, discipline_id),
-            )
-        ).one()
-        or 0
-    )
-    total_pages = max(1, (total + CODING_SUBJECT_PAGE_SIZE - 1) // CODING_SUBJECT_PAGE_SIZE)
-    page = min(page, total_pages)
-
-    query = select(ProgrammingSubject).where(
-        ProgrammingSubject.child_id == child_id,
-        *curriculum_scope(track, discipline_id),
-    )
-    if sort == "alphabetical":
-        query = query.order_by(func.lower(ProgrammingSubject.name), ProgrammingSubject.id)
-    elif sort == "created_at":
-        query = query.order_by(ProgrammingSubject.created_at.desc(), ProgrammingSubject.id.desc())
-    elif sort == "relevance":
-        query = query.order_by(
-            ProgrammingSubject.relevance.desc(),
-            ProgrammingSubject.last_used_at.is_(None),
-            ProgrammingSubject.last_used_at.desc(),
-            func.lower(ProgrammingSubject.name),
-        )
-    else:
-        query = query.order_by(
-            ProgrammingSubject.last_used_at.is_(None),
-            ProgrammingSubject.last_used_at.desc(),
-            ProgrammingSubject.created_at.desc(),
-            ProgrammingSubject.id.desc(),
-        )
-
-    subjects = session.exec(
-        query.offset((page - 1) * CODING_SUBJECT_PAGE_SIZE).limit(CODING_SUBJECT_PAGE_SIZE)
-    ).all()
-    topic_count, studied_count, due_review_count = _coding_subject_totals(session, child_id, track, discipline_id)
-    return ProgrammingSubjectPageSchema(
-        items=_coding_subject_schemas(session, child_id, list(subjects)),
-        page=page,
-        page_size=CODING_SUBJECT_PAGE_SIZE,
-        total=total,
-        total_pages=total_pages,
-        topic_count=topic_count,
-        studied_count=studied_count,
-        due_review_count=due_review_count,
-    )
-
-
-@app.get("/api/coding/subjects/{subject_id}", response_model=ProgrammingSubjectSchema)
-def get_coding_subject(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingSubjectSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    # A deep link opens a subject by id; it must not pull one list's subject
-    # into the other list's screen.
-    if (
-        subject is None
-        or subject.child_id != child.id
-        or subject_track(subject) != request_curriculum_track(request)
-    ):
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    metrics = _coding_subject_metrics(session, child.id or 0, [subject_id])
-    return _coding_subject_schema(subject, metrics.get(subject_id, (0, 0, 0)))
-
-
-@app.post("/api/coding/subjects", response_model=ProgrammingSubjectSchema, status_code=201)
-def create_coding_subject(
-    payload: CreateProgrammingSubjectSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingSubjectSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    discipline_id = request_discipline_id(request, session, child.id or 0)
-    subject = ProgrammingSubject(
-        child_id=child.id or 0,
-        discipline_id=discipline_id,
-        name=payload.name.strip(),
-        description=(payload.description or "").strip() or None,
-        context=(payload.context or "").strip() or None,
-        icon_emoji=(payload.icon_emoji or "").strip() or None,
-        track=request_curriculum_track(request),
-        created_at=datetime.utcnow(),
-    )
-    session.add(subject)
-    session.commit()
-    session.refresh(subject)
-    return ProgrammingSubjectSchema(
-        id=subject.id or 0, child_id=subject.child_id, name=subject.name,
-        description=subject.description, context=subject.context, icon_emoji=subject.icon_emoji,
-        relevance=subject.relevance, last_used_at=subject.last_used_at,
-        track=subject_track(subject),
-        discipline_id=subject.discipline_id,
-        created_at=subject.created_at,
-        topic_count=0,
-        studied_count=0,
-        due_review_count=0,
-    )
-
-
-@app.post("/api/coding/subjects/suggest", response_model=SuggestedSubjectSchema)
-def suggest_coding_subject(
-    request: Request,
-    payload: SuggestSubjectRequestSchema | None = None,
-    session: Session = Depends(get_session),
-) -> SuggestedSubjectSchema:
-    """Propose the next subject in a logical study order. Nothing is saved.
-
-    The reader sees the proposal in the "Nova matéria" form and decides; the AI
-    only looks at what is already on this list and how far each subject went.
-    """
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    child_id = child.id or 0
-    track = request_curriculum_track(request)
-    discipline_id = request_discipline_id(request, session, child_id)
-    discipline = session.get(StudyDiscipline, discipline_id) if discipline_id else None
-    discipline_name = discipline.name if discipline else ""
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-    subjects = list(
-        session.exec(
-            select(ProgrammingSubject)
-            .where(ProgrammingSubject.child_id == child_id, *curriculum_scope(track, discipline_id))
-            .order_by(ProgrammingSubject.created_at, ProgrammingSubject.id)
-        ).all()
-    )
-    metrics = _coding_subject_metrics(session, child_id, [subject.id or 0 for subject in subjects])
-    existing = []
-    for subject in subjects:
-        topic_count, studied_count, _ = metrics.get(subject.id or 0, (0, 0, 0))
-        existing.append(
-            {
-                "name": subject.name,
-                "progress": f"{studied_count} de {topic_count} tópicos estudados",
-            }
-        )
-    user_context = sanitize_context(payload.context if payload else "")
-    session.rollback()
-    try:
-        suggestion = suggest_next_subject(
-            track=track,
-            existing_subjects=existing,
-            user_context=user_context,
-            ai_config=ai_config,
-            discipline_name=discipline_name,
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-    return SuggestedSubjectSchema(**suggestion)
-
-
-@app.put("/api/coding/subjects/{subject_id}", response_model=ProgrammingSubjectSchema)
-def update_coding_subject(
-    subject_id: int,
-    payload: UpdateProgrammingSubjectSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingSubjectSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    if payload.name is not None:
-        subject.name = payload.name.strip()
-    if payload.description is not None:
-        subject.description = payload.description.strip() or None
-    if payload.context is not None:
-        subject.context = payload.context.strip() or None
-    if payload.icon_emoji is not None:
-        subject.icon_emoji = payload.icon_emoji.strip() or None
-    if payload.relevance is not None:
-        subject.relevance = payload.relevance
-    session.add(subject)
-    session.commit()
-    session.refresh(subject)
-    topics = session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject.id)).all()
-    return ProgrammingSubjectSchema(
-        id=subject.id or 0, child_id=subject.child_id, name=subject.name,
-        description=subject.description, context=subject.context, icon_emoji=subject.icon_emoji,
-        relevance=subject.relevance, last_used_at=subject.last_used_at,
-        track=subject_track(subject),
-        discipline_id=subject.discipline_id,
-        created_at=subject.created_at,
-        topic_count=len(topics),
-        studied_count=sum(1 for t in topics if t.status in ("studied", "mastered")),
-        due_review_count=count_due_coding_items(session, child.id or 0, subject_id=subject.id),
-    )
-
-
-@app.post("/api/coding/subjects/{subject_id}/use", response_model=ProgrammingSubjectSchema)
-def mark_coding_subject_used(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingSubjectSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    subject.last_used_at = datetime.utcnow()
-    session.add(subject)
-    session.commit()
-    session.refresh(subject)
-    metrics = _coding_subject_metrics(session, child.id or 0, [subject_id])
-    return _coding_subject_schema(subject, metrics.get(subject_id, (0, 0, 0)))
-
-
-@app.delete("/api/coding/subjects/{subject_id}", status_code=204)
-def delete_coding_subject(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> None:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    _delete_subject_tree(session, subject)
-    session.commit()
-
-
-def _delete_subject_tree(session: Session, subject: ProgrammingSubject) -> None:
-    """Remove a subject with its topics, questions, flashcards and their review state."""
-    subject_id = subject.id
-    topics = session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all()
-    for topic in topics:
-        questions = session.exec(select(ProgrammingQuestion).where(ProgrammingQuestion.topic_id == topic.id)).all()
-        for question in questions:
-            session.delete(question)
-        flashcards = session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic.id)).all()
-        for fc in flashcards:
-            for ri in session.exec(select(CodingReviewItem).where(CodingReviewItem.flashcard_id == fc.id)).all():
-                session.delete(ri)
-            session.delete(fc)
-        session.delete(topic)
-    for config in session.exec(select(CodingDeckConfig).where(CodingDeckConfig.subject_id == subject_id)).all():
-        session.delete(config)
-    session.delete(subject)
-
-
-@app.get("/api/coding/subjects/{subject_id}/topics", response_model=list[ProgrammingTopicSchema])
-def list_coding_topics(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingTopicSchema]:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    topics = sorted(
-        session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
-        key=lambda t: t.order_index,
-    )
-    if subject.description == _RESTORED_CODING_SUBJECT_DESCRIPTION:
-        seeded_any = False
-        child_id = child.id or 0
-        for topic in topics:
-            seeded_any = _seed_content_for_restored_topic(
-                session,
-                child_id=child_id,
-                subject=subject,
-                topic=topic,
-            ) or seeded_any
-        if seeded_any:
-            session.commit()
-            topics = sorted(
-                session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
-                key=lambda t: t.order_index,
-            )
-    return [_programming_topic_schema(session, t) for t in topics]
-
-
-@app.post("/api/coding/subjects/{subject_id}/topics/generate", response_model=ProgrammingTopicSchema, status_code=201)
-def generate_coding_subject_topic(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingTopicSchema:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-
-    existing_topics = sorted(
-        session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
-        key=lambda t: t.order_index,
-    )
-    history_context = build_topic_history_context(existing_topics)
-    try:
-        content = generate_topic_ai_content(
-            subject_name=curriculum_ai_subject_name(session, subject),
-            topic_title="",
-            ai_config=ai_config,
-            previous_context=(
-                history_context
-                or "- No topics exist yet; choose the first fundamental topic for this subject"
-            ),
-            user_context="\n".join(
-                part for part in (
-                    f"Subject description: {subject.description}" if subject.description else "",
-                    subject.context or "",
-                ) if part
-            ),
-            track=subject_track(subject),
-        )
-        content = validate_initial_topic_content(
-            content,
-            require_title=True,
-            require_code=subject_track(subject) == PROGRAMMING_TRACK,
-        )
-        title = content.title or ""
-        existing_normalized = {topic.title.casefold().strip() for topic in existing_topics}
-        if title.casefold() in existing_normalized:
-            raise ValueError("AI suggested a topic title that already exists")
-    except (RuntimeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    now = datetime.utcnow()
-    topic = ProgrammingTopic(
-        subject_id=subject_id,
-        title=title,
-        order_index=len(existing_topics),
-        status="not_started",
-        ai_content=content.model_dump(exclude_none=True),
-        created_at=now,
-        updated_at=now,
-    )
-    session.add(topic)
-    session.flush()
-    for fc_draft in content.flashcards:
-        fc = ProgrammingFlashcard(
-            topic_id=topic.id or 0,
-            subject_id=subject_id,
-            child_id=child.id or 0,
-            front=fc_draft.front[:500],
-            back=fc_draft.back[:2000],
-            code_example=(fc_draft.code_example or "")[:3000] or None,
-            created_at=now,
-        )
-        session.add(fc)
-        session.flush()
-        seed_coding_review_item(session, child.id or 0, fc.id or 0)
-    _persist_programming_questions(
-        session,
-        child_id=child.id or 0,
-        subject_id=subject_id,
-        topic_id=topic.id or 0,
-        raw_questions=list(content.quiz),
-        existing_questions=[],
-    )
-    session.commit()
-    session.refresh(topic)
-    return _programming_topic_schema(session, topic)
-
-
-@app.post(
-    "/api/coding/subjects/{subject_id}/topics/generate-outline",
-    response_model=list[ProgrammingTopicSchema],
-    status_code=201,
-)
-def generate_coding_course_outline(
-    subject_id: int,
-    request: Request,
-    payload: GenerateCourseOutlineSchema | None = None,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingTopicSchema]:
-    """Add the next lessons of the subject as a course, in study order.
-
-    One AI call plans the titles; each lesson's content is written later, when
-    the student opens it, so a ten-lesson course does not cost ten generations
-    up front and the later lessons can build on what was actually studied.
-    """
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-    payload = payload or GenerateCourseOutlineSchema()
-    existing_topics = sorted(
-        session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
-        key=lambda item: item.order_index,
-    )
-    subject_name = curriculum_ai_subject_name(session, subject)
-    subject_context = subject.context or ""
-    track = subject_track(subject)
-    existing_titles = [topic.title for topic in existing_topics]
-
-    # Close the read transaction before the external provider call.
-    session.rollback()
-    try:
-        titles = suggest_course_outline(
-            subject_name=subject_name,
-            subject_context=subject_context,
-            existing_titles=existing_titles,
-            count=payload.count,
-            user_context=payload.context or "",
-            track=track,
-            ai_config=ai_config,
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    current = session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all()
-    next_index = max((topic.order_index for topic in current), default=-1) + 1
-    known = {topic.title.casefold().strip() for topic in current}
-    now = datetime.utcnow()
-    created: list[ProgrammingTopic] = []
-    for title in titles:
-        if title.casefold().strip() in known:
-            continue
-        topic = ProgrammingTopic(
-            subject_id=subject_id,
-            title=title,
-            order_index=next_index,
-            status="not_started",
-            created_at=now,
-            updated_at=now,
-        )
-        session.add(topic)
-        created.append(topic)
-        next_index += 1
-    session.commit()
-    for topic in created:
-        session.refresh(topic)
-    return [_programming_topic_schema(session, topic) for topic in created]
-
-
-@app.post("/api/coding/subjects/{subject_id}/topics", response_model=ProgrammingTopicSchema, status_code=201)
-def create_coding_topic(
-    subject_id: int,
-    payload: CreateProgrammingTopicSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingTopicSchema:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    existing_topics = sorted(
-        session.exec(
-            select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)
-        ).all(),
-        key=lambda item: item.order_index,
-    )
-    existing_count = len(existing_topics)
-    order_index = payload.order_index if payload.order_index is not None else existing_count
-    now = datetime.utcnow()
-    content: TopicAIContentSchema | None = None
-    if payload.generate_ai:
-        ai_config = _get_user_ai_config(user_session, session)
-        if ai_config:
-            try:
-                topic_context = sanitize_context(payload.context)
-                context_text = "\n".join(
-                    part
-                    for part in ((subject.context or "").strip(), topic_context)
-                    if part
-                )
-                content = generate_topic_ai_content(
-                    subject_name=curriculum_ai_subject_name(session, subject),
-                    topic_title=payload.title.strip(),
-                    ai_config=ai_config,
-                    previous_context=build_topic_history_context(existing_topics),
-                    user_context=context_text,
-                    track=subject_track(subject),
-                )
-                content = validate_initial_topic_content(
-                    content,
-                    require_code=subject_track(subject) == PROGRAMMING_TRACK,
-                )
-            except (RuntimeError, ValueError) as exc:
-                session.rollback()
-                raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    topic = ProgrammingTopic(
-        subject_id=subject_id,
-        title=payload.title.strip(),
-        order_index=order_index,
-        status="not_started",
-        ai_content=content.model_dump(exclude_none=True) if content is not None else None,
-        created_at=now,
-        updated_at=now,
-    )
-    try:
-        session.add(topic)
-        session.flush()
-        if content is not None:
-            for fc_draft in content.flashcards:
-                fc = ProgrammingFlashcard(
-                    topic_id=topic.id or 0,
-                    subject_id=subject_id,
-                    child_id=child.id or 0,
-                    front=fc_draft.front[:500],
-                    back=fc_draft.back[:2000],
-                    code_example=(fc_draft.code_example or "")[:3000] or None,
-                    created_at=now,
-                )
-                session.add(fc)
-                session.flush()
-                seed_coding_review_item(session, child.id or 0, fc.id or 0)
-            _persist_programming_questions(
-                session,
-                child_id=child.id or 0,
-                subject_id=subject_id,
-                topic_id=topic.id or 0,
-                raw_questions=list(content.quiz),
-                existing_questions=[],
-            )
-        session.commit()
-        session.refresh(topic)
-    except Exception:
-        session.rollback()
-        raise
-    return _programming_topic_schema(session, topic)
-
-
-@app.put("/api/coding/topics/{topic_id}", response_model=ProgrammingTopicSchema)
-def update_coding_topic(
-    topic_id: int,
-    payload: UpdateProgrammingTopicSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingTopicSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    if payload.title is not None:
-        topic.title = payload.title.strip()
-    if payload.order_index is not None:
-        topic.order_index = payload.order_index
-    previous_status = topic.status
-    if payload.status is not None:
-        if payload.status not in VALID_TOPIC_STATUSES:
-            raise HTTPException(status_code=422, detail="Status inválido. Use: not_started, studied, mastered.")
-        topic.status = payload.status
-    if payload.notes is not None:
-        topic.notes = payload.notes
-    if payload.ai_content is not None:
-        topic.ai_content = payload.ai_content
-    if payload.reading_progress is not None:
-        progress = payload.reading_progress
-        topic.reading_progress = {
-            "step_index": progress.step_index,
-            "favorites": sorted(set(progress.favorites)),
-        }
-    # Turning a page is not editing the topic, so it must not reorder "recent".
-    if payload.model_dump(exclude_unset=True).keys() - {"reading_progress"}:
-        topic.updated_at = datetime.utcnow()
-    session.add(topic)
-
-    # Saying "já estudei isto" is a deliberate act of studying, and it used to
-    # leave no trace at all: the day's log and the heatmap stayed empty for it.
-    # Only forward moves are logged, so correcting a status back does not write
-    # a second event.
-    if topic.status != previous_status and topic.status in TOPIC_STATUS_PROGRESS_LABELS:
-        add_daily_activity(
-            session,
-            child_id=child.id or 0,
-            activity_type=curriculum_activity_type(subject, "coding_topic"),
-            activity_title=(
-                f"{TOPIC_STATUS_PROGRESS_LABELS[topic.status]}: {topic.title}"
-            ),
-            activity_id=topic.id,
-            result_details={
-                "subject_id": subject.id,
-                "subject_name": subject.name,
-                "topic_id": topic.id,
-                "topic_name": topic.title,
-                "status": topic.status,
-                "previous_status": previous_status,
-            },
-        )
-    # The "Controle de estudos" lists every studied topic, so it follows the
-    # status (and the title) from here.
-    if topic.status != previous_status or payload.title is not None:
-        sync_topic_log_entry(session, child=child, subject=subject, topic=topic)
-    session.commit()
-    session.refresh(topic)
-    return _programming_topic_schema(session, topic)
-
-
-@app.post("/api/coding/topics/{topic_id}/reading/deepen", response_model=DeepenCodingReadingResponseSchema)
-def deepen_coding_topic_reading(
-    topic_id: int,
-    payload: DeepenCodingReadingRequestSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> DeepenCodingReadingResponseSchema:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-
-    step_payload = payload.model_dump(exclude_none=True)
-    user_question = sanitize_context(payload.user_question)
-    subject_name = curriculum_ai_subject_name(session, subject)
-    track = subject_track(subject)
-    topic_title = topic.title
-
-    # The deepening answer is intentionally ephemeral: close any read
-    # transaction before the external provider call and do not write afterward.
-    session.rollback()
-    try:
-        content = deepen_coding_reading_step(
-            subject_name=subject_name,
-            topic_title=topic_title,
-            step_payload=step_payload,
-            user_question=user_question,
-            ai_config=ai_config,
-            track=track,
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    return DeepenCodingReadingResponseSchema(content=content)
-
-
-def _topic_for_child(session: Session, topic_id: int, child) -> ProgrammingTopic:
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    return topic
-
-
-@app.post("/api/coding/topics/{topic_id}/summary", response_model=TopicSummarySchema)
-def summarize_coding_topic(
-    topic_id: int,
-    request: Request,
-    regenerate: bool = False,
-    session: Session = Depends(get_session),
-) -> TopicSummarySchema:
-    """The revision sheet of one topic, generated once and then reused.
-
-    The subject sheet is the join of these, so a stored sheet is returned as it
-    is: adding a topic later costs one call for that topic instead of redoing
-    the whole subject, and an edited sheet is never silently overwritten.
-    """
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = _topic_for_child(session, topic_id, child)
-    stored = (topic.summary or "").strip()
-    if stored and not regenerate:
-        return TopicSummarySchema(
-            topic_id=topic.id or 0,
-            title=topic.title,
-            content=stored,
-            updated_at=topic.summary_updated_at,
-        )
-
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    digest = build_summary_digest([topic])
-    if not digest:
-        raise HTTPException(
-            status_code=422,
-            detail="Este tópico ainda não tem aula gerada para resumir.",
-        )
-    subject_name = curriculum_ai_subject_name(session, subject) if subject else ""
-    subject_context = (subject.context if subject else "") or ""
-    topic_title = topic.title
-
-    # Close the read transaction before the external provider call.
-    session.rollback()
-    try:
-        content = summarize_topic_essentials(
-            subject_name=subject_name,
-            topic_title=topic_title,
-            subject_context=subject_context,
-            topic_digest=digest,
-            ai_config=ai_config,
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    topic = session.get(ProgrammingTopic, topic_id)
-    topic.summary = content
-    topic.summary_updated_at = datetime.utcnow()
-    session.add(topic)
-    session.commit()
-    session.refresh(topic)
-    return TopicSummarySchema(
-        topic_id=topic.id or 0,
-        title=topic.title,
-        content=content,
-        updated_at=topic.summary_updated_at,
-    )
-
-
-@app.put("/api/coding/topics/{topic_id}/summary", response_model=TopicSummarySchema)
-def update_coding_topic_summary(
-    topic_id: int,
-    payload: UpdateTopicSummarySchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> TopicSummarySchema:
-    """Save the reader's own wording. The subject sheet joins whatever is stored."""
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = _topic_for_child(session, topic_id, child)
-    content = payload.content.strip()
-    if not content:
-        raise HTTPException(status_code=422, detail="O resumo não pode ficar vazio.")
-    topic.summary = content
-    topic.summary_updated_at = datetime.utcnow()
-    session.add(topic)
-    session.commit()
-    session.refresh(topic)
-    return TopicSummarySchema(
-        topic_id=topic.id or 0,
-        title=topic.title,
-        content=content,
-        updated_at=topic.summary_updated_at,
-    )
-
-
-@app.get("/api/coding/subjects/{subject_id}/summary", response_model=SubjectSummaryResponseSchema)
-def get_coding_subject_summary(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> SubjectSummaryResponseSchema:
-    """The subject sheet: the topic sheets joined in study order.
-
-    Nothing is generated here. Topics still missing a sheet come back in
-    `pending`, so the caller can fill exactly those - a newly added topic costs
-    one call, not a rewrite of the whole subject.
-    """
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-
-    topics = session.exec(
-        select(ProgrammingTopic)
-        .where(ProgrammingTopic.subject_id == subject_id)
-        .order_by(ProgrammingTopic.order_index, ProgrammingTopic.id)
-    ).all()
-    summarisable = subject_topics_with_lessons(topics)
-    entries = [(topic.title, topic.summary) for topic in summarisable if (topic.summary or "").strip()]
-    pending = [
-        PendingSummaryTopicSchema(topic_id=topic.id or 0, title=topic.title)
-        for topic in summarisable
-        if not (topic.summary or "").strip()
-    ]
-    return SubjectSummaryResponseSchema(
-        content=join_topic_summaries(subject.name, entries) if entries else "",
-        topic_count=len(summarisable),
-        summarized_count=len(entries),
-        pending=pending,
-        estimated_credits=len(pending),
-    )
 
 # ── Exam simulado ─────────────────────────────────────────────────────────────
 
@@ -9614,7 +7742,12 @@ def _exam_sources(session: Session, exam: Exam) -> list[dict]:
         sources = []
         for topic in topics:
             if topic.ai_content:
-                content = json.dumps(topic.ai_content, ensure_ascii=False)
+                # A source is the lesson, not its already answered quiz/cards.
+                # Including them needlessly inflated every generation request.
+                material = topic.ai_content
+                if isinstance(material, dict) and isinstance(material.get("sections"), list):
+                    material = {"title": material.get("title", topic.title), "sections": material["sections"]}
+                content = json.dumps(material, ensure_ascii=False)
                 label = f"Aula: {topic.title} (conteúdo salvo em {topic.updated_at.date().isoformat()})"
             else:
                 content = "\n".join(v for v in [topic.summary, topic.notes] if v)
@@ -10396,195 +8529,6 @@ def list_exam_attempts(
     return [_exam_attempt_schema(attempt) for attempt in attempts]
 
 
-@app.get("/api/coding/topics/{topic_id}/questions", response_model=list[ProgrammingQuestionSchema])
-def list_topic_questions(
-    topic_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingQuestionSchema]:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-    questions = session.exec(
-        select(ProgrammingQuestion)
-        .where(ProgrammingQuestion.topic_id == topic_id)
-        .order_by(ProgrammingQuestion.id)
-    ).all()
-    questions = [question for question in questions if _programming_question_has_usable_options(question)]
-    return [_programming_question_schema(question) for question in questions]
-
-
-@app.post("/api/coding/questions/{question_id}/attempt", response_model=ProgrammingQuestionAttemptResultSchema)
-def submit_topic_question_attempt(
-    question_id: int,
-    payload: ProgrammingQuestionAttemptSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingQuestionAttemptResultSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    question = session.get(ProgrammingQuestion, question_id)
-    if question is None:
-        raise HTTPException(status_code=404, detail="Questão não encontrada.")
-    subject = session.get(ProgrammingSubject, question.subject_id)
-    if subject is None or subject.child_id != child.id or question.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Questão não encontrada.")
-    if not _programming_question_has_usable_options(question):
-        raise HTTPException(status_code=422, detail="Questão sem alternativas completas. Gere novas questões para este tópico.")
-
-    selected_option = " ".join(payload.selected_option.split())
-    if not selected_option:
-        raise HTTPException(status_code=422, detail="Selecione uma alternativa.")
-    if selected_option not in list(question.options or []):
-        raise HTTPException(status_code=422, detail="Alternativa inválida para esta questão.")
-
-    answered_at = datetime.utcnow()
-    correct = selected_option == question.correct_option
-    question.attempt_count = (question.attempt_count or 0) + 1
-    if correct:
-        question.correct_count = (question.correct_count or 0) + 1
-    else:
-        question.error_count = (question.error_count or 0) + 1
-    question.last_selected_option = selected_option
-    question.last_answered_at = answered_at
-    topic = session.get(ProgrammingTopic, question.topic_id)
-    add_daily_activity(
-        session,
-        child_id=child.id or 0,
-        activity_type="question",
-        activity_title=f"Questão: {topic.title if topic else subject.name}",
-        activity_id=question.id,
-        result_score=100.0 if correct else 0.0,
-        result_details={
-            "area": "diverse" if subject_track(subject) == GENERAL_TRACK else "coding",
-            "subject_id": subject.id,
-            "subject_name": subject.name,
-            "topic_id": question.topic_id,
-            "question_id": question.id,
-            "question": question.question,
-            "selected_option": selected_option,
-            "correct": correct,
-        },
-    )
-    session.add(question)
-    session.commit()
-    session.refresh(question)
-    return ProgrammingQuestionAttemptResultSchema(
-        question_id=question.id or 0,
-        correct=correct,
-        attempt_count=question.attempt_count,
-        correct_count=question.correct_count,
-        error_count=question.error_count,
-        last_selected_option=question.last_selected_option or selected_option,
-        last_answered_at=question.last_answered_at or answered_at,
-    )
-
-
-@app.post("/api/coding/topics/{topic_id}/questions/generate", response_model=list[ProgrammingQuestionSchema])
-def generate_topic_questions(
-    topic_id: int,
-    payload: GenerateProgrammingQuestionsSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingQuestionSchema]:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="ConfiguraÃ§Ã£o de IA nÃ£o encontrada. Configure sua chave de API em ConfiguraÃ§Ãµes.",
-        )
-
-    existing_questions = session.exec(
-        select(ProgrammingQuestion)
-        .where(ProgrammingQuestion.topic_id == topic_id)
-        .order_by(ProgrammingQuestion.id)
-    ).all()
-    existing_prompts = [question.question for question in existing_questions]
-    user_context = sanitize_context(payload.context)
-    child_id = child.id or 0
-    subject_id = subject.id or 0
-    subject_name = curriculum_ai_subject_name(session, subject)
-    track = subject_track(subject)
-    topic_title = topic.title
-    ai_content = _topic_question_generation_content(topic)
-
-    session.rollback()
-    try:
-        raw_questions = generate_additional_topic_questions(
-            subject_name=subject_name,
-            topic_title=topic_title,
-            ai_content=ai_content,
-            existing_questions=existing_prompts,
-            user_context=user_context,
-            ai_config=ai_config,
-            track=track,
-        )
-        validate_programming_question_batch(
-            raw_questions,
-            expected_count=5,
-            existing_questions=existing_prompts,
-        )
-    except (RuntimeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    created: list[ProgrammingQuestion] = []
-    with _generation_lock(session, "topic_question", topic_id):
-        try:
-            current_topic = session.get(ProgrammingTopic, topic_id)
-            if current_topic is None:
-                raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-            current_subject = session.get(ProgrammingSubject, current_topic.subject_id)
-            if (
-                current_subject is None
-                or current_subject.id != subject_id
-                or current_subject.child_id != child_id
-            ):
-                raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-            current_questions = session.exec(
-                select(ProgrammingQuestion)
-                .where(ProgrammingQuestion.topic_id == topic_id)
-                .order_by(ProgrammingQuestion.id)
-            ).all()
-            created = _persist_programming_questions(
-                session,
-                child_id=child_id,
-                subject_id=subject_id,
-                topic_id=topic_id,
-                raw_questions=raw_questions,
-                existing_questions=[question.question for question in current_questions],
-            )
-            session.commit()
-        except ValueError as exc:
-            session.rollback()
-            raise HTTPException(status_code=502, detail=str(exc)) from exc
-        except IntegrityError as exc:
-            session.rollback()
-            raise HTTPException(status_code=409, detail="A IA tentou repetir uma questÃ£o deste tÃ³pico. Tente gerar novamente.") from exc
-        except HTTPException:
-            session.rollback()
-            raise
-        except Exception:
-            session.rollback()
-            raise
-
-    for question in created:
-        session.refresh(question)
-    return [_programming_question_schema(question) for question in created]
-
-
 # ── Study questions (diverse subjects and English) ─────────────────────────────
 
 
@@ -11134,762 +9078,10 @@ def prefetch_study_questions(
     return PrefetchStudyQuestionsResultSchema(scheduled=True, pending=pending, reason="gerando")
 
 
-@app.delete("/api/coding/topics/{topic_id}", status_code=204)
-def delete_coding_topic(
-    topic_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> None:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    questions = session.exec(select(ProgrammingQuestion).where(ProgrammingQuestion.topic_id == topic_id)).all()
-    for question in questions:
-        session.delete(question)
-    flashcards = session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic_id)).all()
-    for fc in flashcards:
-        for ri in session.exec(select(CodingReviewItem).where(CodingReviewItem.flashcard_id == fc.id)).all():
-            session.delete(ri)
-        session.delete(fc)
-    session.delete(topic)
-    session.commit()
-
-
-@app.post("/api/coding/topics/{topic_id}/generate", response_model=ProgrammingTopicSchema)
-def generate_coding_topic_content(
-    topic_id: int,
-    request: Request,
-    payload: GenerateProgrammingTopicContentSchema | None = None,
-    session: Session = Depends(get_session),
-) -> ProgrammingTopicSchema:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(status_code=422, detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.")
-    try:
-        context_text = re.sub(r"\s+", " ", ((payload.context if payload else "") or "").strip())[:1000]
-        # The subject-level context always applies; per-request instructions refine it.
-        context_text = "\n".join(part for part in ((subject.context or "").strip(), context_text) if part)
-        sibling_topics = sorted(
-            session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == topic.subject_id)).all(),
-            key=lambda t: t.order_index,
-        )
-        previous_topics = [t for t in sibling_topics if t.order_index < topic.order_index]
-        content = generate_topic_ai_content(
-            subject_name=curriculum_ai_subject_name(session, subject),
-            topic_title=topic.title,
-            ai_config=ai_config,
-            previous_context=build_topic_history_context(previous_topics, exclude_topic_id=topic.id),
-            user_context=context_text,
-            track=subject_track(subject),
-        )
-        content = validate_initial_topic_content(
-            content,
-            require_code=subject_track(subject) == PROGRAMMING_TRACK,
-        )
-    except (RuntimeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-    topic.ai_content = content.model_dump(exclude_none=True)
-    # New content means new steps: an old position or star would point elsewhere.
-    topic.reading_progress = None
-    topic.updated_at = datetime.utcnow()
-    session.add(topic)
-    existing_fcs = session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic_id)).all()
-    for fc in existing_fcs:
-        for ri in session.exec(select(CodingReviewItem).where(CodingReviewItem.flashcard_id == fc.id)).all():
-            session.delete(ri)
-        session.delete(fc)
-    session.flush()
-    for fc_draft in content.flashcards:
-        fc = ProgrammingFlashcard(
-            topic_id=topic_id,
-            subject_id=subject.id or 0,
-            child_id=child.id or 0,
-            front=fc_draft.front[:500],
-            back=fc_draft.back[:2000],
-            code_example=(fc_draft.code_example or "")[:3000] or None,
-            created_at=datetime.utcnow(),
-        )
-        session.add(fc)
-        session.flush()
-        seed_coding_review_item(session, child.id or 0, fc.id or 0)
-    session.commit()
-    session.refresh(topic)
-    return _programming_topic_schema(session, topic)
-
-
-@app.get("/api/coding/topics/{topic_id}/flashcards", response_model=list[ProgrammingFlashcardSchema])
-def list_topic_flashcards(
-    topic_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingFlashcardSchema]:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    flashcards = session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic_id)).all()
-    return [
-        ProgrammingFlashcardSchema(
-            id=fc.id or 0, topic_id=fc.topic_id, subject_id=fc.subject_id,
-            front=fc.front, back=fc.back, code_example=fc.code_example,
-            created_at=fc.created_at,
-        )
-        for fc in flashcards
-    ]
-
-
-@app.post("/api/coding/topics/{topic_id}/flashcards/generate", response_model=list[ProgrammingFlashcardSchema])
-def generate_additional_coding_flashcards(
-    topic_id: int,
-    payload: GenerateAdditionalFlashcardsSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[ProgrammingFlashcardSchema]:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    ai_content = _validate_topic_lesson_content(topic.ai_content)
-
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-
-    existing_fcs = session.exec(
-        select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic_id)
-    ).all()
-    existing_fronts = [flashcard.front for flashcard in existing_fcs]
-    user_context = sanitize_context(payload.context)
-    child_id = child.id or 0
-    subject_id = subject.id or 0
-    subject_name = curriculum_ai_subject_name(session, subject)
-    track = subject_track(subject)
-    topic_title = topic.title
-
-    # Do not keep a database transaction open during the external AI call.
-    session.rollback()
-    try:
-        raw_flashcards = generate_additional_topic_flashcards(
-            subject_name=subject_name,
-            topic_title=topic_title,
-            ai_content=ai_content,
-            existing_fronts=existing_fronts,
-            user_context=user_context,
-            ai_config=ai_config,
-            track=track,
-        )
-        validate_additional_topic_flashcards(
-            raw_flashcards,
-            existing_fronts=existing_fronts,
-            ai_content=ai_content,
-            require_code=track == PROGRAMMING_TRACK,
-        )
-    except (RuntimeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    created: list[ProgrammingFlashcard] = []
-    with _generation_lock(session, "topic_flashcard", topic_id):
-        try:
-            current_topic = session.get(ProgrammingTopic, topic_id)
-            if current_topic is None:
-                raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-            current_subject = session.get(ProgrammingSubject, current_topic.subject_id)
-            if (
-                current_subject is None
-                or current_subject.id != subject_id
-                or current_subject.child_id != child_id
-            ):
-                raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-            current_ai_content = _validate_topic_lesson_content(current_topic.ai_content)
-            current_fcs = session.exec(
-                select(ProgrammingFlashcard).where(
-                    ProgrammingFlashcard.topic_id == topic_id
-                )
-            ).all()
-            current_fronts = [flashcard.front for flashcard in current_fcs]
-            validated_flashcards = validate_additional_topic_flashcards(
-                raw_flashcards,
-                existing_fronts=current_fronts,
-                ai_content=current_ai_content,
-                require_code=track == PROGRAMMING_TRACK,
-            )
-
-            now = datetime.utcnow()
-            for card in validated_flashcards:
-                flashcard = ProgrammingFlashcard(
-                    topic_id=topic_id,
-                    subject_id=subject_id,
-                    child_id=child_id,
-                    front=card.front,
-                    back=card.back,
-                    code_example=card.code_example,
-                    created_at=now,
-                )
-                session.add(flashcard)
-                session.flush()
-                seed_coding_review_item(session, child_id, flashcard.id or 0)
-                created.append(flashcard)
-            session.commit()
-        except ValueError as exc:
-            session.rollback()
-            raise HTTPException(status_code=502, detail=str(exc)) from exc
-        except HTTPException:
-            session.rollback()
-            raise
-        except Exception:
-            session.rollback()
-            raise
-
-    for flashcard in created:
-        session.refresh(flashcard)
-    return [ProgrammingFlashcardSchema.model_validate(flashcard) for flashcard in created]
-
-
-@app.post("/api/coding/topics/{topic_id}/flashcards", response_model=ProgrammingFlashcardSchema, status_code=201)
-def create_topic_flashcard(
-    topic_id: int,
-    payload: CreateProgrammingFlashcardSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingFlashcardSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    topic = session.get(ProgrammingTopic, topic_id)
-    if topic is None:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    subject = session.get(ProgrammingSubject, topic.subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    fc = ProgrammingFlashcard(
-        topic_id=topic_id,
-        subject_id=topic.subject_id,
-        child_id=child.id or 0,
-        front=payload.front.strip(),
-        back=payload.back.strip(),
-        code_example=(payload.code_example or "").strip() or None,
-        created_at=datetime.utcnow(),
-    )
-    session.add(fc)
-    session.flush()
-    seed_coding_review_item(session, child.id or 0, fc.id or 0)
-    session.commit()
-    session.refresh(fc)
-    return ProgrammingFlashcardSchema(
-        id=fc.id or 0, topic_id=fc.topic_id, subject_id=fc.subject_id,
-        front=fc.front, back=fc.back, code_example=fc.code_example,
-        created_at=fc.created_at,
-    )
-
-
-@app.put("/api/coding/flashcards/{flashcard_id}", response_model=ProgrammingFlashcardSchema)
-def update_coding_flashcard(
-    flashcard_id: int,
-    payload: UpdateProgrammingFlashcardSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingFlashcardSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    fc = session.get(ProgrammingFlashcard, flashcard_id)
-    if fc is None or fc.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    if payload.front is not None:
-        fc.front = payload.front.strip()
-    if payload.back is not None:
-        fc.back = payload.back.strip()
-    if payload.code_example is not None:
-        fc.code_example = payload.code_example.strip() or None
-    session.add(fc)
-    session.commit()
-    session.refresh(fc)
-    return ProgrammingFlashcardSchema(
-        id=fc.id or 0, topic_id=fc.topic_id, subject_id=fc.subject_id,
-        front=fc.front, back=fc.back, code_example=fc.code_example,
-        created_at=fc.created_at,
-    )
-
-
-@app.delete("/api/coding/flashcards/{flashcard_id}", status_code=204)
-def delete_coding_flashcard(
-    flashcard_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> None:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    fc = session.get(ProgrammingFlashcard, flashcard_id)
-    if fc is None or fc.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
-    for ri in session.exec(select(CodingReviewItem).where(CodingReviewItem.flashcard_id == flashcard_id)).all():
-        session.delete(ri)
-    session.delete(fc)
-    session.commit()
-
-
-@app.get("/api/coding/review", response_model=CodingReviewSessionSchema)
-def get_coding_review(
-    request: Request,
-    subject_id: Optional[int] = None,
-    limit: int = 20,
-    session: Session = Depends(get_session),
-) -> CodingReviewSessionSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    if subject_id is not None:
-        cards = build_coding_review_cards(session, child.id or 0, subject_id=subject_id, limit=limit)
-    else:
-        track_subject_ids = set(
-            session.exec(
-                select(ProgrammingSubject.id).where(
-                    ProgrammingSubject.child_id == child.id,
-                    *curriculum_scope(
-                        request_curriculum_track(request),
-                        request_discipline_id(request, session, child.id or 0),
-                    ),
-                )
-            ).all()
-        )
-        cards = [
-            card
-            for card in build_coding_review_cards(session, child.id or 0, limit=10_000)
-            if card.subject_id in track_subject_ids
-        ][:limit]
-    return CodingReviewSessionSchema(total_due=len(cards), items=cards)
-
-
-@app.post("/api/coding/review/attempt", response_model=CodingReviewResultSchema)
-def submit_coding_review_attempt(
-    payload: CodingReviewAttemptSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> CodingReviewResultSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    if payload.rating is None and payload.correct is None:
-        raise HTTPException(status_code=422, detail="Informe rating (knew/partial/unknown) ou correct.")
-    try:
-        item = register_coding_review_attempt(
-            session=session,
-            child_id=child.id or 0,
-            review_item_id=payload.review_item_id,
-            correct=bool(payload.correct),
-            rating=payload.rating,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    flashcard = session.get(ProgrammingFlashcard, item.flashcard_id)
-    topic = session.get(ProgrammingTopic, flashcard.topic_id) if flashcard is not None else None
-    subject = session.get(ProgrammingSubject, flashcard.subject_id) if flashcard is not None else None
-    resolved_rating = payload.rating or ("knew" if payload.correct else "unknown")
-    add_daily_activity(
-        session,
-        child_id=child.id or 0,
-        activity_type=curriculum_activity_type(subject, "coding_review"),
-        activity_title=(
-            f"Revisão de {subject.name if subject_track(subject) == GENERAL_TRACK else 'programação'}: "
-            f"{flashcard.front if flashcard else 'card'}"
-        ),
-        activity_id=item.id,
-        result_score=review_rating_score(resolved_rating, payload.correct),
-        result_details={
-            "review_item_id": item.id,
-            "flashcard_id": flashcard.id if flashcard else None,
-            "subject_id": flashcard.subject_id if flashcard else None,
-            "subject_name": subject.name if subject else None,
-            "topic_id": flashcard.topic_id if flashcard else None,
-            "topic_title": topic.title if topic else None,
-            "rating": resolved_rating,
-            "correct": payload.correct,
-        },
-    )
-    session.commit()
-    session.refresh(item)
-    return CodingReviewResultSchema(
-        review_item_id=item.id or 0,
-        difficulty_score=item.difficulty_score,
-        next_review=item.next_review,
-        error_count=item.error_count,
-        correct_count=item.correct_count,
-    )
-
-
 # ── Flashcard deck (Anki-style) endpoints ─────────────────────────────────────
-
-def _require_owned_subject(session: Session, child, subject_id: int) -> ProgrammingSubject:
-    subject = session.get(ProgrammingSubject, subject_id)
-    if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    return subject
-
-
-def _deck_config_schema(config: CodingDeckConfig) -> DeckConfigSchema:
-    return DeckConfigSchema(
-        new_per_day=config.new_per_day,
-        max_reviews_per_day=config.max_reviews_per_day,
-        learning_steps=config.learning_steps,
-        relearning_steps=config.relearning_steps,
-        graduating_interval=config.graduating_interval,
-        easy_interval=config.easy_interval,
-        desired_retention=config.desired_retention,
-        maximum_interval=config.maximum_interval,
-        insertion_order=config.insertion_order,
-        new_cards_ignore_review_limit=config.new_cards_ignore_review_limit,
-        leech_threshold=config.leech_threshold,
-        leech_action=config.leech_action,
-        # show actual weights in the UI; fall back to defaults when unset
-        fsrs_parameters=config.fsrs_parameters or fsrs_service.DEFAULT_W_STR,
-    )
-
-
-@app.get("/api/coding/subjects/{subject_id}/deck", response_model=DeckOverviewSchema)
-def get_deck_overview(
-    subject_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> DeckOverviewSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    subject = _require_owned_subject(session, child, subject_id)
-    config = get_or_create_deck_config(session, child.id or 0, subject_id)
-    reset_daily_counters(config)
-    now = datetime.utcnow()
-    rows = []
-    topic_cache: dict[int, ProgrammingTopic | None] = {}
-    flashcards = session.exec(
-        select(ProgrammingFlashcard).where(
-            ProgrammingFlashcard.child_id == child.id,
-            ProgrammingFlashcard.subject_id == subject_id,
-        )
-    ).all()
-    for fc in flashcards:
-        item = seed_coding_review_item(session, child.id or 0, fc.id or 0)
-        if fc.topic_id not in topic_cache:
-            topic_cache[fc.topic_id] = session.get(ProgrammingTopic, fc.topic_id)
-        rows.append((fc, topic_cache[fc.topic_id], item))
-    session.commit()
-
-    stats = compute_deck_stats(rows, config, now)
-    cards = [
-        DeckCardSchema(
-            review_item_id=item.id or 0,
-            flashcard_id=fc.id or 0,
-            topic_id=fc.topic_id,
-            topic_title=(topic.title if topic else "—"),
-            front=fc.front,
-            back=fc.back,
-            code_example=fc.code_example,
-            state=item.fsrs_state or "new",
-            due=item.next_review,
-            interval_label=("novo" if (item.reps or 0) == 0 else fsrs_service.format_interval(
-                max((item.next_review - now).total_seconds() / 60.0, 0.0)
-            )),
-            reps=item.reps or 0,
-            lapses=item.lapses or 0,
-            suspended=bool(getattr(item, "suspended", False)),
-            is_leech=bool(getattr(item, "is_leech", False)),
-        )
-        for fc, topic, item in rows
-    ]
-    return DeckOverviewSchema(
-        subject_id=subject_id,
-        subject_name=subject.name,
-        config=_deck_config_schema(config),
-        stats=DeckStatsSchema(**stats),
-        cards=cards,
-    )
-
-
-@app.put("/api/coding/subjects/{subject_id}/deck/config", response_model=DeckConfigSchema)
-def update_deck_config(
-    subject_id: int,
-    payload: UpdateDeckConfigSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> DeckConfigSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    _require_owned_subject(session, child, subject_id)
-    config = get_or_create_deck_config(session, child.id or 0, subject_id)
-    data = payload.model_dump(exclude_unset=True)
-    for key, value in data.items():
-        setattr(config, key, value)
-    config.updated_at = datetime.utcnow()
-    session.add(config)
-    session.commit()
-    session.refresh(config)
-    return _deck_config_schema(config)
-
-
-@app.get("/api/coding/subjects/{subject_id}/deck/study", response_model=DeckStudySessionSchema)
-def get_deck_study(
-    subject_id: int,
-    request: Request,
-    limit: int = 50,
-    session: Session = Depends(get_session),
-) -> DeckStudySessionSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    _require_owned_subject(session, child, subject_id)
-    config = get_or_create_deck_config(session, child.id or 0, subject_id)
-    reset_daily_counters(config)
-    now = datetime.utcnow()
-    queue, rows = build_deck_queue(session, child.id or 0, subject_id, config, limit=limit)
-    session.commit()
-    stats = compute_deck_stats(rows, config, now)
-    items = []
-    for fc, topic, item in queue:
-        items.append(
-            DeckStudyCardSchema(
-                review_item_id=item.id or 0,
-                flashcard_id=fc.id or 0,
-                topic_title=(topic.title if topic else "—"),
-                front=fc.front,
-                back=fc.back,
-                code_example=fc.code_example,
-                state=item.fsrs_state or "new",
-                previews=preview_for_item(item, config, now),
-            )
-        )
-    return DeckStudySessionSchema(stats=DeckStatsSchema(**stats), items=items)
-
-
-@app.post("/api/coding/deck/attempt", response_model=DeckAttemptResultSchema)
-def submit_deck_attempt(
-    payload: DeckAttemptSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> DeckAttemptResultSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    item = session.get(CodingReviewItem, payload.review_item_id)
-    if item is None or item.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Card não encontrado.")
-    fc = session.get(ProgrammingFlashcard, item.flashcard_id)
-    if fc is None:
-        raise HTTPException(status_code=404, detail="Card não encontrado.")
-    config = get_or_create_deck_config(session, child.id or 0, fc.subject_id)
-    reset_daily_counters(config)
-    try:
-        item = apply_deck_attempt(session, child.id or 0, payload.review_item_id, payload.rating, config)
-    except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    topic = session.get(ProgrammingTopic, fc.topic_id)
-    subject = session.get(ProgrammingSubject, fc.subject_id)
-    add_daily_activity(
-        session,
-        child_id=child.id or 0,
-        activity_type=curriculum_activity_type(subject, "flashcard"),
-        activity_title=f"Flashcard: {fc.front}",
-        activity_id=fc.id,
-        result_score=deck_rating_score(payload.rating),
-        result_details={
-            "review_item_id": item.id,
-            "flashcard_id": fc.id,
-            "subject_id": fc.subject_id,
-            "subject_name": subject.name if subject else None,
-            "topic_id": fc.topic_id,
-            "topic_title": topic.title if topic else None,
-            "rating": payload.rating,
-            "state": item.fsrs_state,
-        },
-    )
-    session.commit()
-    session.refresh(item)
-    session.refresh(config)
-    now = datetime.utcnow()
-    rows = []
-    topic_cache: dict[int, ProgrammingTopic | None] = {}
-    flashcards = session.exec(
-        select(ProgrammingFlashcard).where(
-            ProgrammingFlashcard.child_id == child.id,
-            ProgrammingFlashcard.subject_id == fc.subject_id,
-        )
-    ).all()
-    for f in flashcards:
-        ri = seed_coding_review_item(session, child.id or 0, f.id or 0)
-        rows.append((f, None, ri))
-    stats = compute_deck_stats(rows, config, now)
-    return DeckAttemptResultSchema(
-        review_item_id=item.id or 0,
-        state=item.fsrs_state or "new",
-        next_review=item.next_review,
-        interval_label=fsrs_service.format_interval(max((item.next_review - now).total_seconds() / 60.0, 0.0)),
-        stats=DeckStatsSchema(**stats),
-    )
-
-
-@app.post("/api/coding/subjects/{subject_id}/deck/cards", response_model=ProgrammingFlashcardSchema, status_code=201)
-def create_deck_card(
-    subject_id: int,
-    payload: CreateDeckCardSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> ProgrammingFlashcardSchema:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    _require_owned_subject(session, child, subject_id)
-    topic: ProgrammingTopic | None = None
-    if payload.topic_id is not None:
-        topic = session.get(ProgrammingTopic, payload.topic_id)
-        if topic is None or topic.subject_id != subject_id:
-            raise HTTPException(status_code=404, detail="Tópico não encontrado.")
-    if topic is None:
-        # Attach to (or create) a default "Cards avulsos" topic for this subject.
-        topics = session.exec(
-            select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)
-        ).all()
-        topic = next((t for t in topics if t.title == "Cards avulsos"), None)
-        if topic is None:
-            now = datetime.utcnow()
-            topic = ProgrammingTopic(
-                subject_id=subject_id,
-                title="Cards avulsos",
-                order_index=len(topics),
-                created_at=now,
-                updated_at=now,
-            )
-            session.add(topic)
-            session.flush()
-    fc = ProgrammingFlashcard(
-        topic_id=topic.id or 0,
-        subject_id=subject_id,
-        child_id=child.id or 0,
-        front=payload.front.strip(),
-        back=payload.back.strip(),
-        code_example=(payload.code_example or "").strip() or None,
-        created_at=datetime.utcnow(),
-    )
-    session.add(fc)
-    session.flush()
-    seed_coding_review_item(session, child.id or 0, fc.id or 0)
-    session.commit()
-    session.refresh(fc)
-    return ProgrammingFlashcardSchema(
-        id=fc.id or 0, topic_id=fc.topic_id, subject_id=fc.subject_id,
-        front=fc.front, back=fc.back, code_example=fc.code_example,
-        created_at=fc.created_at,
-    )
 
 
 # ── LeetCode trainer endpoints ────────────────────────────────────────────────
-
-def _build_leetcode_method_schema(m: LeetCodeMethod) -> LeetCodeMethodSchema:
-    return LeetCodeMethodSchema(
-        id=m.id or 0, name=m.name, category=m.category, language=m.language,
-        explanation=m.explanation, code_example=m.code_example,
-        example_output=m.example_output, complexity_time=m.complexity_time,
-        complexity_space=m.complexity_space, order_index=m.order_index,
-        created_at=m.created_at,
-    )
-
-
-@app.get("/api/coding/leetcode", response_model=list[LeetCodeMethodSchema])
-def list_leetcode_methods(
-    request: Request,
-    session: Session = Depends(get_session),
-) -> list[LeetCodeMethodSchema]:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    methods = sorted(
-        session.exec(select(LeetCodeMethod).where(LeetCodeMethod.child_id == child.id)).all(),
-        key=lambda m: m.order_index,
-    )
-    return [_build_leetcode_method_schema(m) for m in methods]
-
-
-@app.post("/api/coding/leetcode/generate", response_model=LeetCodeMethodSchema, status_code=201)
-def generate_leetcode_method_endpoint(
-    payload: GenerateLeetCodeMethodRequestSchema,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> LeetCodeMethodSchema:
-    user_session = require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(status_code=422, detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.")
-    existing = sorted(
-        session.exec(select(LeetCodeMethod).where(LeetCodeMethod.child_id == child.id)).all(),
-        key=lambda m: m.order_index,
-    )
-    try:
-        data = generate_leetcode_method(
-            existing_names=[m.name for m in existing],
-            hint=payload.hint,
-            language=payload.language,
-            ai_config=ai_config,
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-    method = LeetCodeMethod(
-        child_id=child.id or 0,
-        name=data["name"],
-        category=data["category"],
-        language=payload.language,
-        explanation=data["explanation"],
-        code_example=data["code_example"],
-        example_output=data["example_output"],
-        complexity_time=data["complexity_time"],
-        complexity_space=data["complexity_space"],
-        order_index=len(existing),
-        created_at=datetime.utcnow(),
-    )
-    session.add(method)
-    session.flush()
-    add_daily_activity(
-        session,
-        child_id=child.id or 0,
-        activity_type="leetcode",
-        activity_title=f"LeetCode: {method.name}",
-        activity_id=method.id,
-        result_details={
-            "action": "method_generated",
-            "language": method.language,
-            "category": method.category,
-        },
-    )
-    session.commit()
-    session.refresh(method)
-    return _build_leetcode_method_schema(method)
-
-
-@app.delete("/api/coding/leetcode/{method_id}", status_code=204)
-def delete_leetcode_method(
-    method_id: int,
-    request: Request,
-    session: Session = Depends(get_session),
-) -> None:
-    require_parent_session(request, session)
-    child = get_requested_child(request=request, session=session)
-    method = session.get(LeetCodeMethod, method_id)
-    if method is None or method.child_id != child.id:
-        raise HTTPException(status_code=404, detail="Método não encontrado.")
-    session.delete(method)
-    session.commit()
 
 
 # ── Auth endpoints ────────────────────────────────────────────────────────────
@@ -13648,36 +10840,12 @@ def get_activity_period_summary(
 # screen.
 # ══════════════════════════════════════════════════════════════════════════════
 
-OBJECTIVE_ACTIVE = "active"
-OBJECTIVE_ARCHIVED = "archived"
 OBJECTIVE_NOT_FOUND = "Objetivo não encontrado."
 OBJECTIVE_ITEM_NOT_FOUND = "Item do objetivo não encontrado."
 # One account cannot be allowed to grow the table without bound; these are far
 # above any real plan and only exist to stop a script.
 MAX_OBJECTIVES_PER_CHILD = 60
 MAX_ITEMS_PER_OBJECTIVE = 200
-
-
-def objective_items_for(session: Session, objective_id: int) -> list[ObjectiveItem]:
-    items = session.exec(
-        select(ObjectiveItem).where(ObjectiveItem.objective_id == objective_id)
-    ).all()
-    return sorted(items, key=lambda item: (item.order_index, item.id or 0))
-
-
-def objective_progress(items: list[ObjectiveItem]) -> tuple[int, int, int]:
-    """(done_weight, total_weight, percent) for one objective's items.
-
-    An objective with no items yet is 0% rather than 100%: nothing was studied,
-    and reporting a finished goal for an empty list is the one answer that would
-    make the number useless.
-    """
-
-    total_weight = sum(max(1, item.weight) for item in items)
-    done_weight = sum(max(1, item.weight) for item in items if item.done)
-    if total_weight <= 0:
-        return 0, 0, 0
-    return done_weight, total_weight, round(done_weight * 100 / total_weight)
 
 
 def objective_study_options_for(session: Session, child: ChildProfile) -> list[dict]:
@@ -13720,123 +10888,6 @@ def build_objective_schema(objective: Objective, items: list[ObjectiveItem], *, 
     )
 
 
-def sync_objective_achievement(
-    session: Session,
-    objective: Objective,
-    items: list[ObjectiveItem],
-) -> None:
-    """Keep ``achieved_at`` honest, and log the day the objective was reached.
-
-    Unchecking an item after the celebration clears the flag again: the badge
-    describes the current list, not the best moment it ever had.
-    """
-
-    _, _, percent = objective_progress(items)
-    reached = bool(items) and percent >= 100
-    if reached and objective.achieved_at is None:
-        objective.achieved_at = datetime.utcnow()
-        add_daily_activity(
-            session,
-            child_id=objective.child_id,
-            activity_type="objective",
-            activity_title=f"Objetivo concluído: {objective.title}",
-            activity_id=objective.id,
-            result_score=100.0,
-            result_details={"items": len(items)},
-        )
-    elif not reached and objective.achieved_at is not None:
-        objective.achieved_at = None
-
-
-# Which objective area each kind of study credits. `free` is deliberately
-# absent: an item the learner wrote as "ler o capítulo 3" has no event in the
-# app that could stand for it, and guessing would check off the wrong line.
-STUDY_QUESTION_AREA_TO_OBJECTIVE = {"english": "language", "diverse": "diverse"}
-AUTO_CREDITABLE_OBJECTIVE_AREAS = {"language", "coding", "diverse", "exam"}
-
-
-def credit_objective_area(
-    session: Session,
-    *,
-    child_id: int,
-    area: str | None,
-) -> ObjectiveItem | None:
-    """Check off the next open item of ``area``, so studying moves the goal.
-
-    The learner still writes the checklist; this only decides *when* its next
-    line is done. Two rules keep the percentage honest:
-
-    * one item per area per day. Any finer and a single quiz would tick off a
-      whole objective in one sitting — twenty answers are one study block, not
-      twenty milestones. Any coarser and the list would never move on its own,
-      which is the complaint this answers.
-    * always the first item still open, in the order the learner arranged, so
-      the objective advances down the list instead of sideways.
-
-    Returns the item it credited, or None when nothing was owed today.
-    """
-
-    if area not in AUTO_CREDITABLE_OBJECTIVE_AREAS:
-        return None
-
-    today = activity_today()
-    # Only the newest few matter: the question is whether *any* item of this
-    # area was already credited today, not how many ever were.
-    recently_credited = session.exec(
-        select(ObjectiveItem)
-        .where(
-            ObjectiveItem.child_id == child_id,
-            ObjectiveItem.area == area,
-            ObjectiveItem.auto_completed == True,  # noqa: E712 - SQL, not Python
-            ObjectiveItem.completed_at != None,  # noqa: E711 - SQL, not Python
-        )
-        .order_by(ObjectiveItem.completed_at.desc())
-        .limit(5)
-    ).all()
-    if any(activity_date_for(item.completed_at) == today for item in recently_credited):
-        return None
-
-    hidden_plans = archived_plan_ids(session, child_id)
-    objectives = [
-        objective
-        for objective in sorted_objectives(
-            session.exec(
-                select(Objective).where(
-                    Objective.child_id == child_id,
-                    Objective.status == OBJECTIVE_ACTIVE,
-                )
-            ).all()
-        )
-        if objective.plan_id not in hidden_plans
-    ]
-    if not objectives:
-        return None
-
-    for objective in objectives:
-        pending = [
-            item
-            for item in objective_items_for(session, objective.id or 0)
-            if item.area == area and not item.done
-        ]
-        if not pending:
-            continue
-
-        item = pending[0]
-        item.done = True
-        item.completed_at = datetime.utcnow()
-        item.auto_completed = True
-        objective.updated_at = item.completed_at
-        session.add(item)
-        session.add(objective)
-        session.flush()
-        sync_objective_achievement(
-            session, objective, objective_items_for(session, objective.id or 0)
-        )
-        return item
-
-    return None
-
-
 def require_owned_objective(session: Session, *, objective_id: int, child_id: int) -> Objective:
     objective = session.get(Objective, objective_id)
     if objective is None or objective.child_id != child_id:
@@ -13858,24 +10909,6 @@ def next_objective_item_order(session: Session, objective_id: int) -> int:
         )
     ).one()
     return int(highest or 0) + 1
-
-
-def sorted_objectives(objectives: Iterable[Objective]) -> list[Objective]:
-    """Nearest deadline first, then the order the learner arranged them in.
-
-    A dated objective outranks an undated one because that is the one with a
-    clock on it; everything else falls back to creation order.
-    """
-
-    return sorted(
-        objectives,
-        key=lambda objective: (
-            objective.target_date is None,
-            objective.target_date or date.max,
-            objective.order_index,
-            objective.id or 0,
-        ),
-    )
 
 
 def create_objective_items(
@@ -13903,21 +10936,6 @@ def create_objective_items(
                 created_at=now,
             )
         )
-
-
-def archived_plan_ids(session: Session, child_id: int) -> set[int]:
-    """Plans put away by the learner. Their priorities leave the active views with them."""
-
-    return {
-        plan_id
-        for plan_id in session.exec(
-            select(StudyPlan.id).where(
-                StudyPlan.child_id == child_id,
-                StudyPlan.status == OBJECTIVE_ARCHIVED,
-            )
-        ).all()
-        if plan_id is not None
-    }
 
 
 @app.get("/api/objectives/study-options", response_model=ObjectiveStudyOptionsSchema)

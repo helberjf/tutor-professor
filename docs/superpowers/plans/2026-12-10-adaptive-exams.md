@@ -12,7 +12,7 @@
 
 - [x] Add tests in `scripts/test_exam_generation.py` for source coverage, weighted allocation, error prioritization, blind review and rejection of unsupported items.
 - [x] Run with the existing project virtualenv; confirm missing functionality fails before implementing.
-- [x] Add normal/competition schema contracts, durable `ExamPaper`, attempt mode/paper/duration fields and migration 0044.
+- [x] Add normal/competition schema contracts, durable `ExamPaper`, attempt mode/paper/duration fields and migration 0047.
 
 ## Task 2 — generation service
 

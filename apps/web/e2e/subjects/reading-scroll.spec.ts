@@ -104,3 +104,37 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(page.getByRole('dialog').locator('main')).toHaveCSS('font-size', '18px');
   });
 }
+
+test('setas do teclado sublinham a frase que está sendo lida', async ({ page, account, api }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  expect((await api.put('/api/account/modules', { data: { modules: { coding: true } } })).ok()).toBeTruthy();
+  const subject = await (await api.post('/api/coding/subjects', { data: { name: 'Guia de leitura E2E' } })).json();
+  const topic = await (await api.post(`/api/coding/subjects/${subject.id}/topics`, {
+    data: { title: 'Frases marcadas', generate_ai: false },
+  })).json();
+  const sentences = Array.from({ length: 400 }, (_, index) => `Frase número ${index + 1} da aula.`);
+  expect((await api.put(`/api/coding/topics/${topic.id}`, { data: { ai_content: {
+    sections: [{ title: 'Parte guiada', body: `${sentences.slice(0, 30).join(' ')}\n\n${sentences.slice(30).join(' ')}` }],
+    quiz: [], flashcards: [],
+  } } })).ok()).toBeTruthy();
+  await signIn(page, account);
+  await page.goto(`/study?tab=coding&subject_id=${subject.id}&topic_id=${topic.id}`);
+  await page.getByRole('button', { name: 'Iniciar estudo', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  const current = dialog.locator('[data-testid="reading-body"] [aria-current="true"]');
+  const body = dialog.locator('main');
+
+  await expect(current).toHaveCount(0);
+  await page.keyboard.press('ArrowDown');
+  await expect(current).toHaveText('Frase número 1 da aula.');
+  await page.keyboard.press('ArrowDown');
+  await expect(current).toHaveText('Frase número 2 da aula.');
+  await page.keyboard.press('ArrowUp');
+  await expect(current).toHaveText('Frase número 1 da aula.');
+  for (let i = 0; i < 199; i += 1) await page.keyboard.press('ArrowDown');
+  await expect(current).toHaveText('Frase número 200 da aula.');
+  await expect(current).toBeInViewport();
+  await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  // The paragraph break between sentence 30 and 31 survives the split.
+  expect(await dialog.locator('[data-testid="reading-body"]').evaluate(element => element.textContent)).toContain('aula.\n\nFrase número 31');
+});

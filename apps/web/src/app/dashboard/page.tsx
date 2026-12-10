@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { DailyReadingGoal } from '@/components/daily-reading-goal';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { api, type StudyDashboard, ApiError } from '@/lib/api';
@@ -11,6 +12,8 @@ import { ObjectivesProgressCard } from '@/components/objectives-progress-card';
 import { StudyStartSection } from '@/components/study-start-section';
 import { StatusCard } from '@/components/status-card';
 import { t } from '@/lib/i18n';
+import { useFocusTimer } from '@/hooks/use-focus-timer';
+import { formatTimer, getTodaysFocusSeconds } from '@/lib/pomodoro';
 
 type GateState = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 
@@ -20,7 +23,14 @@ export default function DashboardPage() {
   const [dashboard, setDashboard] = useState<StudyDashboard | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [pomodoroState] = useState({ completedByDate: {} as Record<string, number> });
+  const { state: pomodoroState } = useFocusTimer();
+  const focusReady = pomodoroState !== null;
+
+  useEffect(() => {
+    if (!loading && focusReady && window.location.hash === '#focus-time') {
+      document.getElementById('focus-time')?.scrollIntoView({ block: 'start' });
+    }
+  }, [loading, focusReady]);
 
   useEffect(() => {
     let cancelled = false;
@@ -157,12 +167,21 @@ export default function DashboardPage() {
 
         <StudyStartSection />
 
+        <DailyReadingGoal />
+        {pomodoroState && (
+          <section id="focus-time" className="app-surface scroll-mt-20 rounded-2xl p-4">
+            <h2 className="font-bold text-slate-800">{t('Tempo de foco hoje')}</h2>
+            <p className="mt-1 text-xl font-black tabular-nums text-primary-dark">{formatTimer(getTodaysFocusSeconds(pomodoroState))}</p>
+            <p className="mt-1 text-xs text-slate-600">{t('Sessões de foco registradas neste navegador.')}</p>
+          </section>
+        )}
+
         <ObjectivesProgressCard />
 
         <ActivityLogSection />
 
         <section className="rounded-[1.6rem] border-2 border-slate-100 bg-white/95 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.08)] md:p-6">
-          <DashboardOverview dashboard={dashboard} pomodoroState={pomodoroState} />
+          <DashboardOverview dashboard={dashboard} pomodoroState={pomodoroState ?? { completedByDate: {} }} />
         </section>
       </div>
     </main>

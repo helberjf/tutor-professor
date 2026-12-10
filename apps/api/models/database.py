@@ -222,6 +222,9 @@ class ChildProfile(SQLModel, table=True):
     voice_preference: str = "af_bella"
     auto_audio: bool = True
     target_language: str = "English"
+    # Lesson parts to read per day; None means no daily goal was set.
+    daily_reading_goal: Optional[int] = Field(default=None)
+    daily_reading_goal_unit: Optional[str] = Field(default=None, max_length=16)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class Lesson(SQLModel, table=True):
@@ -322,8 +325,32 @@ class StudyDay(SQLModel, table=True):
     # stays optional: a child who answered the queue has studied, whether or not
     # anybody typed a line about it.
     auto_completed_at: Optional[datetime] = Field(default=None)
+    # Lesson parts read for the first time on this day (None counts as 0). It
+    # is what the daily reading goal is measured against.
+    reading_parts: Optional[int] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class FocusSession(SQLModel, table=True):
+    """One pomodoro of focus: what it was for, how often the learner left, how it went."""
+
+    __table_args__ = (Index("ix_focussession_child_id_study_date", "child_id", "study_date"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    child_id: int = Field(foreign_key="childprofile.id", index=True)
+    study_date: date
+    goal: str = Field(default="", max_length=200)
+    planned_seconds: int = Field(default=1500)
+    started_at: datetime = Field(default_factory=datetime.utcnow)
+    ended_at: Optional[datetime] = Field(default=None)
+    # Times the learner switched to another tab or app while the timer ran.
+    leave_count: int = Field(default=0)
+    away_seconds: int = Field(default=0)
+    # done | partial | not, answered when the pomodoro ends; None until then.
+    outcome: Optional[str] = Field(default=None, max_length=20)
+    # Thoughts parked during the session to deal with afterwards.
+    thoughts: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class AudioCache(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -425,6 +452,8 @@ class ProgrammingSubject(SQLModel, table=True):
     track: str = Field(default="programming", max_length=20, index=True)
     # The discipline a general subject belongs to; empty for programming.
     discipline_id: Optional[int] = Field(default=None, foreign_key="studydiscipline.id", index=True)
+    # The day of the exam this subject prepares for, behind the countdown.
+    exam_date: Optional[date] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 

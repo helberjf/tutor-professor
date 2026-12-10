@@ -268,7 +268,15 @@ def test_guest_fallback_is_off_by_default() -> None:
 def test_no_route_source_selects_a_child_by_raw_header() -> None:
     """The X-Child-ID header may only be read by the one helper that checks it."""
 
-    source = (API_DIR / "main.py").read_text(encoding="utf-8")
+    # Routes live in main.py and routers/, the checked helper in deps.py: scan all
+    # of them, so a router added later cannot read the header on its own.
+    files = [
+        API_DIR / "main.py",
+        API_DIR / "deps.py",
+        API_DIR / "learning.py",
+        *sorted((API_DIR / "routers").glob("*.py")),
+    ]
+    source = "\n".join(path.read_text(encoding="utf-8") for path in files)
     readers = re.findall(r'headers\.get\(\s*"x-child-id"', source, re.IGNORECASE)
     require(
         len(readers) == 1,
