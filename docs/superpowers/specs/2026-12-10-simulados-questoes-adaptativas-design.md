@@ -1,8 +1,20 @@
 # Questões adaptativas para simulados
 
-## Objetivo e escopo em refinamento
+## Objetivo e escopo aprovado
 
 Permitir gerar questões inéditas por IA dentro de um simulado, com foco nos erros da preparação ou na ampliação geral do acervo. Cada preparação corresponde a um `Exam`; conteúdo e desempenho são isolados por simulado e perfil do aluno. O objetivo pedagógico é reduzir erros recorrentes e permitir acompanhar a evolução, sem prometer redução automática.
+
+## Dois modos e custo: refinamento autorizado
+
+A implementação foi autorizada com dois modos visíveis: **Prova normal**, que usa apenas questões já salvas no acervo normal e não chama IA para iniciar ou retomar; e **Prova estilo concurso**, com ilustração de medalha/chama, maior dificuldade estimada e aviso de maior consumo de tokens antes de gerar. Tokens e custo do provedor dependem do modelo; créditos do app são cobrados por chamada bem-sucedida quando usada a chave da plataforma, incluindo revisões e novas tentativas. Chave própria segue o consumo do provedor, sem créditos do app.
+
+Nesta entrega, o perfil concurso usa cinco alternativas, uma correta e três minutos por questão. O planejamento determinístico distribui a quantidade (1 a 100) por todos os tópicos e respeita pesos de domínios quando cadastrados. A qualidade é sustentada pelo material salvo e pela revisão; o modo não afirma reproduzir um edital oficial nem ter calibração empírica de dificuldade. Importação e interpretação automática de editais e provas externas ficam fora desta entrega.
+
+O plano é criado sem chamadas de IA; a geração depende de um segundo clique explícito. Cada etapa elabora e revisa no máximo cinco questões de um tópico. Até duas correções adicionais podem ser solicitadas em uma etapa rejeitada. Estado, fontes congeladas e lotes aprovados persistem em `ExamPaper`. Fechar ou parar a interface interrompe entre lotes, preservando o que já foi aprovado; o lote em andamento ainda pode consumir tokens. Um lease de quinze minutos impede a mesma etapa de ser gerada simultaneamente e permite recuperação após queda do processo. A gravação de questões é serializada por preparação e usa savepoint contra conflitos de identidade.
+
+Tópicos sem fonte suficiente, nomes maiores que 120 caracteres, quantidade menor que a cobertura mínima e material acima de 18.000 caracteres por tópico são rejeitados antes de consumir IA no modo concurso. Para preparações antigas sem matéria vinculada, as questões e explicações salvas são a base de referência, identificadas como acervo sem edital. O revisor não recebe o gabarito ou justificativas propostos: resolve os itens e sua resposta deve concordar com o autor. Trechos de suporte precisam existir literalmente na fonte congelada; cada alternativa recebe comentário para o resultado.
+
+O histórico apresenta até dez tentativas por modo e a variação da taxa de erros em pontos percentuais. Tentativas e duração são congeladas ao início. Questões exclusivas de provas de concurso não entram automaticamente no sorteio normal. Questões geradas pelo formulário de prática entram no acervo normal; a partir do resultado, o formulário abre focado nos erros daquela tentativa.
 
 ## Experiência
 
@@ -62,7 +74,7 @@ Validar a quantidade exata, todas as questões e suas identidades usando `valida
 - `POST /api/exams/{exam_id}/questions/generate`: recebe `mode` (`mistakes` ou `new`), `count`, `context` e `attempt_id` opcional apenas para o modo de erros. Retorna quantidade criada, tamanho atualizado do acervo e questões salvas.
 - Estender `ExamOverviewSchema` com resumo de erros elegíveis, taxa de erros atual, variação e histórico de até dez tentativas. Calcular taxas a partir de `question_count - correct_count`; não usar o arredondamento de `score_percent` como fonte.
 - Manter autenticação, propriedade do simulado e configuração de IA nos padrões existentes de `main.py`. Capturar os dados necessários e liberar a transação antes da chamada externa. Revalidar propriedade e acervo antes de persistir, usando o bloqueio de geração existente.
-- A geração adaptativa usa as tabelas existentes. A prova completa requer persistir plano, fontes/versionamento, itens revisados e estado de preparação, além do modo (`standard` ou `full`), matriz e duração na tentativa. Implementar migração com compatibilidade para tentativas antigas. O início recebe o modo opcional, mantendo `standard` como padrão; `full` exige uma preparação pronta e usa seus itens aprovados. A duração persistida deve ser usada no cronômetro, retomada e resultado. Uma tentativa já aberta é retomada no seu modo original, sem converter nem descartar seu progresso.
+- A geração adaptativa usa as tabelas existentes. A prova completa requer persistir plano, fontes/versionamento, itens revisados e estado de preparação, além do modo (`standard` ou `competition`), matriz e duração na tentativa. A migração 0044 mantém compatibilidade com tentativas antigas. A rota existente inicia `standard`; a rota de início da preparação exige uma prova `competition` pronta e usa seus itens aprovados. A duração persistida é usada no cronômetro, retomada e resultado. Uma tentativa já aberta é retomada no seu modo original, sem converter nem descartar seu progresso.
 - Acrescentar questões não muda o tamanho configurado ou a seleção por blueprint da prova padrão. A prova completa segue a matriz aprovada e embaralha os itens selecionados preservando a cobertura. Novas questões e alterações nas fontes só entram em novas preparações; congelar a prova iniciada e suas referências.
 - Respostas: 404 para recursos de outro perfil ou inexistentes; 422 para modo inválido, ausência de erros ou configuração de IA ausente; 502 para saída inválida ou falha da IA; 409 para conflito de geração. Nenhuma falha salva um lote parcial.
 
