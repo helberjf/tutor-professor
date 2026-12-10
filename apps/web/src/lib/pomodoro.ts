@@ -13,6 +13,8 @@ export interface PomodoroState {
   sessionId: string | null;
   countedSessionIds: string[];
   completedByDate: Record<string, number>;
+  focusMillisecondsByDate: Record<string, number>;
+  pausedMilliseconds: number | null;
   lastCompletedAt: number | null;
 }
 
@@ -34,6 +36,8 @@ export function createInitialPomodoroState(): PomodoroState {
     sessionId: null,
     countedSessionIds: [],
     completedByDate: {},
+    focusMillisecondsByDate: {},
+    pausedMilliseconds: null,
     lastCompletedAt: null,
   };
 }
@@ -44,6 +48,28 @@ export function getModeSeconds(mode: PomodoroMode): number {
 
 export function getTodaysPomodoroCount(state: PomodoroState, now = Date.now()): number {
   return state.completedByDate[getLocalDateKey(now)] ?? 0;
+}
+
+export function getTodaysFocusSeconds(state: PomodoroState, now = Date.now()): number {
+  return Math.floor((state.focusMillisecondsByDate[getLocalDateKey(now)] ?? 0) / 1000);
+}
+
+export function getSessionFocusSeconds(state: PomodoroState): number {
+  return state.mode === 'focus' && state.sessionId
+    ? Math.floor(getElapsedFocusMilliseconds(state) / 1000)
+    : 0;
+}
+
+function getElapsedFocusMilliseconds(state: PomodoroState): number {
+  return Math.max(0, Math.min(FOCUS_SECONDS * 1000,
+    FOCUS_SECONDS * 1000 - (state.pausedMilliseconds ?? state.seconds * 1000)));
+}
+
+function addFocusTime(state: PomodoroState, milliseconds: number, timestamp: number) {
+  if (milliseconds === 0) return state.focusMillisecondsByDate;
+  const date = getLocalDateKey(timestamp);
+  const current = state.focusMillisecondsByDate;
+  return { ...current, [date]: (current[date] ?? 0) + milliseconds };
 }
 
 export function formatTimer(seconds: number) {
@@ -91,19 +117,25 @@ export function resolvePomodoroState(state: PomodoroState, now = Date.now()): Po
     sessionId: null,
     countedSessionIds: trimCountedSessionIds(countedSessionIds),
     completedByDate,
+    focusMillisecondsByDate: state.mode === 'focus' && !alreadyCounted
+      ? addFocusTime(state, FOCUS_SECONDS * 1000, state.endsAt)
+      : state.focusMillisecondsByDate,
+    pausedMilliseconds: null,
     lastCompletedAt: state.endsAt,
   };
 }
 
 export function startPomodoro(state: PomodoroState, now = Date.now()): PomodoroState {
   const resolved = resolvePomodoroState(state, now);
-  const seconds = Math.max(1, resolved.seconds || getModeSeconds(resolved.mode));
+  if (resolved.running) return resolved;
+  const milliseconds = resolved.pausedMilliseconds ?? (resolved.seconds || getModeSeconds(resolved.mode)) * 1000;
   return {
     ...resolved,
-    seconds,
+    seconds: Math.ceil(milliseconds / 1000),
     running: true,
     startedAt: now,
-    endsAt: now + seconds * 1000,
+    endsAt: now + milliseconds,
+    pausedMilliseconds: null,
     sessionId: resolved.sessionId ?? `${now}-${Math.random().toString(36).slice(2)}`,
   };
 }
@@ -118,6 +150,18 @@ export function pausePomodoro(state: PomodoroState, now = Date.now()): PomodoroS
     running: false,
     startedAt: null,
     endsAt: null,
+    pausedMilliseconds: resolved.endsAt - now,
+  };
+}
+
+export function finishPomodoro(state: PomodoroState, now = Date.now()): PomodoroState {
+  const paused = pausePomodoro(state, now);
+  if (!paused.sessionId) return paused;
+  return {
+    ...resetPomodoro(paused, 'focus'),
+    focusMillisecondsByDate: paused.mode === 'focus'
+      ? addFocusTime(paused, getElapsedFocusMilliseconds(paused), now)
+      : paused.focusMillisecondsByDate,
   };
 }
 
@@ -130,6 +174,7 @@ export function resetPomodoro(state: PomodoroState, mode: PomodoroMode = state.m
     startedAt: null,
     endsAt: null,
     sessionId: null,
+    pausedMilliseconds: null,
   };
 }
 
@@ -155,6 +200,15 @@ export function parseStoredPomodoroState(raw: string | null): PomodoroState {
         parsed.completedByDate && typeof parsed.completedByDate === 'object'
           ? parsed.completedByDate
           : {},
+      focusMillisecondsByDate:
+        parsed.focusMillisecondsByDate && typeof parsed.focusMillisecondsByDate === 'object'
+          ? Object.fromEntries(Object.entries(parsed.focusMillisecondsByDate)
+            .filter(([, value]) => Number.isFinite(value) && value >= 0))
+          : {},
+      pausedMilliseconds: typeof parsed.pausedMilliseconds === 'number'
+        && Number.isFinite(parsed.pausedMilliseconds) && parsed.pausedMilliseconds > 0
+        ? parsed.pausedMilliseconds
+        : null,
       lastCompletedAt: typeof parsed.lastCompletedAt === 'number' ? parsed.lastCompletedAt : null,
     };
   } catch {

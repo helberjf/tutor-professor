@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { readFocusTimer } from '@/hooks/use-focus-timer';
 import {
   formatTimer,
   parseStoredPomodoroState,
@@ -13,10 +15,10 @@ interface CornerState {
   mode: 'focus' | 'break';
 }
 
-function readCorner(): CornerState | null {
+function readCorner(persist: boolean): CornerState | null {
   try {
     const stored = parseStoredPomodoroState(window.localStorage.getItem(POMODORO_STORAGE_KEY));
-    const resolved = resolvePomodoroState(stored, Date.now());
+    const resolved = persist ? readFocusTimer() : resolvePomodoroState(stored, Date.now());
     if (!stored.running || !resolved.running) return null;
     return { seconds: resolved.seconds, mode: resolved.mode };
   } catch {
@@ -27,14 +29,16 @@ function readCorner(): CornerState | null {
 /** Contagem translúcida no canto superior direito enquanto o pomodoro roda. */
 export function PomodoroCorner({ embedded = false }: { embedded?: boolean }) {
   const [corner, setCorner] = useState<CornerState | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const tick = () => {
       // A leitura mostra o seu próprio contador dentro do cartão; o global some.
-      const next =
-        !embedded && document.querySelector('[aria-labelledby="reading-study-title"]')
-          ? null
-          : readCorner();
+      const current = readCorner(!embedded && pathname !== '/study');
+      const next = !embedded && (
+        document.querySelector('[aria-labelledby="reading-study-title"]')
+        || document.querySelector('[data-home-focus-timer]')
+      ) ? null : current;
       setCorner((prev) =>
         prev?.seconds === next?.seconds && prev?.mode === next?.mode ? prev : next,
       );
@@ -42,7 +46,7 @@ export function PomodoroCorner({ embedded = false }: { embedded?: boolean }) {
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
-  }, [embedded]);
+  }, [embedded, pathname]);
 
   if (!corner) return null;
 
