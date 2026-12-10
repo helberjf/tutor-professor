@@ -101,3 +101,19 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirst(event.request));
   }
 });
+
+// The evening study reminder: tapping it brings an open tab of the app forward
+// on the study page, or opens one when none is left.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || '/study', self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((client) => client.url.startsWith(self.location.origin));
+      if (open) {
+        return open.focus().then((client) => (client && 'navigate' in client ? client.navigate(target) : client));
+      }
+      return self.clients.openWindow(target);
+    }),
+  );
+});

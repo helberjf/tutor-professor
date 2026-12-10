@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { DailyReadingGoal } from '@/components/daily-reading-goal';
 import { ArrowLeft, Target } from 'lucide-react';
 
 import { ObjectivesBoard } from '@/components/objectives/ObjectivesBoard';
@@ -57,6 +58,8 @@ export default function ObjectivesPage() {
             {t('Defina seu objetivo e vincule uma disciplina e um ou mais tópicos. A IA usa seus estudos e resultados para estimar quanto falta, identificar lacunas e sugerir os próximos passos. Você também pode acompanhar tarefas e marcar o que já concluiu.')}
           </p>
         </section>
+
+        <DailyReadingGoal />
 
         <ObjectivesBoard />
       </div>

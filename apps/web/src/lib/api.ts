@@ -1,3 +1,4 @@
+import { requireDailyReadingGoalSupport, DailyReadingGoalUnavailableError } from '@/lib/daily-reading-goal';
 import {
   clearSavedApiBaseUrl,
   getApiBaseUrl,
@@ -476,6 +477,81 @@ export interface StudyDashboard {
   study_streak_count: number;
   last_study_date: string | null;
   question_metrics: QuestionSubjectMetrics[];
+}
+
+export interface StudyExamCountdown {
+  subject_id: number;
+  subject_name: string;
+  exam_date: string;
+  days_left: number;
+  topics_total: number;
+  topics_done: number;
+  topics_per_day: number;
+}
+
+export interface StudyHeatmapDay {
+  date: string;
+  activities: number;
+  reading_parts: number;
+}
+
+export interface StudyWeek {
+  start: string;
+  study_days: number;
+  reading_parts: number;
+  activities: number;
+  pomodoros: number;
+  focus_sessions: number;
+  focus_goals_met: number;
+  focus_leaves: number;
+}
+
+export interface StudyReadiness {
+  subject_id: number;
+  subject_name: string;
+  study_tab: string;
+  score: number;
+  coverage_percent: number;
+  practice_accuracy_percent: number | null;
+  practice_answers: number;
+  exam_name: string | null;
+  passing_percent: number | null;
+  last_exam_score: number | null;
+  exam_attempts: number;
+  domains: Array<{ name: string; correct: number; total: number; percent: number }>;
+  next_topics: Array<{ topic_id: number; title: string; status: string; attempts: number; accuracy_percent: number | null }>;
+}
+
+export interface FocusSession {
+  id: number;
+  study_date: string;
+  goal: string;
+  planned_seconds: number;
+  started_at: string;
+  ended_at: string | null;
+  leave_count: number;
+  away_seconds: number;
+  outcome: 'done' | 'partial' | 'not' | null;
+  thoughts: string[];
+}
+
+export interface StudyMotivation {
+  today: string;
+  study_streak_count: number;
+  streak_frozen_days: string[];
+  freeze_available_this_week: boolean;
+  this_week: StudyWeek | null;
+  last_week: StudyWeek | null;
+  readiness: StudyReadiness[];
+  studied_today: boolean;
+  reading_parts_today: number;
+  daily_reading_goal: number | null;
+  daily_reading_goal_unit: 'parts' | 'topics';
+  topics_completed_today: number;
+  goal_met_today: boolean;
+  exams: StudyExamCountdown[];
+  subjects: Array<{ id: number; name: string; exam_date: string | null }>;
+  heatmap: StudyHeatmapDay[];
 }
 
 export interface QuestionSubjectMetrics {
@@ -1393,6 +1469,8 @@ export interface ProgrammingTopic {
 export interface TopicReadingProgress {
   step_index: number;
   favorites: number[];
+  /** Furthest part reached; the server keeps its own copy for the daily goal. */
+  max_step?: number | null;
 }
 
 export interface ProgrammingFlashcard {
@@ -2187,7 +2265,7 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
       fetchAPI<ProgrammingTopic>(`${base}/subjects/${subjectId}/topics`, { method: 'POST', body: JSON.stringify(payload) }),
     generateCodingTopic: (subjectId: number) =>
       fetchAPI<ProgrammingTopic>(`${base}/subjects/${subjectId}/topics/generate`, { method: 'POST' }),
-    updateCodingTopic: (id: number, payload: { title?: string; order_index?: number; status?: string; notes?: string; ai_content?: object; reading_progress?: TopicReadingProgress }) =>
+    updateCodingTopic: (id: number, payload: { title?: string; order_index?: number; status?: string; notes?: string; ai_content?: object; reading_progress?: TopicReadingProgress; reading_completed?: boolean }) =>
       fetchAPI<ProgrammingTopic>(`${base}/topics/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
     deleteCodingTopic: (id: number) =>
       fetchAPI<void>(`${base}/topics/${id}`, { method: 'DELETE' }),
@@ -2296,6 +2374,42 @@ export const api = {
       body: JSON.stringify({ level }),
     }),
   getStudyDashboard: () => fetchAPI<StudyDashboard>('/api/study/dashboard'),
+  // ── What keeps the student going: exam countdown, daily goal, heatmap ──────
+  getStudyMotivation: async () => requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation')),
+  setDailyReadingGoal: async (dailyReadingGoal: number | null, unit: 'parts' | 'topics' = 'parts') => {
+    requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation'));
+    const saved = await fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
+      method: 'PUT',
+      body: JSON.stringify({ daily_reading_goal: dailyReadingGoal, daily_reading_goal_unit: unit }),
+    });
+    try {
+      requireDailyReadingGoalSupport(saved);
+      if (saved.daily_reading_goal !== dailyReadingGoal || saved.daily_reading_goal_unit !== unit) {
+        throw new DailyReadingGoalUnavailableError();
+      }
+    } catch {
+      throw new DailyReadingGoalUnavailableError('O servidor não confirmou a meta escolhida. Recarregue a página e confira a configuração.');
+    }
+    return saved;
+  },
+  createFocusSession: (goal: string, plannedSeconds: number) =>
+    fetchAPI<FocusSession>('/api/study/focus-sessions', {
+      method: 'POST',
+      body: JSON.stringify({ goal, planned_seconds: plannedSeconds }),
+    }),
+  updateFocusSession: (
+    id: number,
+    payload: { leave_count?: number; away_seconds?: number; thoughts?: string[]; outcome?: 'done' | 'partial' | 'not'; ended?: boolean },
+  ) =>
+    fetchAPI<FocusSession>(`/api/study/focus-sessions/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  setSubjectExamDate: (subjectId: number, examDate: string | null) =>
+    fetchAPI<StudyMotivation>(`/api/study/subjects/${subjectId}/exam-date`, {
+      method: 'PUT',
+      body: JSON.stringify({ exam_date: examDate }),
+    }),
   // ── One study queue, resumable ─────────────────────────────────────────────
   getStudyResume: (scope?: 'curriculum') =>
     fetchAPI<StudyResume>(`/api/study/resume${scope ? `?scope=${scope}` : ''}`),

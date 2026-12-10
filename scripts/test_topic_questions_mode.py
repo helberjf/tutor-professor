@@ -19,6 +19,7 @@ MODELS = API / "models" / "database.py"
 SCHEMAS = API / "schemas" / "schemas.py"
 SERVICE = API / "services" / "coding_service.py"
 MAIN = API / "main.py"
+CODING_ROUTER = API / "routers" / "coding.py"
 BOOTSTRAP = API / "database_bootstrap.py"
 
 
@@ -43,7 +44,8 @@ def test_backend_contract() -> None:
     models_source = read(MODELS)
     schemas_source = read(SCHEMAS)
     service_source = read(SERVICE)
-    main_source = read(MAIN)
+    # The routes moved to routers/coding.py; the dashboard metrics stay in main.py.
+    api_source = read(MAIN) + read(CODING_ROUTER)
     bootstrap_source = read(BOOTSTRAP)
 
     for expected in (
@@ -78,14 +80,14 @@ def test_backend_contract() -> None:
     for expected in (
         "ProgrammingQuestion",
         "_persist_programming_questions",
-        '@app.get("/api/coding/topics/{topic_id}/questions"',
-        '@app.post("/api/coding/topics/{topic_id}/questions/generate"',
-        '@app.post("/api/coding/questions/{question_id}/attempt"',
+        '@router.get("/topics/{topic_id}/questions"',
+        '@router.post("/topics/{topic_id}/questions/generate"',
+        '@router.post("/questions/{question_id}/attempt"',
         "build_question_subject_metrics",
         "validate_programming_question_batch(",
         "generate_additional_topic_questions(",
     ):
-        require_in(expected, main_source, f"missing coding question route/persistence contract: {expected}")
+        require_in(expected, api_source, f"missing coding question route/persistence contract: {expected}")
 
     require_in('"programmingquestion"', bootstrap_source, "database bootstrap must know ProgrammingQuestion")
 

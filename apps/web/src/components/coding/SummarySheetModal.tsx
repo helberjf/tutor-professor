@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Check, Copy, Loader2, Pencil, Sparkles, Volume2, X } from 'lucide-react';
 import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
@@ -160,14 +161,17 @@ export function SummarySheetModal({
     }
   }
 
-  return (
+  // Portalled to <body>: inside the page a transformed or scrolled
+  // ancestor shifted the "fixed" sheet and let the header peek through.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="summary-sheet-title"
-      className={`fixed inset-0 flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4 ${readingMode ? 'z-[60]' : 'z-50'}`}
+      className={`fixed inset-0 flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 ${readingMode ? 'z-[60]' : 'z-50 sm:items-center sm:p-3 lg:p-4'}`}
     >
-      <div className="flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
+      {/* Reading mode takes the whole screen; otherwise a card with a margin. */}
+      <div className={`flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 ${readingMode ? '' : 'shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]'}`}>
         <header className="shrink-0 border-b border-slate-200 px-5 pb-4 pt-[calc(1rem_+_env(safe-area-inset-top))] sm:px-7 sm:pt-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -332,6 +336,7 @@ export function SummarySheetModal({
           </article>
         </main>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

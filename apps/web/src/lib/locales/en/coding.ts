@@ -259,6 +259,7 @@ export const CODING_EN: Record<string, string> = {
   'Ouvir o texto desta etapa': 'Listen to the text of this step',
   Parte: 'Part',
   'Etapa anterior do estudo': 'Previous study step',
+  'Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo, e → e ← para mudar de parte.': 'Tip: use the ↓ and ↑ arrow keys to underline the sentence you are reading, and → and ← to change part.',
   'Próxima etapa do estudo': 'Next study step',
 
   // Flashcards

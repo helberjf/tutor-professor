@@ -37,6 +37,13 @@ import httpx  # noqa: E402
 from sqlmodel import Session, select  # noqa: E402
 
 import main  # noqa: E402
+import deps  # noqa: E402
+import learning  # noqa: E402
+from routers import coding as coding_routes  # noqa: E402
+
+# activity_today is defined in deps.py and imported by main, learning and the
+# coding router; moving the clock means rebinding it in each of them.
+CLOCK_MODULES = (main, deps, learning, coding_routes)
 
 
 def assert_status(response: httpx.Response, expected: int, label: str) -> None:
@@ -325,7 +332,8 @@ async def run() -> None:
 
         # Tomorrow, the next language item is owed again.
         real_today = main.activity_today
-        main.activity_today = lambda: real_today() + timedelta(days=1)  # type: ignore[assignment]
+        for module in CLOCK_MODULES:
+            module.activity_today = lambda: real_today() + timedelta(days=1)  # type: ignore[attr-defined]
         try:
             question_id = make_study_question(child_id, "amanha")
             assert_status(
@@ -338,7 +346,8 @@ async def run() -> None:
                 "language question the next day",
             )
         finally:
-            main.activity_today = real_today  # type: ignore[assignment]
+            for module in CLOCK_MODULES:
+                module.activity_today = real_today  # type: ignore[attr-defined]
         state = await objective_state(client, headers, objective["id"])
         done_titles = sorted(item["title"] for item in state["items"] if item["done"])
         require(

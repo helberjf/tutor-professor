@@ -7,6 +7,7 @@ import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Flame, Laye
 import { ApiError, api, type LevelAnalysis, type Progress, type StudyResume, type StudySessionState } from '@/lib/api';
 import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
 import { t } from '@/lib/i18n';
+import { StudyMotivationPanel } from '@/components/study-motivation-panel';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
@@ -262,6 +263,9 @@ export default function HomePage() {
             </div>
           </section>
         )}
+
+        {/* Daily goal, exam countdown, the year of studied days and the reminder */}
+        {isAuthenticated && <StudyMotivationPanel />}
 
         {/* Activity cards */}
         <section className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
