@@ -7,6 +7,7 @@ Permitir gerar questões inéditas por IA dentro de um simulado, com foco nos er
 ## Experiência
 
 - Cada cartão de simulado oferece “Gerar questões”, além de iniciar ou continuar a prova.
+- Acrescentar “Prova completa da matéria”: uma tentativa com todas as questões válidas do acervo daquela preparação, sem o limite da prova curta. Antes de começar, mostrar quantidade, tempo e assuntos disponíveis. Para matérias com tópicos cadastrados, informar quais ainda não possuem questões; o rótulo de prova completa não deve sugerir cobertura de tópicos ausentes. O usuário pode ampliar o acervo antes de iniciar. A geração por erros e a geração geral continuam sendo opções separadas.
 - O formulário oferece “Focar nos meus erros” e “Novas questões”, quantidade de 1 a 20 (padrão 5) e instruções opcionais de até 2.000 caracteres.
 - O modo de erros usa somente tentativas encerradas daquele simulado. Sem erros disponíveis, exibe uma explicação e permite selecionar novas questões.
 - A tela de resultado oferece “Gerar questões com base nestes erros”. Nesse ponto, a tentativa exibida é a referência explícita; no cartão, a referência é o histórico da preparação.
@@ -35,7 +36,8 @@ Validar a quantidade exata, todas as questões e suas identidades usando `valida
 - `POST /api/exams/{exam_id}/questions/generate`: recebe `mode` (`mistakes` ou `new`), `count`, `context` e `attempt_id` opcional apenas para o modo de erros. Retorna quantidade criada, tamanho atualizado do acervo e questões salvas.
 - Estender `ExamOverviewSchema` com resumo de erros elegíveis, taxa de erros atual, variação e histórico de até dez tentativas. Calcular taxas a partir de `question_count - correct_count`; não usar o arredondamento de `score_percent` como fonte.
 - Manter autenticação, propriedade do simulado e configuração de IA nos padrões existentes de `main.py`. Capturar os dados necessários e liberar a transação antes da chamada externa. Revalidar propriedade e acervo antes de persistir, usando o bloqueio de geração existente.
-- Não requer migração: questões e tentativas já têm as informações necessárias. Acrescentar questões não muda o tamanho configurado, a duração ou a seleção por blueprint dos simulados.
+- A geração adaptativa e suas métricas usam as tabelas existentes. A prova completa requer persistir o modo (`standard` ou `full`) e a duração na tentativa, com migração e compatibilidade para tentativas antigas. O início recebe o modo opcional, mantendo `standard` como padrão; `full` usa todas as questões disponíveis e calcula o tempo pela quantidade efetiva. A duração persistida deve ser usada no cronômetro, retomada e resultado. Uma tentativa já aberta é retomada no seu modo original, sem converter nem descartar seu progresso.
+- Acrescentar questões não muda o tamanho configurado ou a seleção por blueprint da prova padrão. A prova completa embaralha todo o acervo, sem descartar questões por quota de domínio. Novas questões geradas durante uma tentativa só entram nas próximas provas.
 - Respostas: 404 para recursos de outro perfil ou inexistentes; 422 para modo inválido, ausência de erros ou configuração de IA ausente; 502 para saída inválida ou falha da IA; 409 para conflito de geração. Nenhuma falha salva um lote parcial.
 
 ## Integração web
@@ -46,6 +48,8 @@ Adicionar tipos e método em `apps/web/src/lib/api.ts`, respeitando as alteraç�
 
 Testes de serviço cobrem isolamento do contexto, erros recorrentes, acertos posteriores, questões em branco, limites e instruções para ambos os modos. Testes de API cobrem autorização, tentativa de outro simulado, ausência de erros, configuração ausente, persistência atômica, quantidade incorreta, duplicatas e conflito de geração. Testes web cobrem os dois caminhos de entrada, quantidade e contexto enviados, estados de carregamento/erro/sucesso e atualização do acervo. Verificar regressão de retomada de tentativa e cálculo da taxa de erros, incluindo uma questão incorreta em três (33,33%).
 
+Para a prova completa, verificar inclusão de todas as questões sem duplicação, ausência de corte pelo tamanho padrão, tempo proporcional e persistente, retomada sem mudar modo e compatibilidade de tentativas antigas. Verificar aviso sobre tópicos sem questões e identificação do modo no histórico, para contextualizar a comparação das taxas de erros.
+
 ## Limites
 
-Esta entrega gera questões por IA; não inclui editor manual, publicação, mudança de algoritmos de sorteio ou criação de novas preparações. A taxa observada compara provas que podem conter questões e dificuldades diferentes, portanto representa evolução do histórico e não uma medição controlada de aprendizado.
+Esta entrega gera questões por IA e acrescenta a prova completa da matéria; não inclui editor manual, publicação ou criação de novas preparações. A taxa observada compara provas que podem conter questões e dificuldades diferentes, portanto representa evolução do histórico e não uma medição controlada de aprendizado.
