@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BarChart2, BookOpen, CalendarDays, ChevronRight, Layers, Loader2, NotebookPen, Plus } from 'lucide-react';
 
 import { StatusCard } from '@/components/status-card';
+import { FocusGoalDialog } from '@/components/focus-goal-dialog';
+import { startFocusSession } from '@/lib/focus-session';
 import { ApiError, api, type StudyDashboard, type StudyDiscipline } from '@/lib/api';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useModules } from '@/hooks/use-modules';
@@ -100,6 +102,8 @@ export default function StudyPage() {
 
   // ── Pomodoro state (shared) ─────────────────────────────────────────────────
   const [pomodoroState, setPomodoroState] = useState(createInitialPomodoroState);
+  // Focus mode asks what the pomodoro is for before a fresh one starts.
+  const [askingFocusGoal, setAskingFocusGoal] = useState(false);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | 'unsupported'>('default');
   const [pomodoroMessage, setPomodoroMessage] = useState('');
   const todayPomodoroCount = getTodaysPomodoroCount(pomodoroState);
@@ -152,7 +156,7 @@ export default function StudyPage() {
       return;
     }
     const targetId = window.location.hash.slice(1);
-    if (targetId !== 'english-questions' && targetId !== 'english-grammar') {
+    if (!['english-questions', 'english-grammar', 'pomodoro'].includes(targetId)) {
       return;
     }
     const scrollTimer = window.setTimeout(() => {
@@ -318,7 +322,9 @@ export default function StudyPage() {
           }
         }
         // Update pomodoroState with merged counts and set sync baseline
-        setPomodoroState((prev) => ({ ...prev, completedByDate: merged }));
+        const next = { ...localStored, completedByDate: merged };
+        window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(next));
+        setPomodoroState(resolvePomodoroState(next));
         pomodoroSyncBaseRef.current = { ...merged };
       })
       .catch((err) => { if (!cancelled) setError(err instanceof ApiError ? err : new ApiError(translate("Não foi possível carregar os estudos."))); })
@@ -371,11 +377,6 @@ export default function StudyPage() {
     }
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(pomodoroState));
-  }, [pomodoroState]);
-
   // ── Pomodoro backend sync (persists daily counts across devices/sessions) ───
   useEffect(() => {
     if (authState.status !== 'authenticated') return;
@@ -400,43 +401,64 @@ export default function StudyPage() {
     if (typeof window === 'undefined') return;
 
     const tick = () => {
-      setPomodoroState((current) => {
-        const now = Date.now();
-        const completed = current.running && current.endsAt !== null && current.endsAt <= now;
-        const previousMode = current.mode;
-        const resolved = resolvePomodoroState(current, now);
-        if (completed && resolved.mode !== previousMode) {
-          const msg = getPomodoroCompletionMessage(previousMode);
-          setPomodoroMessage(msg);
-          if (notificationPermission === 'granted') new Notification('Tutor and Professor', { body: msg });
-        }
-        return resolved;
-      });
+      const stored = parseStoredPomodoroState(window.localStorage.getItem(POMODORO_STORAGE_KEY));
+      const resolved = resolvePomodoroState(stored);
+      if (stored.running && !resolved.running) {
+        window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(resolved));
+        const msg = getPomodoroCompletionMessage(stored.mode);
+        setPomodoroMessage(msg);
+        if (notificationPermission === 'granted') new Notification('Tutor and Professor', { body: msg });
+      }
+      setPomodoroState(current => JSON.stringify(current) === JSON.stringify(resolved) ? current : resolved);
+    };
+    const syncStorage = (event: StorageEvent) => {
+      if (event.key === POMODORO_STORAGE_KEY || event.key === null) tick();
     };
 
     const id = window.setInterval(tick, 1000);
     window.addEventListener('focus', tick);
+    window.addEventListener('storage', syncStorage);
     document.addEventListener('visibilitychange', tick);
     tick();
 
     return () => {
       window.clearInterval(id);
       window.removeEventListener('focus', tick);
+      window.removeEventListener('storage', syncStorage);
       document.removeEventListener('visibilitychange', tick);
     };
   }, [notificationPermission]);
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
   function togglePomodoro() {
-    setPomodoroState((current) => {
-      const resolved = resolvePomodoroState(current, Date.now());
-      return resolved.running ? pausePomodoro(resolved) : startPomodoro(resolved);
-    });
+    const stored = parseStoredPomodoroState(window.localStorage.getItem(POMODORO_STORAGE_KEY));
+    const resolved = resolvePomodoroState(stored);
+    if (!resolved.running && resolved.mode === 'focus' && !resolved.sessionId) {
+      setAskingFocusGoal(true);
+      return;
+    }
+    const next = resolved.running ? pausePomodoro(resolved) : startPomodoro(resolved);
+    window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(next));
+    setPomodoroState(next);
+    setPomodoroMessage('');
+  }
+
+  function startFocus(goal: string) {
+    const stored = parseStoredPomodoroState(window.localStorage.getItem(POMODORO_STORAGE_KEY));
+    const next = startPomodoro(stored);
+    // Saved now rather than by the effect: the focus tracker reads it right away.
+    window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(next));
+    setPomodoroState(next);
+    if (next.sessionId) startFocusSession(next.sessionId, goal);
+    setAskingFocusGoal(false);
     setPomodoroMessage('');
   }
 
   function switchPomodoro(mode: PomodoroMode) {
-    setPomodoroState((current) => resetPomodoro(current, mode));
+    const stored = parseStoredPomodoroState(window.localStorage.getItem(POMODORO_STORAGE_KEY));
+    const next = resetPomodoro(resolvePomodoroState(stored), mode);
+    window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(next));
+    setPomodoroState(next);
     setPomodoroMessage('');
   }
 
@@ -510,6 +532,9 @@ export default function StudyPage() {
 
   return (
     <main className="min-h-screen px-4 py-6 md:px-8 md:py-10">
+      {askingFocusGoal ? (
+        <FocusGoalDialog onStart={startFocus} onCancel={() => setAskingFocusGoal(false)} />
+      ) : null}
       <div className={`mx-auto ${activeTab === 'coding' || activeTab === 'diverse' ? 'max-w-7xl' : 'max-w-5xl'}`}>
 
         {/* Top bar */}

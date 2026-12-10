@@ -4,8 +4,9 @@ import { Suspense } from 'react';
 import './globals.css';
 import { AuthGate } from '@/components/auth-gate';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
+import { StudyReminder } from '@/components/study-reminder';
+import { FocusTracker } from '@/components/focus-tracker';
 import { Navbar } from '@/components/navbar';
-import { BottomNav } from '@/components/bottom-nav';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ThemeScript } from '@/components/theme-script';
 import { LocaleProvider } from '@/components/locale-provider';
@@ -113,16 +114,17 @@ export default function RootLayout({
         <LocaleScript />
         <ThemeScript />
         <ServiceWorkerRegistrar />
+        <StudyReminder />
+        <FocusTracker />
         <LocaleProvider>
           <SkipLink />
           <ThemeProvider>
             <Navbar />
             <Suspense fallback={<div className="pt-16" />}>
               <AuthGate>
-                <div id="main-content" className="pt-16 pb-[calc(4.5rem_+_env(safe-area-inset-bottom))] md:pb-0">{children}</div>
+                <div id="main-content" className="pt-16 pb-[env(safe-area-inset-bottom)]">{children}</div>
               </AuthGate>
             </Suspense>
-            <BottomNav />
             <PomodoroCorner />
           </ThemeProvider>
         </LocaleProvider>

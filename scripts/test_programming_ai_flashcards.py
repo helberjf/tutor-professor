@@ -42,6 +42,7 @@ from sqlmodel import Session, select
 import main
 from account_approval_support import approve_all_accounts, enable_all_modules  # noqa: E402
 from schemas.schemas import GenerateAdditionalFlashcardsSchema
+from routers import coding as coding_routes
 from services import coding_service
 
 
@@ -715,7 +716,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                 captured.update(kwargs)
                 return make_cards("New closure")
 
-            with patch.object(main, "generate_additional_topic_flashcards", fake_generator):
+            with patch.object(coding_routes, "generate_additional_topic_flashcards", fake_generator):
                 response = await client.post(
                     f"/api/coding/topics/{topic_id}/flashcards/generate",
                     json={"context": "  Focus\n  on debugging callbacks  "},
@@ -770,7 +771,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
             _, topic_id = await create_topic(owner, title="Anonymous")
         async with api_client(None) as anonymous:
             with patch.object(
-                main, "generate_additional_topic_flashcards"
+                coding_routes, "generate_additional_topic_flashcards"
             ) as generator:
                 response = await anonymous.post(
                     f"/api/coding/topics/{topic_id}/flashcards/generate", json={}
@@ -785,7 +786,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
     async def _test_missing_and_cross_owner(self) -> None:
         async with api_client() as owner:
             _, topic_id = await create_topic(owner, title="Owned")
-            with patch.object(main, "generate_additional_topic_flashcards") as generator:
+            with patch.object(coding_routes, "generate_additional_topic_flashcards") as generator:
                 missing = await owner.post(
                     "/api/coding/topics/999999/flashcards/generate", json={}
                 )
@@ -793,7 +794,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
             generator.assert_not_called()
         async with api_client(SECONDARY_EMAIL) as other:
             with patch.object(
-                main, "generate_additional_topic_flashcards"
+                coding_routes, "generate_additional_topic_flashcards"
             ) as generator:
                 cross_owner = await other.post(
                     f"/api/coding/topics/{topic_id}/flashcards/generate", json={}
@@ -818,7 +819,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                         client, title=title, ai_content=content
                     )
                     with patch.object(
-                        main, "generate_additional_topic_flashcards"
+                        coding_routes, "generate_additional_topic_flashcards"
                     ) as generator:
                         response = await client.post(
                             f"/api/coding/topics/{topic_id}/flashcards/generate",
@@ -834,7 +835,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
     async def _test_missing_ai_configuration(self) -> None:
         async with api_client(SECONDARY_EMAIL) as client:
             _, topic_id = await create_topic(client, title="No config")
-            with patch.object(main, "generate_additional_topic_flashcards") as generator:
+            with patch.object(coding_routes, "generate_additional_topic_flashcards") as generator:
                 response = await client.post(
                     f"/api/coding/topics/{topic_id}/flashcards/generate", json={}
                 )
@@ -879,7 +880,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                 with self.subTest(title=title):
                     _, topic_id = await create_topic(client, title=title)
                     with patch.object(
-                        main,
+                        coding_routes,
                         "generate_additional_topic_flashcards",
                         return_value=bad_batch,
                     ) as generator:
@@ -900,7 +901,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
             duplicate_batch = make_cards("Duplicate")
             duplicate_batch[1]["front"] = duplicate_batch[0]["front"]
             with patch.object(
-                main,
+                coding_routes,
                 "generate_additional_topic_flashcards",
                 return_value=duplicate_batch,
             ):
@@ -921,7 +922,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                 return original_rollback(session, *args, **kwargs)
 
             with patch.object(
-                main,
+                coding_routes,
                 "generate_additional_topic_flashcards",
                 return_value=make_cards("Commit failure"),
             ), patch.object(
@@ -965,7 +966,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                 return generated
 
             with patch.object(
-                main,
+                coding_routes,
                 "generate_additional_topic_flashcards",
                 side_effect=generator_with_competing_insert,
             ) as generator:
@@ -989,7 +990,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
             subject_id = subject.json()["id"]
             content = main.TopicAIContentSchema.model_validate(make_initial_content())
             with patch.object(
-                main, "generate_topic_ai_content", return_value=content
+                coding_routes, "generate_topic_ai_content", return_value=content
             ) as generator:
                 response = await client.post(
                     f"/api/coding/subjects/{subject_id}/topics",
@@ -1066,7 +1067,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
                         else {"return_value": outcome}
                     )
                     with patch.object(
-                        main, "generate_topic_ai_content", **patch_kwargs
+                        coding_routes, "generate_topic_ai_content", **patch_kwargs
                     ) as generator:
                         response = await client.post(
                             f"/api/coding/subjects/{subject_id}/topics",

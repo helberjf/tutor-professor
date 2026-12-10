@@ -1,0 +1,299 @@
+[
+  {
+    "topic_order": 31,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Uma Lambda de checkout já produz logs JSON com pedido_id e duração. O time quer uma métrica de negócio PedidosConfirmados por ambiente, preservando pedido_id para investigação, sem chamadas síncronas adicionais. Qual mudança atende com menor impacto no caminho crítico?",
+    "options": [
+      "Adicionar aos logs a estrutura EMF e definir Ambiente como dimensão, mantendo pedido_id como contexto do log.",
+      "Chamar PutMetricData para cada pedido antes de retornar a resposta.",
+      "Habilitar CloudTrail data events para que cada log seja convertido em PedidosConfirmados.",
+      "Somente adicionar o campo PedidosConfirmados ao JSON, sem metadados EMF nem filtro de métrica."
+    ],
+    "correct_options": [
+      "Adicionar aos logs a estrutura EMF e definir Ambiente como dimensão, mantendo pedido_id como contexto do log."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "O EMF extrai métricas de logs assincronamente; Ambiente mantém séries limitadas e pedido_id continua disponível para investigação.",
+    "option_explanations": {
+      "Adicionar aos logs a estrutura EMF e definir Ambiente como dimensão, mantendo pedido_id como contexto do log.": "O EMF extrai métricas de logs assincronamente; Ambiente mantém séries limitadas e pedido_id continua disponível para investigação.",
+      "Chamar PutMetricData para cada pedido antes de retornar a resposta.": "A chamada síncrona adiciona trabalho e latência ao caminho crítico, contrariando a restrição.",
+      "Habilitar CloudTrail data events para que cada log seja convertido em PedidosConfirmados.": "CloudTrail audita ações de API; não converte logs de negócio em métricas EMF.",
+      "Somente adicionar o campo PedidosConfirmados ao JSON, sem metadados EMF nem filtro de métrica.": "Um campo JSON arbitrário não se torna automaticamente uma métrica; é necessária uma configuração de extração."
+    },
+    "source_excerpt": "Embedded Metric Format (EMF): a aplicação escreve uma linha de log em JSON com uma seção _aws que descreve as métricas. O CloudWatch Logs extrai as métricas de forma assíncrona. Vantagens:\n• nenhuma chamada de API no caminho da requisição (ideal para Lambda);\n• o mesmo registro guarda as métricas e o contexto detalhado (ids, cliente) para investigação."
+  },
+  {
+    "topic_order": 31,
+    "domain": "Troubleshooting and Optimization",
+    "question": "A aplicação começou a registrar falhas intermitentes há dez dias. Os logs JSON já contêm codigo_erro e servico, mas nenhum filtro de métrica existia. É necessário comparar a frequência de cada código em intervalos de quinze minutos durante o período passado. Qual solução produz a análise a partir dos dados existentes?",
+    "options": [
+      "Criar agora um metric filter e consultar as métricas retroativas dos últimos dez dias.",
+      "Consultar CloudWatch Logs Insights, filtrando o serviço e agregando count por bin(15m) e codigo_erro.",
+      "Habilitar monitoramento detalhado do EC2 e usar CPUUtilization para reconstruir os códigos de erro.",
+      "Consultar CloudTrail Event history para obter as exceções internas e seus códigos de negócio."
+    ],
+    "correct_options": [
+      "Consultar CloudWatch Logs Insights, filtrando o serviço e agregando count por bin(15m) e codigo_erro."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "Logs Insights consulta logs já armazenados e permite agregação temporal por campos do JSON.",
+    "option_explanations": {
+      "Criar agora um metric filter e consultar as métricas retroativas dos últimos dez dias.": "Metric filters processam eventos novos; sua criação não reprocessa automaticamente o histórico.",
+      "Consultar CloudWatch Logs Insights, filtrando o serviço e agregando count por bin(15m) e codigo_erro.": "Logs Insights consulta logs já armazenados e permite agregação temporal por campos do JSON.",
+      "Habilitar monitoramento detalhado do EC2 e usar CPUUtilization para reconstruir os códigos de erro.": "Métricas de infraestrutura não permitem reconstruir categorias presentes apenas nos logs da aplicação.",
+      "Consultar CloudTrail Event history para obter as exceções internas e seus códigos de negócio.": "Event history cobre eventos de gerenciamento, não os logs internos de negócio da aplicação."
+    },
+    "source_excerpt": "Logs Insights consulta log groups com uma linguagem própria. Comandos principais:\n• fields: escolhe os campos a mostrar;\n• filter: filtra eventos;\n• stats: agrega (count, avg, max, pct, sum) com by para agrupar, inclusive por intervalos de tempo com bin(5m);\n• sort e limit: ordenam e limitam;\n• parse: extrai campos de texto não estruturado."
+  },
+  {
+    "topic_order": 31,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Uma auditoria precisa identificar quem lerá objetos de um bucket sensível e conservar essa evidência por 180 dias. Hoje existe somente o Event history padrão. Quais medidas devem ser adotadas para as próximas operações? Selecione DUAS respostas.",
+    "options": [
+      "Configurar o registro dos data events de leitura do S3 para o bucket de interesse.",
+      "Usar apenas management events, pois GetObject sempre consta no histórico padrão.",
+      "Criar uma trail para entregar os eventos ao S3 e configurar a retenção para preservar os arquivos por pelo menos 180 dias.",
+      "Aumentar o período de avaliação de um alarme CloudWatch para que ele armazene a identidade de cada leitor.",
+      "Ativar somente AWS Config para obter a identidade e o horário de todas as leituras de objetos."
+    ],
+    "correct_options": [
+      "Configurar o registro dos data events de leitura do S3 para o bucket de interesse.",
+      "Criar uma trail para entregar os eventos ao S3 e configurar a retenção para preservar os arquivos por pelo menos 180 dias."
+    ],
+    "response_type": "multiple",
+    "difficulty": "hard",
+    "explanation": "Leituras de objetos são data events, que precisam ser habilitados explicitamente para o escopo desejado. Uma trail permite persistir a evidência além dos 90 dias do histórico, desde que a retenção do destino a preserve.",
+    "option_explanations": {
+      "Configurar o registro dos data events de leitura do S3 para o bucket de interesse.": "Leituras de objetos são data events, que precisam ser habilitados explicitamente para o escopo desejado.",
+      "Usar apenas management events, pois GetObject sempre consta no histórico padrão.": "GetObject é uma operação de dados; o histórico de eventos de gerenciamento não atende esse objetivo.",
+      "Criar uma trail para entregar os eventos ao S3 e configurar a retenção para preservar os arquivos por pelo menos 180 dias.": "Uma trail permite persistir a evidência além dos 90 dias do histórico, desde que a retenção do destino a preserve.",
+      "Aumentar o período de avaliação de um alarme CloudWatch para que ele armazene a identidade de cada leitor.": "Alarmes avaliam métricas; mudar seu período não registra a identidade das chamadas GetObject.",
+      "Ativar somente AWS Config para obter a identidade e o horário de todas as leituras de objetos.": "Config acompanha configuração de recursos, não substitui a auditoria de acesso a objetos pelo CloudTrail."
+    },
+    "source_excerpt": "Tipos de eventos:\n• management events: operações de controle (criar função, alterar policy, apagar bucket). Registrados por padrão;\n• data events: operações em dados (s3:GetObject e PutObject, lambda:Invoke, operações em itens do DynamoDB). Desligados por padrão, com custo, por serem de alto volume;\n• Insights events: detectam atividade incomum (pico de chamadas de uma API)."
+  },
+  {
+    "topic_order": 32,
+    "domain": "Troubleshooting and Optimization",
+    "question": "A equipe quer localizar traces por um identificador opaco de tenant e, ao abrir um trace, examinar uma estrutura de diagnóstico sem segredos que contém listas e objetos. A estrutura não será usada em filtros. Como modelar os dois dados? Selecione DUAS respostas.",
+    "options": [
+      "Registrar tenant_id como annotation de tipo string.",
+      "Registrar toda a estrutura de diagnóstico como uma única annotation do tipo objeto.",
+      "Registrar tenant_id apenas como metadata e filtrar diretamente por esse campo no índice de annotations.",
+      "Registrar a estrutura de diagnóstico como metadata.",
+      "Criar uma nova regra de sampling para transformar todos os campos de diagnóstico em filtros indexados."
+    ],
+    "correct_options": [
+      "Registrar tenant_id como annotation de tipo string.",
+      "Registrar a estrutura de diagnóstico como metadata."
+    ],
+    "response_type": "multiple",
+    "difficulty": "hard",
+    "explanation": "Annotations simples são indexadas e podem ser usadas nas filter expressions para localizar traces. Metadata aceita estruturas complexas para inspeção, sem criar um campo indexado de busca.",
+    "option_explanations": {
+      "Registrar tenant_id como annotation de tipo string.": "Annotations simples são indexadas e podem ser usadas nas filter expressions para localizar traces.",
+      "Registrar toda a estrutura de diagnóstico como uma única annotation do tipo objeto.": "Annotations aceitam valores simples; estruturas arbitrárias não pertencem a esse campo.",
+      "Registrar tenant_id apenas como metadata e filtrar diretamente por esse campo no índice de annotations.": "Metadata não é indexada; guardá-lo somente ali não atende à busca pretendida.",
+      "Registrar a estrutura de diagnóstico como metadata.": "Metadata aceita estruturas complexas para inspeção, sem criar um campo indexado de busca.",
+      "Criar uma nova regra de sampling para transformar todos os campos de diagnóstico em filtros indexados.": "Sampling decide quais requisições são registradas; não transforma metadata em annotations."
+    },
+    "source_excerpt": "• Annotations: pares chave-valor simples (string, número, booleano), indexados. Podem ser usados em filter expressions para buscar traces. Limite de 50 por trace. Exemplo: cliente_id, plano, tipo_pedido.\n• Metadata: qualquer objeto, inclusive estruturas grandes, não indexado. Serve para guardar detalhes que você quer ver ao abrir o trace, mas não usar como filtro."
+  },
+  {
+    "topic_order": 32,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Após inserir um serviço HTTP intermediário, os traces do frontend e do worker aparecem separados, embora ambos enviem segmentos e tenham permissão no X-Ray. A taxa de sampling não mudou. Qual verificação ataca diretamente a perda de correlação?",
+    "options": [
+      "Elevar o sampling para 100%, pois amostrar todos os serviços combina seus trace IDs automaticamente.",
+      "Trocar todas as annotations por metadata para permitir a união dos segmentos.",
+      "Conferir extração e propagação do contexto de tracing no serviço intermediário, incluindo X-Amzn-Trace-Id nas chamadas HTTP.",
+      "Aumentar a retenção dos logs para que o X-Ray reconstrua automaticamente os segmentos faltantes."
+    ],
+    "correct_options": [
+      "Conferir extração e propagação do contexto de tracing no serviço intermediário, incluindo X-Amzn-Trace-Id nas chamadas HTTP."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "Sem propagação do contexto, o próximo serviço inicia um trace distinto mesmo estando corretamente instrumentado.",
+    "option_explanations": {
+      "Elevar o sampling para 100%, pois amostrar todos os serviços combina seus trace IDs automaticamente.": "Amostragem aumenta os registros, mas não cria uma ligação entre contextos que foram separados.",
+      "Trocar todas as annotations por metadata para permitir a união dos segmentos.": "Annotations e metadata descrevem traces; não propagam a identidade do trace entre chamadas.",
+      "Conferir extração e propagação do contexto de tracing no serviço intermediário, incluindo X-Amzn-Trace-Id nas chamadas HTTP.": "Sem propagação do contexto, o próximo serviço inicia um trace distinto mesmo estando corretamente instrumentado.",
+      "Aumentar a retenção dos logs para que o X-Ray reconstrua automaticamente os segmentos faltantes.": "Logs retidos não recompõem automaticamente a árvore de um trace com contexto não propagado."
+    },
+    "source_excerpt": "O contexto do trace viaja entre serviços pelo header X-Amzn-Trace-Id (com Root, Parent e Sampled). Serviços integrados e os SDKs propagam esse header automaticamente; em mensagens SQS, ele vai no atributo de sistema AWSTraceHeader. Se um serviço intermediário não propagar o header, o trace se divide em pedaços desconectados."
+  },
+  {
+    "topic_order": 32,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Uma API registra todas as falhas em logs e métricas, mas o X-Ray armazena apenas uma amostra de chamadas. Em cinco minutos, a métrica mostra 300 falhas e a busca de traces encontra 18. O custo impede rastrear 100% do tráfego. Qual interpretação e ação são adequadas?",
+    "options": [
+      "Tratar a quantidade de faults nos traces como total exato de falhas e substituir a métrica por ela.",
+      "Manter métricas e logs para a contagem completa e usar traces amostrados para investigar caminhos, ajustando regras em rotas críticas.",
+      "Aumentar apenas a retenção dos traces para recuperar retroativamente todas as requisições que não foram amostradas.",
+      "Copiar a contagem de falhas para uma annotation e considerá-la prova de que cada requisição teve um trace individual."
+    ],
+    "correct_options": [
+      "Manter métricas e logs para a contagem completa e usar traces amostrados para investigar caminhos, ajustando regras em rotas críticas."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "Requisições não amostradas não aparecem nos traces; métricas e logs preservam a visão dos erros enquanto os traces explicam exemplos e dependências.",
+    "option_explanations": {
+      "Tratar a quantidade de faults nos traces como total exato de falhas e substituir a métrica por ela.": "Uma amostra de traces não representa automaticamente a contagem exata de todos os eventos de erro.",
+      "Manter métricas e logs para a contagem completa e usar traces amostrados para investigar caminhos, ajustando regras em rotas críticas.": "Requisições não amostradas não aparecem nos traces; métricas e logs preservam a visão dos erros enquanto os traces explicam exemplos e dependências.",
+      "Aumentar apenas a retenção dos traces para recuperar retroativamente todas as requisições que não foram amostradas.": "Retenção conserva dados capturados; não recria traces que nunca foram registrados.",
+      "Copiar a contagem de falhas para uma annotation e considerá-la prova de que cada requisição teve um trace individual.": "Uma annotation não cria traces para requisições não amostradas nem transforma uma amostra em auditoria completa."
+    },
+    "source_excerpt": "A amostragem decide quais requisições são registradas; requisições não amostradas não aparecem no X-Ray, mesmo que tenham dado erro. Erros devem ser também monitorados por métricas e logs."
+  },
+  {
+    "topic_order": 33,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Gravações em uma tabela DynamoDB começaram a sofrer throttling após incluir um GSI. A tabela tem 2.000 WCU provisionadas e consome 600; o GSI tem 100 WCU e chega constantemente a esse limite. As chaves estão bem distribuídas. Qual ajuste trata a causa indicada pelas métricas?",
+    "options": [
+      "Aumentar somente as WCU da tabela para 4.000.",
+      "Aumentar as RCU do GSI, mantendo suas WCU.",
+      "Ajustar as WCU ou o auto scaling do GSI à carga de escrita, mantendo backoff nos clientes.",
+      "Manter todas as capacidades e remover os índices locais da tabela."
+    ],
+    "correct_options": [
+      "Ajustar as WCU ou o auto scaling do GSI à carga de escrita, mantendo backoff nos clientes."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "Um GSI com pouca capacidade pode limitar escritas da tabela base; a correção deve alcançar a capacidade de escrita desse índice.",
+    "option_explanations": {
+      "Aumentar somente as WCU da tabela para 4.000.": "A tabela já apresenta folga; o recurso limitante identificado é a capacidade de escrita do GSI.",
+      "Aumentar as RCU do GSI, mantendo suas WCU.": "O problema informado ocorre em escritas; ampliar capacidade de leitura não elimina o gargalo de escrita.",
+      "Ajustar as WCU ou o auto scaling do GSI à carga de escrita, mantendo backoff nos clientes.": "Um GSI com pouca capacidade pode limitar escritas da tabela base; a correção deve alcançar a capacidade de escrita desse índice.",
+      "Manter todas as capacidades e remover os índices locais da tabela.": "As métricas apontam saturação do GSI; remover LSI não aumenta a cota de escrita do índice global."
+    },
+    "source_excerpt": "• Escritas limitadas por causa de um GSI com pouca capacidade.\n• Consultas caras: Scan e filtros onde deveria haver Query com chave ou índice."
+  },
+  {
+    "topic_order": 33,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Em um benchmark de Lambda, 512 MB levam 4 s, 1.024 MB levam 1,8 s, 1.536 MB levam 1 s e 2.048 MB levam 0,9 s. A meta é até 2 s. Considere somente custo proporcional a GB-segundo, mesma arquitetura e demais fatores iguais. Qual configuração minimiza esse custo e atende à meta?",
+    "options": [
+      "512 MB, pois tem a menor memória configurada.",
+      "1.024 MB, pois é a primeira configuração que atende à latência.",
+      "1.536 MB, pois consome 1,5 GB-segundo e termina em 1 segundo.",
+      "2.048 MB, pois a menor duração sempre implica menor custo."
+    ],
+    "correct_options": [
+      "1.536 MB, pois consome 1,5 GB-segundo e termina em 1 segundo."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "As configurações viáveis consomem 1,8, 1,5 e 1,8 GB-segundo, respectivamente; 1.536 MB é o menor custo entre as que atendem à meta.",
+    "option_explanations": {
+      "512 MB, pois tem a menor memória configurada.": "Embora consuma 2 GB-segundo, leva 4 segundos e viola a meta de latência.",
+      "1.024 MB, pois é a primeira configuração que atende à latência.": "Consome 1,8 GB-segundo; atender à meta com a menor memória não garante menor produto memória-tempo.",
+      "1.536 MB, pois consome 1,5 GB-segundo e termina em 1 segundo.": "As configurações viáveis consomem 1,8, 1,5 e 1,8 GB-segundo, respectivamente; 1.536 MB é o menor custo entre as que atendem à meta.",
+      "2.048 MB, pois a menor duração sempre implica menor custo.": "Seu consumo é 2 GB multiplicados por 0,9 s, isto é, 1,8 GB-segundo, superior ao da configuração de 1.536 MB."
+    },
+    "source_excerpt": "• Memória da Lambda: para código limitado por CPU, mais memória dá mais CPU e pode reduzir custo e tempo. Use o AWS Lambda Power Tuning para achar a configuração mínima que atende ao tempo desejado. Para código que só espera rede, mais memória não ajuda.\n• Arquitetura arm64 (Graviton): melhor preço/desempenho quando as dependências suportam.\n• Cold start: reduzir pacote e inicialização, SnapStart, concorrência provisionada nos horários críticos.\n• Reutilizar clients e conexões fora do handler; RDS Proxy para bancos relacionais.\n• Concorrência: limite com concorrência reservada ou MaximumConcurrency no event source mapping para proteger dependências.\n• AWS Compute Optimizer: recomenda memória para Lambda e tamanhos para EC2, ECS e outros, com base no uso real.\n• Amazon CodeGuru Profiler: mostra as linhas de código que mais consomem CPU e tempo em execução."
+  },
+  {
+    "topic_order": 33,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Uma REST API aceita chamadas de uma SPA. Respostas 200 já incluem os headers CORS corretos. Após negar acesso a um método, curl recebe um JSON 403, mas o navegador mostra apenas erro CORS; a Lambda nem é invocada nessa falha. Qual correção permite que a SPA interprete a resposta sem remover a autorização?",
+    "options": [
+      "Adicionar CORS apenas ao retorno de sucesso da Lambda, pois toda resposta é produzida pelo handler.",
+      "Aumentar o timeout da Lambda para que o navegador espere a autorização terminar.",
+      "Configurar os headers CORS aplicáveis às respostas de erro do API Gateway, incluindo a origem autorizada da SPA.",
+      "Desativar o autorizador do método e manter apenas a política CORS como controle de acesso."
+    ],
+    "correct_options": [
+      "Configurar os headers CORS aplicáveis às respostas de erro do API Gateway, incluindo a origem autorizada da SPA."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "CORS deve estar presente também nas respostas de erro do gateway; assim o navegador pode expor a falha HTTP real à aplicação, preservando a autorização.",
+    "option_explanations": {
+      "Adicionar CORS apenas ao retorno de sucesso da Lambda, pois toda resposta é produzida pelo handler.": "A resposta de erro descrita nasce no gateway antes de invocar a Lambda; o retorno de sucesso já está configurado.",
+      "Aumentar o timeout da Lambda para que o navegador espere a autorização terminar.": "Há uma resposta 403 pronta e nenhuma invocação de Lambda; o problema observado é a ausência de headers no erro do gateway.",
+      "Configurar os headers CORS aplicáveis às respostas de erro do API Gateway, incluindo a origem autorizada da SPA.": "CORS deve estar presente também nas respostas de erro do gateway; assim o navegador pode expor a falha HTTP real à aplicação, preservando a autorização.",
+      "Desativar o autorizador do método e manter apenas a política CORS como controle de acesso.": "CORS não substitui autorização e desativar o autorizador viola o requisito de manter o controle de acesso."
+    },
+    "source_excerpt": "• Erro de CORS só no navegador: headers Access-Control-Allow-* faltando, inclusive nas respostas de erro do gateway."
+  },
+  {
+    "topic_order": 34,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Uma função interativa e outra de processamento em lote disputam a concorrência da conta. A função interativa precisa de capacidade isolada e de menor latência de inicialização; ambas as metas devem ser tratadas explicitamente. Quais configurações são complementares? Selecione DUAS respostas.",
+    "options": [
+      "Definir concorrência reservada para a função interativa, respeitando a capacidade total da conta.",
+      "Usar somente reserved concurrency como garantia de que todos os ambientes já estarão inicializados.",
+      "Configurar provisioned concurrency para uma versão ou alias utilizado pela função interativa, dentro dos limites disponíveis.",
+      "Aumentar apenas o timeout da função interativa, pois isso reserva ambientes aquecidos antes da chegada das chamadas.",
+      "Aplicar um filtro de mensagens na função interativa para transferir automaticamente a reserva de concorrência da conta."
+    ],
+    "correct_options": [
+      "Definir concorrência reservada para a função interativa, respeitando a capacidade total da conta.",
+      "Configurar provisioned concurrency para uma versão ou alias utilizado pela função interativa, dentro dos limites disponíveis."
+    ],
+    "response_type": "multiple",
+    "difficulty": "hard",
+    "explanation": "A reserva isola uma parcela de concorrência para a função e também estabelece seu limite. Concorrência provisionada mantém ambientes preparados para reduzir cold starts; complementa a reserva de capacidade.",
+    "option_explanations": {
+      "Definir concorrência reservada para a função interativa, respeitando a capacidade total da conta.": "A reserva isola uma parcela de concorrência para a função e também estabelece seu limite.",
+      "Usar somente reserved concurrency como garantia de que todos os ambientes já estarão inicializados.": "Concorrência reservada garante e limita capacidade, mas não pré-inicializa ambientes.",
+      "Configurar provisioned concurrency para uma versão ou alias utilizado pela função interativa, dentro dos limites disponíveis.": "Concorrência provisionada mantém ambientes preparados para reduzir cold starts; complementa a reserva de capacidade.",
+      "Aumentar apenas o timeout da função interativa, pois isso reserva ambientes aquecidos antes da chegada das chamadas.": "Timeout controla duração máxima de uma execução, não isolamento ou pré-inicialização de ambientes.",
+      "Aplicar um filtro de mensagens na função interativa para transferir automaticamente a reserva de concorrência da conta.": "Filtros de eventos não transferem nem garantem capacidade reservada de execução."
+    },
+    "source_excerpt": "• Concorrência reservada (garante e limita) × provisionada (ambientes prontos, custo).\n• Destino on-failure (evento + erro, assíncrono) × DLQ da função (só o evento) × DLQ da fila SQS (para event source mapping).\n• GSI (outra chave, qualquer momento, eventual) × LSI (mesma partition key, na criação, forte).\n• FilterExpression (depois da leitura) × KeyConditionExpression (decide o que é lido).\n• Visibility timeout (depois do recebimento) × delay (antes do primeiro recebimento).\n• User pool (autenticação, JWT) × identity pool (credenciais AWS).\n• Key policy × policy IAM no KMS (a key policy precisa habilitar a conta).\n• Task role × task execution role.\n• Annotation (indexada) × metadata (não indexada).\n• Ref (nome/id) × GetAtt (atributos como Arn) no CloudFormation.\n• Rolling with additional batch × Immutable no Beanstalk.\n• Canary (uma fração e depois tudo) × linear (passos iguais).\n• CloudFront Functions (leves, viewer) × Lambda@Edge (rede, eventos de origem).\n• --page-size (chamadas menores) × --max-items (limita o total) na CLI."
+  },
+  {
+    "topic_order": 34,
+    "domain": "Troubleshooting and Optimization",
+    "question": "Um navegador recebe uma URL pré-assinada do S3 com validade solicitada de três horas. A assinatura foi criada com credenciais temporárias que expiram em quarenta minutos. A política de acesso permanece igual. Qual afirmação orienta corretamente a solução?",
+    "options": [
+      "A validade informada na URL prorroga as credenciais STS até completar as três horas.",
+      "A URL pode deixar de funcionar quando as credenciais expirarem; o fluxo deve emitir uma nova URL com credenciais válidas quando necessário.",
+      "Ativar CORS no bucket renova as credenciais de assinatura e garante a validade de três horas.",
+      "O bucket deve ser público durante três horas para que uma URL pré-assinada possa ultrapassar a expiração do STS."
+    ],
+    "correct_options": [
+      "A URL pode deixar de funcionar quando as credenciais expirarem; o fluxo deve emitir uma nova URL com credenciais válidas quando necessário."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "A vida útil efetiva é limitada pela credencial temporária, mesmo que a URL declare um prazo maior.",
+    "option_explanations": {
+      "A validade informada na URL prorroga as credenciais STS até completar as três horas.": "Uma URL pré-assinada não estende a vida útil das credenciais usadas para assiná-la.",
+      "A URL pode deixar de funcionar quando as credenciais expirarem; o fluxo deve emitir uma nova URL com credenciais válidas quando necessário.": "A vida útil efetiva é limitada pela credencial temporária, mesmo que a URL declare um prazo maior.",
+      "Ativar CORS no bucket renova as credenciais de assinatura e garante a validade de três horas.": "CORS controla acesso entre origens no navegador; não renova credenciais nem a assinatura.",
+      "O bucket deve ser público durante três horas para que uma URL pré-assinada possa ultrapassar a expiração do STS.": "Expor o bucket altera a segurança e não corrige a limitação da assinatura por credenciais expiradas."
+    },
+    "source_excerpt": "• URL pré-assinada até 7 dias (usuário IAM); limitada pela credencial temporária."
+  },
+  {
+    "topic_order": 34,
+    "domain": "Troubleshooting and Optimization",
+    "question": "A equipe precisa comparar eventos recebidos por dois componentes: um broker faz fan-out de notificações, e uma função Lambda consome uma fila SQS. Ao investigar duplicações, qual distinção evita configurar o tratamento de falhas no lugar errado?",
+    "options": [
+      "Para mensagens da SQS consumidas por event source mapping, usar a política de redrive e a DLQ da fila; não presumir que a DLQ de invocação assíncrona da função tratará essas mensagens.",
+      "Configurar somente a DLQ da função Lambda e desabilitar o redrive da fila, pois SQS sempre invoca a função pelo modo assíncrono.",
+      "Configurar um alias da função como DLQ para que as mensagens com falha sejam automaticamente persistidas nessa versão.",
+      "Ativar provisioned concurrency para eliminar permanentemente duplicações e dispensar idempotência no consumidor."
+    ],
+    "correct_options": [
+      "Para mensagens da SQS consumidas por event source mapping, usar a política de redrive e a DLQ da fila; não presumir que a DLQ de invocação assíncrona da função tratará essas mensagens."
+    ],
+    "response_type": "single",
+    "difficulty": "hard",
+    "explanation": "No polling da SQS, a fila controla visibilidade e redrive; a DLQ de invocações assíncronas da Lambda é um mecanismo distinto.",
+    "option_explanations": {
+      "Para mensagens da SQS consumidas por event source mapping, usar a política de redrive e a DLQ da fila; não presumir que a DLQ de invocação assíncrona da função tratará essas mensagens.": "No polling da SQS, a fila controla visibilidade e redrive; a DLQ de invocações assíncronas da Lambda é um mecanismo distinto.",
+      "Configurar somente a DLQ da função Lambda e desabilitar o redrive da fila, pois SQS sempre invoca a função pelo modo assíncrono.": "Event source mapping de SQS não usa o mecanismo de invocação assíncrona da função para esse tratamento.",
+      "Configurar um alias da função como DLQ para que as mensagens com falha sejam automaticamente persistidas nessa versão.": "Aliases roteiam invocações para versões; não armazenam mensagens nem substituem uma DLQ.",
+      "Ativar provisioned concurrency para eliminar permanentemente duplicações e dispensar idempotência no consumidor.": "Pré-inicializar ambientes não muda a semântica de entrega e não elimina a necessidade de idempotência."
+    },
+    "source_excerpt": "• Destino on-failure (evento + erro, assíncrono) × DLQ da função (só o evento) × DLQ da fila SQS (para event source mapping).\n• GSI (outra chave, qualquer momento, eventual) × LSI (mesma partition key, na criação, forte).\n• FilterExpression (depois da leitura) × KeyConditionExpression (decide o que é lido).\n• Visibility timeout (depois do recebimento) × delay (antes do primeiro recebimento).\n• User pool (autenticação, JWT) × identity pool (credenciais AWS).\n• Key policy × policy IAM no KMS (a key policy precisa habilitar a conta).\n• Task role × task execution role.\n• Annotation (indexada) × metadata (não indexada).\n• Ref (nome/id) × GetAtt (atributos como Arn) no CloudFormation.\n• Rolling with additional batch × Immutable no Beanstalk.\n• Canary (uma fração e depois tudo) × linear (passos iguais).\n• CloudFront Functions (leves, viewer) × Lambda@Edge (rede, eventos de origem).\n• --page-size (chamadas menores) × --max-items (limita o total) na CLI."
+  }
+]

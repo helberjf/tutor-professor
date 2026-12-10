@@ -380,8 +380,7 @@ html[data-theme='dark'] .leetcode-result-output {
 }
 
 .app-navbar,
-.app-bottom-nav,
-.app-menu-panel {
+.app-bottom-nav {
   border-color: var(--line-soft);
   background: color-mix(in srgb, var(--surface-strong) 90%, transparent);
 }

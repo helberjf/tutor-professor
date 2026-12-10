@@ -1,0 +1,371 @@
+[
+  {
+    "topic_order": 23,
+    "domain": "Deployment",
+    "question": "Uma Lambda será migrada de ZIP para uma imagem base Debian própria que já foi homologada. O pipeline conservará o digest aprovado, mas a equipe ainda precisa garantir que a imagem cumpra o contrato de invocação e possa ser usada pela função arm64 na AWS. Quais decisões são necessárias? Selecione DUAS respostas.",
+    "options": [
+      "Reconstruir a imagem em produção a partir do mesmo commit e considerar a nova imagem idêntica à homologada.",
+      "Publicar novas imagens com uma tag móvel e confiar que a função acompanhe cada alteração da tag automaticamente.",
+      "Incluir na imagem o Runtime Interface Client da linguagem, implementando a comunicação com a Lambda Runtime API.",
+      "Disponibilizar no Amazon ECR uma imagem compatível com a arquitetura arm64 configurada na função.",
+      "Adicionar somente o Runtime Interface Emulator à imagem para substituir a comunicação com a Lambda Runtime API em produção."
+    ],
+    "correct_options": [
+      "Incluir na imagem o Runtime Interface Client da linguagem, implementando a comunicação com a Lambda Runtime API.",
+      "Disponibilizar no Amazon ECR uma imagem compatível com a arquitetura arm64 configurada na função."
+    ],
+    "response_type": "multiple",
+    "explanation": "A base Debian própria precisa do Runtime Interface Client para cumprir o contrato de execução da Lambda. A imagem deve estar no ECR e ter arquitetura compatível com a função arm64. Conservar o digest aprovado evita divergência do artefato; o emulador atende testes locais, e mover uma tag não atualiza automaticamente a função.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Reconstruir a imagem em produção a partir do mesmo commit e considerar a nova imagem idêntica à homologada.": "Incorreta: o commit fixa o código-fonte, mas um rebuild pode produzir bytes diferentes e quebra a exigência de conservar o digest aprovado.",
+      "Publicar novas imagens com uma tag móvel e confiar que a função acompanhe cada alteração da tag automaticamente.": "Incorreta: a Lambda resolve a tag na implantação; um novo push exige atualização explícita do código.",
+      "Incluir na imagem o Runtime Interface Client da linguagem, implementando a comunicação com a Lambda Runtime API.": "Correta: a base própria não traz necessariamente o cliente que participa do ciclo de invocação da Lambda.",
+      "Disponibilizar no Amazon ECR uma imagem compatível com a arquitetura arm64 configurada na função.": "Correta: a imagem deve estar no ECR e a arquitetura precisa coincidir com a arquitetura da função.",
+      "Adicionar somente o Runtime Interface Emulator à imagem para substituir a comunicação com a Lambda Runtime API em produção.": "Incorreta: o emulador permite testes locais e não substitui o Runtime Interface Client necessário na imagem própria."
+    },
+    "source_excerpt": "• a imagem precisa implementar a Lambda Runtime API. As imagens base da AWS (public.ecr.aws/lambda/nodejs:22, python, java...) já trazem o Runtime Interface Client;\n• com uma imagem base própria (por exemplo, Alpine ou Debian), adicione o Runtime Interface Client da linguagem;\n• para testar localmente, use o Runtime Interface Emulator, que já vem nas imagens base da AWS: rode o contêiner e envie um POST para o endpoint local de invocação;\n• a imagem precisa estar no Amazon ECR, e a arquitetura da imagem deve ser a mesma da função."
+  },
+  {
+    "topic_order": 23,
+    "domain": "Deployment",
+    "question": "Uma empresa usa CodeArtifact para a biblioteca interna de autenticação e layers para distribuí-la a funções ZIP. A versão 6 da biblioteca foi publicada no registro e uma layer nova foi criada, mas as funções de produção permanecem na layer anterior. A equipe quer uma correção gradual, auditável e reversível, sem reconstruir todas as funções. Qual procedimento é adequado?",
+    "options": [
+      "Alterar o conteúdo da versão anterior da layer para que todas as funções recebam a correção mantendo seus ARNs.",
+      "Modificar o upstream do CodeArtifact para que os runtimes das funções substituam a dependência já instalada.",
+      "Atualizar gradualmente a configuração das funções para o ARN versionado da layer nova, validar cada grupo e conservar o ARN anterior para reversão.",
+      "Publicar o pacote com a mesma versão no CodeArtifact e aguardar que a Lambda sincronize as layers anexadas."
+    ],
+    "correct_options": [
+      "Atualizar gradualmente a configuração das funções para o ARN versionado da layer nova, validar cada grupo e conservar o ARN anterior para reversão."
+    ],
+    "response_type": "single",
+    "explanation": "CodeArtifact resolve distribuição de pacotes durante a preparação de dependências; ele não modifica layers instaladas. Cada versão de layer é imutável e a configuração de cada função escolhe qual versão usar. Alterar essas referências por grupos permite controlar a adoção e voltar ao ARN anterior.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Alterar o conteúdo da versão anterior da layer para que todas as funções recebam a correção mantendo seus ARNs.": "Incorreta: não é possível sobrescrever os bytes de uma versão imutável de layer.",
+      "Modificar o upstream do CodeArtifact para que os runtimes das funções substituam a dependência já instalada.": "Incorreta: upstream controla obtenção de pacotes no registro, não a configuração das funções já implantadas.",
+      "Atualizar gradualmente a configuração das funções para o ARN versionado da layer nova, validar cada grupo e conservar o ARN anterior para reversão.": "Correta: atualizar a referência versionada é a ação necessária e permite adoção gradual e reversão explícita.",
+      "Publicar o pacote com a mesma versão no CodeArtifact e aguardar que a Lambda sincronize as layers anexadas.": "Incorreta: publicar no registro não inicia sincronização entre CodeArtifact e layers da Lambda."
+    },
+    "source_excerpt": "a função aponta para uma versão específica; publicar uma versão nova da layer não atualiza as funções: é preciso alterar a configuração de cada função para a nova versão;"
+  },
+  {
+    "topic_order": 24,
+    "domain": "Deployment",
+    "question": "Uma stack de produção tem termination protection e uma tabela com DeletionPolicy: Retain. Um change set informa Replacement: True para essa tabela. O requisito principal é impedir que a atualização substitua a tabela; também se quer reter o recurso antigo caso uma substituição seja autorizada explicitamente no futuro. Quais mecanismos atendem aos dois objetivos? Selecione DUAS respostas.",
+    "options": [
+      "Executar o change set como teste sem efeitos, pois a substituição só ocorre depois de uma confirmação adicional automática.",
+      "Confiar apenas em DeletionPolicy: Retain para preservar o recurso antigo durante uma substituição.",
+      "Definir UpdateReplacePolicy: Retain na tabela para preservar o recurso antigo quando ocorrer uma substituição autorizada.",
+      "Aplicar uma stack policy que negue Update:Replace à tabela, exigindo sobrescrita explícita da proteção quando houver autorização.",
+      "Considerar termination protection suficiente para bloquear a substituição durante qualquer atualização."
+    ],
+    "correct_options": [
+      "Definir UpdateReplacePolicy: Retain na tabela para preservar o recurso antigo quando ocorrer uma substituição autorizada.",
+      "Aplicar uma stack policy que negue Update:Replace à tabela, exigindo sobrescrita explícita da proteção quando houver autorização."
+    ],
+    "response_type": "multiple",
+    "explanation": "Os controles têm escopos distintos. Stack policy bloqueia ações de atualização no recurso protegido. UpdateReplacePolicy determina o destino do recurso antigo durante Replacement. Termination protection impede a exclusão da stack, enquanto DeletionPolicy trata a exclusão da stack ou remoção do recurso do template. Executar um change set aplica as mudanças.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Executar o change set como teste sem efeitos, pois a substituição só ocorre depois de uma confirmação adicional automática.": "Incorreta: a visualização do change set é a etapa de revisão; sua execução já modifica recursos.",
+      "Confiar apenas em DeletionPolicy: Retain para preservar o recurso antigo durante uma substituição.": "Incorreta: DeletionPolicy não substitui UpdateReplacePolicy no tratamento do recurso antigo durante Replacement.",
+      "Definir UpdateReplacePolicy: Retain na tabela para preservar o recurso antigo quando ocorrer uma substituição autorizada.": "Correta: esse atributo se aplica especificamente ao recurso antigo substituído; retenção não migra dados automaticamente.",
+      "Aplicar uma stack policy que negue Update:Replace à tabela, exigindo sobrescrita explícita da proteção quando houver autorização.": "Correta: Update:Replace é a ação que precisa ser proibida na política de atualização da stack.",
+      "Considerar termination protection suficiente para bloquear a substituição durante qualquer atualização.": "Incorreta: proteção de término não impede a atualização de recursos da stack."
+    },
+    "source_excerpt": "• UpdateReplacePolicy: o mesmo, mas para o recurso antigo quando uma atualização causa substituição.\n• Stack policy: um documento JSON que impede atualizações em recursos específicos (por exemplo, proibir Update:Replace no banco de produção). Para mudar o recurso protegido, é preciso sobrescrever a policy de forma explícita na atualização."
+  },
+  {
+    "topic_order": 24,
+    "domain": "Deployment",
+    "question": "Uma atualização de stack falhou ao configurar um recurso e a tentativa de desfazê-la terminou em UPDATE_ROLLBACK_FAILED após a exclusão manual de outro recurso. A equipe precisa recuperar a capacidade de atualizar a stack preservando os demais recursos. Qual é o melhor próximo passo?",
+    "options": [
+      "Desativar termination protection e excluir a stack para que o CloudFormation retome o rollback pendente.",
+      "Executar drift detection e aguardar que ele recrie automaticamente o recurso excluído, retomando o rollback.",
+      "Consultar os eventos para identificar a causa, corrigir o bloqueio e executar continue update rollback, usando a opção de pular recursos apenas se necessário.",
+      "Executar validate-template para reconstruir o estado anterior dos recursos e limpar o status de falha."
+    ],
+    "correct_options": [
+      "Consultar os eventos para identificar a causa, corrigir o bloqueio e executar continue update rollback, usando a opção de pular recursos apenas se necessário."
+    ],
+    "response_type": "single",
+    "explanation": "Os eventos explicam qual operação bloqueou a recuperação. O procedimento para UPDATE_ROLLBACK_FAILED é corrigir o impedimento e continuar o rollback. Pular recursos pode permitir concluir a recuperação, mas exige cuidado posterior para reconciliar seu estado. Drift detection e validação diagnosticam situações distintas e não recuperam automaticamente uma stack nesse estado.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Desativar termination protection e excluir a stack para que o CloudFormation retome o rollback pendente.": "Incorreta: excluir a stack compromete o objetivo de preservar recursos e não continua a atualização revertida.",
+      "Executar drift detection e aguardar que ele recrie automaticamente o recurso excluído, retomando o rollback.": "Incorreta: drift detection aponta divergências, mas não as corrige nem reinicia automaticamente o rollback.",
+      "Consultar os eventos para identificar a causa, corrigir o bloqueio e executar continue update rollback, usando a opção de pular recursos apenas se necessário.": "Correta: usa o mecanismo de recuperação específico e investiga a causa antes de decidir por exceções.",
+      "Executar validate-template para reconstruir o estado anterior dos recursos e limpar o status de falha.": "Incorreta: validate-template verifica sintaxe, não recria recursos nem altera o estado operacional da stack."
+    },
+    "source_excerpt": "Se a volta falhar (UPDATE_ROLLBACK_FAILED), por exemplo porque alguém apagou um recurso manualmente, use \"continue update rollback\", podendo pular os recursos problemáticos."
+  },
+  {
+    "topic_order": 25,
+    "domain": "Deployment",
+    "question": "Uma API SAM já invoca um alias publicado de Lambda. A próxima versão deve receber incrementos iguais de 10% por minuto e voltar à versão anterior se a taxa de erros superar um limite. Um teste anterior à liberação deve validar a nova versão. Qual configuração implementa esse fluxo?",
+    "options": [
+      "Usar sam sync --watch em produção com o alarme de erros, deixando o SAM restaurar automaticamente a versão anterior.",
+      "Publicar versões com AutoPublishAlias e configurar apenas o hook PostTraffic, pois ele valida a versão antes do primeiro tráfego.",
+      "Usar Canary10Percent5Minutes com Alarms, pois o canary aumenta automaticamente o tráfego em passos de 10% a cada minuto.",
+      "Manter AutoPublishAlias e usar DeploymentPreference com Linear10PercentEvery1Minute, Alarms e um hook PreTraffic que informe o resultado ao CodeDeploy."
+    ],
+    "correct_options": [
+      "Manter AutoPublishAlias e usar DeploymentPreference com Linear10PercentEvery1Minute, Alarms e um hook PreTraffic que informe o resultado ao CodeDeploy."
+    ],
+    "response_type": "single",
+    "explanation": "Linear aumenta o peso em parcelas iguais por intervalo. DeploymentPreference usa CodeDeploy para controlar o alias, e Alarms permite reversão em caso de degradação. PreTraffic executa antes do tráfego e deve comunicar o resultado. Canary usa duas fases; sync atende desenvolvimento; PostTraffic acontece após a transferência total.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Usar sam sync --watch em produção com o alarme de erros, deixando o SAM restaurar automaticamente a versão anterior.": "Incorreta: sync acelera mudanças em desenvolvimento; não fornece esse fluxo gradual de produção com rollback.",
+      "Publicar versões com AutoPublishAlias e configurar apenas o hook PostTraffic, pois ele valida a versão antes do primeiro tráfego.": "Incorreta: AutoPublishAlias sozinho não define o fluxo gradual e PostTraffic não testa antes do primeiro tráfego.",
+      "Usar Canary10Percent5Minutes com Alarms, pois o canary aumenta automaticamente o tráfego em passos de 10% a cada minuto.": "Incorreta: canary envia uma parcela inicial e depois o restante, sem incrementos iguais por minuto.",
+      "Manter AutoPublishAlias e usar DeploymentPreference com Linear10PercentEvery1Minute, Alarms e um hook PreTraffic que informe o resultado ao CodeDeploy.": "Correta: combina a progressão linear pedida, o sinal de rollback e a validação prévia da versão."
+    },
+    "source_excerpt": "Linear10PercentEvery1Minute (e 2, 3 ou 10 minutos): mais 10% a cada intervalo;"
+  },
+  {
+    "topic_order": 25,
+    "domain": "Deployment",
+    "question": "Um repositório CDK define funções NodejsFunction e armazena seu código como assets. O time quer impedir, antes de implantar, uma regressão que desabilite PITR em uma tabela. Depois, fará o primeiro deploy em outra conta e Região. Qual sequência atende aos dois requisitos?",
+    "options": [
+      "Executar cdk bootstrap em cada pull request para testar as propriedades da tabela; usar cdk synth para enviar os assets à produção.",
+      "Executar apenas cdk diff como teste obrigatório de PITR; copiar a stack CDKToolkit de outra Região e usar cdk synth para implantar.",
+      "Validar PITR somente depois de cdk deploy, pois o CDK não permite inspecionar propriedades do CloudFormation sem criar recursos.",
+      "Testar o template sintetizado com assertions e hasResourceProperties para PITR; preparar a conta/Região com cdk bootstrap e implantar com cdk deploy."
+    ],
+    "correct_options": [
+      "Testar o template sintetizado com assertions e hasResourceProperties para PITR; preparar a conta/Região com cdk bootstrap e implantar com cdk deploy."
+    ],
+    "response_type": "single",
+    "explanation": "Assertions inspeciona o template gerado sem criar recursos e pode exigir a propriedade de recuperação pontual. Bootstrap prepara o ambiente específico para assets e roles. Synth gera templates; deploy efetua a implantação via CloudFormation. Diff é útil na revisão, mas não substitui uma asserção automatizada de uma exigência de segurança.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Executar cdk bootstrap em cada pull request para testar as propriedades da tabela; usar cdk synth para enviar os assets à produção.": "Incorreta: bootstrap provisiona a infraestrutura de suporte a assets; não testa propriedades da tabela e synth não faz deploy.",
+      "Executar apenas cdk diff como teste obrigatório de PITR; copiar a stack CDKToolkit de outra Região e usar cdk synth para implantar.": "Incorreta: diff não é uma asserção de PITR, bootstrap é específico por conta/Região e synth não implanta.",
+      "Validar PITR somente depois de cdk deploy, pois o CDK não permite inspecionar propriedades do CloudFormation sem criar recursos.": "Incorreta: assertions permite testar o template antes de criar ou atualizar qualquer recurso.",
+      "Testar o template sintetizado com assertions e hasResourceProperties para PITR; preparar a conta/Região com cdk bootstrap e implantar com cdk deploy.": "Correta: distingue verificação antes do deploy, preparação do destino e implantação efetiva."
+    },
+    "source_excerpt": "O módulo assertions testa o template gerado, sem implantar nada:"
+  },
+  {
+    "topic_order": 26,
+    "domain": "Deployment",
+    "question": "Um teste cria um pedido por HTTP, recebe 202 e verifica imediatamente uma tabela. A gravação depende de SQS e Lambda; o teste falha de forma intermitente, embora os mocks unitários passem. A equipe também precisa detectar permissões IAM ausentes. Qual desenho de teste atende aos objetivos?",
+    "options": [
+      "Considerar o HTTP 202 prova suficiente de persistência e verificar apenas o payload retornado pelo produtor.",
+      "Executar apenas sam local invoke, pois o contêiner local valida automaticamente as policies da role de execução de produção.",
+      "Implantar uma stack de teste isolada com a role equivalente à de produção e consultar o resultado esperado com polling até um prazo máximo, limpando os dados depois.",
+      "Manter os serviços mockados e substituir a verificação imediata por um sleep fixo de dois minutos."
+    ],
+    "correct_options": [
+      "Implantar uma stack de teste isolada com a role equivalente à de produção e consultar o resultado esperado com polling até um prazo máximo, limpando os dados depois."
+    ],
+    "response_type": "single",
+    "explanation": "O recebimento do comando não comprova o término do processamento assíncrono. Recursos reais e uma identidade representativa exercitam a integração e as permissões; polling com limite verifica o resultado sem assumir uma latência fixa. Limpeza e isolamento evitam interferência entre execuções.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Considerar o HTTP 202 prova suficiente de persistência e verificar apenas o payload retornado pelo produtor.": "Incorreta: 202 indica aceitação; o consumidor ainda pode falhar antes da persistência.",
+      "Executar apenas sam local invoke, pois o contêiner local valida automaticamente as policies da role de execução de produção.": "Incorreta: execução local não assume automaticamente a role de produção nem demonstra todas as integrações reais.",
+      "Implantar uma stack de teste isolada com a role equivalente à de produção e consultar o resultado esperado com polling até um prazo máximo, limpando os dados depois.": "Correta: observa o efeito final com limite e executa as chamadas sob permissões representativas.",
+      "Manter os serviços mockados e substituir a verificação imediata por um sleep fixo de dois minutos.": "Incorreta: mocks não validam IAM e uma espera fixa não demonstra que o fluxo terminou corretamente."
+    },
+    "source_excerpt": "Testar fluxos assíncronos: o produtor recebe sucesso antes de o consumidor terminar. O teste precisa esperar o resultado com limite: consultar o DynamoDB (ou a fila de saída) a cada segundo, por até 30 segundos, e falhar se não aparecer."
+  },
+  {
+    "topic_order": 26,
+    "domain": "Deployment",
+    "question": "Os stages homolog e prod de uma API usam stage variables para escolher aliases de Lambda. Homolog aponta para a versão 42 e prod para 41; cada ambiente tem sua tabela separada. Após validar a 42, a equipe quer promover sem rebuild. A chamada por homolog funciona, mas a por prod retorna erro de permissão de invocação. Qual ação corrige e preserva o modelo?",
+    "options": [
+      "Reconstruir o ZIP para produção e atribuir à execution role da Lambda permissão execute-api:Invoke, mantendo prod na versão 41.",
+      "Mover homolog para a versão 41 e ampliar a concorrência reservada, pois aliases publicados compartilham automaticamente a permissão de invocação.",
+      "Garantir a permissão do API Gateway para invocar o alias prod e, na promoção, mover esse alias para a versão publicada 42, mantendo 41 disponível para rollback.",
+      "Substituir as stage variables por uma referência sem qualificador à função para que ambos os stages acompanhem a versão homologada."
+    ],
+    "correct_options": [
+      "Garantir a permissão do API Gateway para invocar o alias prod e, na promoção, mover esse alias para a versão publicada 42, mantendo 41 disponível para rollback."
+    ],
+    "response_type": "single",
+    "explanation": "A integração chama uma função qualificada pelo alias, que precisa da permissão correspondente para o API Gateway. A promoção usa a mesma versão publicada já validada: altera-se o ponteiro de prod para 42. Voltar a 41 permite rollback de código; recursos de dados continuam exigindo sua própria gestão.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Reconstruir o ZIP para produção e atribuir à execution role da Lambda permissão execute-api:Invoke, mantendo prod na versão 41.": "Incorreta: a role da função controla suas chamadas de saída; não concede ao API Gateway a invocação do alias, e rebuild é desnecessário.",
+      "Mover homolog para a versão 41 e ampliar a concorrência reservada, pois aliases publicados compartilham automaticamente a permissão de invocação.": "Incorreta: concorrência não corrige autorização e a permissão precisa abranger o alias usado na integração.",
+      "Garantir a permissão do API Gateway para invocar o alias prod e, na promoção, mover esse alias para a versão publicada 42, mantendo 41 disponível para rollback.": "Correta: trata a autorização por alias e promove a versão imutável já testada.",
+      "Substituir as stage variables por uma referência sem qualificador à função para que ambos os stages acompanhem a versão homologada.": "Incorreta: remover o qualificador elimina o controle de promoção por versão testada e não implementa o fluxo desejado."
+    },
+    "source_excerpt": "Lembre-se de conceder ao API Gateway permissão para invocar cada alias."
+  },
+  {
+    "topic_order": 27,
+    "domain": "Deployment",
+    "question": "Um CodePipeline na conta A gera um artefato validado que deve ser implantado na conta B e em outra Região. A aprovação já ocorreu, mas a ação de destino não consegue consumir o artefato criptografado. Quais componentes devem estar previstos para essa topologia? Selecione DUAS respostas.",
+    "options": [
+      "Uma nova compilação na conta B após a aprovação para eliminar a necessidade de transportar o artefato aprovado.",
+      "O mesmo artifact store da Região original, sem armazenamento na Região de destino, porque a role entre contas substitui esse requisito.",
+      "Uma role na conta de destino e criptografia dos artefatos com uma customer managed key cujo uso seja permitido à conta B.",
+      "Uma AWS managed key da conta A, compartilhada entre contas apenas por uma policy do bucket S3.",
+      "Um artifact store na Região da ação de destino, para que o CodePipeline copie os artefatos para ela."
+    ],
+    "correct_options": [
+      "Uma role na conta de destino e criptografia dos artefatos com uma customer managed key cujo uso seja permitido à conta B.",
+      "Um artifact store na Região da ação de destino, para que o CodePipeline copie os artefatos para ela."
+    ],
+    "response_type": "multiple",
+    "explanation": "Ações em outra Região requerem artifact store nessa Região. Entre contas, é necessário usar uma role de destino e uma customer managed key com as permissões adequadas, além dos acessos ao artefato. A policy do bucket não torna uma AWS managed key compartilhável. O fluxo deve preservar o artefato já aprovado.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Uma nova compilação na conta B após a aprovação para eliminar a necessidade de transportar o artefato aprovado.": "Incorreta: recompilar perde a garantia de implantar o mesmo artefato e não corrige a topologia de entrega.",
+      "O mesmo artifact store da Região original, sem armazenamento na Região de destino, porque a role entre contas substitui esse requisito.": "Incorreta: autorização entre contas não elimina o requisito de artifact store por Região.",
+      "Uma role na conta de destino e criptografia dos artefatos com uma customer managed key cujo uso seja permitido à conta B.": "Correta: a role permite agir no destino e a chave gerenciada pelo cliente permite autorizar o uso entre contas.",
+      "Uma AWS managed key da conta A, compartilhada entre contas apenas por uma policy do bucket S3.": "Incorreta: acesso ao S3 e acesso ao KMS são distintos; AWS managed keys não atendem a esse compartilhamento entre contas.",
+      "Um artifact store na Região da ação de destino, para que o CodePipeline copie os artefatos para ela.": "Correta: o pipeline precisa de armazenamento regional para os artefatos consumidos pela ação."
+    },
+    "source_excerpt": "• Ações em outra Região precisam de um artifact store naquela Região; o CodePipeline copia os artefatos.\n• Implantação em outra conta: a ação usa uma role na conta de destino, e os artefatos precisam estar criptografados com uma customer managed key que essa conta possa usar (AWS managed keys não servem entre contas)."
+  },
+  {
+    "topic_order": 27,
+    "domain": "Deployment",
+    "question": "No mesmo estágio de CodePipeline, a ação A cria um change set de produção e a ação B o executa. Ambas têm runOrder 1. Às vezes B falha porque o change set ainda não existe. A revisão humana precisa ocorrer depois de ver as mudanças e antes de aplicá-las. Qual ajuste resolve a dependência?",
+    "options": [
+      "Executar A com runOrder 1, aprovação manual com runOrder 2 e B com runOrder 3, executando o change set criado e revisado.",
+      "Trocar A por validate-template e manter B em paralelo, pois validar o template cria um change set pronto para execução.",
+      "Executar a aprovação com runOrder 1 e A e B com runOrder 2 para que a execução do change set aguarde sua criação automaticamente.",
+      "Manter A e B com runOrder 1 e colocar a aprovação em runOrder 2, pois ações com o mesmo valor aguardam a anterior."
+    ],
+    "correct_options": [
+      "Executar A com runOrder 1, aprovação manual com runOrder 2 e B com runOrder 3, executando o change set criado e revisado."
+    ],
+    "response_type": "single",
+    "explanation": "Ações com o mesmo runOrder são paralelas. A criação precisa concluir antes da revisão, que precisa concluir antes da execução. Separar as três operações em ordens crescentes estabelece o vínculo temporal; a aprovação deve se referir ao change set que será executado.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Executar A com runOrder 1, aprovação manual com runOrder 2 e B com runOrder 3, executando o change set criado e revisado.": "Correta: estabelece criação, revisão e execução nessa ordem, eliminando a corrida entre A e B.",
+      "Trocar A por validate-template e manter B em paralelo, pois validar o template cria um change set pronto para execução.": "Incorreta: validate-template não cria o change set, portanto B continuaria sem o objeto que deve executar.",
+      "Executar a aprovação com runOrder 1 e A e B com runOrder 2 para que a execução do change set aguarde sua criação automaticamente.": "Incorreta: a revisão ocorreria antes de existir o change set e A e B ainda competiriam em paralelo.",
+      "Manter A e B com runOrder 1 e colocar a aprovação em runOrder 2, pois ações com o mesmo valor aguardam a anterior.": "Incorreta: A e B continuariam paralelas e a aprovação viria depois da tentativa de aplicar mudanças."
+    },
+    "source_excerpt": "runOrder: ações com o mesmo runOrder rodam em paralelo; números maiores rodam depois."
+  },
+  {
+    "topic_order": 28,
+    "domain": "Deployment",
+    "question": "Um serviço ECS usa CodeDeploy blue/green com dois target groups e listeners de produção e de teste. A versão nova precisa receber tráfego apenas pelo listener de teste; se o teste de contrato falhar, produção deve permanecer no azul. Em qual hook executar a função Lambda de validação?",
+    "options": [
+      "ApplicationStart, executado pelo agente CodeDeploy dentro de cada contêiner novo.",
+      "AfterAllowTraffic, depois de concluir o desvio de todo o tráfego de produção.",
+      "AfterAllowTestTraffic, antes de liberar tráfego de produção ao conjunto verde.",
+      "BeforeInstall, tratando esse evento como confirmação de que o listener de teste já alcança o novo task set."
+    ],
+    "correct_options": [
+      "AfterAllowTestTraffic, antes de liberar tráfego de produção ao conjunto verde."
+    ],
+    "response_type": "single",
+    "explanation": "AfterAllowTestTraffic corresponde ao ponto de validação após a liberação do tráfego de teste e antes do tráfego de produção. AfterAllowTraffic é posterior à mudança de produção. ApplicationStart pertence ao ciclo de EC2/on-premises; BeforeInstall antecede a instalação do novo conjunto e não garante tráfego de teste disponível.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "ApplicationStart, executado pelo agente CodeDeploy dentro de cada contêiner novo.": "Incorreta: esse é um hook de EC2/on-premises, não o mecanismo de hooks Lambda do ECS blue/green.",
+      "AfterAllowTraffic, depois de concluir o desvio de todo o tráfego de produção.": "Incorreta: a validação viria depois de expor usuários de produção à versão que deveria ser avaliada antes.",
+      "AfterAllowTestTraffic, antes de liberar tráfego de produção ao conjunto verde.": "Correta: permite testar o verde pelo listener de teste enquanto a produção continua no azul.",
+      "BeforeInstall, tratando esse evento como confirmação de que o listener de teste já alcança o novo task set.": "Incorreta: esse evento antecede a instalação, portanto não representa a liberação do tráfego de teste."
+    },
+    "source_excerpt": "O AppSpec do ECS indica a TaskDefinition, o nome e a porta do contêiner (ContainerName e ContainerPort) e os hooks: BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic e AfterAllowTraffic, executados por funções Lambda."
+  },
+  {
+    "topic_order": 28,
+    "domain": "Deployment",
+    "question": "Um script em TypeScript usa o SDK para publicar versões Lambda e chamar UpdateAlias diretamente. O novo requisito é uma liberação linear controlada pelo CodeDeploy, mantendo o script como ponto de entrada. O deployment group e os alarmes já existem. Qual alteração preserva a automação e aplica a estratégia solicitada?",
+    "options": [
+      "Usar o SDK para iniciar uma implantação no CodeDeploy com AppSpec que identifica função, alias, CurrentVersion e TargetVersion, usando a configuração linear do deployment group.",
+      "Continuar chamando apenas UpdateAlias, pois a configuração linear do deployment group intercepta automaticamente toda alteração desse alias.",
+      "Usar o SDK para atualizar somente o código da função e esperar que o CodeDeploy descubra a nova versão e inicie a liberação linear sem uma implantação.",
+      "Substituir a chamada do SDK pelo comando CLI de atualização direta do alias, pois o CodeDeploy só controla tráfego quando a alteração parte da CLI."
+    ],
+    "correct_options": [
+      "Usar o SDK para iniciar uma implantação no CodeDeploy com AppSpec que identifica função, alias, CurrentVersion e TargetVersion, usando a configuração linear do deployment group."
+    ],
+    "response_type": "single",
+    "explanation": "O SDK pode iniciar uma implantação no CodeDeploy; usar SDK não implica atualização direta do recurso. Para a plataforma Lambda, o AppSpec relaciona função, alias e versões, e a configuração linear controla a progressão do tráfego. Alterações diretas de código ou alias não são automaticamente transformadas em implantações CodeDeploy.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Usar o SDK para iniciar uma implantação no CodeDeploy com AppSpec que identifica função, alias, CurrentVersion e TargetVersion, usando a configuração linear do deployment group.": "Correta: mantém o script e delega a mudança gradual do alias ao serviço que controla a implantação.",
+      "Continuar chamando apenas UpdateAlias, pois a configuração linear do deployment group intercepta automaticamente toda alteração desse alias.": "Incorreta: o deployment group não intercepta chamadas diretas a UpdateAlias para acrescentar progressão linear.",
+      "Usar o SDK para atualizar somente o código da função e esperar que o CodeDeploy descubra a nova versão e inicie a liberação linear sem uma implantação.": "Incorreta: atualizar o código não inicia por si uma implantação CodeDeploy nem fornece a relação entre versões no AppSpec.",
+      "Substituir a chamada do SDK pelo comando CLI de atualização direta do alias, pois o CodeDeploy só controla tráfego quando a alteração parte da CLI.": "Incorreta: SDK e CLI podem chamar APIs; trocar a ferramenta sem iniciar uma implantação CodeDeploy mantém o problema."
+    },
+    "source_excerpt": "Para Lambda, o CodeDeploy move um alias de uma versão para outra aos poucos, usando a divisão de tráfego do alias:\n\n• Canary: uma porcentagem primeiro e o resto depois de um intervalo. Exemplos: LambdaCanary10Percent5Minutes, 10Minutes, 15Minutes, 30Minutes.\n• Linear: aumenta em partes iguais a cada intervalo. Exemplos: LambdaLinear10PercentEvery1Minute, 2Minutes, 3Minutes, 10Minutes.\n• AllAtOnce: todo o tráfego de uma vez.\n\nO AppSpec da Lambda indica a função, o alias, a versão atual (CurrentVersion) e a versão alvo (TargetVersion), além dos hooks."
+  },
+  {
+    "topic_order": 29,
+    "domain": "Deployment",
+    "question": "Após um deploy no worker tier do Beanstalk, o handler passou a responder HTTP 202 depois de concluir a geração e a gravação de um relatório. O daemon continua recebendo a mesma mensagem, embora os logs confirmem sucesso. O contrato do processamento é síncrono e a equipe quer corrigir a próxima versão sem substituir SQS ou o daemon. Qual mudança é adequada?",
+    "options": [
+      "Manter HTTP 202 e aumentar o visibility timeout para que o daemon considere a mensagem concluída após esperar mais tempo.",
+      "Retornar HTTP 200 somente após concluir com sucesso o processamento, mantendo respostas de falha quando o trabalho não tiver sido concluído.",
+      "Manter HTTP 202 e migrar de rolling para immutable, pois a política de implantação determina qual status HTTP apaga a mensagem.",
+      "Retornar HTTP 200 antes de começar o processamento, executando todo o trabalho depois da resposta para evitar a reentrega."
+    ],
+    "correct_options": [
+      "Retornar HTTP 200 somente após concluir com sucesso o processamento, mantendo respostas de falha quando o trabalho não tiver sido concluído."
+    ],
+    "response_type": "single",
+    "explanation": "No worker tier, o daemon entrega a mensagem por HTTP POST local e a apaga quando recebe 200. Um 202, mesmo após trabalho concluído, não satisfaz esse contrato e permite reentrega. Antecipar 200 para antes do sucesso criaria risco de perda do trabalho se o processo falhar depois de a mensagem já ter sido removida.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Manter HTTP 202 e aumentar o visibility timeout para que o daemon considere a mensagem concluída após esperar mais tempo.": "Incorreta: o timeout controla a janela de visibilidade; não muda a resposta exigida pelo daemon para apagar a mensagem.",
+      "Retornar HTTP 200 somente após concluir com sucesso o processamento, mantendo respostas de falha quando o trabalho não tiver sido concluído.": "Correta: associa a confirmação que remove a mensagem à conclusão efetiva do trabalho.",
+      "Manter HTTP 202 e migrar de rolling para immutable, pois a política de implantação determina qual status HTTP apaga a mensagem.": "Incorreta: rolling e immutable alteram como o código é implantado, não o contrato de confirmação do worker.",
+      "Retornar HTTP 200 antes de começar o processamento, executando todo o trabalho depois da resposta para evitar a reentrega.": "Incorreta: confirmar antes da conclusão pode apagar a mensagem e impedir nova tentativa caso o processamento falhe."
+    },
+    "source_excerpt": "Worker tier: processa tarefas em segundo plano. O Beanstalk cria (ou usa) uma fila SQS e roda em cada instância um daemon que lê as mensagens e as entrega à aplicação por HTTP POST em localhost. Se a aplicação responde 200, a mensagem é apagada; senão, volta à fila (e pode ir para uma DLQ). O arquivo cron.yaml agenda tarefas periódicas no worker."
+  },
+  {
+    "topic_order": 29,
+    "domain": "Deployment",
+    "question": "Uma equipe prepara um segundo ambiente Beanstalk para validar uma nova plataforma e depois fará Swap environment URLs. O RDS de produção já é independente dos ambientes. No verde, uma opção definida em .ebextensions continua com o valor antigo que havia sido aplicado via API. Qual ação e cuidado estão corretos?",
+    "options": [
+      "Remover a configuração direta que sobrescreve a opção do arquivo, validar o verde e considerar que clientes com cache DNS ainda podem acessar o azul após o swap.",
+      "Executar eb swap antes dos testes para que .ebextensions adquira precedência sobre as configurações diretas do novo ambiente.",
+      "Reordenar alfabeticamente os arquivos .ebextensions para vencer a configuração via API e encerrar imediatamente o azul após o swap.",
+      "Converter a mudança em rolling no ambiente azul, pois o Beanstalk só permite swap entre ambientes com a mesma versão de plataforma."
+    ],
+    "correct_options": [
+      "Remover a configuração direta que sobrescreve a opção do arquivo, validar o verde e considerar que clientes com cache DNS ainda podem acessar o azul após o swap."
+    ],
+    "response_type": "single",
+    "explanation": "Configurações diretas por console, CLI, API ou SDK têm precedência sobre .ebextensions. Remover a sobreposição permite que o arquivo controle a opção. Blue/green com ambiente separado é apropriado para validar mudanças de plataforma. Swap troca CNAMEs, portanto o cache DNS pode manter parte dos clientes no azul por algum tempo.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Remover a configuração direta que sobrescreve a opção do arquivo, validar o verde e considerar que clientes com cache DNS ainda podem acessar o azul após o swap.": "Correta: resolve a origem da precedência e reconhece que a transição DNS não é instantânea para todos os clientes.",
+      "Executar eb swap antes dos testes para que .ebextensions adquira precedência sobre as configurações diretas do novo ambiente.": "Incorreta: swap altera CNAMEs; não muda a precedência das configurações nem substitui os testes prévios.",
+      "Reordenar alfabeticamente os arquivos .ebextensions para vencer a configuração via API e encerrar imediatamente o azul após o swap.": "Incorreta: a ordem dos arquivos não vence uma configuração direta, e encerrar o azul imediatamente pode afetar clientes com cache.",
+      "Converter a mudança em rolling no ambiente azul, pois o Beanstalk só permite swap entre ambientes com a mesma versão de plataforma.": "Incorreta: um ambiente separado com troca de URLs é justamente uma técnica indicada para mudanças maiores de plataforma."
+    },
+    "source_excerpt": "Erro clássico: \"mudei o valor no .ebextensions e o ambiente não mudou\" → a opção foi definida antes pelo console, que tem precedência maior. Remova a configuração direta para que o arquivo valha."
+  },
+  {
+    "topic_order": 30,
+    "domain": "Deployment",
+    "question": "Um service ECS em EC2 tem desired count 4, minimumHealthyPercent 100 e maximumPercent 200. Cada tarefa usa os mesmos recursos e as instâncias estão totalmente ocupadas pelas quatro tarefas antigas. As novas não iniciam por falta de capacidade; não há falha de imagem ou health check. A API deve continuar com quatro tarefas saudáveis durante a troca. Qual ação atende ao requisito?",
+    "options": [
+      "Aumentar apenas maximumPercent para 300, pois isso cria automaticamente as instâncias EC2 que faltam.",
+      "Diminuir minimumHealthyPercent para 50 e manter as instâncias atuais, preservando quatro tarefas saudáveis durante toda a troca.",
+      "Trocar a estratégia de posicionamento para binpack nas mesmas instâncias, pois ela aumenta os recursos físicos disponíveis.",
+      "Adicionar capacidade ao cluster para executar tarefas novas ao lado das antigas, mantendo minimumHealthyPercent em 100."
+    ],
+    "correct_options": [
+      "Adicionar capacidade ao cluster para executar tarefas novas ao lado das antigas, mantendo minimumHealthyPercent em 100."
+    ],
+    "response_type": "single",
+    "explanation": "Os percentuais são limites do agendamento, não recursos físicos. Com mínimo 100%, as quatro tarefas antigas devem permanecer saudáveis até surgirem substitutas. É preciso disponibilizar recursos extras, por exemplo com capacity provider e Auto Scaling, para iniciar as novas. Alterar apenas o máximo ou o posicionamento não cria CPU e memória; reduzir o mínimo viola a exigência.",
+    "difficulty": "hard",
+    "option_explanations": {
+      "Aumentar apenas maximumPercent para 300, pois isso cria automaticamente as instâncias EC2 que faltam.": "Incorreta: maximumPercent permite mais tarefas simultâneas, mas não provisiona capacidade EC2 sozinho.",
+      "Diminuir minimumHealthyPercent para 50 e manter as instâncias atuais, preservando quatro tarefas saudáveis durante toda a troca.": "Incorreta: mínimo 50% permite cair para duas tarefas saudáveis e não cumpre o requisito de quatro.",
+      "Trocar a estratégia de posicionamento para binpack nas mesmas instâncias, pois ela aumenta os recursos físicos disponíveis.": "Incorreta: binpack otimiza ocupação, mas não resolve falta de recursos quando todas as instâncias já estão cheias.",
+      "Adicionar capacidade ao cluster para executar tarefas novas ao lado das antigas, mantendo minimumHealthyPercent em 100.": "Correta: fornece espaço físico para substituir tarefas sem reduzir as quatro saudáveis exigidas."
+    },
+    "source_excerpt": "Se o cluster EC2 não tem espaço para as tarefas extras do maximumPercent, a implantação fica parada."
+  }
+]

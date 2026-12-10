@@ -6,7 +6,7 @@ CODING_PAGE = ROOT / "apps" / "web" / "src" / "components" / "coding" / "CodingC
 TOPIC_VIEW = ROOT / "apps" / "web" / "src" / "components" / "coding" / "TopicView.tsx"
 API_FILE = ROOT / "apps" / "web" / "src" / "lib" / "api.ts"
 SCHEMAS_FILE = ROOT / "apps" / "api" / "schemas" / "schemas.py"
-API_MAIN = ROOT / "apps" / "api" / "main.py"
+CODING_ROUTER = ROOT / "apps" / "api" / "routers" / "coding.py"
 CODING_SERVICE = ROOT / "apps" / "api" / "services" / "coding_service.py"
 
 
@@ -20,7 +20,7 @@ def main() -> None:
     topic_view = TOPIC_VIEW.read_text(encoding="utf-8")
     api_source = API_FILE.read_text(encoding="utf-8")
     schemas_source = SCHEMAS_FILE.read_text(encoding="utf-8")
-    main_source = API_MAIN.read_text(encoding="utf-8")
+    router_source = CODING_ROUTER.read_text(encoding="utf-8")
     service_source = CODING_SERVICE.read_text(encoding="utf-8")
 
     require("Gerar tópico por IA" in source, "coding topics view exposes AI topic generation")
@@ -36,8 +36,8 @@ def main() -> None:
     require("body: JSON.stringify({ context: contextText })" in api_source, "API client serializes regeneration context")
     require("class GenerateProgrammingTopicContentSchema" in schemas_source, "backend schema accepts topic generation context")
     require("context: Optional[str]" in schemas_source, "backend schema exposes optional context")
-    require("payload: GenerateProgrammingTopicContentSchema" in main_source, "topic generation route receives context payload")
-    require("user_context=context_text" in main_source, "topic generation route passes context to the AI service")
+    require("payload: GenerateProgrammingTopicContentSchema" in router_source, "topic generation route receives context payload")
+    require("user_context=context_text" in router_source, "topic generation route passes context to the AI service")
     require("user_context: str = \"\"" in service_source, "AI service accepts user regeneration context")
     require("Regeneration instructions from user" in service_source, "AI prompt includes user regeneration context")
 

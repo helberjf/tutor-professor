@@ -20,10 +20,11 @@ TOPIC_VIEW = ROOT / "apps/web/src/components/coding/TopicView.tsx"
 WEB_API = ROOT / "apps/web/src/lib/api.ts"
 BROWSER_SPEECH = ROOT / "apps/web/src/lib/browser-speech.ts"
 SCHEMAS_FILE = ROOT / "apps/api/schemas/schemas.py"
-MAIN_FILE = ROOT / "apps/api/main.py"
+CODING_ROUTER_FILE = ROOT / "apps/api/routers/coding.py"
 CODING_SERVICE = ROOT / "apps/api/services/coding_service.py"
 
 main = programming_tests.main
+coding_routes = programming_tests.coding_routes
 _accounts_seeded = False
 
 
@@ -92,7 +93,7 @@ class TopicCreationContextTests(unittest.TestCase):
                 captured["user_context"] = kwargs.get("user_context", "")
                 return content
 
-            with patch.object(main, "generate_topic_ai_content", fake_generate_topic_ai_content):
+            with patch.object(coding_routes, "generate_topic_ai_content", fake_generate_topic_ai_content):
                 response = await client.post(
                     f"/api/coding/subjects/{subject_id}/topics",
                     json={
@@ -114,7 +115,7 @@ class ReadingDeepeningBackendTests(unittest.TestCase):
     def test_deepening_contract_exists_and_is_stateless(self) -> None:
         schemas_source = read(SCHEMAS_FILE)
         service_source = read(CODING_SERVICE)
-        main_source = read(MAIN_FILE)
+        router_source = read(CODING_ROUTER_FILE)
         for expected in (
             "class DeepenCodingReadingRequestSchema",
             "class DeepenCodingReadingResponseSchema",
@@ -128,8 +129,8 @@ class ReadingDeepeningBackendTests(unittest.TestCase):
             "generate_json_text",
         ):
             self.assertIn(expected, service_source)
-        self.assertIn('@app.post("/api/coding/topics/{topic_id}/reading/deepen"', main_source)
-        route = main_source.split("def deepen_coding_topic_reading", 1)[1].split("@app.", 1)[0]
+        self.assertIn('@router.post("/topics/{topic_id}/reading/deepen"', router_source)
+        route = router_source.split("def deepen_coding_topic_reading", 1)[1].split("@router.", 1)[0]
         self.assertIn("session.rollback()", route)
         self.assertNotIn("session.commit()", route)
         self.assertNotIn("session.add(", route)
@@ -148,7 +149,7 @@ class ReadingDeepeningBackendTests(unittest.TestCase):
                 captured.update(kwargs)
                 return "## Conceitos importantes\n\n- Exemplo pronto para Notion."
 
-            with patch.object(main, "deepen_coding_reading_step", fake_deepen):
+            with patch.object(coding_routes, "deepen_coding_reading_step", fake_deepen):
                 response = await client.post(
                     f"/api/coding/topics/{topic_id}/reading/deepen",
                     json={

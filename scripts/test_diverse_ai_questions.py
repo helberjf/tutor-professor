@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 main = (ROOT / "apps/api/main.py").read_text(encoding="utf-8")
+# The keyed generation locks live in deps.py, shared by main and the routers.
+deps = (ROOT / "apps/api/deps.py").read_text(encoding="utf-8")
 schemas = (ROOT / "apps/api/schemas/schemas.py").read_text(encoding="utf-8")
 api = (ROOT / "apps/web/src/lib/api.ts").read_text(encoding="utf-8")
 
@@ -35,10 +37,10 @@ assert '_generation_lock(session, "diverse_question"' in endpoint
 assert endpoint.index("phrase_generation_service.generate_json_text") < endpoint.index(
     'with _generation_lock(session, "diverse_question"'
 )
-assert "@contextmanager" in main
-assert "entry.users += 1" in main
-assert "entry.users -= 1" in main
-assert "_diverse_question_locks.pop(key" in main
+assert "@contextmanager" in deps
+assert "entry.users += 1" in deps
+assert "entry.users -= 1" in deps
+assert "_diverse_question_locks.pop(key" in deps
 assert "def _cas_update_diverse_day" in main
 assert "update(DiverseDay)" in main
 assert "DiverseDay.updated_at == expected_updated_at" in main
@@ -62,7 +64,7 @@ assert "payload.original_identity_metadata" in put_endpoint
 assert "stored_identities_are_canonical" in put_endpoint
 assert 'len(subject.get("topics") or []) > 1545' in main
 assert 'len(lesson.get("topic_ids") or []) > 45' in main
-requested_child = main.split("def get_requested_child", 1)[1].split("\n\ndef ", 1)[0]
+requested_child = deps.split("def get_requested_child", 1)[1].split("\n\ndef ", 1)[0]
 assert 'request.headers.get("x-child-id")' in requested_child
 assert "selected_child.id != requested_child_id" in requested_child
 assert 'status_code=400, detail="X-Child-ID inválido."' in requested_child

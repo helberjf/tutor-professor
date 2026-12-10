@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
 import { ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, Copy, FileText, Loader2, Plus, RotateCcw, Sparkles, Star, Trash2, Upload, Volume2, X } from 'lucide-react';
@@ -10,9 +11,11 @@ import { DeepeningMarkdown } from './DeepeningMarkdown';
 import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
+import { isReadingGuideKey, readingStepKey, splitReadingSentences } from './reading-guide';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
+import { ReadingGoalBadge, useReadingGoal } from './reading-goal';
 import { useCurriculumApi, useCurriculumTrack } from './curriculum-context';
 
 interface Props {
@@ -41,12 +44,15 @@ const READING_PROGRESS_SAVE_DELAY_MS = 800;
 
 function normalizeReadingProgress(progress: TopicReadingProgress | null | undefined, total: number): TopicReadingProgress {
   const stepIndex = progress?.step_index ?? 0;
+  const normalizedStep = Number.isInteger(stepIndex) && stepIndex > 0 && stepIndex < total ? stepIndex : 0;
+  const maxStep = progress?.max_step ?? stepIndex;
   return {
     // Content can be shorter than when the position was saved; start over then.
-    step_index: Number.isInteger(stepIndex) && stepIndex > 0 && stepIndex < total ? stepIndex : 0,
+    step_index: normalizedStep,
     favorites: [...new Set(progress?.favorites ?? [])]
       .filter((index) => Number.isInteger(index) && index >= 0 && index < total)
       .sort((a, b) => a - b),
+    max_step: Math.max(Number.isInteger(maxStep) ? maxStep : 0, normalizedStep),
   };
 }
 
@@ -212,6 +218,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   const [additionalFlashcardError, setAdditionalFlashcardError] = useState('');
   const [additionalFlashcardSuccess, setAdditionalFlashcardSuccess] = useState('');
   const [showReadingStudy, setShowReadingStudy] = useState(false);
+  const [completingReading, setCompletingReading] = useState(false);
+  const [readingCompletionError, setReadingCompletionError] = useState('');
   const [readingStepIndex, setReadingStepIndex] = useState(0);
   // Kept apart from `topic`: a status or notes response must not roll back a
   // page turn that is still waiting to be saved.
@@ -322,11 +330,13 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   useEffect(() => flushReadingProgress, [flushReadingProgress]);
 
   function handleReadingStepChange(index: number) {
+    if (completingReading) return;
     setReadingStepIndex(index);
-    saveReadingProgress({ ...readingProgress, step_index: index });
+    saveReadingProgress({ ...readingProgress, step_index: index, max_step: Math.max(readingProgress.max_step ?? 0, index) });
   }
 
   function toggleReadingFavorite(index: number) {
+    if (completingReading) return;
     const favorites = readingProgress.favorites.includes(index)
       ? readingProgress.favorites.filter((item) => item !== index)
       : [...readingProgress.favorites, index].sort((a, b) => a - b);
@@ -613,22 +623,42 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   }
 
   function handleStartReadingStudy(index = savedReadingStepIndex) {
+    setReadingCompletionError('');
     if (!topic.ai_content || readingStudySteps.length === 0) return;
     handleReadingStepChange(Math.min(Math.max(index, 0), readingStudySteps.length - 1));
     setShowReadingStudy(true);
   }
 
   function handleCloseReadingStudy() {
+    if (completingReading) return;
     setShowReadingStudy(false);
     flushReadingProgress();
   }
 
-  function handleFinishReadingStudy() {
-    setShowReadingStudy(false);
-    // A finished lesson starts from the top next time; stars stay.
-    saveReadingProgress({ ...readingProgress, step_index: 0 }, true);
-    if (topic.status === 'not_started') {
-      void handleSetStatus('studied');
+  async function handleFinishReadingStudy() {
+    if (completingReading) return;
+    setCompletingReading(true);
+    setReadingCompletionError('');
+    if (readingProgressTimer.current !== null) window.clearTimeout(readingProgressTimer.current);
+    pendingReadingProgress.current = null;
+    try {
+      // One save records the final pages and completion, including re-reading.
+      // The server restarts the bookmark while retaining the furthest part.
+      const updated = await curriculum.updateCodingTopic(topic.id, {
+        reading_progress: readingProgress,
+        reading_completed: true,
+        status: topic.status === 'not_started' ? 'studied' : topic.status,
+      });
+      const progress = updated.reading_progress ?? { ...readingProgress, step_index: 0 };
+      setReadingProgress(progress);
+      onReadingProgressChange?.(topic.id, progress);
+      setTopic(updated);
+      onTopicUpdated(updated);
+      setShowReadingStudy(false);
+    } catch {
+      setReadingCompletionError(t('Não consegui registrar a conclusão. Tente novamente.'));
+    } finally {
+      setCompletingReading(false);
     }
   }
 
@@ -1212,11 +1242,14 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           currentIndex={readingStepIndex}
           quizState={quizState}
           favorites={readingProgress.favorites}
+          maxStep={readingProgress.max_step ?? 0}
           onStepChange={handleReadingStepChange}
           onToggleFavorite={toggleReadingFavorite}
           onQuizAnswer={handleQuizAnswer}
           onClose={handleCloseReadingStudy}
-          onFinish={handleFinishReadingStudy}
+          onFinish={() => void handleFinishReadingStudy()}
+          completing={completingReading}
+          completionError={readingCompletionError}
         />
       )}
       {questionPracticeOpen && loadedQuestionTopicId === topic.id && questions.length > 0 && (
@@ -1224,6 +1257,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           subjectName={subjectName}
           topicTitle={topic.title}
           questions={questions}
+          resumeFromHistory
           onAnswer={handleQuestionAttempt}
           onClose={() => setQuestionPracticeOpen(false)}
         />
@@ -1257,11 +1291,14 @@ function ReadingStudyModal({
   currentIndex,
   quizState,
   favorites,
+  maxStep,
   onStepChange,
   onToggleFavorite,
   onQuizAnswer,
   onClose,
   onFinish,
+  completing = false,
+  completionError = '',
 }: {
   topicId: number;
   subjectName: string;
@@ -1270,11 +1307,14 @@ function ReadingStudyModal({
   currentIndex: number;
   quizState: QuizState;
   favorites: number[];
+  maxStep: number;
   onStepChange: (index: number) => void;
   onToggleFavorite: (index: number) => void;
   onQuizAnswer: (qIdx: number, option: string, question: AIQuizQuestion) => void;
   onClose: () => void;
   onFinish: () => void;
+  completing?: boolean;
+  completionError?: string;
 }) {
   const curriculum = useCurriculumApi();
   const [speaking, setSpeaking] = useState(false);
@@ -1287,14 +1327,48 @@ function ReadingStudyModal({
   const [deepeningCopied, setDeepeningCopied] = useState(false);
   const [stepCopy, setStepCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
   const readingFont = useReadingFontSize();
+  const readingGoal = useReadingGoal(maxStep);
   const total = steps.length;
   const safeIndex = Math.min(Math.max(currentIndex, 0), Math.max(total - 1, 0));
   const step = steps[safeIndex];
   const progress = total > 0 ? ((safeIndex + 1) / total) * 100 : 0;
   const isFirst = safeIndex === 0;
   const isLast = safeIndex + 1 >= total;
+  // The reading guide: ↓ underlines the next sentence, ↑ the previous one, so
+  // the reader keeps their place and their eyes on one line at a time.
+  const [guideSentence, setGuideSentence] = useState(-1);
+  const guideRef = useRef<HTMLSpanElement | null>(null);
+  const sectionBody = step?.type === 'section' ? step.section.body : '';
+  const bodySegments = useMemo(() => splitReadingSentences(sectionBody), [sectionBody]);
+  const sentenceCount = bodySegments.reduce((count, segment) => (segment.sentence === null ? count : count + 1), 0);
+  const guideActive = step?.type === 'section' && !showDeepening && sentenceCount > 0;
 
   useEffect(() => {
+    if (!guideActive) return;
+    function handleKey(event: KeyboardEvent) {
+      if (!isReadingGuideKey(event)) return;
+      // Past either end the arrows go back to scrolling the page, so the code
+      // example below the text can still be reached.
+      if (event.key === 'ArrowDown' && guideSentence < sentenceCount - 1) {
+        event.preventDefault();
+        setGuideSentence(guideSentence + 1);
+      } else if (event.key === 'ArrowUp' && guideSentence > 0) {
+        event.preventDefault();
+        setGuideSentence(guideSentence - 1);
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [guideActive, guideSentence, sentenceCount]);
+
+  useEffect(() => {
+    if (guideSentence < 0 || !guideRef.current) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    guideRef.current.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, [guideSentence, showDeepening]);
+
+  useEffect(() => {
+    setGuideSentence(-1);
     stopBrowserSpeech();
     setSpeaking(false);
     setSpeechError('');
@@ -1323,6 +1397,24 @@ function ReadingStudyModal({
       stopBrowserSpeech();
     };
   }, []);
+
+  // → next part, ← previous part. The last part is only finished with the
+  // "Concluir" button, so a stray key press never closes the lesson.
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      const direction = readingStepKey(event);
+      if (!direction) return;
+      if (direction === 'next' && !isLast) {
+        event.preventDefault();
+        onStepChange(safeIndex + 1);
+      } else if (direction === 'previous' && !isFirst) {
+        event.preventDefault();
+        onStepChange(safeIndex - 1);
+      }
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isFirst, isLast, onStepChange, safeIndex]);
 
   if (!step) return null;
 
@@ -1384,15 +1476,17 @@ function ReadingStudyModal({
     else onStepChange(safeIndex + 1);
   }
 
-  return (
+  // Portalled to <body>: inside the page a transformed or scrolled
+  // ancestor shifted the "fixed" sheet and let the header peek through.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="reading-study-title"
-      className="fixed inset-0 z-[60] flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80 sm:items-center sm:p-3 lg:p-4"
+      className="fixed inset-0 z-[60] flex min-h-[100dvh] items-stretch justify-center bg-slate-950/80"
     >
-      <div className="relative flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900 shadow-2xl sm:h-[calc(100dvh-1.5rem)] sm:rounded-3xl lg:h-[calc(100dvh-2rem)]">
-        <PomodoroCorner embedded />
+      {/* Reading takes the whole screen: no margin, no rounded card. */}
+      <div className="relative flex h-[100dvh] min-h-0 w-full flex-col dialog-sheet text-slate-900">
         {/* Phones stack title, controls and progress; on a computer the title,
             the step count and the controls share one row so the lesson keeps
             the height. */}
@@ -1404,6 +1498,7 @@ function ReadingStudyModal({
                 <span className="hidden font-bold normal-case tracking-normal text-slate-500 lg:inline">
                   {' · '}{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}
                 </span>
+                <ReadingGoalBadge goal={readingGoal} className="ml-2 hidden lg:inline-flex" />
               </p>
               <h2
                 id="reading-study-title"
@@ -1412,8 +1507,9 @@ function ReadingStudyModal({
               >
                 {topicTitle}
               </h2>
-              <p className="mt-0.5 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
-                {safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
+                <span>{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}</span>
+                <ReadingGoalBadge goal={readingGoal} />
               </p>
             </div>
 
@@ -1443,6 +1539,8 @@ function ReadingStudyModal({
                 <span className="whitespace-nowrap">{t("Aprofundar com IA")}</span>
               </button>
             </div>
+
+            <PomodoroCorner embedded />
 
             {/* Star and copy sit beside close so the mobile controls row keeps
                 its labelled buttons on one line. */}
@@ -1500,6 +1598,7 @@ function ReadingStudyModal({
         {/* Every size below is in `em`, so the reader's choice scales the whole
             pane proportionally instead of only the body copy. A new scroll
             container starts each step at the top while the modal stays mounted. */}
+        {completionError ? <p role="alert" className="shrink-0 px-5 py-2 text-sm font-bold text-rose-600">{completionError}</p> : null}
         <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 lg:px-12 lg:py-10" key={`${topicId}:${safeIndex}`} style={{ fontSize: readingFont.fontSize }}>
           {showDeepening ? (
             <section className="mx-auto w-full max-w-[76ch]">
@@ -1580,8 +1679,25 @@ function ReadingStudyModal({
               <h3 className="mt-2 text-[1.55em] font-black leading-tight text-slate-900">
                 {step.section.title}
               </h3>
-              <p className="mt-5 whitespace-pre-wrap text-[1em] font-medium leading-[1.8] text-slate-700">
-                {step.section.body}
+              <p data-testid="reading-body" className="mt-5 whitespace-pre-wrap text-[1em] font-medium leading-[1.8] text-slate-700">
+                {bodySegments.map((segment, index) => {
+                  if (segment.sentence === null || segment.sentence !== guideSentence) {
+                    return <span key={index}>{segment.text}</span>;
+                  }
+                  return (
+                    <span
+                      key={index}
+                      ref={guideRef}
+                      aria-current="true"
+                      className="text-slate-900 underline decoration-primary decoration-[0.14em] underline-offset-[0.35em] [box-decoration-break:clone]"
+                    >
+                      {segment.text}
+                    </span>
+                  );
+                })}
+              </p>
+              <p className="mt-4 hidden text-[0.72em] font-bold text-slate-400 lg:block">
+                {t("Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo, e → e ← para mudar de parte.")}
               </p>
               {step.section.code_example && (
                 <div className="mt-6 overflow-hidden rounded-2xl">
@@ -1599,31 +1715,36 @@ function ReadingStudyModal({
           )}
         </main>
 
-        <footer className="shrink-0 border-t border-slate-200 dialog-sheet px-3 pt-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] sm:rounded-b-3xl sm:px-7 sm:pt-4 sm:pb-4">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between sm:gap-3">
+        <footer className="shrink-0 border-t border-slate-200 dialog-sheet px-3 pt-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pt-4 sm:pb-4">
+          <div className="flex items-center gap-2 sm:justify-between sm:gap-3">
             <button
               type="button"
               onClick={goPrevious}
               disabled={isFirst}
               aria-label={t("Etapa anterior do estudo")}
-              className="flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-black text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-black text-slate-600 sm:flex-none hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
               <ChevronLeft className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
               {t("Anterior")}
             </button>
+            {/* The focus light bulb (FocusTracker) docks here during a pomodoro,
+                between the buttons, so it never covers the text. */}
+            <div id="focus-bulb-slot" className="relative shrink-0 empty:hidden" />
             <button
               type="button"
               onClick={goNext}
               aria-label={t("Próxima etapa do estudo")}
-              className="flex items-center justify-center gap-1 rounded-xl bg-primary-dark px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+              disabled={completing}
+              className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-primary-dark sm:flex-none px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
-              {isLast ? 'Concluir' : 'Próximo'}
+              {completing ? t('Salvando...') : isLast ? 'Concluir' : 'Próximo'}
               {!isLast && <ChevronRight className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />}
             </button>
           </div>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
