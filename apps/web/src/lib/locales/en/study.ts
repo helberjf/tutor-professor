@@ -1,6 +1,21 @@
 /** Home, onboarding, lesson, quiz, review, session, study day, books and chat. */
 export const STUDY_EN: Record<string, string> = {
   // Home and marketing
+  'Seu progresso': 'Your progress',
+  'Meta de foco': 'Focus goal',
+  'Tempo de foco hoje': 'Focus time today',
+  'Sessões de foco registradas neste navegador.': 'Focus sessions recorded in this browser.',
+  'Escolha uma matéria ou retome sua última aula.': 'Choose a subject or resume your last lesson.',
+  'Escolher matéria': 'Choose a subject',
+  'Abrir matérias e aulas': 'Open subjects and lessons',
+  'de foco': 'of focus',
+  'Encerrar e salvar': 'End and save',
+  'Encerrar intervalo': 'End break',
+  'Intervalo pausado': 'Break paused',
+  'Tempo de foco registrado.': 'Focus time saved.',
+  'Não foi possível salvar o Pomodoro neste navegador.': 'The Pomodoro timer could not be saved in this browser.',
+  Intervalo: 'Break',
+  Retomar: 'Resume',
   'Seu tutor pessoal': 'Your personal tutor',
   'Vamos aprender tudo do seu jeito': "Let's learn everything your way",
   'Lições, revisão espaçada e estudo guiado para quem quiser aprender.':
