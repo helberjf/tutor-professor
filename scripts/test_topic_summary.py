@@ -12,7 +12,7 @@ import test_programming_ai_flashcards as programming_tests
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN_FILE = ROOT / "apps/api/main.py"
+CODING_ROUTER_FILE = ROOT / "apps/api/routers/coding.py"
 SCHEMAS_FILE = ROOT / "apps/api/schemas/schemas.py"
 CODING_CURRICULUM = ROOT / "apps/web/src/components/coding/CodingCurriculum.tsx"
 TOPIC_VIEW = ROOT / "apps/web/src/components/coding/TopicView.tsx"
@@ -21,6 +21,7 @@ WEB_API = ROOT / "apps/web/src/lib/api.ts"
 
 main = programming_tests.main
 coding_service = programming_tests.coding_service
+coding_routes = programming_tests.coding_routes
 _accounts_seeded = False
 
 LESSON_SECTION = {"title": "Cache", "body": "TTL controla o cache.", "code_example": "print(1)"}
@@ -203,7 +204,7 @@ class TopicSummaryRouteTests(unittest.TestCase):
                 calls.append(kwargs)
                 return "- TTL controla o cache."
 
-            with patch.object(main, "summarize_topic_essentials", fake_summary):
+            with patch.object(coding_routes, "summarize_topic_essentials", fake_summary):
                 first = await client.post(f"/api/coding/topics/{topic_id}/summary")
                 programming_tests.assert_status(first, 200, "generate topic sheet")
                 # A stored sheet is reused instead of paying for the same topic twice.
@@ -238,7 +239,7 @@ class TopicSummaryRouteTests(unittest.TestCase):
         await ensure_seed_accounts()
         async with programming_tests.api_client() as client:
             subject_id, topic_ids = await make_subject_with_topics(client, "AWS Edicao", ("Cache",))
-            with patch.object(main, "summarize_topic_essentials", lambda **_: "- gerado."):
+            with patch.object(coding_routes, "summarize_topic_essentials", lambda **_: "- gerado."):
                 await client.post(f"/api/coding/topics/{topic_ids[0]}/summary")
             saved = await client.put(
                 f"/api/coding/topics/{topic_ids[0]}/summary",
@@ -324,8 +325,8 @@ class SummaryEditorTests(unittest.TestCase):
 
 class SubjectJoinRouteTests(unittest.TestCase):
     def test_join_route_never_calls_the_provider(self) -> None:
-        main_source = read(MAIN_FILE)
-        route = main_source.split("def get_coding_subject_summary", 1)[1].split("@app.", 1)[0]
+        router_source = read(CODING_ROUTER_FILE)
+        route = router_source.split("def get_coding_subject_summary", 1)[1].split("@router.", 1)[0]
         self.assertNotIn("summarize_topic_essentials", route)
         self.assertIn("join_topic_summaries", route)
         schemas_source = read(SCHEMAS_FILE)
@@ -358,7 +359,7 @@ class SubjectJoinRouteTests(unittest.TestCase):
 
             for topic_id in topic_ids:
                 with patch.object(
-                    main,
+                    coding_routes,
                     "summarize_topic_essentials",
                     lambda topic_id=topic_id, **_: summaries[topic_id],
                 ):
@@ -391,7 +392,7 @@ class SubjectJoinRouteTests(unittest.TestCase):
             self.assertEqual([p["topic_id"] for p in payload["pending"]], [new_topic_id])
             self.assertIn("## Cache", payload["content"])
 
-            with patch.object(main, "summarize_topic_essentials", lambda **_: "- Object storage."):
+            with patch.object(coding_routes, "summarize_topic_essentials", lambda **_: "- Object storage."):
                 await client.post(f"/api/coding/topics/{new_topic_id}/summary")
             final = await client.get(f"/api/coding/subjects/{subject_id}/summary")
             payload = final.json()

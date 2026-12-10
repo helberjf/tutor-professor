@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BarChart2, BookOpen, CalendarDays, ChevronRight, Layers, Loader2, NotebookPen, Plus } from 'lucide-react';
 
 import { StatusCard } from '@/components/status-card';
+import { FocusGoalDialog } from '@/components/focus-goal-dialog';
+import { startFocusSession } from '@/lib/focus-session';
 import { ApiError, api, type StudyDashboard, type StudyDiscipline } from '@/lib/api';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useModules } from '@/hooks/use-modules';
@@ -100,6 +102,8 @@ export default function StudyPage() {
 
   // ── Pomodoro state (shared) ─────────────────────────────────────────────────
   const [pomodoroState, setPomodoroState] = useState(createInitialPomodoroState);
+  // Focus mode asks what the pomodoro is for before a fresh one starts.
+  const [askingFocusGoal, setAskingFocusGoal] = useState(false);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | 'unsupported'>('default');
   const [pomodoroMessage, setPomodoroMessage] = useState('');
   const todayPomodoroCount = getTodaysPomodoroCount(pomodoroState);
@@ -428,10 +432,25 @@ export default function StudyPage() {
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
   function togglePomodoro() {
+    const resolved = resolvePomodoroState(pomodoroState, Date.now());
+    if (!resolved.running && resolved.mode === 'focus' && !resolved.sessionId) {
+      setAskingFocusGoal(true);
+      return;
+    }
     setPomodoroState((current) => {
       const resolved = resolvePomodoroState(current, Date.now());
       return resolved.running ? pausePomodoro(resolved) : startPomodoro(resolved);
     });
+    setPomodoroMessage('');
+  }
+
+  function startFocus(goal: string) {
+    const next = startPomodoro(resolvePomodoroState(pomodoroState, Date.now()));
+    // Saved now rather than by the effect: the focus tracker reads it right away.
+    window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(next));
+    setPomodoroState(next);
+    if (next.sessionId) startFocusSession(next.sessionId, goal);
+    setAskingFocusGoal(false);
     setPomodoroMessage('');
   }
 
@@ -510,6 +529,9 @@ export default function StudyPage() {
 
   return (
     <main className="min-h-screen px-4 py-6 md:px-8 md:py-10">
+      {askingFocusGoal ? (
+        <FocusGoalDialog onStart={startFocus} onCancel={() => setAskingFocusGoal(false)} />
+      ) : null}
       <div className={`mx-auto ${activeTab === 'coding' || activeTab === 'diverse' ? 'max-w-7xl' : 'max-w-5xl'}`}>
 
         {/* Top bar */}
