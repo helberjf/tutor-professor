@@ -538,11 +538,21 @@ export default function StudyPage() {
       <div className={`mx-auto ${activeTab === 'coding' || activeTab === 'diverse' ? 'max-w-7xl' : 'max-w-5xl'}`}>
 
         {/* Top bar */}
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-4 sm:flex sm:gap-4">
           <Link href="/" className="-ml-2 inline-flex min-h-11 items-center gap-2 px-2 text-sm font-bold text-primary-dark hover:text-primary md:text-base">
             <ArrowLeft size={18} /> {translate("Voltar")}
           </Link>
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <label className="ml-auto inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-black text-slate-700 sm:order-3 sm:ml-0">
+            <CalendarDays size={14} className="shrink-0" />
+            <span className="sr-only">{translate("Data")}</span>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="min-w-0 w-[8.5rem] bg-transparent text-xs font-black text-slate-700 outline-none"
+            />
+          </label>
+          <div className="col-span-2 flex flex-wrap items-center gap-2 sm:order-2 sm:ml-auto">
             <Link
               href={`/study-log?date=${selectedDate}`}
               aria-label={translate("Controle de estudos")}
@@ -554,16 +564,6 @@ export default function StudyPage() {
               <span className="hidden sm:inline">{translate("Controle de estudos")}</span>
             </Link>
             <span className="app-tag w-fit text-xs">{translate("Painel de disciplina")}</span>
-            <label className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-black text-slate-700">
-              <CalendarDays size={14} />
-              <span className="sr-only">{translate("Data")}</span>
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-[8.5rem] bg-transparent text-xs font-black text-slate-700 outline-none"
-              />
-            </label>
           </div>
         </div>
 
