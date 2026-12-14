@@ -1,6 +1,6 @@
 # activate-backend.ps1
 # Pressupoe que o backend local ja esta rodando em :8001.
-# Sobe tunnel novo e registra na Vercel. Use ativar-tudo.cmd para o fluxo completo.
+# Sobe tunnel novo e registra na Vercel. Use scripts\windows\ativar-tudo.cmd para o fluxo completo.
 
 [CmdletBinding()]
 param()
@@ -116,7 +116,7 @@ if (-not $backendOk) {
   Write-Progress -Activity $ProgressActivity -Completed
   Write-Host ''
   Write-Host 'X Backend nao esta rodando em http://127.0.0.1:8001.' -ForegroundColor Red
-  Write-Host '  Use ativar-tudo.cmd para subir tudo automaticamente.' -ForegroundColor Yellow
+  Write-Host '  Use scripts\windows\ativar-tudo.cmd para subir tudo automaticamente.' -ForegroundColor Yellow
   Write-Host '  Ou rode .\scripts\run-api.ps1 primeiro e tente novamente.' -ForegroundColor Yellow
   Write-Host ''
   exit 1

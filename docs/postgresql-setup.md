@@ -48,7 +48,7 @@ python database_bootstrap.py
 ### 4. Iniciar o backend normalmente
 
 ```powershell
-.\start-project.cmd
+.\scripts\windows\start-project.cmd
 ```
 
 ---
