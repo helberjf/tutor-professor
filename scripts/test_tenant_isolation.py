@@ -58,6 +58,7 @@ PARENT_B = ("b@example.com", "39053344705", "Bruno")
 # account, the catalogue of providers, or the service itself.
 TENANT_FREE_ROUTES = {
     "/health",
+    "/api/auth/demo",
     "/api/auth/register",
     "/api/auth/login",
     "/api/auth/logout",
