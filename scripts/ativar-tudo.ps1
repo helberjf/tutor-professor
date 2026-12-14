@@ -1,6 +1,6 @@
 # ativar-tudo.ps1
 # Botao unico: sobe backend, tunnel e envia pra Vercel automaticamente.
-# Clique duplo em ativar-tudo.cmd para usar.
+# Clique duplo em scripts\windows\ativar-tudo.cmd para usar.
 
 [CmdletBinding()]
 param()

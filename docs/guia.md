@@ -63,13 +63,13 @@ Abra:
 Se voce quiser subir o projeto com um comando so:
 
 ```powershell
-.\start-project.cmd
+.\scripts\windows\start-project.cmd
 ```
 
 Se tambem quiser abrir o tunnel do backend:
 
 ```powershell
-.\start-project.cmd -WithTunnel
+.\scripts\windows\start-project.cmd -WithTunnel
 ```
 
 Nesse projeto, o script do tunnel tenta usar primeiro um tunnel nomeado configurado localmente pelas variaveis:
@@ -122,7 +122,7 @@ PARENT_COOKIE_MAX_AGE=604800
 - `PARENT_COOKIE_SECURE=true` e `PARENT_COOKIE_SAMESITE=none` sao importantes para a area de pais funcionar com frontend e backend em dominios diferentes
 - `PARENT_COOKIE_DOMAIN` pode ficar vazio na maioria dos casos
 - se voce nao tiver Kokoro rodando, pode manter `TTS_PROVIDER=kokoro` que o app faz fallback sem audio, ou mudar para `TTS_PROVIDER=none`
-- o launcher `.\start-project.cmd` agora tenta subir o Kokoro local automaticamente via Docker quando `TTS_PROVIDER=kokoro`
+- o launcher `.\scripts\windows\start-project.cmd` agora tenta subir o Kokoro local automaticamente via Docker quando `TTS_PROVIDER=kokoro`
 
 ### 1.4 Subir o backend
 
@@ -290,8 +290,8 @@ cloudflared tunnel --url http://localhost:8001
 ### Script completo
 
 ```powershell
-.\start-project.cmd
-.\start-project.cmd -WithTunnel
+.\scripts\windows\start-project.cmd
+.\scripts\windows\start-project.cmd -WithTunnel
 ```
 
 ## Arquivos que voce provavelmente vai editar

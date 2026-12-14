@@ -6,5 +6,5 @@
 :: Pré-requisito: configure ENGLISH_TUTOR_VERCEL_SYNC_TOKEN em local.secrets
 :: (veja local.secrets.example para instruções)
 
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 powershell -NoExit -ExecutionPolicy Bypass -File "scripts\activate-backend.ps1"
