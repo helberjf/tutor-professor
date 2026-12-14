@@ -3,6 +3,11 @@ export const STUDY_EN: Record<string, string> = {
   // Home and marketing
   'Seu progresso': 'Your progress',
   'Meta de foco': 'Focus goal',
+  'Meta do dia': "Today's goal",
+  'Definir meta': 'Set goal',
+  '{read}/{goal} partes': '{read}/{goal} parts',
+  '{read}/{goal} tópicos': '{read}/{goal} topics',
+  'Estudar outras matérias': 'Study other subjects',
   'Tempo de foco hoje': 'Focus time today',
   'Sessões de foco registradas neste navegador.': 'Focus sessions recorded in this browser.',
   'Escolha uma matéria ou retome sua última aula.': 'Choose a subject or resume your last lesson.',

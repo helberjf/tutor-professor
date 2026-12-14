@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Layers, Library, LogIn, NotebookPen, PlayCircle, Sparkles, Target, UserPlus, WifiOff, Zap } from 'lucide-react';
 
-import { ApiError, api, type LevelAnalysis, type Progress, type StudyResume, type StudySessionState } from '@/lib/api';
+import { ApiError, api, type LevelAnalysis, type Progress, type StudyMotivation, type StudyResume, type StudySessionState } from '@/lib/api';
 import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
 import { t } from '@/lib/i18n';
 import { StudyMotivationPanel } from '@/components/study-motivation-panel';
@@ -15,6 +15,7 @@ type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
 
 export default function HomePage() {
   const [progress, setProgress] = useState<HomeProgress | null>(null);
+  const [motivation, setMotivation] = useState<StudyMotivation | null>(null);
   const [level, setLevel] = useState<LevelAnalysis | null>(null);
   // What is still open in the study queue, so the first screen can offer to
   // continue it instead of asking the student to find their way back to it.
@@ -87,7 +88,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-6 md:px-8 md:py-10">
       <div className="mx-auto max-w-6xl">
-        {isAuthenticated && <HomeStudyProgress streak={progress?.study_streak_count} />}
+        {isAuthenticated && <HomeStudyProgress streak={progress?.study_streak_count} motivation={motivation} />}
 
         {/* Server notice */}
         {serverMissing && (
@@ -175,16 +176,16 @@ export default function HomePage() {
                       area itself — subjects, reading, flashcards and simulados —
                       which until now was only reachable from a small card far
                       below the fold. */}
-                  {!resumeDestination && <Link
+                  <Link
                     href="/study?tab=diverse"
-                    className="home-study-action home-study-action-primary"
+                    className={`home-study-action${resumeDestination ? '' : ' home-study-action-primary'}`}
                   >
                     <Layers size={24} className="shrink-0" aria-hidden />
                     <span className="min-w-0">
-                      <span className="block text-base font-black">{t("Escolher matéria")}</span>
-                      <span className="mt-1 block text-sm font-medium leading-5 text-white/85">{t("Abrir matérias e aulas")}</span>
+                      <span className="block text-base font-black">{t("Estudar outras matérias")}</span>
+                      <span className={`mt-1 block text-sm font-medium leading-5 ${resumeDestination ? 'text-slate-500' : 'text-white/85'}`}>{t("Abrir matérias e aulas")}</span>
                     </span>
-                  </Link>}
+                  </Link>
                   <Link href="/lesson" className="home-study-action">
                     <BookOpen size={24} className="shrink-0 text-primary" aria-hidden />
                     <span className="min-w-0">
@@ -203,61 +204,37 @@ export default function HomePage() {
 
         {/* Mini progress dashboard */}
         {isAuthenticated && progress && (
-          <section className="mt-3 rounded-[1.5rem] border-2 border-white/80 bg-white/85 p-4 shadow-[0_8px_24px_rgba(14,165,233,0.08)] sm:mt-4 sm:p-5">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t("Progresso do aluno")}</p>
-              <span className="shrink-0 whitespace-nowrap rounded-full bg-sky-100 px-2.5 py-1 text-xs font-black text-sky-700">
-                {t("Nível")} {level?.level ?? progress.current_level}
-                {/* The label doubles the pill's width, which wraps it onto a
-                    second line on a phone. The number carries the meaning. */}
-                {level?.label ? <span className="hidden sm:inline"> · {level.label}</span> : null}
-              </span>
-            </div>
-
-            {/* Progress towards the next level */}
+          <section aria-label={t("Progresso do aluno")} className="mt-3 flex min-w-0 items-center gap-2 rounded-[1.5rem] border-2 border-white/80 bg-white/85 px-3 py-4 shadow-[0_8px_24px_rgba(14,165,233,0.08)] sm:mt-4 sm:gap-4 sm:px-5">
+            <span title={level?.label} className="shrink-0 whitespace-nowrap rounded-full bg-sky-100 px-2 py-1 text-xs font-black text-sky-700">
+              {t("Nível")} {level?.level ?? progress.current_level}
+            </span>
             {levelProgress && (
-              <>
-                <div
-                  className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
-                  role="progressbar"
-                  aria-valuenow={levelProgress.percent}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={`Progresso para o nível ${levelProgress.nextLevel}`}
-                >
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-700"
-                    style={{ width: `${levelProgress.percent}%` }}
-                  />
-                </div>
-                <p className="mt-1 text-[0.6875rem] font-semibold text-slate-400 sm:text-xs">
-                  {levelProgress.learned} de {levelProgress.target} {t("tópicos para o nível")} {levelProgress.nextLevel}
-                </p>
-              </>
+              <div
+                className="h-2.5 min-w-3 flex-1 overflow-hidden rounded-full bg-slate-100"
+                role="progressbar"
+                aria-valuenow={levelProgress.percent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`Progresso para o nível ${levelProgress.nextLevel}`}
+                aria-valuetext={`${levelProgress.learned} de ${levelProgress.target} ${t("tópicos para o nível")} ${levelProgress.nextLevel}`}
+                title={`${levelProgress.learned} de ${levelProgress.target} ${t("tópicos para o nível")} ${levelProgress.nextLevel}`}
+              >
+                <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-700" style={{ width: `${levelProgress.percent}%` }} />
+              </div>
             )}
-
-            {/* Stats row */}
-            <div className="mt-3 grid grid-cols-2 gap-1 divide-x divide-slate-100 sm:mt-4 sm:gap-3">
-              <div className="flex flex-col items-center gap-0.5 px-1 text-center sm:gap-1 sm:px-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-100 sm:h-8 sm:w-8">
-                  <Target size={16} className="text-emerald-600" />
-                </div>
-                <p className="text-lg font-black text-slate-800 sm:text-xl">{progress.vocabulary_learned}</p>
-                <p className="text-xs font-semibold text-slate-400">{t("Tópicos")}</p>
-              </div>
-              <div className="flex flex-col items-center gap-0.5 px-1 text-center sm:gap-1 sm:px-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-violet-100 sm:h-8 sm:w-8">
-                  <BookOpen size={16} className="text-violet-600" />
-                </div>
-                <p className="text-lg font-black text-slate-800 sm:text-xl">{progress.themes_completed}</p>
-                <p className="text-xs font-semibold text-slate-400">{t("Temas")}</p>
-              </div>
-            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600">
+              <Target size={14} className="text-emerald-600" aria-hidden />
+              <strong className="text-slate-800">{progress.vocabulary_learned}</strong> {t("Tópicos")}
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600">
+              <BookOpen size={14} className="text-violet-600" aria-hidden />
+              <strong className="text-slate-800">{progress.themes_completed}</strong> {t("Temas")}
+            </span>
           </section>
         )}
 
         {/* Daily goal, exam countdown, the year of studied days and the reminder */}
-        {isAuthenticated && <StudyMotivationPanel />}
+        {isAuthenticated && <StudyMotivationPanel onStateChange={setMotivation} />}
 
         {/* Activity cards */}
         <section className={`mt-4 grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 ${isAuthenticated ? 'hidden md:grid' : 'grid'}`}>

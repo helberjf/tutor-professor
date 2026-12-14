@@ -43,7 +43,7 @@ assert.match(
 );
 assert.match(
   homePage,
-  /href="\/study\?tab=diverse"[\s\S]*?Escolher matéria/,
+  /href="\/study\?tab=diverse"[\s\S]*?Estudar outras matérias/,
   'home page should open the study area on Outras Disciplinas',
 );
 assert.match(

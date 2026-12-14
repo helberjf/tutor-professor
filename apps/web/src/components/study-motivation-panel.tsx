@@ -22,9 +22,13 @@ const HEATMAP_WEEKS = 53;
  * countdown to each exam with the pace it asks for, a year of studied days,
  * and the evening reminder.
  */
-export function StudyMotivationPanel() {
+export function StudyMotivationPanel({ onStateChange }: { onStateChange?: (state: StudyMotivation | null) => void } = {}) {
   const [state, setState] = useState<StudyMotivation | null>(null);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    onStateChange?.(state);
+  }, [state, onStateChange]);
 
   useEffect(() => {
     api
