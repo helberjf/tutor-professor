@@ -37,7 +37,7 @@ from sqlmodel import Session, SQLModel, create_engine, select
 
 from database_bootstrap import bootstrap_database
 from services.key_vault import KeyVaultError, build_key_vault, derive_fernet_key
-from services import account_data, billing_service
+from services import account_data, billing_service, demo_account
 from services import exam_question_generation_service as exam_generation
 from models.database import ExamPaper
 from schemas.schemas import (
@@ -561,6 +561,7 @@ class RequestAccount:
     # account, and for one whose account no longer exists.
     user_id: int | None
     enabled_modules: dict | None
+    is_demo: bool = False
 
 
 _ACCOUNT_NOT_LOOKED_UP = object()
@@ -571,18 +572,22 @@ def _lookup_request_account(token: str) -> RequestAccount | None:
 
     with Session(engine) as db:
         row = db.exec(
-            select(UserSession.expires_at, User.id, User.enabled_modules)
+            select(UserSession.expires_at, User.id, User.enabled_modules, User.email)
             .select_from(UserSession)
             .join(User, User.id == UserSession.user_id, isouter=True)
             .where(UserSession.session_token_hash == hash_session_token(token))
         ).first()
     if row is None:
         return None
-    expires_at, user_id, enabled_modules = row
+    expires_at, user_id, enabled_modules, email = row
     if expires_at <= datetime.utcnow():
         # get_request_user_session deletes it the next time a route asks.
         return None
-    return RequestAccount(user_id=user_id, enabled_modules=enabled_modules)
+    return RequestAccount(
+        user_id=user_id,
+        enabled_modules=enabled_modules,
+        is_demo=demo_account.is_demo_email(email),
+    )
 
 
 async def request_account(request: Request) -> RequestAccount | None:
@@ -665,6 +670,26 @@ async def _module_gate(request: Request, call_next):
 
 app.add_middleware(BaseHTTPMiddleware, dispatch=_module_gate)
 
+# ── Demo account gate ─────────────────────────────────────────────────────────
+# The shared "Try the demo" account can read the app and answer study cards.
+# What it may do is listed in services/demo_account.py.
+async def _demo_gate(request: Request, call_next):
+    if not request.url.path.startswith("/api"):
+        return await call_next(request)
+    account = await request_account(request)
+    if account is None or not account.is_demo:
+        return await call_next(request)
+    if not demo_account.is_request_allowed(request.method, request.url.path):
+        return JSONResponse(status_code=403, content={"detail": demo_account.DEMO_BLOCKED_DETAIL, "demo": True})
+    marker = demo_account.demo_request.set(True)
+    try:
+        return await call_next(request)
+    finally:
+        demo_account.demo_request.reset(marker)
+
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=_demo_gate)
+
 # ── Rate limiting ─────────────────────────────────────────────────────────────
 # The account lock already slows down guessing at one password. These two rules
 # cover the rest: signing up in a loop, and one account spending the whole AI
@@ -685,6 +710,7 @@ AI_RATE_RULE = RateLimitRule(
 # set their own address and walk around the limit, hence the switch.
 TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "false").lower() == "true"
 RATE_LIMITED_AUTH_PATHS = {
+    "/api/auth/demo",
     "/api/auth/login",
     "/api/auth/register",
     "/api/auth/password/forgot",
@@ -2032,7 +2058,9 @@ def create_parent_session(
     response: Response,
     session: Session,
     user_id: int | None,
+    max_age_seconds: int | None = None,
 ) -> str:
+    max_age = max_age_seconds or PARENT_COOKIE_MAX_AGE
     token = build_parent_session_token()
     now = datetime.utcnow()
     session_record = UserSession(
@@ -2040,7 +2068,7 @@ def create_parent_session(
         user_id=user_id,
         created_at=now,
         last_seen_at=now,
-        expires_at=now + timedelta(seconds=PARENT_COOKIE_MAX_AGE),
+        expires_at=now + timedelta(seconds=max_age),
     )
     session.add(session_record)
     session.commit()
@@ -2052,7 +2080,7 @@ def create_parent_session(
         secure=PARENT_COOKIE_SECURE,
         samesite=PARENT_COOKIE_SAMESITE,
         domain=PARENT_COOKIE_DOMAIN,
-        max_age=PARENT_COOKIE_MAX_AGE,
+        max_age=max_age,
     )
     return token
 
@@ -2084,6 +2112,7 @@ def build_user_response(user: User) -> UserResponseSchema:
         created_at=user.created_at,
         status=effective_user_status(user),
         is_admin=user_is_admin(user),
+        is_demo=demo_account.is_demo_email(user.email),
         modules=resolve_modules(user.enabled_modules),
     )
 
@@ -9376,7 +9405,7 @@ def user_register(
         raise HTTPException(status_code=422, detail=password_policy_detail(strength))
 
     email = payload.email.lower().strip()
-    if session.exec(select(User).where(User.email == email)).first():
+    if demo_account.is_demo_email(email) or session.exec(select(User).where(User.email == email)).first():
         raise HTTPException(status_code=409, detail="Este e-mail já está cadastrado.")
 
     if payload.is_foreign:
@@ -9493,6 +9522,42 @@ def user_login(
         "token": token,
         "account_status": effective_user_status(user),
     }
+
+
+@app.get("/api/auth/demo")
+def demo_status() -> dict[str, bool]:
+    """Tells the sign-in screens whether to offer the demo."""
+
+    return {"enabled": demo_login_available()}
+
+
+def demo_login_available() -> bool:
+    return demo_account.demo_login_enabled() and not demo_account.is_demo_email(ADMIN_EMAIL)
+
+
+@app.post("/api/auth/demo")
+def demo_login(
+    response: Response,
+    session: Session = Depends(get_session),
+) -> dict[str, str]:
+    """Sign a visitor in to the shared demo account, with no credentials."""
+
+    if not demo_login_available():
+        raise HTTPException(status_code=404, detail="The demo is not available.")
+    user = demo_account.ensure_demo_account(
+        session, password_hash=hash_password(secrets.token_urlsafe(32))
+    )
+    for expired in session.exec(
+        select(UserSession).where(UserSession.user_id == user.id, UserSession.expires_at <= datetime.utcnow())
+    ).all():
+        session.delete(expired)
+    token = create_parent_session(
+        response=response,
+        session=session,
+        user_id=user.id,
+        max_age_seconds=demo_account.DEMO_SESSION_SECONDS,
+    )
+    return {"status": "success", "name": user.first_name, "token": token, "account_status": USER_STATUS_APPROVED}
 
 
 @app.get("/api/auth/me")
