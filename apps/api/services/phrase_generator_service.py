@@ -12,6 +12,7 @@ from typing import Any, Callable
 import certifi
 import requests
 
+from services.demo_account import DemoBlockedError, demo_request
 from services.tls import get_requests_verify
 
 from schemas.schemas import GeneratedLessonDraftSchema
@@ -182,6 +183,10 @@ class PhraseGenerationService:
         timeout_seconds: int | None = None,
         max_output_tokens: int | None = None,
     ) -> str:
+        # The public demo must never spend the owner's AI budget, whatever route got here.
+        if demo_request.get():
+            raise DemoBlockedError()
+
         config = self._resolve_config(ai_config)
         if not config.api_key:
             raise RuntimeError(f"{self._provider_label(config.provider)} API key não está configurada.")

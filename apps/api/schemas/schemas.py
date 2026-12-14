@@ -1647,6 +1647,8 @@ class UserResponseSchema(FromAttributesModel):
     # themselves is always reported as approved.
     status: str = "pending"
     is_admin: bool = False
+    # The shared "Try the demo" account, so the app can say what is limited.
+    is_demo: bool = False
     # Which optional modules this account switched on. The frontend hides the
     # navigation for anything switched off.
     modules: dict[str, bool] = {}
