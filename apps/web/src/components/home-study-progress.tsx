@@ -4,16 +4,21 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Flame, Pause, Play, Target } from 'lucide-react';
 import { useFocusTimer } from '@/hooks/use-focus-timer';
-import { t } from '@/lib/i18n';
-import { formatTimer, getSessionFocusSeconds, getTodaysFocusSeconds, getTodaysPomodoroCount } from '@/lib/pomodoro';
+import { t, tf } from '@/lib/i18n';
+import type { StudyMotivation } from '@/lib/api';
+import { readingGoalProgress } from '@/lib/daily-reading-goal';
+import { formatTimer, getSessionFocusSeconds, getTodaysPomodoroCount } from '@/lib/pomodoro';
 
-const DAILY_FOCUS_GOAL_MINUTES = 20;
 const tile = 'app-surface flex min-h-[4.5rem] min-w-0 items-center justify-center gap-1 rounded-xl px-1 py-2 text-center sm:gap-2 sm:px-2';
 
-export function HomeStudyProgress({ streak }: { streak?: number }) {
+export function HomeStudyProgress({ streak, motivation }: { streak?: number; motivation: StudyMotivation | null }) {
   const { state, change, storageError } = useFocusTimer();
   const [saved, setSaved] = useState(false);
-  const minutes = state ? Math.floor(getTodaysFocusSeconds(state) / 60) : null;
+  const goalLabel = !motivation ? '—' : motivation.daily_reading_goal == null
+    ? t('Definir meta')
+    : tf(motivation.daily_reading_goal_unit === 'topics' ? '{read}/{goal} tópicos' : '{read}/{goal} partes', {
+      read: readingGoalProgress(motivation), goal: motivation.daily_reading_goal,
+    });
   const paused = !!state?.sessionId && !state.running;
   const timerLabel = state?.mode === 'break' ? t('Intervalo') : 'Pomodoro';
   const count = state ? getTodaysPomodoroCount(state) : null;
@@ -30,13 +35,13 @@ export function HomeStudyProgress({ streak }: { streak?: number }) {
             <span className="block text-[11px] font-semibold leading-tight text-slate-600">{t('Dias seguidos')}</span>
           </span>
         </Link>
-        <Link href="/dashboard#focus-time" className={tile}>
+        <Link href="/dashboard#daily-reading-goal" className={tile}>
           <Target size={15} aria-hidden className="shrink-0 text-emerald-600" />
           <span>
-            <strong className="block whitespace-nowrap text-sm text-slate-800">
-              {minutes === null ? '—' : `${minutes}/${DAILY_FOCUS_GOAL_MINUTES} min`}
+            <strong className="block break-words text-sm text-slate-800">
+              {goalLabel}
             </strong>
-            <span className="block text-[11px] font-semibold leading-tight text-slate-600">{t('Meta de foco')}</span>
+            <span className="block text-[11px] font-semibold leading-tight text-slate-600">{t('Meta do dia')}</span>
           </span>
         </Link>
         <button
