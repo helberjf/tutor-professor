@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, Suspense } from 'react';
 import { ArrowLeft, Chrome, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 
+import { DemoButton } from '@/components/demo-access';
 import { ApiError, api } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
@@ -132,6 +133,7 @@ function LoginForm() {
         </div>
 
         <div className="app-surface border-slate-200/60 p-5 sm:p-7 md:p-9">
+          <DemoButton className="mb-3" />
           <button
             type="button"
             onClick={() => void handleGoogleLogin()}
