@@ -46,7 +46,7 @@ export function DemoButton({ className = '' }: { className?: string }) {
         onClick={() => void openDemo()}
         disabled={loading}
         data-testid="try-demo"
-        className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-amber-300 px-6 text-lg font-black text-slate-950 shadow-[0_14px_30px_rgba(251,191,36,0.24)] transition hover:bg-amber-200 disabled:opacity-60"
+        className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-amber-300 px-6 text-lg font-black text-[#0f172a] shadow-[0_14px_30px_rgba(251,191,36,0.24)] transition hover:bg-amber-200 disabled:opacity-60"
       >
         <PlayCircle size={22} />
         {loading ? t('Abrindo a demonstração…') : t('Testar a demonstração')}
