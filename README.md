@@ -1,5 +1,10 @@
 # Tutor and Professor
 
+**▶ [Try the live demo](https://tutorprofessor.vercel.app/login)**: click **Try the demo**, no sign-up or approval needed.
+
+<!-- Demo GIF: record the walkthrough, save it as docs/demo.gif and replace this comment with:
+![Demo walkthrough](docs/demo.gif) -->
+
 A full-stack study platform built with **Next.js, TypeScript, FastAPI and PostgreSQL**. It brings lessons, practice questions, spaced repetition and study planning into one account, with persisted sessions that let learners resume where they stopped.
 
 AI generation extends the learning material; curated lessons and deterministic practice provide a path that does not require an AI provider call.
@@ -20,6 +25,8 @@ AI generation extends the learning material; curated lessons and deterministic p
 The application includes SaaS foundations such as plans, entitlements, trials and usage records. **Paid checkout is not integrated with a payment gateway yet.**
 
 ## A short product walkthrough
+
+**Demo account.** With `DEMO_LOGIN_ENABLED=true`, the sign-in screens offer **Try the demo**: a shared account with sample vocabulary, a programming subject and a goal. Visitors can browse and answer cards; billing, admin, account data, editing and AI calls are refused by the server (see `apps/api/services/demo_account.py`).
 
 1. Sign in and choose a learner profile. New accounts require administrator approval under the default `SIGNUP_MODE=manual` configuration.
 2. Start a study session: the queue combines the day's lesson, due review and pending questions.
@@ -87,7 +94,7 @@ cd tutor-professor
 ### Windows launcher
 
 ```powershell
-.\start-project.cmd
+.\scripts\windows\start-project.cmd
 ```
 
 The launcher prepares example environment files when missing, checks dependencies, starts the local PostgreSQL service and launches the API/web processes. Review [the launcher](scripts/start-project.ps1) and configure `apps/api/.env` for your local account before using admin or external-provider features.
@@ -164,7 +171,7 @@ Start with [apps/api/.env.example](apps/api/.env.example) and [apps/web/.env.exa
 
 The [Vercel + Supabase guide](docs/deploy-vercel-supabase.md) covers runtime versus migration database connections, audio storage and serverless behavior. Run migrations through the documented session-compatible connection before deploying code that requires them. The [VPS guide](docs/DEPLOY-VPS.md) covers container deployment.
 
-For the alternative local API/tunnel workflow, `.\start-project.cmd -WithTunnel` or `.\ativar-tudo.cmd` starts the relevant local services. The `/connect` page and runtime backend state support changing tunnel URLs without a frontend redeploy. See [the tunnel guide](docs/cloudflare-tunnel.md) and [Portuguese walkthrough](guia.md).
+For the alternative local API/tunnel workflow, `.\scripts\windows\start-project.cmd -WithTunnel` or `.\scripts\windows\ativar-tudo.cmd` starts the relevant local services. The `/connect` page and runtime backend state support changing tunnel URLs without a frontend redeploy. See [the tunnel guide](docs/cloudflare-tunnel.md) and [Portuguese walkthrough](docs/guia.md).
 
 The legacy SQLite-to-PostgreSQL migration utility is [scripts/migrate_sqlite_to_postgres.py](scripts/migrate_sqlite_to_postgres.py); it is not required for a fresh PostgreSQL installation.
 
