@@ -9,6 +9,7 @@ import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBas
 import { t } from '@/lib/i18n';
 import { StudyMotivationPanel } from '@/components/study-motivation-panel';
 import { HomeStudyProgress } from '@/components/home-study-progress';
+import { DemoButton } from '@/components/demo-access';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
@@ -135,7 +136,8 @@ export default function HomePage() {
                 {t("Ver status")}
               </Link>
             ) : isUnauthenticated ? (
-              <div className="mt-1 flex flex-col gap-3 sm:mt-6 sm:flex-row">
+              <div className="mt-1 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap">
+                <DemoButton className="sm:basis-full" />
                 <Link
                   href="/register"
                   className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-500 px-6 text-lg font-black text-white shadow-[0_14px_30px_rgba(14,165,233,0.22)] transition hover:scale-[1.02] sm:w-auto"

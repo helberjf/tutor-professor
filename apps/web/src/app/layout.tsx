@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 
 import './globals.css';
 import { AuthGate } from '@/components/auth-gate';
+import { DemoBanner } from '@/components/demo-access';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
 import { StudyReminder } from '@/components/study-reminder';
 import { FocusTracker } from '@/components/focus-tracker';
@@ -122,7 +123,10 @@ export default function RootLayout({
             <Navbar />
             <Suspense fallback={<div className="pt-16" />}>
               <AuthGate>
-                <div id="main-content" className="pt-16 pb-[env(safe-area-inset-bottom)]">{children}</div>
+                <div id="main-content" className="pt-16 pb-[env(safe-area-inset-bottom)]">
+                  <DemoBanner />
+                  {children}
+                </div>
               </AuthGate>
             </Suspense>
             <PomodoroCorner />

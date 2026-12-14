@@ -960,6 +960,8 @@ export interface UserProfile {
   created_at: string;
   status: AccountStatus;
   is_admin: boolean;
+  // The shared "Try the demo" account: sample data, most changes refused.
+  is_demo?: boolean;
   // Which optional modules this account switched on. Absent on an older backend,
   // in which case the UI falls back to showing everything it always showed.
   modules?: Record<string, boolean>;
@@ -2580,6 +2582,20 @@ export const api = {
         body: JSON.stringify({ email, password }),
       },
     );
+    if (USE_TOKEN_AUTH && result.token) {
+      setSessionToken(result.token);
+      clearActiveChildId();
+      const apiBaseUrl = await resolveApiBaseUrl();
+      if (apiBaseUrl) {
+        await syncPreferredChild(apiBaseUrl);
+      }
+    }
+    return result;
+  },
+  getDemoStatus: () => fetchAPI<{ enabled: boolean }>('/api/auth/demo'),
+  demoLogin: async () => {
+    const result = await fetchAPI<{ status: string; token?: string }>('/api/auth/demo', { method: 'POST' });
+    invalidateUserMeCache();
     if (USE_TOKEN_AUTH && result.token) {
       setSessionToken(result.token);
       clearActiveChildId();

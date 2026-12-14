@@ -251,6 +251,11 @@ export const COMMON_EN: Record<string, string> = {
   Nome: 'First name',
   Sobrenome: 'Last name',
   'Entrar na sua conta': 'Sign in to your account',
+  'Testar a demonstração': 'Try the demo',
+  'Abrindo a demonstração…': 'Opening the demo…',
+  'Não foi possível abrir a demonstração.': 'Could not open the demo.',
+  'Demonstração com dados de exemplo. Cobrança, administração, IA e edições estão desativadas.':
+    'Demo with sample data. Billing, admin, AI and editing are turned off.',
   'Não tem conta?': 'No account yet?',
   'Já tem conta?': 'Already have an account?',
   'Entrar com Google': 'Sign in with Google',
