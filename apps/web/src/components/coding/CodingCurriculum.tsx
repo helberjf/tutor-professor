@@ -3,12 +3,13 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
-import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, FileText, Flame, Layers, ListOrdered, Loader2, PlayCircle, Plus, Sparkles, Star, Trash2, Trophy } from 'lucide-react';
+import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, FileText, Flame, Layers, ListOrdered, Loader2, PlayCircle, Plus, Printer, Sparkles, Star, Trash2, Trophy } from 'lucide-react';
 import { api, type AICredits, type CodingReviewCard, type CodingSubjectSort, type CodingSubjectSummary, type ProgrammingSubject, type ProgrammingSubjectPage, type ProgrammingTopic } from '@/lib/api';
 import { rememberStudyLocation } from '@/lib/study-resume';
 import { CreateSubjectModal } from './CreateSubjectModal';
 import { CreateTopicModal } from './CreateTopicModal';
 import { SummarySheetModal } from './SummarySheetModal';
+import { printSubject } from './subject-print';
 import { t as translate } from '@/lib/i18n';
 import { useCurriculumApi, useCurriculumDisciplineName, useCurriculumTrack } from './curriculum-context';
 
@@ -100,6 +101,7 @@ export function CodingCurriculum({
   const [topicAIError, setTopicAIError] = useState('');
   const [newTopicId, setNewTopicId] = useState<number | null>(null);
   const [error, setError] = useState('');
+  const [printError, setPrintError] = useState('');
   // The subject sheet is the join of the topic sheets. Each topic is summarised
   // once and stored, so adding a topic later costs one call for that topic
   // instead of rewriting the whole subject.
@@ -313,6 +315,7 @@ export function CodingCurriculum({
   async function loadTopics(subject: ProgrammingSubject, requestedTopicId: number | null = null) {
     setLoadingTopics(true);
     setError('');
+    setPrintError('');
     rememberStudyLocation({
       kind: 'coding_subject',
       subject_id: subject.id,
@@ -810,6 +813,32 @@ export function CodingCurriculum({
               {translate("Todos os tópicos desta matéria já foram estudados.")}
             </p>
           )}
+
+          <div className="mt-4">
+            <button
+              type="button"
+              disabled={loadingTopics || topics.length === 0}
+              onClick={() => {
+                setPrintError('');
+                try {
+                  printSubject(subject.name, topics);
+                } catch (err) {
+                  setPrintError(err instanceof Error ? err.message : translate("Não foi possível abrir a impressão."));
+                }
+              }}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-700 hover:border-primary hover:text-primary-dark disabled:opacity-50"
+            >
+              <Printer size={16} /> {translate("Imprimir toda a matéria")}
+            </button>
+            <p className="mt-2 text-xs font-bold text-slate-500">
+              {translate("Imprima as aulas disponíveis, com exemplos, quiz e anotações, ou salve em PDF. Não usa créditos de IA.")}
+            </p>
+            {printError && (
+              <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
+                {printError}
+              </p>
+            )}
+          </div>
 
           <div className="mt-3 rounded-2xl border-2 border-violet-100 bg-violet-100/70 p-4 dark:border-violet-300/30 dark:bg-violet-400/10">
             <p className="text-sm font-black text-violet-900 dark:text-violet-100">{translate("Resumo da matéria")}</p>
