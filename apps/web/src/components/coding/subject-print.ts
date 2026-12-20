@@ -82,17 +82,52 @@ export function buildSubjectPrintHtml(subjectName: string, topics: ProgrammingTo
   </style></head><body><div class="toolbar"><button id="print-button" type="button">Imprimir / Salvar em PDF</button><p>Na janela de impressão, escolha a impressora ou “Salvar como PDF”.</p></div><header><p class="eyebrow">Tutor &amp; Professor · Caderno de estudos</p><h1>${escapeHtml(subjectName)}</h1><p class="metadata">Matéria completa · ${ordered.length} tópicos · Aulas, exercícios e anotações</p>${missing ? `<p class="notice"><strong>Atenção:</strong> ${missing} tópico(s) ainda sem conteúdo gerado. Eles estão identificados neste documento.</p>` : ''}</header><nav aria-label="Sumário"><h2>Sumário</h2><ol>${ordered.map((topic) => `<li><a href="#topic-${topic.id}">${escapeHtml(topic.title)}</a></li>`).join('')}</ol></nav>${content}</body></html>`;
 }
 
-/** Open synchronously from the click so popup blockers can recognise the gesture. */
+/** Keep the document in the current tab so printing never depends on popups. */
 export function printSubject(subjectName: string, topics: ProgrammingTopic[]): void {
   const html = buildSubjectPrintHtml(subjectName, topics);
-  const preview = window.open('', '_blank');
-  if (!preview) throw new Error('Permita a abertura de uma nova aba no navegador para imprimir a matéria.');
-  preview.opener = null;
-  preview.document.open();
-  preview.document.write(html);
-  preview.document.close();
-  const print = () => { preview.focus(); preview.print(); };
-  preview.document.getElementById('print-button')?.addEventListener('click', print);
-  // The document has no external assets; print once its layout is ready.
-  preview.requestAnimationFrame(() => preview.requestAnimationFrame(print));
+  // Repeated clicks must not leave multiple readers or stale print documents.
+  document.querySelector<HTMLDialogElement>('[data-subject-print]')?.close();
+  const dialog = document.createElement('dialog');
+  dialog.dataset.subjectPrint = 'true';
+  dialog.setAttribute('aria-label', 'Prévia de impressão da matéria');
+  dialog.style.cssText = 'position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:12px;width:96vw;max-width:1000px;height:94dvh;max-height:94dvh;background:white;color:#172c41;overflow:hidden;';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid #dbe1e7;font:600 14px Arial,sans-serif;';
+  const label = document.createElement('span');
+  label.textContent = 'Prévia de impressão';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Voltar à matéria';
+  close.style.cssText = 'padding:10px 14px;border:1px solid #bac6d1;border-radius:6px;background:white;color:#172c41;cursor:pointer;font:600 14px Arial,sans-serif;';
+  close.addEventListener('click', () => dialog.close());
+  bar.append(label, close);
+  const frame = document.createElement('iframe');
+  frame.title = 'Matéria completa para impressão';
+  frame.style.cssText = 'display:block;border:0;width:100%;height:calc(100% - 65px);background:white;color-scheme:light;';
+  frame.addEventListener('load', () => {
+    const preview = frame.contentWindow;
+    if (!preview || !frame.contentDocument) return;
+    frame.contentDocument.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    const print = () => {
+      if (!dialog.open || !frame.isConnected) return;
+      preview.focus();
+      preview.print();
+    };
+    frame.contentDocument.getElementById('print-button')?.addEventListener('click', print);
+    preview.requestAnimationFrame(() => preview.requestAnimationFrame(print));
+  }, { once: true });
+  frame.srcdoc = html;
+  dialog.append(bar, frame);
+  const previousFocus = document.activeElement;
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+  }, { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
 }
