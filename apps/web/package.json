@@ -18,6 +18,7 @@
     "test:social-metadata": "node scripts/test-social-metadata.mjs",
     "test:topic-flashcards": "node scripts/test-topic-flashcard-state.mjs",
     "test:subject-print": "node scripts/test-subject-print.mjs",
+    "test:topic-copy": "node scripts/test-topic-copy.mjs",
     "test:typed-answer": "node scripts/test-typed-answer.mjs",
     "test:simulado-timer": "node scripts/test-simulado-timer.mjs",
     "test:manual-study-import": "node scripts/test-study-log-import.mjs",

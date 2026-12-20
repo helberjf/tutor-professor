@@ -12,6 +12,7 @@ import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
 import { isReadingGuideKey, readingStepKey, splitReadingSentences } from './reading-guide';
+import { buildCopyableQuestion, buildCopyableSection, buildCopyableTopic } from './topic-copy';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
@@ -62,22 +63,10 @@ function readingStepLabel(step: ReadingStudyStep): string {
     : `${t("Questão")} ${step.quizIndex + 1}: ${step.question.question}`;
 }
 
-// Plain text, so it pastes cleanly into notes; code keeps a Markdown fence.
 function buildCopyableReadingText(step: ReadingStudyStep, language: string): string {
-  if (step.type === 'section') {
-    const parts = [step.section.title, step.section.body];
-    if (step.section.code_example) {
-      parts.push(`\`\`\`${language.toLowerCase()}\n${step.section.code_example}\n\`\`\``);
-    }
-    return parts.join('\n\n');
-  }
-
-  return [
-    step.question.question,
-    step.question.options.map((option) => `- ${option}`).join('\n'),
-    `${t("Resposta correta")}: ${step.question.correct_option}`,
-    step.question.explanation,
-  ].join('\n\n');
+  return step.type === 'section'
+    ? buildCopyableSection(step.section, language)
+    : buildCopyableQuestion(step.question);
 }
 
 // The topic title is already on screen, so the audio starts straight at the
@@ -212,6 +201,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   const [importFcError, setImportFcError] = useState('');
   const [importingFc, setImportingFc] = useState(false);
   const [copyMessage, setCopyMessage] = useState('');
+  const [topicCopy, setTopicCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [showAdditionalFlashcardForm, setShowAdditionalFlashcardForm] = useState(false);
   const [additionalFlashcardContext, setAdditionalFlashcardContext] = useState('');
   const [generatingAdditionalFlashcards, setGeneratingAdditionalFlashcards] = useState(false);
@@ -412,6 +402,16 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   }, [topic.ai_content]);
 
   useEffect(() => {
+    setTopicCopy('idle');
+  }, [topic.id]);
+
+  useEffect(() => {
+    if (topicCopy !== 'copied') return;
+    const timer = window.setTimeout(() => setTopicCopy('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [topicCopy]);
+
+  useEffect(() => {
     setReadingStepIndex(0);
     setReadingProgress(normalizeReadingProgress(topic.reading_progress, readingStudySteps.length));
     setShowReadingStudy(false);
@@ -550,6 +550,16 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
       ),
     );
     return result;
+  }
+
+  async function handleCopyTopic() {
+    if (!topic.ai_content) return;
+    try {
+      await navigator.clipboard.writeText(buildCopyableTopic(topic.title, topic.ai_content, subjectName));
+      setTopicCopy('copied');
+    } catch {
+      setTopicCopy('failed');
+    }
   }
 
   async function handleCopyFlashcards() {
@@ -752,6 +762,23 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                     ? 'Resumindo...'
                     : 'Abrindo...'}
               </button>
+            )}
+            {topic.ai_content && readingStudySteps.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyTopic()}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 px-4 py-2 text-sm font-black text-slate-600 hover:border-primary hover:bg-sky-50 hover:text-primary"
+                >
+                  {topicCopy === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+                  <span aria-live="polite">{topicCopy === 'copied' ? t("Tópico copiado") : t("Copiar tópico inteiro")}</span>
+                </button>
+                {topicCopy === 'failed' && (
+                  <p role="alert" className="text-xs font-bold text-rose-600 sm:max-w-52">
+                    {t("Não consegui copiar automaticamente; selecione o texto e copie.")}
+                  </p>
+                )}
+              </>
             )}
             {topic.ai_content && (
               <button
