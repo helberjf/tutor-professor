@@ -39,19 +39,6 @@ assert.ok(!html.includes('<img'));
 assert.ok(buildSubjectPrintHtml('Vazia', []).includes('0 tópicos'));
 assert.ok(buildSubjectPrintHtml('Aula importada', [{ ...topic, ai_content: { sections: [{ title: 'Sem exercícios', body: 'Texto da aula importada.' }] } }]).includes('Texto da aula importada.'));
 
-globalThis.window = { open: () => null };
-assert.throws(() => printSubject('Matéria', topics), /Permita a abertura/);
-const events = [];
-globalThis.window = { open: () => ({
-  document: { open() {}, write(value) { assert.equal(value, html); }, close() {}, getElementById() { return { addEventListener(event, fn) { events.push([event, fn]); } }; } },
-  focus() {}, print() { events.push('printed'); }, requestAnimationFrame(fn) { fn(); },
-}) };
-printSubject(`Matéria ${unsafe}`, topics);
-assert.ok(events.includes('printed'));
-events[0][1]();
-assert.equal(events.filter((event) => event === 'printed').length, 2, 'Preview must allow reprinting after cancel');
-delete globalThis.window;
-
 if (process.argv.includes('--browser')) {
   const { chromium } = require('@playwright/test');
   const browser = await chromium.launch({ headless: true });
@@ -65,16 +52,42 @@ if (process.argv.includes('--browser')) {
       const run = new Function(`return (${printFunction})`)();
       document.getElementById('open-print').onclick = () => run('Matéria', []);
     }, { printFunction: printSubject.toString(), documentHtml: html });
-    const popupEvent = page.waitForEvent('popup');
+    await page.evaluate(() => { window.open = () => { throw new Error('Popups disabled'); }; });
     await page.locator('#open-print').click();
-    const popup = await popupEvent;
-    await popup.waitForFunction(() => window.printRequested === true);
-    assert.equal(await popup.locator('article').count(), 2);
-    assert.equal(await popup.evaluate(() => window.opener), null);
-    await popup.evaluate(() => { window.printRequested = false; });
-    await popup.locator('#print-button').click();
-    assert.equal(await popup.evaluate(() => window.printRequested), true);
-    await popup.close();
+    const preview = page.frameLocator('iframe[title="Matéria completa para impressão"]');
+    await preview.locator('html').waitFor();
+    await page.waitForFunction(() => document.querySelector('iframe')?.contentWindow?.printRequested === true);
+    assert.equal(await preview.locator('article').count(), 2);
+    assert.equal(context.pages().length, 1, 'Printing must not open a tab');
+    await preview.locator('html').evaluate(() => { window.printRequested = false; });
+    await preview.locator('#print-button').click();
+    assert.equal(await preview.locator('html').evaluate(() => window.printRequested), true);
+    await page.getByRole('button', { name: 'Voltar à matéria' }).click();
+    await page.locator('[data-subject-print]').waitFor({ state: 'detached' });
+    await page.locator('#open-print').click();
+    await page.getByRole('dialog').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('[data-subject-print]').waitFor({ state: 'detached' });
+    // Exercise Chromium's actual frame print lifecycle as well as the UI spy.
+    const nativeContext = await browser.newContext();
+    const nativePage = await nativeContext.newPage();
+    await nativePage.setContent('<button id="print-native">Imprimir</button>');
+    await nativePage.evaluate(({ printFunction, documentHtml }) => {
+      window.buildSubjectPrintHtml = () => documentHtml;
+      const run = new Function(`return (${printFunction})`)();
+      document.getElementById('print-native').onclick = () => {
+        run('Matéria', []);
+        const frame = document.querySelector('iframe');
+        frame.addEventListener('load', () => {
+          frame.contentWindow.addEventListener('beforeprint', () => {
+            document.documentElement.dataset.nativePrint = String(frame.contentDocument.querySelectorAll('article').length);
+          });
+        }, { once: true });
+      };
+    }, { printFunction: printSubject.toString(), documentHtml: html });
+    await nativePage.locator('#print-native').click();
+    await nativePage.waitForFunction(() => document.documentElement.dataset.nativePrint === '2');
+    await nativeContext.close();
     await page.setContent(html);
     assert.equal(await page.locator('article').count(), 2);
     assert.equal(await page.locator('script, img').count(), 0);

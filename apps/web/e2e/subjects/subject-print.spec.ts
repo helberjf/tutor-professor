@@ -36,6 +36,7 @@ for (const track of ['coding', 'general'] as const) {
         } })).ok()).toBeTruthy();
       }
       await context.addInitScript(() => {
+        window.open = () => null;
         window.print = () => { document.documentElement.dataset.printRequested = 'true'; };
       });
       await signIn(page, account);
@@ -49,33 +50,36 @@ for (const track of ['coding', 'general'] as const) {
       await expect(button).toBeEnabled();
       await button.scrollIntoViewIfNeeded();
       await page.screenshot({ path: testInfo.outputPath('subject-screen.png'), fullPage: true });
-      const popupEvent = page.waitForEvent('popup');
       await button.click();
-      const preview = await popupEvent;
-      await preview.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+      const preview = page.frameLocator('iframe[title="Matéria completa para impressão"]');
       await expect(preview.locator('html')).toHaveAttribute('data-print-requested', 'true');
       await expect(preview.getByRole('heading', { name: subject.name, exact: true })).toBeVisible();
       await expect(preview.locator('article > h2')).toHaveText(titles.map((title, index) => `${index + 1}. ${title}`));
       await expect(preview.getByText('Conteúdo ainda não gerado para este tópico.', { exact: true })).toBeVisible();
       await expect(preview.locator('pre').first()).toContainText('aluno.pontos < 20');
-      expect(await preview.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-      expect(await preview.evaluate(() => innerWidth)).toBe(width);
-      expect(await preview.evaluate(() => window.opener)).toBeNull();
-      await preview.screenshot({ path: testInfo.outputPath('print-preview.png'), fullPage: true });
-      await preview.evaluate(() => { delete document.documentElement.dataset.printRequested; });
+      expect(await preview.locator('html').evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      expect(context.pages()).toHaveLength(1);
+      await page.screenshot({ path: testInfo.outputPath('print-preview.png'), fullPage: true });
+      await preview.locator('html').evaluate(() => { delete document.documentElement.dataset.printRequested; });
       await preview.getByRole('button', { name: 'Imprimir / Salvar em PDF' }).click();
       await expect(preview.locator('html')).toHaveAttribute('data-print-requested', 'true');
-      await preview.emulateMedia({ media: 'print' });
-      await expect(preview.locator('.toolbar')).toBeHidden();
-      await preview.pdf({ path: testInfo.outputPath('subject-print.pdf'), preferCSSPageSize: true, printBackground: true });
+      const printHtml = await preview.locator('html').evaluate(element => element.outerHTML);
+      const pdfPage = await context.newPage();
+      await pdfPage.setContent(printHtml);
+      await pdfPage.emulateMedia({ media: 'print' });
+      await expect(pdfPage.locator('.toolbar')).toBeHidden();
+      await pdfPage.pdf({ path: testInfo.outputPath('subject-print.pdf'), preferCSSPageSize: true, printBackground: true });
+      await pdfPage.close();
       await testInfo.attach('subject-print', { path: testInfo.outputPath('subject-print.pdf'), contentType: 'application/pdf' });
       expect(aiRequests).toEqual([]);
-      await preview.close();
+      await page.getByRole('button', { name: 'Voltar à matéria' }).click();
+      await expect(page.locator('[data-subject-print]')).toHaveCount(0);
+      await expect(button).toBeFocused();
     });
   }
 }
 
-test('matéria vazia desativa impressão e bloqueio de popup mostra orientação', async ({ page, api, account }) => {
+test('matéria vazia desativa impressão e impressão funciona com popups bloqueados', async ({ page, api, account, context }) => {
   expect((await api.put('/api/account/modules', { data: { modules: { coding: true } } })).ok()).toBeTruthy();
   const response = await api.post('/api/coding/subjects', { data: { name: 'Matéria vazia' } });
   expect(response.ok()).toBeTruthy();
@@ -87,7 +91,11 @@ test('matéria vazia desativa impressão e bloqueio de popup mostra orientação
   expect((await api.post(`/api/coding/subjects/${subject.id}/topics`, { data: { title: 'Primeiro tópico', generate_ai: false } })).ok()).toBeTruthy();
   await page.reload();
   await expect(button).toBeEnabled();
-  await page.evaluate(() => { window.open = () => null; });
+  await context.addInitScript(() => { window.print = () => { document.documentElement.dataset.printRequested = 'true'; }; });
+  await page.evaluate(() => { window.open = () => { throw new Error('Popups bloqueados'); }; });
   await button.click();
-  await expect(page.getByRole('alert').filter({ hasText: 'Permita a abertura de uma nova aba' })).toBeVisible();
+  await expect(page.frameLocator('iframe').locator('html')).toHaveAttribute('data-print-requested', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-subject-print]')).toHaveCount(0);
+  await expect(button).toBeFocused();
 });
