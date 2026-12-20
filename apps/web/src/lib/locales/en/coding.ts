@@ -289,6 +289,8 @@ export const CODING_EN: Record<string, string> = {
   'Favoritar esta etapa': 'Add this step to favorites',
   'Remover dos favoritos': 'Remove from favorites',
   'Copiar texto desta etapa': 'Copy the text of this step',
+  'Copiar tópico inteiro': 'Copy the whole topic',
+  'Tópico copiado': 'Topic copied',
   'Texto copiado': 'Text copied',
   'Não consegui copiar automaticamente; selecione o texto e copie.': "Couldn't copy automatically; select the text and copy it.",
   'Resposta correta': 'Correct answer',
