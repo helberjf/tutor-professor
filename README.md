@@ -2,9 +2,6 @@
 
 **▶ [Try the live demo](https://tutorprofessor.vercel.app/login)**: click **Try the demo**, no sign-up or approval needed.
 
-<!-- Demo GIF: record the walkthrough, save it as docs/demo.gif and replace this comment with:
-![Demo walkthrough](docs/demo.gif) -->
-
 A full-stack study platform built with **Next.js, TypeScript, FastAPI and PostgreSQL**. It brings lessons, practice questions, spaced repetition and study planning into one account, with persisted sessions that let learners resume where they stopped.
 
 AI generation extends the learning material; curated lessons and deterministic practice provide a path that does not require an AI provider call.
