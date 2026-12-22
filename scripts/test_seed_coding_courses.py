@@ -27,7 +27,7 @@ from models.database import (
     User,
 )
 
-from scripts import seed_helber_coding_courses as seed
+from scripts import seed_coding_courses as seed
 
 
 REQUIRED_SUBJECTS = {
@@ -44,9 +44,9 @@ REQUIRED_SUBJECTS = {
 }
 
 
-class HelberCodingCourseSeedTests(unittest.TestCase):
+class CodingCourseSeedTests(unittest.TestCase):
     def make_session(self) -> tuple[Session, object]:
-        tmp_dir = Path(tempfile.mkdtemp(prefix="helber-coding-seed-"))
+        tmp_dir = Path(tempfile.mkdtemp(prefix="coding-seed-"))
         db_path = tmp_dir / "test.sqlite"
         engine = create_engine(f"sqlite:///{db_path.as_posix()}", connect_args={"check_same_thread": False})
         SQLModel.metadata.create_all(engine)
@@ -55,9 +55,9 @@ class HelberCodingCourseSeedTests(unittest.TestCase):
 
     def create_target_user(self, session: Session) -> ChildProfile:
         user = User(
-            first_name="Helber",
+            first_name="Learner",
             last_name="JF",
-            email="helberjf@gmail.com",
+            email="learner@example.test",
             cpf_hash="cpf-test",
             password_hash="hash-test",
         )
@@ -148,8 +148,8 @@ class HelberCodingCourseSeedTests(unittest.TestCase):
             session.add(bad_flashcard)
             session.commit()
 
-            first = seed.seed_courses(session, email="helberjf@gmail.com", child_name="Henrique")
-            second = seed.seed_courses(session, email="helberjf@gmail.com", child_name="Henrique")
+            first = seed.seed_courses(session, email="learner@example.test", child_name="Henrique")
+            second = seed.seed_courses(session, email="learner@example.test", child_name="Henrique")
 
             self.assertGreater(first.topics_created + first.topics_updated, 0)
             self.assertEqual(second.subjects_created, 0)
