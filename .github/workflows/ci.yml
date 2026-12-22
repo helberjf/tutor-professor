@@ -66,6 +66,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r apps/api/requirements.txt
 
+      - name: Lint (ruff)
+        run: |
+          pip install ruff==0.17.8
+          ruff check .
+
       - name: Test scripts
         run: |
           status=0
