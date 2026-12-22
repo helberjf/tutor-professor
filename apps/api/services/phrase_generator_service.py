@@ -2,14 +2,9 @@ from __future__ import annotations
 
 import json
 import os
-import ssl
-import tempfile
 from dataclasses import dataclass
-from functools import lru_cache
-from pathlib import Path
 from typing import Any, Callable
 
-import certifi
 import requests
 
 from services.demo_account import DemoBlockedError, demo_request

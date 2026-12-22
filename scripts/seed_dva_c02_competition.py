@@ -6,6 +6,7 @@ the insertion transaction; repeated execution with the same bank is idempotent.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import hashlib
 import json
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'apps' / 'api'), str(ROOT / 'scripts')]
 
 from dotenv import dotenv_values
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.pool import NullPool
 from sqlmodel import Session, select
@@ -27,7 +28,8 @@ from models.database import ChildProfile, User, ProgrammingSubject, ProgrammingT
 from services.exam_service import validate_exam_question_batch, import_exam_questions, study_question_to_exam_record
 from dva_c02_v3_catalog import load_catalog, catalog_hash
 
-TARGET_EMAIL = 'helberjf@gmail.com'
+# The account that receives the seeded content. Set SEED_OWNER_EMAIL or pass --email.
+TARGET_EMAIL = os.environ.get("SEED_OWNER_EMAIL", "learner@example.test")
 TARGET_CHILD = 'Henrique'
 SUBJECT_ID = 30
 SUBJECT_NAME = 'DVA-C02 — Revisão Sol 6.1'

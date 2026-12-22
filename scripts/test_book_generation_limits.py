@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps/api"))
 from pydantic import ValidationError
-from schemas.schemas import BookOutlineSchema, GenerateBookPageRequestSchema, GeneratedBookPageDraftSchema
+from schemas.schemas import BookOutlineSchema, GenerateBookPageRequestSchema
 from services.book_service import BookGenerationService
 from services.phrase_generator_service import AIProviderConfig, PhraseGenerationService
 

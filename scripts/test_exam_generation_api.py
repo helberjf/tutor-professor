@@ -10,7 +10,7 @@ import test_exam_from_subject as fixture
 from sqlmodel import Session, select
 
 main = fixture.main
-from models.database import Exam, ExamAttempt, ExamAttemptAnswer, ExamQuestion, ProgrammingSubject, ProgrammingTopic
+from models.database import Exam, ExamAttempt, ExamQuestion, ProgrammingSubject, ProgrammingTopic
 from services.phrase_generator_service import AIProviderConfig
 
 CONFIG = AIProviderConfig(provider="gemini", api_key="not-a-real-key", model="test")

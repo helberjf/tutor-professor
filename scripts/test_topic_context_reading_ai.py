@@ -7,7 +7,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 from pydantic import ValidationError
-from sqlmodel import Session, select
 
 import test_programming_ai_flashcards as programming_tests
 from schemas.schemas import CreateProgrammingTopicSchema
