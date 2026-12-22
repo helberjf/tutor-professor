@@ -45,7 +45,8 @@ from services.coding_service import (  # noqa: E402
 
 from dva_c02_question_bank import EXAMS, Exam  # noqa: E402
 
-TARGET_EMAIL = "helberjf@gmail.com"
+# The account that receives the seeded content. Set SEED_OWNER_EMAIL or pass --email.
+TARGET_EMAIL = os.environ.get("SEED_OWNER_EMAIL", "learner@example.test")
 TARGET_CHILD = "Henrique"
 # Matched as a fragment, so the full subject title does not have to be retyped.
 DEFAULT_SUBJECT = "Simulado DVA-C02"

@@ -3,7 +3,6 @@ Cria contas de teste no banco de dados local do Tutor and Professor.
 Execute: python scripts/create-test-users.py
 """
 import hashlib
-import os
 import secrets
 import sqlite3
 import sys
@@ -19,7 +18,7 @@ TEST_USERS = [
     {
         "first_name": "Helber",
         "last_name": "Soares",
-        "email": "helberjf@gmail.com",
+        "email": "owner@example.test",
         "cpf": "12345678909",   # CPF valido: 123.456.789-09
         "password": "Teste@123",
         "child_name": "Lucas",
@@ -28,7 +27,7 @@ TEST_USERS = [
     {
         "first_name": "Demo",
         "last_name": "Pai",
-        "email": "demo@english-kids-tutor.test",
+        "email": "demo@tutor-professor.test",
         "cpf": "11144477735",   # CPF valido: 111.444.777-35
         "password": "Demo@123",
         "child_name": "Ana",

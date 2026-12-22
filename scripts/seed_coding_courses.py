@@ -29,7 +29,8 @@ from schemas.schemas import TopicAIContentSchema
 from services.coding_service import seed_coding_review_item
 
 
-TARGET_EMAIL = "helberjf@gmail.com"
+# The account that receives the seeded content. Set SEED_OWNER_EMAIL or pass --email.
+TARGET_EMAIL = os.environ.get("SEED_OWNER_EMAIL", "learner@example.test")
 TARGET_CHILD = "Henrique"
 
 
@@ -651,7 +652,7 @@ def seed_courses(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Seed Helber/Henrique coding courses into the configured database.")
+    parser = argparse.ArgumentParser(description="Seed the curated coding courses into the configured database.")
     parser.add_argument("--email", default=TARGET_EMAIL)
     parser.add_argument("--child", default=TARGET_CHILD)
     args = parser.parse_args()
