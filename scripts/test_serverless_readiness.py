@@ -20,7 +20,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 API_DIR = REPO_ROOT / "apps" / "api"
-TMP_DIR = Path(tempfile.mkdtemp(prefix="english-kids-serverless-"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="tutor-professor-serverless-"))
 DB_PATH = TMP_DIR / "serverless.sqlite"
 
 os.environ["DATABASE_URL"] = f"sqlite:///{DB_PATH.as_posix()}"
@@ -220,7 +220,6 @@ def test_audio_url_never_points_at_a_file_that_may_not_be_there() -> None:
     a miss anyway.
     """
 
-    import types
 
     calls: list[str] = []
 

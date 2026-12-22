@@ -15,6 +15,7 @@ while any of them has study progress, unless --allow-progress-reset is given.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -38,7 +39,8 @@ from services.coding_service import seed_coding_review_item, validate_programmin
 
 from dva_c02_v3_catalog import Lesson, catalog_hash, load_catalog  # noqa: E402
 
-TARGET_EMAIL = "helberjf@gmail.com"
+# The account that receives the seeded content. Set SEED_OWNER_EMAIL or pass --email.
+TARGET_EMAIL = os.environ.get("SEED_OWNER_EMAIL", "learner@example.test")
 TARGET_CHILD = "Henrique"
 SUBJECT_ID = 30
 SUBJECT_NAME = "DVA-C02 — Revisão Sol 6.1"

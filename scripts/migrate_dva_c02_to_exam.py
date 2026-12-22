@@ -295,7 +295,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Move the seeded DVA-C02 simulado topics into the exam tables."
     )
-    parser.add_argument("--email", default="helberjf@gmail.com")
+    parser.add_argument("--email", default=os.environ.get("SEED_OWNER_EMAIL", "learner@example.test"))
     parser.add_argument("--child", default="Henrique")
     parser.add_argument("--dry-run", action="store_true", help="Report without committing.")
     args = parser.parse_args()

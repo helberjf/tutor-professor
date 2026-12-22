@@ -948,7 +948,7 @@ class ProgrammingAIFlashcardRouteTests(unittest.TestCase):
 
             def generator_with_competing_insert(**kwargs):
                 with Session(main.engine) as competing_session:
-                    topic = competing_session.get(main.ProgrammingTopic, topic_id)
+                    competing_session.get(main.ProgrammingTopic, topic_id)
                     subject = competing_session.get(main.ProgrammingSubject, subject_id)
                     card = main.ProgrammingFlashcard(
                         topic_id=topic_id,

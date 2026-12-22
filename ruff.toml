@@ -1,0 +1,10 @@
+# Lint the FastAPI backend and the Python test scripts.
+target-version = "py311"
+extend-exclude = ["apps/web", "apps/api/alembic/versions"]
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# main.py is also the import surface the test scripts use (main.engine, main.select, ...).
+"apps/api/main.py" = ["F401"]
