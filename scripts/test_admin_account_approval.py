@@ -248,6 +248,43 @@ async def run() -> None:
                 "profile without activity has no streak or study date",
             )
 
+        # The administrator sees how much each profile used the app.
+        metrics_url = f"/api/admin/users/{family_id}/metrics"
+        assert_status(await family_client.get(metrics_url), 403, "only admins can read metrics")
+        assert_status(await admin_client.get("/api/admin/users/0/metrics"), 404, "unknown metrics account")
+        with main.Session(main.engine) as session:
+            session.add(main.DailyActivity(
+                child_id=active_id, activity_date=today - main.timedelta(days=10),
+                activity_type="question", activity_title="Q", duration_seconds=120,
+            ))
+            session.add(main.QuizAttempt(child_id=active_id, score=3, total_questions=4))
+            day = session.exec(main.select(main.StudyDay).where(
+                main.StudyDay.child_id == active_id, main.StudyDay.study_date == today)).one()
+            day.pomodoro_count = 2
+            session.add(day)
+            session.commit()
+        metrics_response = await admin_client.get(metrics_url)
+        assert_status(metrics_response, 200, "admin reads usage metrics")
+        metrics = metrics_response.json()
+        require(metrics["last_seen_at"] is not None, f"an open session gives the last access: {metrics}")
+        by_profile = {row["profile_id"]: row for row in metrics["profiles"]}
+        require(set(by_profile) == {active_id, inactive_id, *profiles}, "metrics cover only owned profiles")
+        expected_metrics = {
+            "study_days": 3, "study_days_last_7": 2, "study_days_last_30": 3,
+            "first_study_date": (today - main.timedelta(days=10)).isoformat(),
+            "last_study_date": today.isoformat(),
+            "study_seconds": 120, "activities": 1,
+            "questions_answered": 4, "questions_correct": 3, "pomodoros": 2,
+            "lessons_completed": 0, "exams_finished": 0,
+        }
+        got = {key: by_profile[active_id][key] for key in expected_metrics}
+        require(got == expected_metrics, f"expected {expected_metrics}, got {got}")
+        for profile_id in profiles:
+            require(
+                by_profile[profile_id]["study_days"] == 0 and by_profile[profile_id]["last_study_date"] is None,
+                "an unused profile has empty metrics",
+            )
+
         for profile_id in (active_id, inactive_id, *profiles):
             headers = {"X-Child-ID": str(profile_id)}
             expected_days = streaks[profile_id]["streak_days"]

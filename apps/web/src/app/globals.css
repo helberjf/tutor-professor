@@ -428,23 +428,26 @@ html[data-theme='dark'] :is(.bg-slate-50, .bg-slate-100, [class~='bg-slate-50/60
   background-color: var(--surface-muted) !important;
 }
 
-html[data-theme='dark'] :is(.bg-sky-50, .bg-sky-100, .bg-primary-light, .bg-cyan-50, .bg-cyan-100, .bg-blue-50, .bg-blue-100) {
+/* A tint with an opacity suffix (bg-emerald-50/70) is a class of its own, so the
+ * plain .bg-emerald-50 selector never reaches it. Each one in use is listed next
+ * to its solid sibling; scripts/test_dark_mode_coverage.py catches a missing one. */
+html[data-theme='dark'] :is(.bg-sky-50, .bg-sky-100, .bg-primary-light, .bg-cyan-50, .bg-cyan-100, .bg-blue-50, .bg-blue-100, [class~='bg-sky-50/40'], [class~='bg-primary-light/30'], [class~='bg-primary-light/40']) {
   background-color: rgba(14, 165, 233, 0.14) !important;
 }
 
-html[data-theme='dark'] :is(.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100) {
+html[data-theme='dark'] :is(.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, [class~='bg-violet-50/60']) {
   background-color: rgba(129, 140, 248, 0.14) !important;
 }
 
-html[data-theme='dark'] :is(.bg-amber-50, .bg-amber-100, .bg-amber-200, .bg-yellow-50, .bg-secondary-light) {
+html[data-theme='dark'] :is(.bg-amber-50, .bg-amber-100, .bg-amber-200, .bg-yellow-50, .bg-secondary-light, [class~='bg-amber-50/40'], [class~='bg-amber-50/70']) {
   background-color: rgba(251, 191, 36, 0.14) !important;
 }
 
-html[data-theme='dark'] :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-teal-50, .bg-teal-100, .bg-accent-light) {
+html[data-theme='dark'] :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-teal-50, .bg-teal-100, .bg-accent-light, [class~='bg-emerald-50/60'], [class~='bg-emerald-50/70']) {
   background-color: rgba(34, 197, 94, 0.14) !important;
 }
 
-html[data-theme='dark'] :is(.bg-rose-50, .bg-rose-100, .bg-red-50, .bg-pink-50) {
+html[data-theme='dark'] :is(.bg-rose-50, .bg-rose-100, .bg-red-50, .bg-pink-50, [class~='bg-rose-50/50'], [class~='bg-rose-50/70']) {
   background-color: rgba(244, 63, 94, 0.14) !important;
 }
 

@@ -1170,6 +1170,30 @@ export interface AdminStudyStreak {
   last_study_date: string | null;
 }
 
+export interface AdminProfileMetrics {
+  profile_id: number;
+  profile_name: string;
+  study_days: number;
+  study_days_last_7: number;
+  study_days_last_30: number;
+  first_study_date: string | null;
+  last_study_date: string | null;
+  study_seconds: number;
+  activities: number;
+  questions_answered: number;
+  questions_correct: number;
+  lessons_completed: number;
+  topics_studied: number;
+  subjects_studied: number;
+  exams_finished: number;
+  pomodoros: number;
+}
+
+export interface AdminUserMetrics {
+  last_seen_at: string | null;
+  profiles: AdminProfileMetrics[];
+}
+
 export type AdminNotificationType =
   | 'account_approval_requested'
   | 'account_approved'
@@ -2765,6 +2789,9 @@ export const api = {
     fetchAPI<{ status: string; database: string; timestamp: string }>('/api/admin/health'),
   adminListUserStudyStreaks: (userId: number) =>
     fetchAPI<AdminStudyStreak[]>(`/api/admin/users/${userId}/study-streaks`),
+
+  adminGetUserMetrics: (userId: number) =>
+    fetchAPI<AdminUserMetrics>(`/api/admin/users/${userId}/metrics`),
 
   adminListUsers: (status?: AccountStatus) =>
     fetchAPI<AdminUser[]>(status ? `/api/admin/users?status=${status}` : '/api/admin/users'),

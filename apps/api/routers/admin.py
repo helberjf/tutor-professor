@@ -21,6 +21,7 @@ from models.database import AdminFlashcard
 from models.database import ChildProfile
 from models.database import User
 from models.database import UserAISettings
+from models.database import UserSession
 from schemas.schemas import AdminAICreditsSchema
 from schemas.schemas import AdminUserReviewSchema
 from schemas.schemas import UserAISettingsSchema
@@ -36,9 +37,11 @@ import main
 from main import (
     AdminFlashcardCreateSchema,
     AdminStudyStreak,
+    AdminUserMetrics,
     USER_STATUSES,
     USER_STATUS_PENDING,
     _admin_generation_totals,
+    _build_admin_profile_metrics,
     _build_admin_recent_notifications,
     _build_admin_user_schema,
     _require_admin,
@@ -144,6 +147,36 @@ def admin_list_user_study_streaks(
             )
         )
     return streaks
+
+
+@router.get("/api/admin/users/{user_id}/metrics", response_model=AdminUserMetrics)
+def admin_get_user_metrics(
+    user_id: int,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> AdminUserMetrics:
+    _require_admin(request, session)
+    user = session.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado.")
+
+    profiles = session.exec(
+        select(ChildProfile.id, ChildProfile.name)
+        .where(ChildProfile.user_id == user_id)
+        .order_by(ChildProfile.name, ChildProfile.id)
+    ).all()
+    coding_enabled = is_module_enabled(user.enabled_modules, "coding")
+    return AdminUserMetrics(
+        last_seen_at=session.exec(
+            select(func.max(UserSession.last_seen_at)).where(UserSession.user_id == user_id)
+        ).one(),
+        profiles=[
+            _build_admin_profile_metrics(
+                session, profile_id, profile_name, coding_enabled=coding_enabled
+            )
+            for profile_id, profile_name in profiles
+        ],
+    )
 
 
 @router.get("/api/admin/overview")

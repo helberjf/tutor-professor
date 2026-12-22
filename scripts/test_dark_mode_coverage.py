@@ -56,6 +56,27 @@ LIGHT_SURFACE_CLASSES = {"bg-white", "bg-slate-50", "bg-slate-100"}
 # That is how the level badge on the home page shipped unreadable. Only the
 # pale shades belong here: 300+ are dark enough to stand on a dark card.
 TINT_SURFACE_SHADES = {"50", "100", "200"}
+CUSTOM_TINT_CLASSES = ("primary-light", "secondary-light", "accent-light")
+
+
+def tint_surfaces(text: str) -> set[str]:
+    """Pale tints in use, opacity suffix included.
+
+    `bg-emerald-50/70` is a different class from `bg-emerald-50`, so covering the
+    solid shade does nothing for it: that is how the admin notifications shipped
+    with light text on a light card. A tint whose own class string already has a
+    `dark:bg-*` counterpart handles the theme by itself.
+    """
+    families = "|".join(sorted(TAILWIND_COLOR_FAMILIES - {"slate"}))
+    shades = "|".join(sorted(TINT_SURFACE_SHADES))
+    customs = "|".join(CUSTOM_TINT_CLASSES)
+    pattern = rf"(?<![\w:-])bg-(?:(?:{families})-(?:{shades})|{customs})(?:/\d+)?(?![\w/-])"
+    found: set[str] = set()
+    for literal in re.split(r"['\"`]", text):
+        if "dark:bg-" in literal:
+            continue
+        found.update(re.findall(pattern, literal))
+    return found
 
 
 def used_classes() -> set[str]:
@@ -63,9 +84,13 @@ def used_classes() -> set[str]:
     for path in SRC.rglob("*.tsx"):
         text = path.read_text(encoding="utf-8")
         for family in TAILWIND_COLOR_FAMILIES:
-            for shade in re.findall(rf"(?<![\w-])text-{family}-(\d{{2,3}}(?:/\d+)?)(?![\w-])", text):
-                if shade.split("/", 1)[0] in DARK_TEXT_SHADES:
-                    found.add(f"text-{family}-{shade}")
+            for literal in re.split(r"['\"`]", text):
+                for shade in re.findall(rf"(?<![\w-])text-{family}-(\d{{2,3}}(?:/\d+)?)(?![\w-])", literal):
+                    # A faded text colour paired with its own `dark:text-*` is themed already.
+                    if "/" in shade and "dark:text-" in literal:
+                        continue
+                    if shade.split("/", 1)[0] in DARK_TEXT_SHADES:
+                        found.add(f"text-{family}-{shade}")
         for cls in CUSTOM_TEXT_CLASSES:
             if re.search(rf"(?<![\w-]){re.escape(cls)}(?![\w-])", text):
                 found.add(cls)
@@ -74,12 +99,7 @@ def used_classes() -> set[str]:
             # Opaque card surfaces must follow the theme, including /80.
             if not opacity or int(opacity) >= 60:
                 found.add(cls)
-        for family in TAILWIND_COLOR_FAMILIES:
-            if family == "slate":
-                continue
-            for shade in re.findall(rf"(?<![\w-])bg-{family}-(\d{{2,3}})(?![\w/-])", text):
-                if shade in TINT_SURFACE_SHADES:
-                    found.add(f"bg-{family}-{shade}")
+        found |= tint_surfaces(text)
     return found
 
 

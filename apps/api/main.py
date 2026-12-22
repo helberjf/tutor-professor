@@ -6715,6 +6715,81 @@ class AdminStudyStreak(BaseModel):
     last_study_date: date | None
 
 
+class AdminProfileMetrics(BaseModel):
+    profile_id: int
+    profile_name: str
+    study_days: int
+    study_days_last_7: int
+    study_days_last_30: int
+    first_study_date: date | None
+    last_study_date: date | None
+    study_seconds: int
+    activities: int
+    questions_answered: int
+    questions_correct: int
+    lessons_completed: int
+    topics_studied: int
+    subjects_studied: int
+    exams_finished: int
+    pomodoros: int
+
+
+class AdminUserMetrics(BaseModel):
+    # Logging out deletes the session, so this is None for an account that left.
+    last_seen_at: datetime | None
+    profiles: list[AdminProfileMetrics]
+
+
+def _build_admin_profile_metrics(
+    session: Session, profile_id: int, profile_name: str, *, coding_enabled: bool
+) -> AdminProfileMetrics:
+    """What one profile did since it was created, by the learner dashboard's own rules."""
+
+    today = activity_today()
+    studied = {
+        day for day in studied_dates(session, profile_id, coding_enabled=coding_enabled) if day <= today
+    }
+    summary = build_daily_activity_summary(
+        today,
+        list(session.exec(select(DailyActivity).where(DailyActivity.child_id == profile_id)).all()),
+        coding_enabled=coding_enabled,
+        include_activities=False,
+    )
+    answered, correct = count_child_answered_questions(session, profile_id)
+    lessons_completed = session.exec(
+        select(func.count(func.distinct(ChildLessonProgress.lesson_id))).where(
+            ChildLessonProgress.child_id == profile_id,
+            ChildLessonProgress.is_completed == True,  # noqa: E712
+        )
+    ).one()
+    exams_finished = session.exec(
+        select(func.count(ExamAttempt.id)).where(
+            ExamAttempt.child_id == profile_id, ExamAttempt.status == "finished"
+        )
+    ).one()
+    pomodoros = session.exec(
+        select(func.coalesce(func.sum(StudyDay.pomodoro_count), 0)).where(StudyDay.child_id == profile_id)
+    ).one()
+    return AdminProfileMetrics(
+        profile_id=profile_id,
+        profile_name=profile_name,
+        study_days=len(studied),
+        study_days_last_7=sum(day > today - timedelta(days=7) for day in studied),
+        study_days_last_30=sum(day > today - timedelta(days=30) for day in studied),
+        first_study_date=min(studied, default=None),
+        last_study_date=max(studied, default=None),
+        study_seconds=summary.total_duration_seconds,
+        activities=summary.total_activities,
+        questions_answered=answered,
+        questions_correct=correct,
+        lessons_completed=int(lessons_completed),
+        topics_studied=summary.topics_studied,
+        subjects_studied=summary.subjects_studied,
+        exams_finished=int(exams_finished),
+        pomodoros=int(pomodoros),
+    )
+
+
 def _build_admin_recent_notifications(users: list[User], limit: int = 5) -> list[dict]:
     """Build the admin feed from account state already stored on each user."""
 
