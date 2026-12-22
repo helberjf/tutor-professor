@@ -4,7 +4,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-main = (ROOT / "apps/api/main.py").read_text(encoding="utf-8")
+# The API routes live in main.py and routers/*.py; the checks below read them together.
+main = "\n".join(p.read_text(encoding="utf-8") for p in [(ROOT / "apps/api") / "main.py", *sorted(((ROOT / "apps/api") / "routers").glob("*.py"))])
 # The keyed generation locks live in deps.py, shared by main and the routers.
 deps = (ROOT / "apps/api/deps.py").read_text(encoding="utf-8")
 schemas = (ROOT / "apps/api/schemas/schemas.py").read_text(encoding="utf-8")
@@ -16,9 +17,9 @@ assert "subject_index: int = Field(ge=0)" in schemas
 assert "lesson_id: str = Field(min_length=1, max_length=80)" in schemas
 assert "context: Optional[str] = Field(default=None, max_length=1000)" in schemas
 
-assert '@app.post("/api/study/diverse/questions/generate"' in main
+assert '@router.post("/api/study/diverse/questions/generate"' in main
 endpoint = main.split("def generate_diverse_questions", 1)[1]
-endpoint = endpoint.split("\n@app.", 1)[0]
+endpoint = endpoint.split("\n@router.", 1)[0]
 assert "exam-style" in endpoint.lower()
 assert endpoint.count("validate_generated_question_batch") == 2
 assert "validate_card_batch" not in endpoint
@@ -35,7 +36,7 @@ assert "otherwise create exam-style" in endpoint
 assert '_generation_lock(session, "diverse_question"' in endpoint
 # The lock must not be held while an external provider is being waited on.
 assert endpoint.index("phrase_generation_service.generate_json_text") < endpoint.index(
-    'with _generation_lock(session, "diverse_question"'
+    'with main._generation_lock(session, "diverse_question"'
 )
 assert "@contextmanager" in deps
 assert "entry.users += 1" in deps
@@ -54,7 +55,7 @@ assert endpoint.count("_ensure_diverse_question_capacity") == 2
 assert "selected_subject_id" in endpoint
 assert 'subject.get("id") == selected_subject_id' in endpoint
 assert 'lesson.get("id") == selected_lesson_id' in endpoint
-post_ai = endpoint.split('with _generation_lock(session, "diverse_question"', 1)[1]
+post_ai = endpoint.split('with main._generation_lock(session, "diverse_question"', 1)[1]
 assert "current_subjects[payload.subject_index]" not in post_ai
 assert "has_canonical_subject_identities" in endpoint
 assert endpoint.index("_cas_update_diverse_day") < endpoint.index(

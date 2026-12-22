@@ -189,8 +189,8 @@ class DiverseQuestionNormalizationTests(unittest.TestCase):
         self.assertEqual(subject["lessons"][0]["topic_ids"], ["question-valid"])
 
     def test_upsert_normalizes_stored_legacy_subjects_before_activity_comparison(self) -> None:
-        main = (API / "main.py").read_text(encoding="utf-8")
-        upsert_body = main.split("def upsert_diverse_day(", 1)[1].split("_LEVEL_LABELS", 1)[0]
+        main = "\n".join(p.read_text(encoding="utf-8") for p in [API / "main.py", *sorted((API / "routers").glob("*.py"))])
+        upsert_body = main.split("def upsert_diverse_day(", 1)[1].split("\n@router.", 1)[0]
         before_new_subjects = upsert_body.split("subjects_data =", 1)[0]
 
         self.assertIn("normalize_subject", before_new_subjects)
@@ -258,9 +258,9 @@ class DiverseQuestionNormalizationTests(unittest.TestCase):
         self.assertNotIn("topics", subject["lessons"][0])
 
     def test_diverse_routes_normalize_reads_and_writes_to_canonical_storage(self) -> None:
-        main = (API / "main.py").read_text(encoding="utf-8")
-        get_body = main.split("def get_diverse_day(", 1)[1].split("@app.put", 1)[0]
-        upsert_body = main.split("def upsert_diverse_day(", 1)[1].split("_LEVEL_LABELS", 1)[0]
+        main = "\n".join(p.read_text(encoding="utf-8") for p in [API / "main.py", *sorted((API / "routers").glob("*.py"))])
+        get_body = main.split("def get_diverse_day(", 1)[1].split("@router.put", 1)[0]
+        upsert_body = main.split("def upsert_diverse_day(", 1)[1].split("\n@router.", 1)[0]
         lesson_payload_body = main.split("def _lesson_payload", 1)[1].split("def ", 1)[0]
 
         self.assertIn("normalize_subjects", get_body)

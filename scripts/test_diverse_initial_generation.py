@@ -76,7 +76,7 @@ class DiverseInitialValidationTests(unittest.TestCase):
 class DiverseInitialSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.main = (API / "main.py").read_text(encoding="utf-8")
+        cls.main = "\n".join(p.read_text(encoding="utf-8") for p in [API / "main.py", *sorted((API / "routers").glob("*.py"))])
         cls.schemas = (API / "schemas" / "schemas.py").read_text(encoding="utf-8")
 
     # The study page no longer drives these endpoints — "Outras matérias" moved to
@@ -84,7 +84,7 @@ class DiverseInitialSourceTests(unittest.TestCase):
     # stay for older clients, so their prompt bounds are still pinned here.
     def test_prompts_are_bounded_and_additional_context_is_capped(self) -> None:
         initial = self.main.split("def generate_diverse_flashcards", 1)[1].split("\n\n# ", 1)[0]
-        additional = self.main.split("def generate_diverse_questions", 1)[1].split("\n\n_LEVEL_LABELS", 1)[0]
+        additional = self.main.split("def generate_diverse_questions", 1)[1].split("\n@router.", 1)[0]
         self.assertIn("prompt = prompt[:40_000]", initial)
         self.assertIn("existing_fronts[-100:]", additional)
         self.assertIn("linked_questions[-50:]", additional)

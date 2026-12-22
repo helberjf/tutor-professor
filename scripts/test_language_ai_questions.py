@@ -409,7 +409,7 @@ class LanguageQuestionGenerationTests(unittest.TestCase):
                     validate_language_question_batch(questions, [])
 
     def test_main_declares_generation_route_and_canonical_question_query(self) -> None:
-        source = (API_DIR / "main.py").read_text(encoding="utf-8")
+        source = "\n".join(p.read_text(encoding="utf-8") for p in [API_DIR / "main.py", *sorted((API_DIR / "routers").glob("*.py"))])
         self.assertIn('"/api/lessons/{lesson_id}/questions/generate"', source)
         self.assertIn("GenerateLessonQuestionsSchema", source)
         self.assertIn("LessonQuestion", source)

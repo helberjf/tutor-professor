@@ -172,11 +172,12 @@ def test_backend_contract() -> None:
     ):
         require(expected in schemas, f"study question schema missing: {expected}")
 
-    main = read(MAIN)
+    # Routes live in main.py and routers/*.py.
+    main = "\n".join([read(MAIN), *(read(p) for p in sorted((API / "routers").glob("*.py")))])
     for expected in (
-        '@app.get("/api/study/questions"',
-        '@app.post("/api/study/questions/generate"',
-        '@app.post("/api/study/questions/{question_id}/attempt"',
+        '@router.get(\"/api/study/questions"',
+        '@router.post(\"/api/study/questions/generate"',
+        '@router.post(\"/api/study/questions/{question_id}/attempt"',
         "def _diverse_lesson_source_content",
         "def _english_lesson_source_content",
         "_study_question_has_usable_options",
