@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 API_DIR = REPO_ROOT / "apps" / "api"
-TMP_DIR = Path(tempfile.mkdtemp(prefix="english-kids-tenancy-"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="tutor-professor-tenancy-"))
 DB_PATH = TMP_DIR / "tenancy.sqlite"
 
 os.environ["DATABASE_URL"] = f"sqlite:///{DB_PATH.as_posix()}"

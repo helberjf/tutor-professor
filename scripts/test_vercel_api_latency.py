@@ -47,7 +47,7 @@ def test_edge_tts_is_lazy_and_still_works() -> None:
             Path(path).write_bytes(f"{self.voice}:{self.text}".encode())
 
     module._load_edge_tts = lambda: SimpleNamespace(Communicate=FakeCommunicate)
-    with tempfile.TemporaryDirectory(prefix="english-kids-tts-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="tutor-professor-tts-") as tmp:
         service = module.TTSService(provider="edge", cache_dir=tmp)
         result = asyncio.run(service.generate_speech("hello", "af_bella"))
         require(result is not None, "the lazy Edge provider must still generate audio")
