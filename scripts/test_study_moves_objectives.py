@@ -14,7 +14,7 @@ import asyncio
 import os
 import sys
 import tempfile
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 TMP_DIR = Path(tempfile.mkdtemp(prefix="english-kids-objectives-"))
@@ -34,7 +34,7 @@ os.environ["ACTIVITY_TIMEZONE"] = "America/Sao_Paulo"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
 
 import httpx  # noqa: E402
-from sqlmodel import Session, select  # noqa: E402
+from sqlmodel import Session  # noqa: E402
 
 import main  # noqa: E402
 import deps  # noqa: E402
