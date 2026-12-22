@@ -369,13 +369,14 @@ def test_backend_contract() -> None:
         "the answer key must never be sent to the client while a sitting is open",
     )
 
-    main = read(MAIN)
+    # Routes live in main.py and routers/*.py.
+    main = "\n".join([read(MAIN), *(read(p) for p in sorted((API / "routers").glob("*.py")))])
     for expected in (
-        '@app.get("/api/exams"',
-        '@app.post("/api/exams/{exam_id}/attempts"',
-        '@app.post("/api/exams/attempts/{attempt_id}/answers"',
-        '@app.post("/api/exams/attempts/{attempt_id}/finish"',
-        '@app.get("/api/exams/{exam_id}/attempts"',
+        '@router.get(\"/api/exams"',
+        '@router.post(\"/api/exams/{exam_id}/attempts"',
+        '@router.post(\"/api/exams/attempts/{attempt_id}/answers"',
+        '@router.post(\"/api/exams/attempts/{attempt_id}/finish"',
+        '@router.get(\"/api/exams/{exam_id}/attempts"',
     ):
         require(expected in main, f"missing exam route: {expected}")
     require(
