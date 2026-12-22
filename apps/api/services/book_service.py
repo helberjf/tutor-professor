@@ -115,7 +115,7 @@ class BookGenerationService:
                 if len(draft.pages) > num_pages:
                     draft.pages = draft.pages[:num_pages]
                 return draft
-            except json.JSONDecodeError as exc:
+            except json.JSONDecodeError:
                 last_error = RuntimeError("AI provider returned invalid JSON for the book draft.")
             except Exception as exc:
                 last_error = exc

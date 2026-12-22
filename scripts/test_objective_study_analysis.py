@@ -230,7 +230,7 @@ async def http_tests():
             require(present in prompt, f"scoped context includes {present}")
         for absent in ["FORA_INTEGRAIS", "FORA_HISTORIA", "FORA_PERFIL", "FORA_LOG_HISTORIA", "FORA_LOG_PERFIL"]:
             require(absent not in prompt, f"scoped context excludes {absent}")
-        require(f"log:" not in " ".join(saved["evidence_refs"]), "automatic topic log is not counted separately")
+        require("log:" not in " ".join(saved["evidence_refs"]), "automatic topic log is not counted separately")
         require(saved["evidence_count"] == 3, f"topic, question and flashcard are three learning evidence records: {saved}")
         with Session(main.engine) as db:
             discipline = db.get(StudyDiscipline, ids["discipline"])

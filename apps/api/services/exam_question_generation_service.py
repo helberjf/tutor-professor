@@ -5,7 +5,6 @@ import json
 import math
 from collections import defaultdict
 from collections.abc import Callable, Sequence
-from typing import Any
 
 from services.ai_flashcard_service import sanitize_context
 from services.exam_service import grade_answer, normalize_domains, validate_exam_question_batch

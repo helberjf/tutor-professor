@@ -2578,7 +2578,6 @@ def submit_deck_attempt(
     session.refresh(config)
     now = datetime.utcnow()
     rows = []
-    topic_cache: dict[int, ProgrammingTopic | None] = {}
     flashcards = session.exec(
         select(ProgrammingFlashcard).where(
             ProgrammingFlashcard.child_id == child.id,
