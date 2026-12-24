@@ -15,6 +15,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
             <strong>Prestador:</strong> {LEGAL_NAME}, {LEGAL_DOCUMENT}
             {LEGAL_ADDRESS ? `, ${LEGAL_ADDRESS}` : ''}. <strong>Contato:</strong>{' '}
             <a className="font-bold text-primary-dark underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+            {LEGAL_DOCUMENT.includes('*') ? ' O número completo do documento é informado a quem pedir por esse e-mail.' : ''}
           </p>
         ) : (
           <p role="note" className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4 text-sm font-bold text-amber-800">

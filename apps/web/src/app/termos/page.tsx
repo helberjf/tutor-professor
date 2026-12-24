@@ -13,15 +13,16 @@ export const metadata: Metadata = {
 // that version too, so the record of who accepted what stays true.
 export default function TermsPage() {
   return (
-    <LegalPage title="Termos de uso" updated="23 de dezembro de 2026">
+    <LegalPage title="Termos de uso" updated="24 de dezembro de 2026">
       <h2>1. Quem pode usar</h2>
       <p>A conta é de uma pessoa maior de 18 anos, que pode estudar nela e criar perfis para outras pessoas sob a sua responsabilidade.</p>
       <p>A data de nascimento informada no primeiro acesso define se um perfil é de um menor de 18 anos. Nesse caso, o titular declara ser o responsável legal por essa pessoa e se compromete a acompanhar o uso do aplicativo. O menor não tem conta, senha nem e-mail próprios.</p>
       <h2>2. Conta</h2>
       <ul>
-        <li>Cada conta usa um e-mail. Mantenha a sua senha em segredo.</li>
+        <li>Cada conta usa um e-mail. Informe dados verdadeiros e mantenha a sua senha em segredo.</li>
+        <li>Se você suspeitar que outra pessoa entrou na sua conta, troque a senha e avise pelo e-mail de contato.</li>
         <li>Um cadastro novo pode depender da confirmação do e-mail ou da aprovação do administrador.</li>
-        <li>Podemos suspender uma conta que viole estes termos, com aviso quando possível.</li>
+        <li>Podemos suspender uma conta em caso de fraude, uso indevido, risco à segurança, falta de pagamento ou violação destes termos. Avisamos antes quando possível, com oportunidade de baixar os dados.</li>
       </ul>
       <h2>3. Planos, teste e pagamento</h2>
       <ul>
@@ -29,7 +30,8 @@ export default function TermsPage() {
         <li>O teste gratuito dura 14 dias, não pede cartão e termina sozinho. Depois dele, a conta volta ao plano gratuito e os seus dados continuam disponíveis.</li>
         <li>A assinatura é mensal e se renova até ser cancelada. O pagamento é processado pelo Mercado Pago.</li>
         <li>Você cancela quando quiser, na área da conta. O plano continua valendo até o fim do período já pago.</li>
-        <li>Você pode desistir da contratação em até 7 dias e receber o valor de volta, como garante o art. 49 do Código de Defesa do Consumidor.</li>
+        <li>Você pode desistir da contratação em até 7 dias e receber todo o valor de volta, como garante o art. 49 do Código de Defesa do Consumidor. Basta pedir pelo e-mail de contato; a devolução é feita pelo mesmo meio de pagamento.</li>
+        <li>Depois dos 7 dias, não há devolução proporcional do período em curso, salvo quando a lei determinar.</li>
         <li>Uma mudança de preço é avisada com pelo menos 30 dias de antecedência.</li>
       </ul>
       <h2>4. Inteligência artificial</h2>
@@ -39,15 +41,21 @@ export default function TermsPage() {
       <ul>
         <li>Dividir uma conta entre pessoas sem vínculo para fugir dos limites do plano.</li>
         <li>Tentar acessar dados de outra conta ou prejudicar o funcionamento do serviço.</li>
+        <li>Criar contas por meios automáticos, com dados de outra pessoa ou para repetir o teste gratuito.</li>
         <li>Revender o acesso sem contrato.</li>
       </ul>
       <h2>6. Conteúdo</h2>
       <p>O que você cria é seu. Você nos autoriza a guardar e processar esse conteúdo apenas para prestar o serviço. O conteúdo próprio do aplicativo é nosso ou licenciado.</p>
       <h2>7. Disponibilidade e responsabilidade</h2>
-      <p>Trabalhamos para manter o serviço no ar, mas podem ocorrer interrupções. Você pode baixar uma cópia dos seus dados a qualquer momento na área da conta. Nada nestes termos limita os direitos garantidos pelo Código de Defesa do Consumidor.</p>
+      <p>Trabalhamos para manter o serviço no ar, mas podem ocorrer manutenções e interrupções, inclusive por falha dos provedores de hospedagem, banco de dados, e-mail, pagamento e IA de que ele depende. Se algo não funcionar, avise pelo e-mail de contato para podermos corrigir.</p>
+      <p>Você pode baixar uma cópia dos seus dados a qualquer momento na área da conta. Nada nestes termos limita os direitos garantidos pelo Código de Defesa do Consumidor.</p>
       <h2>8. Encerramento</h2>
       <p>Você pode apagar a conta na área da conta. A exclusão remove os perfis e o histórico, cancela a assinatura e não pode ser desfeita.</p>
-      <h2>9. Lei e foro</h2>
+      <h2>9. Avisos e mudanças</h2>
+      <p>Os avisos sobre a conta, a cobrança e estes termos são enviados ao e-mail cadastrado ou mostrados no aplicativo. Avisaremos antes de mudanças relevantes. No cadastro, registramos a data e a versão dos termos aceitos.</p>
+      <h2>10. Disposições gerais</h2>
+      <p>Se uma cláusula for considerada inválida, as demais continuam valendo. Deixar de exigir o cumprimento de uma regra em algum momento não significa abrir mão dela.</p>
+      <h2>11. Lei e foro</h2>
       <p>Vale a lei brasileira, com foro no domicílio do consumidor.</p>
     </LegalPage>
   );

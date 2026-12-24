@@ -54,6 +54,7 @@ class EmailService:
         self.username = username if username is not None else os.getenv("SMTP_USERNAME", "")
         self.password = password if password is not None else os.getenv("SMTP_PASSWORD", "")
         self.sender = sender or os.getenv("EMAIL_FROM", "no-reply@tutorprofessor.app")
+        self.reply_to = os.getenv("EMAIL_REPLY_TO", "").strip()
         self.use_tls = (
             use_tls
             if use_tls is not None
@@ -103,6 +104,8 @@ class EmailService:
         email["From"] = self.sender
         email["To"] = message.to
         email["Subject"] = message.subject
+        if self.reply_to:
+            email["Reply-To"] = self.reply_to
         email.set_content(message.body)
 
         context = ssl.create_default_context()

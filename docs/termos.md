@@ -4,8 +4,8 @@
 > realmente faz para que um advogado escreva a versão válida. Campos entre
 > `[colchetes]` precisam ser preenchidos.
 
-**Prestador:** [razão social, CNPJ, endereço]
-**Última atualização:** [data]
+**Prestador:** definido na publicação, pelas variáveis `NEXT_PUBLIC_LEGAL_*`
+**Última atualização:** 24 de dezembro de 2026
 
 ---
 
@@ -103,8 +103,8 @@ Lei brasileira. Foro do domicílio do consumidor.
 ## Pendências antes de publicar
 
 - [ ] Revisão por advogado.
-- [ ] Preencher `[colchetes]` com as variáveis `NEXT_PUBLIC_LEGAL_*` e
-      `NEXT_PUBLIC_SUPPORT_EMAIL`.
+- [ ] Definir `NEXT_PUBLIC_LEGAL_*` e `NEXT_PUBLIC_SUPPORT_EMAIL` na Vercel. Sem
+      elas, as páginas avisam que a versão é preliminar.
 - [x] Publicar junto com a [Política de Privacidade](privacidade.md) (`/termos` e
       `/privacidade`) e exigir o aceite no cadastro, registrando data e versão.
 - [ ] Mudou o texto da página? Mude também `TERMS_VERSION` na API.

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Política de privacidade" updated="23 de dezembro de 2026">
+    <LegalPage title="Política de privacidade" updated="24 de dezembro de 2026">
       <h2>1. Dados que guardamos</h2>
       <p>Da pessoa titular da conta:</p>
       <ul>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <p>A leitura em voz alta é gerada a partir do texto da lição. O aplicativo não usa o microfone e não grava a sua voz.</p>
       <h2>5. Com quem compartilhamos</h2>
       <ul>
-        <li>provedores de hospedagem, banco de dados, e-mail e IA, para o serviço funcionar;</li>
+        <li>provedores de hospedagem (Vercel), banco de dados (Supabase), envio de e-mail (Resend) e IA, para o serviço funcionar;</li>
         <li>Mercado Pago, quando você assina um plano. Os dados de pagamento são informados a ele e nunca chegam até nós;</li>
         <li>autoridades, quando a lei obrigar.</li>
       </ul>
@@ -43,7 +43,9 @@ export default function PrivacyPage() {
       <p>Na área da conta você pode baixar uma cópia dos seus dados, corrigir informações, encerrar sessões abertas e apagar a conta. Para outros pedidos previstos na LGPD, use o canal de contato indicado no início desta página.</p>
       <h2>8. Neste aparelho</h2>
       <p>O navegador guarda a sua sessão, o tema, o idioma e o ponto em que você parou. Não usamos cookies de publicidade.</p>
-      <h2>9. Mudanças</h2>
+      <h2>9. Segurança</h2>
+      <p>Usamos conexão criptografada, separação dos dados por conta e controle de acesso. Nenhum sistema é totalmente imune. Se ocorrer um incidente que possa causar risco ou dano relevante, avisaremos as pessoas afetadas e a Autoridade Nacional de Proteção de Dados, como a LGPD exige.</p>
+      <h2>10. Mudanças</h2>
       <p>Avisaremos antes de mudanças relevantes nesta política.</p>
     </LegalPage>
   );

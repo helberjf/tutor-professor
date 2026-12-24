@@ -527,7 +527,7 @@ GOOGLE_OAUTH_NEXT_COOKIE_NAME = "google_oauth_next"
 GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME = "google_oauth_challenge"
 # The terms and privacy text in force. Change it when the text changes, so the
 # record says which version each person accepted.
-TERMS_VERSION = os.getenv("TERMS_VERSION", "2026-12").strip()[:20]
+TERMS_VERSION = os.getenv("TERMS_VERSION", "2026-12-24").strip()[:20]
 
 AI_PROVIDER_OPTIONS: list[dict[str, str | bool]] = [
     {"id": "gemini", "label": "Gemini", "default_model": AI_PROVIDER_DEFAULT_MODELS["gemini"], "requires_base_url": False, "is_default": True},
@@ -722,7 +722,7 @@ async def _module_gate(request: Request, call_next):
 app.add_middleware(BaseHTTPMiddleware, dispatch=_module_gate)
 
 # ── Demo account gate ─────────────────────────────────────────────────────────
-# The shared "Try the demo" account can read the app and answer study cards.
+# A "Try the demo" account can read the app and answer study cards.
 # What it may do is listed in services/demo_account.py.
 async def _demo_gate(request: Request, call_next):
     if not request.url.path.startswith("/api"):

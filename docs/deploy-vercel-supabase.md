@@ -301,6 +301,7 @@ de uso único, que só o navegador que começou o login consegue trocar pela ses
 | Variável | Onde | Para quê |
 |---|---|---|
 | `EMAIL_PROVIDER=smtp` + `SMTP_*` | API | Confirmação de e-mail, senha nova e avisos |
+| `EMAIL_FROM`, `EMAIL_REPLY_TO` | API | Remetente, num domínio verificado, e para onde vai a resposta |
 | `BILLING_PROVIDER=mercadopago` | API | Liga a assinatura |
 | `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET` | API | Credenciais do Mercado Pago |
 | `SIGNUP_MODE=open` | API | Entrar sem esperar aprovação. Só depois do e-mail funcionar |
@@ -312,6 +313,11 @@ de uso único, que só o navegador que começou o login consegue trocar pela ses
 
 A documentação automática da API (`/docs`) fica desligada na Vercel;
 `EXPOSE_API_DOCS=true` liga.
+
+**E-mail pelo Resend:** `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=465`,
+`SMTP_USERNAME=resend` e a chave de API em `SMTP_PASSWORD` (marque como sensível). O
+domínio de `EMAIL_FROM` precisa estar verificado no Resend. O limite de envio é da conta
+do Resend, somando todos os aplicativos que a usam: 100 por dia no plano gratuito.
 
 **Ordem de publicação:** migração do banco, depois a API, depois o frontend. A migração
 não roda sozinha na Vercel, e a API nova lê colunas que só existem depois dela.
