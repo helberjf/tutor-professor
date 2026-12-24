@@ -7,9 +7,8 @@ import { reportScreenError } from '@/lib/report-error';
 import { t } from '@/lib/i18n';
 
 /**
- * The last net: an error above every page, in the layout or in the router
- * itself, which error.tsx cannot catch. Without this the browser shows a bare
- * "Application error" and no way out.
+ * An error in the layout, above every page, which error.tsx cannot catch. A
+ * crash of the router itself does not reach here: see CrashRecovery.
  *
  * It replaces the whole document, so it uses nothing that needs the router.
  */

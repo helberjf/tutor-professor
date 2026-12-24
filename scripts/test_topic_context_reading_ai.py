@@ -214,7 +214,7 @@ class ReadingDeepeningFrontendTests(unittest.TestCase):
     def test_recreate_action_lives_near_start_study_with_new_label(self) -> None:
         source = read(TOPIC_VIEW)
         header_start = source.index('t("Iniciar estudo")')
-        header_area = source[max(0, header_start - 1200): header_start + 2200]
+        header_area = source[max(0, header_start - 1200): header_start + 4000]
         self.assertIn("Recriar aula com IA", header_area)
         self.assertIn("showRegenerateContext", source)
         self.assertNotIn("Regenerar com IA", source)

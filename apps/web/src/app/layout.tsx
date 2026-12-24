@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 
 import './globals.css';
 import { AuthGate } from '@/components/auth-gate';
+import { CrashRecovery } from '@/components/crash-recovery';
 import { DemoBanner } from '@/components/demo-access';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
 import { StudyReminder } from '@/components/study-reminder';
@@ -115,6 +116,7 @@ export default function RootLayout({
         <LocaleScript />
         <ThemeScript />
         <ServiceWorkerRegistrar />
+        <CrashRecovery />
         <StudyReminder />
         <FocusTracker />
         <LocaleProvider>

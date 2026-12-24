@@ -14,7 +14,7 @@ test('seletor mantém Programação e a disciplina escolhida ao alternar abas', 
   await expect(picker).toHaveValue('coding');
   expect(new URL(page.url()).hash).toBe('');
   await picker.selectOption(`discipline:${discipline.id}`);
-  await page.getByRole('button', { name: 'Dashboard', exact: true }).click();
+  await page.getByRole('button', { name: 'Resumo', exact: true }).click();
   await page.getByRole('button', { name: 'Outras Disciplinas', exact: true }).click();
   await expect(picker).toHaveValue(`discipline:${discipline.id}`);
 });

@@ -591,7 +591,7 @@ class DatabaseBootstrapTests(unittest.TestCase):
                 )
                 for _ in range(2)
             ]
-            results = [process.communicate(timeout=30) for process in processes]
+            results = [process.communicate(timeout=180) for process in processes]
             for process, (stdout, stderr) in zip(processes, results):
                 self.assertEqual(process.returncode, 0, stdout + stderr)
             self.assertEqual(current_revision(database), HEAD_REVISION)

@@ -27,9 +27,12 @@ pnpm test:e2e:fuzz
   tudo o que alcança, por isso recusa qualquer outro banco.
 - **Telas:** clica e escreve ao acaso em cada tela, e abre cada uma com a API falhando. A tela
   não pode ficar em branco nem lançar erro. `FUZZ_SEED` repete uma execução e `FUZZ_STEPS`
-  aumenta o número de passos.
+  aumenta o número de passos. Usa o site compilado (`E2E_COMPILED=1`, que também serve para
+  o `pnpm test:e2e` normal) e leva cerca de 14 minutos. Com pouca memória livre o Chromium
+  para de 10 a 20 segundos sozinho; o teste espera e tenta abrir a página mais uma vez.
 
-Um travamento encontrado vira teste em `scripts/test_fuzz_regressions.py`.
+Um travamento da API vira teste em `scripts/test_fuzz_regressions.py`; um das telas, em
+`apps/web/e2e/resilience`.
 
 ## Tamanho das páginas
 

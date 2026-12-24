@@ -12,6 +12,7 @@ type Fixtures = {
   api: APIRequestContext;
   allowedServerErrors: number[];
   allowedRequestFailures: string[];
+  allowedPageErrors: RegExp[];
   diagnostics: void;
 };
 type Workers = { environment: { run_id: string }; adminApi: APIRequestContext; adminAccount: Account };
@@ -19,6 +20,7 @@ type Workers = { environment: { run_id: string }; adminApi: APIRequestContext; a
 export const test = base.extend<Fixtures, Workers>({
   allowedServerErrors: [[], { option: true }],
   allowedRequestFailures: [[], { option: true }],
+  allowedPageErrors: [[], { option: true }],
   environment: [async ({}, use) => {
     const client = await request.newContext({ baseURL: API_URL });
     const response = await client.get('/__e2e__/ready');
@@ -62,12 +64,14 @@ export const test = base.extend<Fixtures, Workers>({
     await use(client);
     await client.dispose();
   },
-  diagnostics: [async ({ context, allowedServerErrors, allowedRequestFailures }, use, testInfo) => {
+  diagnostics: [async ({ context, allowedServerErrors, allowedRequestFailures, allowedPageErrors }, use, testInfo) => {
     const blocked: string[] = [];
     const errors: string[] = [];
     await protectContext(context, blocked);
     context.on('page', page => {
-      page.on('pageerror', error => errors.push(error.message));
+      page.on('pageerror', error => {
+        if (!allowedPageErrors.some(pattern => pattern.test(error.message))) errors.push(error.message);
+      });
       page.on('requestfailed', failed => {
         const reason = failed.failure()?.errorText || 'unknown';
         // Navigations deliberately cancel pending fetches. Other transport errors

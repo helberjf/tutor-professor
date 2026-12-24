@@ -113,16 +113,16 @@ export function StudyStartSection() {
             <Link
               key={action.href}
               href={action.href}
-              className={`group flex min-h-14 items-center gap-3 rounded-[1.25rem] border-2 p-3 lg:min-h-[8.5rem] lg:flex-col lg:items-stretch lg:justify-between lg:p-4 transition hover:-translate-y-0.5 hover:shadow-md ${action.tone}`}
+              className={`group flex min-h-14 items-center gap-2 rounded-[1.25rem] border-2 p-2.5 sm:gap-3 sm:p-3 lg:min-h-[8.5rem] lg:flex-col lg:items-stretch lg:justify-between lg:p-4 transition hover:-translate-y-0.5 hover:shadow-md ${action.tone}`}
             >
               <span className="flex items-start justify-between gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80">
+                <span className="flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-white/80">
                   <Icon size={22} />
                 </span>
                 <ArrowRight size={18} className="hidden opacity-70 transition group-hover:translate-x-0.5 lg:block" />
               </span>
               <span>
-                <span className="block text-base font-black">{t(action.title)}</span>
+                <span className="block text-sm sm:text-base font-black">{t(action.title)}</span>
                 <span className="mt-1 hidden text-xs font-bold leading-5 opacity-80 lg:block">{tf(action.description, { language })}</span>
               </span>
             </Link>

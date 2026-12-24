@@ -6,7 +6,7 @@ test('falha de conexão na API mostra estado offline em área privada', async ({
   await signIn(page, account);
   await context.route('**/api/auth/me', route => route.abort('connectionrefused'));
   await page.goto('/objectives');
-  await expect(page.getByRole('heading', { name: 'Servidor offline' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sem conexão com o tutor' })).toBeVisible();
 });
 });
 
