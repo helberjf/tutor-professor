@@ -147,6 +147,42 @@ def test_demo_can_answer_cards_and_they_come_back() -> None:
     asyncio.run(run())
 
 
+def test_demo_can_finish_a_topic_but_not_edit_it() -> None:
+    """"Concluir" at the end of the reading answered 403, the first thing a visitor tries."""
+
+    async def run() -> None:
+        async with new_client() as client:
+            client.headers["Authorization"] = f"Bearer {(await client.post('/api/auth/demo')).json()['token']}"
+            subject = (await client.get("/api/coding/subjects")).json()[0]
+            assert_status(await client.post(f"/api/coding/subjects/{subject['id']}/use"), 200, "opening the subject")
+            topics = f"/api/coding/subjects/{subject['id']}/topics"
+            topic = next(item for item in (await client.get(topics)).json() if item["title"] == "Idempotency")
+            path = f"/api/coding/topics/{topic['id']}"
+
+            page = await client.put(path, json={"reading_progress": {"step_index": 2, "favorites": [1]}})
+            assert_status(page, 200, "turning a page")
+            done = await client.put(
+                path,
+                json={
+                    "reading_progress": {"step_index": 3, "favorites": []},
+                    "reading_completed": True,
+                    "status": "studied",
+                },
+            )
+            assert_status(done, 200, "finishing the topic")
+            require(done.json()["status"] == "studied", "the topic should be marked as read")
+
+            for edit in ({"title": "x"}, {"notes": "x"}, {"ai_content": {}}, {"order_index": 9}):
+                assert_status(await client.put(path, json={**edit, "status": "mastered"}), 403, f"editing {edit}")
+
+            client.headers["Authorization"] = f"Bearer {(await client.post('/api/auth/demo')).json()['token']}"
+            again = next(item for item in (await client.get(topics)).json() if item["title"] == "Idempotency")
+            require(again["title"] == topic["title"] and again["status"] == topic["status"], "a new visit starts over")
+            require(not (again["reading_progress"] or {}).get("step_index"), "a new visit starts at the first part")
+
+    asyncio.run(run())
+
+
 def test_demo_is_blocked_from_billing_admin_account_and_ai() -> None:
     blocked = (
         ("GET", "/api/admin/users"),
@@ -193,7 +229,7 @@ def test_every_write_route_is_closed_unless_listed() -> None:
     for route in main.app.routes:
         for method in getattr(route, "methods", set()) & {"POST", "PUT", "PATCH", "DELETE"}:
             path = route.path
-            for name in ("{session_id}", "{question_id}"):
+            for name in ("{session_id}", "{question_id}", "{subject_id}", "{topic_id}"):
                 path = path.replace(name, "1")
             if demo_account.is_request_allowed(method, path) and not path.startswith("/api/auth/"):
                 allowed.append(f"{method} {route.path}")
@@ -214,6 +250,8 @@ def test_every_write_route_is_closed_unless_listed() -> None:
                 "POST /api/coding/review/attempt",
                 "POST /api/coding/deck/attempt",
                 "POST /api/coding/questions/{question_id}/attempt",
+                "POST /api/coding/subjects/{subject_id}/use",
+                "PUT /api/coding/topics/{topic_id}",
             ]
         ),
         f"unexpected writes open to the demo: {sorted(allowed)}",
@@ -259,6 +297,7 @@ if __name__ == "__main__":
     test_disabled_by_default()
     test_demo_has_sample_data_and_no_privileges()
     test_demo_can_answer_cards_and_they_come_back()
+    test_demo_can_finish_a_topic_but_not_edit_it()
     test_demo_is_blocked_from_billing_admin_account_and_ai()
     test_every_write_route_is_closed_unless_listed()
     test_ai_provider_is_never_called_for_the_demo()

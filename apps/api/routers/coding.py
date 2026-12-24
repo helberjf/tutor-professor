@@ -96,7 +96,7 @@ from schemas.schemas import (
     UpdateProgrammingTopicSchema,
     UpdateTopicSummarySchema,
 )
-from services import fsrs_service, study_log_service
+from services import demo_account, fsrs_service, study_log_service
 from services.ai_flashcard_service import sanitize_context
 from services.coding_service import (
     apply_deck_attempt,
@@ -1534,6 +1534,8 @@ def update_coding_topic(
     session: Session = Depends(get_session),
 ) -> ProgrammingTopicSchema:
     require_parent_session(request, session)
+    if demo_account.is_topic_edit_refused(payload.model_fields_set):
+        raise HTTPException(status_code=403, detail=demo_account.DEMO_BLOCKED_DETAIL)
     child = get_requested_child(request=request, session=session)
     topic = session.get(ProgrammingTopic, topic_id)
     if topic is None:

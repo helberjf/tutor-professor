@@ -87,6 +87,9 @@ _ALLOWED_WRITES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         ("POST", r"/api/coding/review/attempt"),
         ("POST", r"/api/coding/deck/attempt"),
         ("POST", r"/api/coding/questions/\d+/attempt"),
+        ("POST", r"/api/coding/subjects/\d+/use"),
+        # Reading a topic only: see is_topic_edit_refused.
+        ("PUT", r"/api/coding/topics/\d+"),
     )
 )
 
@@ -101,6 +104,15 @@ def is_request_allowed(method: str, path: str) -> bool:
     if method in {"GET", "HEAD"}:
         return True
     return any(method == allowed and pattern.fullmatch(path) for allowed, pattern in _ALLOWED_WRITES)
+
+
+# The route that marks a topic as read also edits it, and visitors share the
+# account: one of them must not rewrite what the next one sees.
+_TOPIC_READING_FIELDS = {"reading_progress", "reading_completed", "status"}
+
+
+def is_topic_edit_refused(fields: set[str]) -> bool:
+    return demo_request.get() and bool(fields - _TOPIC_READING_FIELDS)
 
 
 # ── Sample data ──────────────────────────────────────────────────────────────
@@ -215,6 +227,7 @@ def ensure_demo_account(session: Session, *, password_hash: str) -> User:
             session.refresh(user)
 
     _make_reviews_due(session, user_id=user.id or 0)
+    _make_topics_unread(session, user_id=user.id or 0)
     return user
 
 
@@ -226,6 +239,23 @@ def _make_reviews_due(session: Session, *, user_id: int) -> None:
     for item in session.exec(select(ReviewItem).where(ReviewItem.child_id.in_(children))).all():
         item.next_review = now
         session.add(item)
+    session.commit()
+
+
+def _make_topics_unread(session: Session, *, user_id: int) -> None:
+    """Each visitor opens the topics as they were seeded, not where the last one stopped."""
+
+    status_by_title = {spec["title"]: spec["status"] for spec in _TOPICS}
+    topics = session.exec(
+        select(ProgrammingTopic)
+        .join(ProgrammingSubject, ProgrammingSubject.id == ProgrammingTopic.subject_id)
+        .join(ChildProfile, ChildProfile.id == ProgrammingSubject.child_id)
+        .where(ChildProfile.user_id == user_id)
+    ).all()
+    for topic in topics:
+        topic.status = status_by_title.get(topic.title, topic.status)
+        topic.reading_progress = None
+        session.add(topic)
     session.commit()
 
 
