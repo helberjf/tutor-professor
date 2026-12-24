@@ -234,6 +234,16 @@ Os artefatos podem conter tokens e dados sintéticos. Estão ignorados pelo Git;
 no GitHub a retenção configurada é de sete dias. Não grave uma sessão real para
 compartilhar um trace. Não se usa retry automático para transformar falhas em verde.
 
+## Antes de publicar
+
+A Vercel publica o site a cada push na `main`, com ou sem GitHub Actions. Por isso
+`apps/web/vercel.json` roda `scripts/check-before-publish.mjs` antes do build: são os
+testes `test-*.mjs` que não abrem navegador, e um que falhe deixa no ar a versão
+anterior. O build confere tipos e lint em seguida.
+
+A API é publicada à mão, então os testes dela também são: rode
+`python scripts/run_tests.py api` antes de `vercel --prod`.
+
 ## GitHub Actions
 
 `.github/workflows/e2e.yml` executa Chromium em PRs e pushes de `main`, com smoke
