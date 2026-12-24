@@ -58,7 +58,7 @@ const DEFAULT_FORM: ParentFormState = {
 export default function ParentsPage() {
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  // The shared demo account has no plan, password or data of its own to manage.
+  // A demo account has no plan, password or data of its own to manage.
   const [isDemo, setIsDemo] = useState(false);
   const [activeChildId, setActiveChildId] = useState<number | null>(getStoredActiveChildId());
   const [children, setChildren] = useState<ChildProfile[]>([]);

@@ -1,4 +1,4 @@
-"""The public demo account: it opens with sample data and can do very little.
+"""The public demo: each visitor gets sample data of their own and can do very little.
 
 Runs the FastAPI app over a throwaway SQLite database so it never touches local
 development data.
@@ -9,7 +9,9 @@ import asyncio
 import os
 import sys
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -30,13 +32,17 @@ os.environ["ADMIN_EMAIL"] = "admin@example.com"
 os.environ["FRONTEND_BASE_URL"] = "http://localhost:3000"
 os.environ["DEMO_LOGIN_ENABLED"] = "true"
 os.environ["ACCESS_LOG"] = "false"
+os.environ["AUTH_RATE_LIMIT"] = "500"
 
 sys.path.insert(0, str(API_DIR))
 
 import httpx  # noqa: E402
 import requests  # noqa: E402
+from fastapi import Response  # noqa: E402
+from sqlmodel import Session, select  # noqa: E402
 
 import main  # noqa: E402
+from models.database import ChildProfile, User, UserSession  # noqa: E402
 from services import demo_account  # noqa: E402
 
 main.create_db_and_tables()
@@ -128,22 +134,128 @@ def test_demo_has_sample_data_and_no_privileges() -> None:
     asyncio.run(run())
 
 
-def test_demo_can_answer_cards_and_they_come_back() -> None:
+async def open_demo(client: httpx.AsyncClient) -> int:
+    """Enter the demo as a new visitor. Returns the account's id."""
+
+    login = await client.post("/api/auth/demo")
+    assert_status(login, 200, "demo login")
+    client.cookies.clear()
+    client.headers["Authorization"] = f"Bearer {login.json()['token']}"
+    return (await client.get("/api/auth/me")).json()["id"]
+
+
+async def sample_topic(client: httpx.AsyncClient) -> dict:
+    subject = (await client.get("/api/coding/subjects")).json()[0]
+    topics = (await client.get(f"/api/coding/subjects/{subject['id']}/topics")).json()
+    return next(item for item in topics if item["title"] == "Idempotency")
+
+
+def test_visitors_do_not_see_each_other() -> None:
+    """They used to share one account: the second to arrive reset the first one's reading."""
+
     async def run() -> None:
-        async with new_client() as client:
-            client.headers["Authorization"] = f"Bearer {(await client.post('/api/auth/demo')).json()['token']}"
-            first = (await client.get("/api/review")).json()["items"][0]
-            answer = await client.post(
+        async with new_client() as first, new_client() as second:
+            first_id = await open_demo(first)
+            cards = (await first.get("/api/review")).json()["items"]
+            answer = await first.post(
                 "/api/review/attempt",
-                json={"word_en": first["word_en"], "word_pt": first["word_pt"], "correct": True},
+                json={"word_en": cards[0]["word_en"], "word_pt": cards[0]["word_pt"], "correct": True},
             )
             assert_status(answer, 200, "answering a card")
+            topic = await sample_topic(first)
+            read = {"reading_progress": {"step_index": 2, "favorites": [1]}, "status": "studied"}
+            assert_status(await first.put(f"/api/coding/topics/{topic['id']}", json=read), 200, "reading")
 
-            total_before_relogin = len((await client.get("/api/review")).json()["items"])
-            await client.post("/api/auth/demo")
-            total_after_relogin = len((await client.get("/api/review")).json()["items"])
-            require(total_after_relogin >= total_before_relogin, "a new visit should refill the queue")
+            second_id = await open_demo(second)
+            require(first_id != second_id, "each visitor needs an account of their own")
+            require(len((await second.get("/api/review")).json()["items"]) == len(cards), "a full queue")
+            untouched = await sample_topic(second)
+            require(untouched["status"] == "not_started", "the second visitor starts from the beginning")
+            require(not untouched["reading_progress"], "the second visitor has read nothing")
 
+            kept = await sample_topic(first)
+            require(kept["status"] == "studied", "a new visitor must not reset the first one's topic")
+            require(kept["reading_progress"]["step_index"] == 2, "nor the place where they stopped")
+
+            other = await second.put(f"/api/coding/topics/{topic['id']}", json=read)
+            assert_status(other, 404, "writing to another visitor's topic")
+
+    asyncio.run(run())
+
+
+def age_demo(user_id: int, *, session_open: bool) -> None:
+    long_ago = datetime.utcnow() - timedelta(days=1)
+    with Session(main.engine) as session:
+        user = session.get(User, user_id)
+        user.created_at = long_ago
+        session.add(user)
+        if not session_open:
+            for record in session.exec(select(UserSession).where(UserSession.user_id == user_id)).all():
+                record.expires_at = long_ago
+                session.add(record)
+        session.commit()
+
+
+def test_finished_demos_are_erased_and_nobody_else() -> None:
+    async def run() -> None:
+        async with new_client() as client:
+            finished, still_open = await open_demo(client), await open_demo(client)
+            with Session(main.engine) as session:
+                person = User(
+                    first_name="Real", last_name="Person", email="real@example.org", cpf_hash="real",
+                    password_hash="x", status="approved", created_at=datetime.utcnow() - timedelta(days=30),
+                )
+                session.add(person)
+                session.commit()
+                person_id = person.id
+            age_demo(finished, session_open=False)
+            age_demo(still_open, session_open=True)
+
+            newest = await open_demo(client)
+            with Session(main.engine) as session:
+                require(session.get(User, finished) is None, "a finished demo should be erased")
+                left = session.exec(select(ChildProfile).where(ChildProfile.user_id == finished)).all()
+                require(left == [], "with everything it had")
+                for kept in (still_open, person_id, newest):
+                    require(session.get(User, kept) is not None, f"account {kept} must stay")
+
+    asyncio.run(run())
+
+
+def test_there_is_a_ceiling_on_open_demos() -> None:
+    async def run() -> None:
+        async with new_client() as client:
+            with patch.object(demo_account, "DEMO_MAX_ACCOUNTS", 1):
+                await client.post("/api/auth/demo")
+                assert_status(await client.post("/api/auth/demo"), 503, "one demo too many")
+
+    asyncio.run(run())
+
+
+def test_demos_are_not_counted_as_customers() -> None:
+    with Session(main.engine) as session:
+        admin = User(
+            first_name="Admin", last_name="Person", email="admin@example.com", cpf_hash="admin",
+            password_hash="x", status="approved",
+        )
+        session.add(admin)
+        session.commit()
+        token = main.create_parent_session(response=Response(), session=session, user_id=admin.id)
+
+    async def run() -> None:
+        async with new_client() as client:
+            demo = await open_demo(client)
+            client.headers["Authorization"] = f"Bearer {token}"
+            users = await client.get("/api/admin/users")
+            assert_status(users, 200, "user list")
+            listed = {user["id"] for user in users.json()}
+            require(admin_id in listed and demo not in listed, "demo visitors do not belong in the list")
+            overview = (await client.get("/api/admin/overview")).json()
+            require(overview["total_users"] == len(listed), f"demos counted as people: {overview}")
+            require(overview["children"] == 0, f"their profiles too: {overview}")
+
+    with Session(main.engine) as session:
+        admin_id = session.exec(select(User.id).where(User.email == "admin@example.com")).one()
     asyncio.run(run())
 
 
@@ -174,11 +286,6 @@ def test_demo_can_finish_a_topic_but_not_edit_it() -> None:
 
             for edit in ({"title": "x"}, {"notes": "x"}, {"ai_content": {}}, {"order_index": 9}):
                 assert_status(await client.put(path, json={**edit, "status": "mastered"}), 403, f"editing {edit}")
-
-            client.headers["Authorization"] = f"Bearer {(await client.post('/api/auth/demo')).json()['token']}"
-            again = next(item for item in (await client.get(topics)).json() if item["title"] == "Idempotency")
-            require(again["title"] == topic["title"] and again["status"] == topic["status"], "a new visit starts over")
-            require(not (again["reading_progress"] or {}).get("step_index"), "a new visit starts at the first part")
 
     asyncio.run(run())
 
@@ -272,31 +379,35 @@ def test_ai_provider_is_never_called_for_the_demo() -> None:
 
 
 def test_demo_email_cannot_be_registered_or_password_logged_in() -> None:
-    async def run() -> None:
+    async def run(email: str) -> None:
         async with new_client() as client:
             register = await client.post(
                 "/api/auth/register",
                 json={
                     "first_name": "Some",
                     "last_name": "One",
-                    "email": demo_account.DEMO_EMAIL,
+                    "email": email,
                     "password": "Str0ng!Passw0rd#2026",
                     "is_foreign": True,
                 },
             )
             assert_status(register, 409, "registering the demo address")
             login = await client.post(
-                "/api/auth/login", json={"email": demo_account.DEMO_EMAIL, "password": "anything-at-all"}
+                "/api/auth/login", json={"email": email, "password": "anything-at-all"}
             )
             assert_status(login, 401, "password login to the demo account")
 
-    asyncio.run(run())
+    for email in ("demo-account@example.com", f"demo-{'0a' * 12}@example.com"):
+        asyncio.run(run(email))
 
 
 if __name__ == "__main__":
     test_disabled_by_default()
     test_demo_has_sample_data_and_no_privileges()
-    test_demo_can_answer_cards_and_they_come_back()
+    test_visitors_do_not_see_each_other()
+    test_finished_demos_are_erased_and_nobody_else()
+    test_there_is_a_ceiling_on_open_demos()
+    test_demos_are_not_counted_as_customers()
     test_demo_can_finish_a_topic_but_not_edit_it()
     test_demo_is_blocked_from_billing_admin_account_and_ai()
     test_every_write_route_is_closed_unless_listed()

@@ -1,9 +1,11 @@
-"""The public "Try the demo" account.
+"""The public "Try the demo" accounts.
 
-One shared account with sample data, so a visitor can look around without
-signing up or waiting for approval. It is off unless DEMO_LOGIN_ENABLED=true.
+Each visitor gets an account of their own with sample data, to look around
+without signing up or waiting for approval, and what one does is never seen by
+another. The accounts are erased after their session ends, by the visitors who
+come later. Off unless DEMO_LOGIN_ENABLED=true.
 
-Two independent barriers keep it harmless:
+Two independent barriers keep them harmless:
 
 * ``is_request_allowed`` - an allow-list of writes, enforced by a middleware.
   Anything not listed is refused, so a new endpoint is closed to the demo until
@@ -15,13 +17,15 @@ Two independent barriers keep it harmless:
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
+import secrets
 from contextvars import ContextVar
 from datetime import datetime, timedelta
 
-from sqlalchemy.exc import IntegrityError
-from sqlmodel import Session, select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlmodel import Session, func, select
 
 from models.database import (
     ChildProfile,
@@ -35,13 +39,22 @@ from models.database import (
     ReviewItem,
     TopicStatus,
     User,
+    UserSession,
 )
+from services import account_data
 
-# example.com is reserved (RFC 2606): nobody can own this mailbox or sign in to
-# it through Google or a password reset.
-DEMO_EMAIL = "demo-account@example.com"
+logger = logging.getLogger(__name__)
+
+# example.com is reserved (RFC 2606): nobody can own these mailboxes or sign in to
+# them through Google or a password reset. "demo-account" is the one account all
+# visitors used to share.
+_DEMO_EMAIL = re.compile(r"demo-(account|[0-9a-f]{24})@example\.com")
 DEMO_AUTH_PROVIDER = "demo"
 DEMO_SESSION_SECONDS = 2 * 60 * 60
+# A ceiling on what a script calling the endpoint in a loop can write.
+DEMO_MAX_ACCOUNTS = 300
+# Every visit erases more than the one account it creates, so none pile up.
+_ERASED_PER_VISIT = 2
 
 DEMO_BLOCKED_DETAIL = "This action is disabled in the demo account."
 
@@ -60,7 +73,7 @@ def demo_login_enabled() -> bool:
 
 
 def is_demo_email(email: str | None) -> bool:
-    return (email or "").strip().lower() == DEMO_EMAIL
+    return _DEMO_EMAIL.fullmatch((email or "").strip().lower()) is not None
 
 
 # Sign-in routes act on the credentials in the request, not on the demo account,
@@ -106,8 +119,7 @@ def is_request_allowed(method: str, path: str) -> bool:
     return any(method == allowed and pattern.fullmatch(path) for allowed, pattern in _ALLOWED_WRITES)
 
 
-# The route that marks a topic as read also edits it, and visitors share the
-# account: one of them must not rewrite what the next one sees.
+# The route that marks a topic as read also edits it, and the demo edits nothing.
 _TOPIC_READING_FIELDS = {"reading_progress", "reading_completed", "status"}
 
 
@@ -190,73 +202,77 @@ _TOPICS = (
 )
 
 
-def ensure_demo_account(session: Session, *, password_hash: str) -> User:
-    """The demo user with its sample data, created on first use.
+class DemoFullError(RuntimeError):
+    """Too many demo accounts are open at once."""
+
+
+def create_demo_account(session: Session, *, password_hash: str) -> User:
+    """A demo account for one visitor, with its sample data.
 
     ``password_hash`` should be the hash of a random secret nobody keeps: the
     account is only entered through the demo endpoint.
     """
 
-    user = session.exec(select(User).where(User.email == DEMO_EMAIL)).first()
-    if user is None:
-        now = datetime.utcnow()
-        user = User(
-            first_name="Demo",
-            last_name="Visitor",
-            email=DEMO_EMAIL,
-            cpf_hash="demo:account",
-            password_hash=password_hash,
-            auth_provider=DEMO_AUTH_PROVIDER,
-            status="approved",
-            email_verified_at=now,
-            onboarding_completed_at=now,
-            ai_credits=0,
-            ai_daily_credit_limit=0,
-            enabled_modules={"coding": True},
-        )
-        session.add(user)
-        try:
-            session.flush()
-            _seed_sample_data(session, user_id=user.id or 0)
-            session.commit()
-        except IntegrityError:
-            # Another first visitor got there between the read and the insert.
-            session.rollback()
-            user = session.exec(select(User).where(User.email == DEMO_EMAIL)).one()
-        else:
-            session.refresh(user)
+    erase_finished_demos(session, limit=_ERASED_PER_VISIT)
+    is_demo = User.auth_provider == DEMO_AUTH_PROVIDER
+    if session.exec(select(func.count(User.id)).where(is_demo)).one() >= DEMO_MAX_ACCOUNTS:
+        raise DemoFullError
 
-    _make_reviews_due(session, user_id=user.id or 0)
-    _make_topics_unread(session, user_id=user.id or 0)
+    now = datetime.utcnow()
+    visitor = secrets.token_hex(12)
+    user = User(
+        first_name="Demo",
+        last_name="Visitor",
+        email=f"demo-{visitor}@example.com",
+        cpf_hash=f"demo:{visitor}",
+        password_hash=password_hash,
+        auth_provider=DEMO_AUTH_PROVIDER,
+        status="approved",
+        email_verified_at=now,
+        onboarding_completed_at=now,
+        ai_credits=0,
+        ai_daily_credit_limit=0,
+        enabled_modules={"coding": True},
+    )
+    session.add(user)
+    session.flush()
+    _seed_sample_data(session, user_id=user.id or 0)
+    session.commit()
+    session.refresh(user)
     return user
 
 
-def _make_reviews_due(session: Session, *, user_id: int) -> None:
-    """Visitors share the account, so answered cards are put back in the queue."""
+def erase_finished_demos(session: Session, *, limit: int) -> int:
+    """Erase demo accounts nobody can be using any more. Returns how many went."""
 
     now = datetime.utcnow()
-    children = session.exec(select(ChildProfile.id).where(ChildProfile.user_id == user_id)).all()
-    for item in session.exec(select(ReviewItem).where(ReviewItem.child_id.in_(children))).all():
-        item.next_review = now
-        session.add(item)
-    session.commit()
-
-
-def _make_topics_unread(session: Session, *, user_id: int) -> None:
-    """Each visitor opens the topics as they were seeded, not where the last one stopped."""
-
-    status_by_title = {spec["title"]: spec["status"] for spec in _TOPICS}
-    topics = session.exec(
-        select(ProgrammingTopic)
-        .join(ProgrammingSubject, ProgrammingSubject.id == ProgrammingTopic.subject_id)
-        .join(ChildProfile, ChildProfile.id == ProgrammingSubject.child_id)
-        .where(ChildProfile.user_id == user_id)
-    ).all()
-    for topic in topics:
-        topic.status = status_by_title.get(topic.title, topic.status)
-        topic.reading_progress = None
-        session.add(topic)
-    session.commit()
+    erased = 0
+    while erased < limit:
+        user = session.exec(
+            select(User)
+            .where(
+                User.auth_provider == DEMO_AUTH_PROVIDER,
+                User.created_at < now - timedelta(seconds=DEMO_SESSION_SECONDS),
+                ~select(UserSession.id)
+                .where(UserSession.user_id == User.id, UserSession.expires_at > now)
+                .exists(),
+            )
+            .order_by(User.id)
+            .limit(1)
+            # Two visitors arriving together must not erase the same account.
+            .with_for_update(skip_locked=True)
+        ).first()
+        if user is None or not is_demo_email(user.email):
+            break
+        try:
+            account_data.delete_account(session, user)
+        except SQLAlchemyError:
+            # Tidying up is never a reason to turn a visitor away.
+            session.rollback()
+            logger.exception("Could not erase a finished demo account")
+            break
+        erased += 1
+    return erased
 
 
 def _seed_sample_data(session: Session, *, user_id: int) -> None:

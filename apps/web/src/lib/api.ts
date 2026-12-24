@@ -932,7 +932,7 @@ export interface UserProfile {
   created_at: string;
   status: AccountStatus;
   is_admin: boolean;
-  // The shared "Try the demo" account: sample data, most changes refused.
+  // A "Try the demo" account: sample data, most changes refused.
   is_demo?: boolean;
   // Which optional modules this account switched on. Absent on an older backend,
   // in which case the UI falls back to showing everything it always showed.

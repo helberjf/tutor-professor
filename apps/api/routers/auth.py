@@ -23,7 +23,6 @@ from fastapi import Response
 from fastapi.responses import RedirectResponse
 from models.database import ChildProfile
 from models.database import User
-from models.database import UserSession
 from schemas.schemas import EmailRequestSchema
 from schemas.schemas import GoogleLoginExchangeSchema
 from schemas.schemas import PasswordResetRequestSchema
@@ -347,17 +346,19 @@ def demo_login(
     response: Response,
     session: Session = Depends(get_session),
 ) -> dict[str, str]:
-    """Sign a visitor in to the shared demo account, with no credentials."""
+    """Open a demo account for one visitor, with no credentials."""
 
     if not demo_login_available():
         raise HTTPException(status_code=404, detail="The demo is not available.")
-    user = demo_account.ensure_demo_account(
-        session, password_hash=hash_password(secrets.token_urlsafe(32))
-    )
-    for expired in session.exec(
-        select(UserSession).where(UserSession.user_id == user.id, UserSession.expires_at <= datetime.utcnow())
-    ).all():
-        session.delete(expired)
+    try:
+        user = demo_account.create_demo_account(
+            session, password_hash=hash_password(secrets.token_urlsafe(32))
+        )
+    except demo_account.DemoFullError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="A demonstração está com muitas visitas agora. Tente de novo em alguns minutos.",
+        ) from exc
     token = create_parent_session(
         response=response,
         session=session,

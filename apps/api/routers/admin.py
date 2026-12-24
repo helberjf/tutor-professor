@@ -28,6 +28,7 @@ from schemas.schemas import UserAISettingsSchema
 from schemas.schemas import UserAISettingsUpdateSchema
 from services import account_data
 from services import billing_gateway
+from services import demo_account
 from services.mercadopago_service import PaymentGatewayError
 from services.modules import is_module_enabled
 from sqlalchemy import func
@@ -108,7 +109,11 @@ def admin_list_users(
     if status is not None and status not in USER_STATUSES:
         raise HTTPException(status_code=422, detail="Status inválido.")
 
-    users = session.exec(select(User).order_by(User.created_at.desc(), User.id.desc())).all()
+    users = session.exec(
+        select(User)
+        .where(User.auth_provider != demo_account.DEMO_AUTH_PROVIDER)
+        .order_by(User.created_at.desc(), User.id.desc())
+    ).all()
     for user in users:
         refresh_daily_ai_credits(session, user)
     settings_by_user_id = {
@@ -198,7 +203,9 @@ def admin_overview(
     """Counters for the admin dashboard, so the pending queue is visible up front."""
 
     _require_admin(request, session)
-    users = session.exec(select(User)).all()
+    # Demo visitors are not customers: they would swell every number here.
+    users = session.exec(select(User).where(User.auth_provider != demo_account.DEMO_AUTH_PROVIDER)).all()
+    demos = select(User.id).where(User.auth_provider == demo_account.DEMO_AUTH_PROVIDER)
     for user in users:
         refresh_daily_ai_credits(session, user)
     counts = {status: 0 for status in USER_STATUSES}
@@ -213,7 +220,11 @@ def admin_overview(
         "approved_users": counts[USER_STATUS_APPROVED],
         "rejected_users": counts[USER_STATUS_REJECTED],
         "signups_last_7_days": sum(1 for user in users if user.created_at >= week_ago),
-        "children": len(session.exec(select(ChildProfile)).all()),
+        "children": session.exec(
+            select(func.count(ChildProfile.id)).where(
+                ChildProfile.user_id.is_(None) | ChildProfile.user_id.not_in(demos)
+            )
+        ).one(),
         "ai_authorized_users": len(session.exec(select(UserAISettings)).all()),
         "out_of_credit_users": sum(
             1

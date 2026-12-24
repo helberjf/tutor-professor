@@ -23,7 +23,7 @@ The application includes SaaS foundations such as plans, entitlements, trials an
 
 ## A short product walkthrough
 
-**Demo account.** With `DEMO_LOGIN_ENABLED=true`, the sign-in screens offer **Try the demo**: a shared account with sample vocabulary, a programming subject and a goal. Visitors can browse and answer cards; billing, admin, account data, editing and AI calls are refused by the server (see `apps/api/services/demo_account.py`).
+**Demo account.** With `DEMO_LOGIN_ENABLED=true`, the sign-in screens offer **Try the demo**: an account of the visitor's own, erased after two hours, with sample vocabulary, a programming subject and a goal. Visitors can browse, read topics and answer cards; billing, admin, account data, editing and AI calls are refused by the server (see `apps/api/services/demo_account.py`).
 
 1. Sign in and choose a learner profile. New accounts require administrator approval under the default `SIGNUP_MODE=manual` configuration.
 2. Start a study session: the queue combines the day's lesson, due review and pending questions.
