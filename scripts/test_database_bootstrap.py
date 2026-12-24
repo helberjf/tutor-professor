@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
@@ -591,7 +592,10 @@ class DatabaseBootstrapTests(unittest.TestCase):
                 )
                 for _ in range(2)
             ]
-            results = [process.communicate(timeout=180) for process in processes]
+            # Read together: the log fills a pipe, and the process nobody is
+            # reading may be the one holding the lock the other waits for.
+            with ThreadPoolExecutor(len(processes)) as pool:
+                results = list(pool.map(lambda process: process.communicate(timeout=180), processes))
             for process, (stdout, stderr) in zip(processes, results):
                 self.assertEqual(process.returncode, 0, stdout + stderr)
             self.assertEqual(current_revision(database), HEAD_REVISION)
