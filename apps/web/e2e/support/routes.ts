@@ -10,6 +10,11 @@ export const routes: RouteCase[] = [
   { path: '/reset-password', access: 'public', heading: /Link incompleto/ },
   { path: '/verify-email', access: 'public', heading: /Link inválido ou expirado/ },
   { path: '/offline', access: 'public', heading: /Sistema temporariamente indisponível/ },
+  { path: '/planos', access: 'public', heading: /^Planos$/ },
+  { path: '/termos', access: 'public', heading: /^Termos de uso$/ },
+  { path: '/privacidade', access: 'public', heading: /^Política de privacidade$/ },
+  // Opened without a code from Google, it goes back to the login and says so.
+  { path: '/login/google', access: 'public', heading: /Entrar na sua conta/, destination: '/login?google=expirou' },
   { path: '/connect', access: 'admin', heading: /Conecte este aparelho ao seu backend/ },
   { path: '/account', access: 'student', heading: /Configurações da conta/ },
   { path: '/parents', access: 'student', heading: /Configurações da conta/, destination: '/account' },

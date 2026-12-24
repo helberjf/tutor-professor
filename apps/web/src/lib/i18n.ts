@@ -1,5 +1,3 @@
-import { EN_DICTIONARY } from '@/lib/locales/en';
-
 export type LocalePreference = 'system' | 'pt-BR' | 'en';
 export type ResolvedLocale = 'pt-BR' | 'en';
 
@@ -68,8 +66,21 @@ export function getActiveLocale(): ResolvedLocale {
 
 const DICTIONARIES: Record<ResolvedLocale, Record<string, string> | null> = {
   'pt-BR': null,
-  en: EN_DICTIONARY,
+  // Downloaded on demand: it weighs more than most screens, and somebody
+  // reading in Portuguese never needs it.
+  en: null,
 };
+
+export function registerDictionary(locale: ResolvedLocale, dictionary: Record<string, string>) {
+  DICTIONARIES[locale] = dictionary;
+}
+
+/** Resolves once t() can answer in this language. */
+export async function loadDictionary(locale: ResolvedLocale): Promise<void> {
+  if (locale === DEFAULT_LOCALE || DICTIONARIES[locale]) return;
+  const { EN_DICTIONARY } = await import('@/lib/locales/en');
+  registerDictionary(locale, EN_DICTIONARY);
+}
 
 /**
  * The given Portuguese text in the active locale.

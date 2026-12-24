@@ -42,17 +42,24 @@ banco: preço e limite mudam por deploy, que é revisável e reversível.
 
 - Conta sem assinatura = plano gratuito. Nada é criado no cadastro.
 - O limite de estudantes é verificado ao criar um perfil.
-- A franquia mensal de IA do plano vira **créditos**, recarregados uma vez por
-  período. Créditos concedidos à mão pelo administrador nunca são reduzidos pela
-  recarga — as duas coisas somam no mesmo saldo.
+- A franquia de IA é **por dia** e não acumula: 3 no gratuito, 10 no Família e 50
+  no Estudo. O administrador pode mudar o limite de uma conta em `/admin/users`.
+- A página `/planos` repete esses números para abrir sem esperar a API;
+  `scripts/test_public_pages.py` falha quando os dois lados divergem.
 - `past_due` continua com acesso: um cartão que falhou hoje de manhã não deve
   tirar a lição do estudante antes de o gateway terminar as tentativas.
 - O teste gratuito não precisa de gateway nenhum. Pagar, sim.
 
-Para ligar um gateway: preencher `BILLING_PROVIDER`, `BILLING_WEBHOOK_SECRET` e
-implementar a criação da sessão de checkout em `start_checkout`. O webhook em
-`POST /api/billing/webhook` já valida a assinatura sobre o corpo cru e ignora
-entregas repetidas pelo id do evento.
+Para cobrar, com o Mercado Pago: `BILLING_PROVIDER=mercadopago`,
+`MERCADOPAGO_ACCESS_TOKEN` e `MERCADOPAGO_WEBHOOK_SECRET`. A pessoa assina e cancela
+na área da conta.
+
+- O e-mail informado ao assinar precisa ser o da conta dela no Mercado Pago.
+- A situação é conferida no Mercado Pago quando a pessoa volta do pagamento e ao fim
+  de cada período, então um aviso perdido não deixa ninguém sem o que pagou.
+- Apagar uma conta cancela antes a assinatura; se o cancelamento falhar, nada é apagado.
+- Antes de vender, faça com credenciais de teste: assinar, cancelar e reembolsar. O
+  código só foi testado contra respostas simuladas.
 
 ## 4. Quanto cada conta custa
 
@@ -89,6 +96,23 @@ docker compose -f docker-compose.prod.yml logs api \
 
 Requisições acima de `SLOW_REQUEST_MS` saem como `warning`. O `X-Request-ID` vai
 na resposta, então dá para pedir o número ao usuário.
+
+Uma tela que quebra no navegador manda uma linha para o mesmo log, do logger
+`tutor.client`, com o caminho e a mensagem do erro (`POST /api/client-errors`). Não é um
+alerta: alguém precisa olhar.
+
+## 5.1 Experimentos: primeiro para a equipe
+
+Uma mudança que ainda é aposta entra em `apps/api/services/experiments.py` com um
+estágio: `off`, `internal` ou `all`. `internal` mostra só para o administrador e para os
+endereços em `INTERNAL_EMAILS`. Para abrir a todos sem nova versão:
+
+```
+EXPERIMENT_STAGES=one_tap_home=all
+```
+
+Hoje existe um: `one_tap_home`, o botão "Estudar agora" no topo do início. Quando um
+experimento termina, o nome e a ramificação saem do código.
 
 ## 6. Limite de requisições
 
@@ -133,10 +157,11 @@ perfil apagado primeiro deixaria órfãos que ninguém encontraria depois.
 ## 10. Checklist antes do primeiro cliente pagante
 
 - [ ] `ALLOW_GUEST_ACCESS=false` e `SESSION_SECRET`/`AI_ENCRYPTION_KEY` próprios
+- [ ] `/admin` sem nenhum "Falta configurar" em Saúde do sistema
 - [ ] SMTP real configurado e um e-mail de teste recebido
 - [ ] `python scripts/test_tenant_isolation.py` verde no ambiente de produção
 - [ ] Um ensaio de restauração feito e cronometrado
 - [ ] [Política de privacidade](privacidade.md) e [termos](termos.md) revisados
-      por advogado, publicados e aceitos no cadastro
+      por advogado (já estão publicados e são aceitos no cadastro)
 - [ ] Gateway de pagamento configurado e um webhook de teste aplicado
 - [ ] Você consegue responder, por conta, quanto ela custou em IA neste mês

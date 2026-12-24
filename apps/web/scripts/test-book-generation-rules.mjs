@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { apiSource } from './support/api-source.mjs';
 
 const booksPage = readFileSync(new URL('../src/app/books/page.tsx', import.meta.url), 'utf8');
 const schemas = readFileSync(new URL('../../../apps/api/schemas/schemas.py', import.meta.url), 'utf8');
-const apiMain = readFileSync(new URL('../../../apps/api/main.py', import.meta.url), 'utf8');
+const apiMain = apiSource();
 
 assert.match(booksPage, /const \[bookContext, setBookContext\] = useState\(''\)/);
 assert.match(booksPage, /if \(!bookContext\.trim\(\)\)/);

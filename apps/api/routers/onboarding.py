@@ -53,7 +53,11 @@ def get_onboarding_state(
     first = children[0] if children else None
     target_language = first.target_language if first else "English"
     return OnboardingStateSchema(
-        completed=bool(user and user.onboarding_completed_at),
+        # An account that already studied is past its first run even if it never
+        # saw these steps: placing it again would reset a level it earned.
+        completed=bool(
+            (user and user.onboarding_completed_at) or any(child.last_activity for child in children)
+        ),
         child_count=len(children),
         child_name=first.name if first else "",
         birth_date=getattr(first, "birth_date", None) if first else None,

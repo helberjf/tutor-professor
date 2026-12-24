@@ -108,10 +108,6 @@ def format_provider_request_error(provider_label: str, exc: requests.RequestExce
     return f"{summary} Detalhe: {detail}" if detail else summary
 
 
-def format_gemini_request_error(exc: requests.RequestException) -> str:
-    return format_provider_request_error("Gemini", exc)
-
-
 class PhraseGenerationService:
     def __init__(self) -> None:
         self.api_key = os.getenv("GEMINI_API_KEY", "").strip()

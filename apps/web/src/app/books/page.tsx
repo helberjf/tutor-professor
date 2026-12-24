@@ -1029,7 +1029,7 @@ function BooksPageContent() {
               className="flex min-h-11 shrink-0 items-center gap-2 rounded-2xl bg-primary-dark px-4 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(14,165,233,0.3)] transition hover:bg-primary-dark"
             >
               <Plus size={18} />
-              <span className="hidden sm:inline">{t("Novo livro")}</span>
+              <span>{t("Novo livro")}</span>
             </button>
           </div>
 

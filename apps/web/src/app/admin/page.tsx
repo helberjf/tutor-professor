@@ -19,7 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 
-import { api, type AdminNotificationType, type AdminOverview } from '@/lib/api';
+import { api, type AdminNotificationType, type AdminOverview, type AdminSystemHealth } from '@/lib/api';
 import { StatusCard } from '@/components/status-card';
 import { t } from '@/lib/i18n';
 
@@ -47,6 +47,14 @@ const NOTIFICATION_META: Record<
   },
 };
 
+/** What still has to be configured on the server before strangers can become customers. */
+const READINESS: { key: 'email' | 'google_login' | 'payments' | 'payment_notifications'; label: string }[] = [
+  { key: 'email', label: 'Envio de e-mails' },
+  { key: 'google_login', label: 'Entrar com Google' },
+  { key: 'payments', label: 'Pagamentos' },
+  { key: 'payment_notifications', label: 'Avisos do Mercado Pago' },
+];
+
 function formatNotificationDate(value: string) {
   return new Date(value).toLocaleString('pt-BR', {
     day: '2-digit',
@@ -60,7 +68,7 @@ export default function AdminDashboardPage() {
   const [checkDone, setCheckDone] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [overview, setOverview] = useState<AdminOverview | null>(null);
-  const [systemHealth, setSystemHealth] = useState<{ status: string; database: string; timestamp: string } | null>(null);
+  const [systemHealth, setSystemHealth] = useState<AdminSystemHealth | null>(null);
 
   useEffect(() => {
     api.adminCheck()
@@ -227,6 +235,20 @@ export default function AdminDashboardPage() {
               ? `Banco: ${systemHealth.database}. Verificado em ${formatNotificationDate(systemHealth.timestamp)}.`
               : t("Atualize a página ou confira os logs do servidor.")}
           </p>
+          {systemHealth?.email ? (
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2" aria-label={t("Pronto para receber clientes")}>
+              {READINESS.map((item) => {
+                const ready = systemHealth[item.key] === 'ok';
+                return (
+                  <li key={item.key} className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-100 px-3 text-sm font-bold text-slate-700">
+                    {ready ? <CheckCircle2 aria-hidden size={17} className="text-emerald-600" /> : <ShieldAlert aria-hidden size={17} className="text-amber-600" />}
+                    {t(item.label)}
+                    <span className="ml-auto text-xs font-black text-slate-500">{ready ? t("Ligado") : t("Falta configurar")}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
           <Link href="/connect" className="mt-4 inline-flex text-sm font-black text-primary-dark hover:text-primary">
             {t("Configuração técnica do backend")}
           </Link>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, BarChart3, BookOpen, Bot, GraduationCap, KeyRound, Save, ShieldCheck, Sparkles, UserPlus, Users, Volume2 } from 'lucide-react';
+import { ArrowLeft, BarChart3, BookOpen, Bot, GraduationCap, KeyRound, Save, Sparkles, UserPlus, Users, Volume2 } from 'lucide-react';
 
 import { StatusCard } from '@/components/status-card';
 import { AccountModulesSection } from '@/components/account-modules-section';
@@ -58,6 +58,8 @@ const DEFAULT_FORM: ParentFormState = {
 export default function ParentsPage() {
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // The shared demo account has no plan, password or data of its own to manage.
+  const [isDemo, setIsDemo] = useState(false);
   const [activeChildId, setActiveChildId] = useState<number | null>(getStoredActiveChildId());
   const [children, setChildren] = useState<ChildProfile[]>([]);
   const [progressSummaries, setProgressSummaries] = useState<ChildProgressSummary[]>([]);
@@ -90,26 +92,29 @@ export default function ParentsPage() {
 
   const loadSettings = useCallback(async () => {
     try {
-      const [settings, childList, progressList, providers, userAiSettings, credits] = await Promise.all([
+      const [settings, childList, progressList, providers, userAiSettings, credits, profile] = await Promise.all([
         api.getParentSettings(),
         api.listParentChildren(),
         api.getParentProgress(),
         api.getAIProviders(),
-        api.getUserAISettings(),
+        // Refused to the demo account, and never a reason to lose the page.
+        api.getUserAISettings().catch(() => null),
         // Only meaningful for an account on the administrator's key, so a
         // failure here must not take the whole settings page down with it.
         api.getMyAICredits().catch(() => null),
+        api.getUserMe().catch(() => null),
       ]);
+      setIsDemo(Boolean(profile?.is_demo));
       setChildren(childList);
       setProgressSummaries(progressList);
       setAiProviders(providers);
       setAiSettings(userAiSettings);
       setAiCredits(credits);
       setAiForm({
-        provider: userAiSettings.provider || 'gemini',
+        provider: userAiSettings?.provider || 'gemini',
         api_key: '',
-        model: userAiSettings.model || 'gemini-3.1-flash-lite',
-        base_url: userAiSettings.base_url ?? '',
+        model: userAiSettings?.model || 'gemini-3.1-flash-lite',
+        base_url: userAiSettings?.base_url ?? '',
       });
       const preferredActiveChildId = choosePreferredActiveChildId({
         storedActiveChildId: getStoredActiveChildId(),
@@ -371,8 +376,29 @@ export default function ParentsPage() {
   }
 
   if (!isLoggedIn) {
-    return null;
+    return (
+      <StatusCard
+        tone="error"
+        title={t("Não foi possível abrir a sua conta")}
+        message={error?.message ?? t("Tente novamente em instantes.")}
+        primaryAction={
+          <button onClick={() => void loadSettings()} className="app-button bg-primary-dark">{t("Tentar de novo")}</button>
+        }
+        secondaryHref="/"
+        secondaryLabel={t("Voltar ao início")}
+      />
+    );
   }
+
+  const shortcuts = [
+    { href: '#perfil', label: 'Perfil e áudio' },
+    { href: '#alunos', label: 'Estudantes' },
+    ...(isDemo ? [] : [
+      { href: '#plano', label: 'Plano' },
+      { href: '#ia-da-conta', label: 'IA' },
+      { href: '#senha-e-dados', label: 'Senha e dados' },
+    ]),
+  ];
 
   const availableAIProviders =
     aiProviders.length > 0
@@ -391,31 +417,25 @@ export default function ParentsPage() {
           </button>
         </div>
 
-        {/* CTA — Começar Lição */}
-        <section className="app-surface mb-6 flex flex-col items-start justify-between gap-5 border-primary/40 p-6 sm:flex-row sm:items-center md:p-8">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-dark">{t("Pronto para estudar?")}</p>
-            <h2 className="mt-1 text-2xl font-black text-slate-800 md:text-3xl">{t("Comece a lição de hoje")}</h2>
-            <p className="mt-1 text-sm leading-6 text-slate-500">{t("Aluno ativo:")} <span className="font-black text-slate-700">{children.find((c) => c.id === activeChildId)?.name ?? '—'}</span></p>
-          </div>
-          <div className="relative w-full shrink-0 sm:w-auto">
-            <span className="absolute inset-0 animate-ping rounded-full bg-primary-dark opacity-20" />
-            <Link
-              href="/lesson"
-              className="relative inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary-dark px-6 py-4 text-base font-black text-white shadow-[0_12px_30px_rgba(14,165,233,0.40)] transition hover:scale-105 hover:bg-primary-dark sm:w-auto md:px-10 md:py-5 md:text-xl"
+        <h1 className="text-3xl font-black text-slate-800 md:text-4xl">{t("Configurações da conta")}</h1>
+        <nav aria-label={t("Seções da conta")} className="mb-6 mt-4 flex flex-wrap gap-2">
+          {shortcuts.map((shortcut) => (
+            <a
+              key={shortcut.href}
+              href={shortcut.href}
+              className="inline-flex min-h-11 items-center rounded-full border-2 border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:border-primary hover:text-primary-dark"
             >
-              <BookOpen size={22} />
-              {t("Começar lição")}
-            </Link>
-          </div>
-        </section>
+              {t(shortcut.label)}
+            </a>
+          ))}
+        </nav>
 
         <section className="app-surface mb-6 border-emerald-200 p-5 md:p-8">
           <div className="flex items-center gap-3">
             <BarChart3 className="text-emerald-700" size={28} />
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Acompanhamento")}</p>
-              <h1 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Progresso por aluno")}</h1>
+              <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Progresso por estudante")}</h2>
             </div>
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -423,8 +443,8 @@ export default function ParentsPage() {
               <article key={child.id} className="rounded-[1.25rem] bg-white p-4 shadow-sm ring-1 ring-emerald-100">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-black text-slate-800">{child.name}</h2>
-                    <p className="text-sm font-bold text-slate-400">{t("Nível")} {progress.current_level} - {child.age_group}</p>
+                    <h3 className="text-xl font-black text-slate-800">{child.name}</h3>
+                    <p className="text-sm font-bold text-slate-500">{t("Nível")} {progress.current_level} · {bandLabel(child.age_group)}</p>
                   </div>
                   {child.id === activeChildId ? (
                     <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-black text-primary-dark">{t("Ativo")}</span>
@@ -460,17 +480,9 @@ export default function ParentsPage() {
           </div>
         </section>
 
-        <BillingSection />
-
-        <AccountModulesSection />
-
-        <AccountSecuritySection />
-
-        <AccountDataSection />
-
-        <div className="grid gap-6 lg:grid-cols-[1.15fr,0.85fr]">
-          <form onSubmit={handleSave} className="app-surface border-primary/40 p-5 md:p-10">
-            <h1 className="text-2xl font-black text-slate-800 sm:text-3xl md:text-4xl">{t("Configurações da conta")}</h1>
+        <div className="mb-6 grid gap-6 lg:grid-cols-[1.15fr,0.85fr]">
+          <form id="perfil" onSubmit={handleSave} className="app-surface scroll-mt-24 border-primary/40 p-5 md:p-10">
+            <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Quem está estudando")}</h2>
             <p className="mt-3 text-base leading-7 text-slate-600 md:mt-4 md:text-lg md:leading-8">
               {t("Escolha o nome do estudante, a faixa de idade e o comportamento do áudio. A faixa de idade ajusta o vocabulário e o tom do conteúdo gerado.")}
             </p>
@@ -608,13 +620,13 @@ export default function ParentsPage() {
           </form>
 
           <aside className="space-y-6">
-            <div className="app-surface border-sky-200 p-5 md:p-8">
+            <div id="alunos" className="app-surface scroll-mt-24 border-sky-200 p-5 md:p-8">
               <div className="flex items-center gap-3">
                 <Users className="text-sky-700" size={28} />
-                <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("Alunos")}</h2>
+                <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("Estudantes")}</h2>
               </div>
               <p className="mt-3 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-                {t("Crie novos alunos e escolha qual aluno fica ativo neste aparelho agora.")}
+                {t("Adicione estudantes e escolha quem está usando este aparelho agora.")}
               </p>
 
               <div className="mt-5 space-y-3">
@@ -651,9 +663,9 @@ export default function ParentsPage() {
 
               <form onSubmit={handleCreateChild} className="mt-6 space-y-4">
                 <div>
-                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Nome do novo aluno")}</label>
+                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Nome do novo estudante")}</label>
                   <input
-              aria-label=": Ana"
+                    aria-label={t("Nome do novo estudante")}
                     type="text"
                     value={newChildName}
                     onChange={(event) => setNewChildName(event.target.value)}
@@ -715,7 +727,7 @@ export default function ParentsPage() {
               </form>
             </div>
 
-            <div id="ia-da-conta" className="app-surface scroll-mt-24 border-indigo-200 p-5 md:p-8">
+            {!isDemo && (<div id="ia-da-conta" className="app-surface scroll-mt-24 border-indigo-200 p-5 md:p-8">
               <div className="flex items-center gap-3">
                 <Bot className="text-indigo-700" size={28} />
                 <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("IA da conta")}</h2>
@@ -740,7 +752,11 @@ export default function ParentsPage() {
                 </div>
               ) : null}
 
-              <form onSubmit={handleSaveAISettings} className="mt-5 space-y-4">
+              <details className="mt-4">
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-black text-slate-700">
+                {t("Usar minha própria chave de IA (avançado)")}
+              </summary>
+              <form onSubmit={handleSaveAISettings} className="mt-3 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Provedor")}</label>
@@ -759,7 +775,7 @@ export default function ParentsPage() {
                   <div>
                     <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Modelo")}</label>
                     <input
-              aria-label="gemini-3.1-flash-lite"
+                      aria-label={t("Modelo")}
                       type="text"
                       value={aiForm.model}
                       onChange={(event) => setAiForm((current) => ({ ...current, model: event.target.value }))}
@@ -787,7 +803,7 @@ export default function ParentsPage() {
                     <p className="mt-2 text-xs font-bold text-slate-500">{t("Chave salva:")} {aiSettings.api_key_preview ?? '****'}</p>
                   ) : (
                     <p className="mt-2 text-xs font-bold text-slate-500">
-                      {t("O Gemini padrão já está ativo. Preencha somente se quiser usar sua própria chave.")}
+                      {t("A IA já está ativa. Preencha somente se quiser usar sua própria chave.")}
                     </p>
                   )}
                 </div>
@@ -795,7 +811,7 @@ export default function ParentsPage() {
                 <div>
                   <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("URL base opcional")}</label>
                   <input
-              aria-label="https://api.exemplo.com/v1"
+                    aria-label={t("URL base opcional")}
                     type="url"
                     value={aiForm.base_url}
                     onChange={(event) => setAiForm((current) => ({ ...current, base_url: event.target.value }))}
@@ -815,7 +831,8 @@ export default function ParentsPage() {
                   {aiSaving ? t("Salvando IA...") : t("Salvar IA")}
                 </button>
               </form>
-            </div>
+              </details>
+            </div>)}
 
             <div className="app-surface border-primary/50 p-5 md:p-8">
               <div className="flex items-center gap-3">
@@ -823,12 +840,12 @@ export default function ParentsPage() {
                 <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("Criar nova lição com IA")}</h2>
               </div>
               <p className="mt-3 text-base leading-7 text-slate-600 md:mt-4 md:text-lg md:leading-8">
-                {t("Gere o próximo dia com 3 frases novas usando a IA configurada na sua conta.")}
+                {t("Gere o próximo dia com 3 frases novas.")}
               </p>
               <div className="mt-5">
                 <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Tema opcional")}</label>
                 <input
-              aria-label={t("jogos, comida, escola")}
+                  aria-label={t("Tema opcional")}
                   type="text"
                   value={generatorTopic}
                   onChange={(event) => setGeneratorTopic(event.target.value)}
@@ -838,14 +855,14 @@ export default function ParentsPage() {
               </div>
               {showTokenWarning && !generatingLesson ? (
                 <div className="mt-5 rounded-[1.25rem] border-2 border-amber-200 bg-amber-50 p-4">
-                  <p className="text-sm font-black text-amber-800">{t("Esta ação consome tokens da API de IA. Confirmar?")}</p>
+                  <p className="text-sm font-black text-amber-800">{t("Isso usa 1 das suas criações com IA de hoje. Continuar?")}</p>
                   <div className="mt-3 flex gap-3">
                     <button
                       type="button"
                       onClick={() => { setShowTokenWarning(false); void handleGenerateLesson(); }}
                       className="rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-black text-white transition hover:bg-amber-700"
                     >
-                      {t("Sim, gastar tokens")}
+                      {t("Sim, criar")}
                     </button>
                     <button
                       type="button"
@@ -901,26 +918,19 @@ export default function ParentsPage() {
                 </div>
               ) : null}
             </div>
-
-            <div className="app-surface border-accent/50 p-5 md:p-8">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="text-accent-dark" size={28} />
-                <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("Nota de segurança")}</h2>
-              </div>
-              <p className="mt-3 text-base leading-7 text-slate-600 md:mt-4 md:text-lg md:leading-8">
-                {t("O tutor fica no tema do estudo, com respostas curtas e redirecionamento gentil. Para um perfil de 4 a 12 anos, as regras extras de conteúdo apropriado continuam valendo.")}
-              </p>
-            </div>
-
-            <div className="app-surface border-secondary/50 p-5 md:p-8">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Configuração útil")}</p>
-              <h2 className="mt-3 text-2xl font-black text-slate-800 md:text-3xl">{t("Ambiente")}</h2>
-              <p className="mt-3 text-base leading-7 text-slate-600 md:mt-4 md:text-lg md:leading-8">
-                {t("Login Google usa")} <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> e <code>GOOGLE_REDIRECT_URI</code>{t(". Cada conta usa sua própria chave de IA salva acima.")}
-              </p>
-            </div>
           </aside>
         </div>
+
+        {isDemo ? null : <BillingSection />}
+
+        <AccountModulesSection />
+
+        {isDemo ? null : (
+          <div id="senha-e-dados" className="scroll-mt-24">
+            <AccountSecuritySection />
+            <AccountDataSection />
+          </div>
+        )}
       </div>
     </main>
   );

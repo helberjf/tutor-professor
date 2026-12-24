@@ -241,11 +241,6 @@ def _apply_state(item: CodingReviewItem, result: fsrs_service.ScheduleResult) ->
     item.last_reviewed = result.state.last_reviewed or datetime.utcnow()
 
 
-def _interval_label(item: CodingReviewItem, now: datetime) -> str:
-    minutes = max((item.next_review - now).total_seconds() / 60.0, 0.0)
-    return fsrs_service.format_interval(minutes)
-
-
 def _subject_review_items(session: Session, child_id: int, subject_id: int):
     """Return (flashcard, topic, review_item) tuples for every card in a subject."""
     flashcards = session.exec(
@@ -432,7 +427,6 @@ Rules:
 # only drop the code requirements.
 GENERAL_TRACK = "general"
 PROGRAMMING_TRACK = "programming"
-CURRICULUM_TRACKS = (PROGRAMMING_TRACK, GENERAL_TRACK)
 
 _GENERAL_SYSTEM_TEXT = (
     "You are an expert teacher who prepares students for exams. "

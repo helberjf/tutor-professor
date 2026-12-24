@@ -22,13 +22,13 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
 - [x] **Recuperação de senha.** `services/email_service.py` (SMTP, com backend
       `console` para dev e CI), tokens de uso único guardados como hash, e as
       telas `/forgot-password`, `/reset-password` e `/verify-email`.
-- [x] **Custo de IA amarrado ao plano.** O plano gratuito inclui zero gerações na
-      chave da plataforma; a franquia dos planos pagos vira crédito, recarregado
-      uma vez por período no mesmo saldo que o administrador já controlava.
-- [ ] **Backend fora do seu PC.** O README ainda descreve Vercel + Cloudflare
-      Tunnel apontando para uma máquina local. `docs/DEPLOY-VPS.md` resolve —
-      falta executar e tornar a VPS o caminho oficial. É a única coisa desta
-      lista que ninguém pode fazer por você.
+- [x] **Custo de IA amarrado ao plano.** Limite por dia, que não acumula: 3 no
+      gratuito, 10 no Família, 50 no Estudo.
+- [x] **Backend fora do seu PC.** API na Vercel e banco no Supabase
+      (`docs/deploy-vercel-supabase.md`).
+- [ ] **Configurar o que é de fora do código:** envio de e-mail, credenciais do
+      Google e do Mercado Pago, dados legais e contato. Com isso, trocar
+      `SIGNUP_MODE` para `open`. O painel `/admin` mostra o que falta.
 
 ---
 
@@ -44,9 +44,8 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
       responsáveis" e para o plano por assento.
 - [ ] Substituir `user_is_admin()` (comparação com `ADMIN_EMAIL`) por papel
       persistido (`User.role`), auditável e transferível.
-- [ ] Quebrar `main.py` em routers por domínio. Passou de 7.451 para ~8.000
-      linhas neste trabalho; a auditoria de rotas segura a parte de segurança,
-      mas o arquivo continua difícil de revisar.
+- [x] Quebrar `main.py` em routers por domínio (`apps/api/routers/`). O arquivo
+      ainda guarda funções compartilhadas.
 - [ ] Trilha de auditoria: quem aprovou, revogou, apagou, exportou.
 
 ## 3. Autoatendimento
@@ -58,8 +57,9 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
       `open`, em que o e-mail verificado é a barreira.
 - [x] Trocar senha, encerrar todas as sessões, exportar os dados, apagar a conta.
 - [ ] Trocar o e-mail da conta.
-- [ ] Onboarding guiado: primeira estudante, idioma, nível e primeira lição em
-      menos de 3 minutos.
+- [x] Cadastro curto (nome, e-mail, senha e aceite) e primeiros passos em uma
+      tela só: quem vai estudar, idioma e nível.
+- [x] Entrar com Google, por código de uso único. Falta ligar as credenciais.
 - [ ] Mensagem específica quando o provedor de IA está fora do ar — hoje o
       usuário vê a mensagem de crédito, que não é o que aconteceu.
 
@@ -68,9 +68,9 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
 - [x] `Subscription`, `UsageRecord` e `BillingEvent` no banco; catálogo de planos
       em código (`services/billing_service.py`), porque preço muda por deploy
       revisável e não por linha editada em produção.
-- [x] Planos: Gratuito (1 estudante, IA só com chave própria), Família (R$ 34,90 —
-      3 estudantes, 300 gerações), Estudo (R$ 69 — estudantes ilimitadas, 1.500
-      gerações), Escola (sob consulta, não self-serve).
+- [x] Planos: Gratuito (1 estudante, 3 usos de IA por dia), Família (R$ 34,90 —
+      3 estudantes, 10 por dia), Estudo (R$ 69 — estudantes ilimitados, 50 por
+      dia), Escola (sob consulta, não self-serve).
 - [x] Limites em um lugar só (`Entitlement`): estudantes na criação do perfil,
       gerações via crédito. Mensagem de erro diz o que fazer, não só "não".
 - [x] Trial de 14 dias sem cartão e sem gateway. Ao expirar, cai para o gratuito
@@ -80,10 +80,11 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
 - [x] Webhook `POST /api/billing/webhook` com assinatura HMAC sobre o corpo cru e
       idempotência por id de evento — a reentrega que todo gateway faz não
       aplica o efeito duas vezes.
-- [ ] **Escolher e ligar o gateway.** Falta só a criação da sessão de checkout em
-      `start_checkout` e as credenciais. Stripe se cartão basta; Mercado Pago ou
-      Pagar.me se Pix for essencial — e para o mercado brasileiro provavelmente é.
-- [ ] Portal de cobrança: trocar cartão, ver faturas, cancelar sozinho.
+- [x] Assinatura pelo Mercado Pago: assinar, voltar do pagamento, cancelar e
+      receber avisos.
+- [ ] **Ligar e testar de verdade** com credenciais de teste: uma assinatura, um
+      cancelamento e um reembolso.
+- [ ] Ver faturas dentro do app (hoje, no Mercado Pago).
 - [ ] Nota fiscal e regime tributário. Dá mais trabalho que o código.
 
 ## 5. Operação e conformidade
@@ -102,16 +103,17 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
       dump num banco descartável, roda as migrações e confere as linhas.
 - [ ] **Rodar o ensaio uma vez e anotar o tempo.** O script existe; o número que
       importa é quanto tempo uma restauração real leva no seu servidor.
+- [x] Erros do navegador chegam ao log da API.
+- [x] Fuzzing da API e das telas (`docs/testing.md`), uma vez por semana no CI.
 - [ ] Sentry (ou equivalente) para exceções. Os logs cobrem o "o quê"; falta o
       alerta.
+- [ ] Religar o GitHub Actions, parado desde novembro de 2026 por cobrança.
 - [ ] Ambiente de staging com dados sintéticos.
 - [x] LGPD, direitos do titular: `GET /api/account/export` e
       `POST /api/account/delete`, ambos na área da conta. A exclusão remove na
       ordem certa porque o esquema não tem cascade.
-- [ ] **Publicar política de privacidade e termos.** Rascunhos técnicos em
-      `docs/privacidade.md` e `docs/termos.md`, escritos a partir do que o
-      software realmente faz. Precisam de revisão jurídica antes de irem ao ar,
-      e do aceite registrado no cadastro.
+- [x] Política de privacidade e termos publicados, com aceite registrado.
+- [ ] **Revisão jurídica** dos dois, e os dados de quem presta o serviço.
 - [ ] DPA com o provedor de IA e confirmação de que o treinamento sobre os dados
       enviados está desligado.
 - [ ] Retenção definida: quanto tempo o histórico fica após o cancelamento.
@@ -120,27 +122,27 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
 
 - [x] Módulos por conta: a parte de programação (currículo, decks, LeetCode) sai
       desligada e é ativada em Configurações. Resolve também o problema de
-      posicionamento — o produto se apresenta como tutor de idiomas, e quem quer
-      o resto liga.
-- [ ] Landing page com preço visível e screenshots reais.
+      posicionamento: o app é para estudantes em geral, e quem programa liga.
+- [x] Página inicial para visitantes e `/planos`, com preço e perguntas frequentes.
+- [ ] Imagens reais do app na página inicial.
 - [ ] Analytics de produto: ativação, retenção D7/D30, conversão trial→pago.
 - [ ] Relatório semanal por e-mail ao responsável — é o que faz o pagante
       perceber valor e renovar.
 - [ ] Suporte: caixa de entrada, FAQ, changelog.
 - [ ] Modo escola: turmas, atribuição de lições, painel do professor. É onde
       está o ticket alto.
-- [ ] Internacionalização da interface (ensina vários idiomas, mas a UI é PT-BR).
+- [x] Interface em português e inglês.
 
 ---
 
 ## 7. Decisões que continuam suas
 
-1. **Gateway.** Pix muda a resposta. Sem Pix, Stripe; com Pix, Mercado Pago ou
-   Pagar.me.
+1. **Gateway.** Mercado Pago está implementado. O Pix em assinaturas é limitado lá:
+   confirme com eles antes de prometer Pix na página.
 2. **Preço.** Os valores nos planos são um ponto de partida ancorado em custo
    estimado, não uma pesquisa de mercado.
 3. **B2C ou escola.** O modelo de dados já comporta os dois; a landing page, não.
-4. **Quanto de IA incluir.** 300 e 1.500 gerações são chutes informados. O
+4. **Quanto de IA incluir.** 3, 10 e 50 por dia são chutes informados. O
    `usagerecord` existe justamente para você trocar chute por número depois do
    primeiro mês.
 
@@ -150,6 +152,7 @@ por teste; o que continua `[ ]` é o que falta, com o motivo.
 - [x] Uma pessoa cria conta, verifica e-mail, testa 14 dias e usa o produto sem
       ação manual sua.
 - [x] Você consegue responder, por conta, quanto ela custou em IA neste mês.
-- [ ] Ela consegue **pagar** — falta o gateway.
+- [ ] Ela consegue **pagar** — o código existe; faltam as credenciais e um
+      pagamento de teste.
 - [ ] Restauração de backup executada e cronometrada pelo menos uma vez.
-- [ ] Política de privacidade e termos publicados e aceitos no cadastro.
+- [x] Política de privacidade e termos publicados e aceitos no cadastro.

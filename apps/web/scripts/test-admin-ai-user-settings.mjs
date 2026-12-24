@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { apiSource } from './support/api-source.mjs';
 
-const apiMain = readFileSync(new URL('../../../apps/api/main.py', import.meta.url), 'utf8');
+const apiMain = apiSource();
 const apiTypes = readFileSync(new URL('../src/lib/api.ts', import.meta.url), 'utf8');
 const adminPage = readFileSync(new URL('../src/app/admin/learn/page.tsx', import.meta.url), 'utf8');
 

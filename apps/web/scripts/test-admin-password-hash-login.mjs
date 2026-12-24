@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { apiSource } from './support/api-source.mjs';
 
-const apiMain = readFileSync(new URL('../../../apps/api/main.py', import.meta.url), 'utf8');
+const apiMain = apiSource();
 const envExample = readFileSync(new URL('../../../apps/api/.env.example', import.meta.url), 'utf8');
 
 assert.match(apiMain, /ADMIN_PASSWORD_HASH = os\.getenv\("ADMIN_PASSWORD_HASH", ""\)\.strip\(\)/);

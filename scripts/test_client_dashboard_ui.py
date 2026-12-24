@@ -43,7 +43,7 @@ def main() -> None:
     require("3 frases por dia" in STUDY_START, "English launcher must describe the daily phrase goal")
     require("/lesson" in STUDY_START, "dashboard launcher must link to lessons")
     require("/study?tab=english#english-questions" in STUDY_START, "dashboard launcher must deep-link to questions")
-    require("/study?tab=english#english-grammar" in STUDY_START, "dashboard launcher must deep-link to grammar")
+    require("/grammar" in STUDY_START, "dashboard launcher must link to grammar")
     require("/review" in STUDY_START, "dashboard launcher must link to review")
     require("/exams" in STUDY_START, "dashboard launcher must link to standalone simulados")
     require("Escolha como estudar hoje" not in STUDY_START, "old free-choice title must be replaced")

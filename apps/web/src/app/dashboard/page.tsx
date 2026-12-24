@@ -156,11 +156,7 @@ export default function DashboardPage() {
         </Link>
 
         <section className="rounded-[1.75rem] border-2 border-slate-100 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.08)] md:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t("Dashboard")}</p>
-          <h1 className="mt-2 text-2xl font-black text-slate-800 sm:text-3xl md:text-4xl">{t("Resumo de estudos")}</h1>
-          <p className="mt-3 max-w-3xl text-sm font-medium leading-7 text-slate-500 md:text-base">
-            {t("Acompanhe ritmo, sequência, desempenho e tudo que foi estudado hoje em uma única visão.")}
-          </p>
+          <h1 className="text-2xl font-black text-slate-800 sm:text-3xl md:text-4xl">{t("Resumo de estudos")}</h1>
         </section>
 
         {error && <p role="alert" className="rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}

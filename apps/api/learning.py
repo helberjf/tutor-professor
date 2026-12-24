@@ -17,6 +17,7 @@ from models.database import (
     CodingDeckConfig,
     CodingReviewItem,
     DailyActivity,
+    Exam,
     Objective,
     ObjectiveItem,
     ProgrammingFlashcard,
@@ -246,8 +247,16 @@ def subject_track(subject: ProgrammingSubject | None) -> str:
 
 
 def _delete_subject_tree(session: Session, subject: ProgrammingSubject) -> None:
-    """Remove a subject with its topics, questions, flashcards and their review state."""
+    """Remove a subject with its topics, questions, flashcards and their review state.
+
+    A simulado of the subject stays, on its own: its results are the student's
+    history, and there is no other place to delete them by accident.
+    """
     subject_id = subject.id
+    for exam in session.exec(select(Exam).where(Exam.subject_id == subject_id)).all():
+        exam.subject_id = None
+        session.add(exam)
+    session.flush()
     topics = session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all()
     for topic in topics:
         questions = session.exec(select(ProgrammingQuestion).where(ProgrammingQuestion.topic_id == topic.id)).all()

@@ -204,6 +204,7 @@ Useful evidence to inspect:
 - [Tenant isolation checks](scripts/test_tenant_isolation.py) and [account approval checks](scripts/test_admin_account_approval.py).
 - [Study session behavior](scripts/test_study_session_flow.py) and [study resume tests](scripts/test_study_resume.py).
 - [AI flashcard validation tests](scripts/test_ai_flashcard_service.py).
+- [API fuzzer](scripts/fuzz_api.py) and [what it found](scripts/test_fuzz_regressions.py); [screen fuzzer](apps/web/e2e/fuzz/monkey.spec.ts).
 - [Playwright suites](apps/web/e2e), [CI](.github/workflows/ci.yml) and [E2E workflow](.github/workflows/e2e.yml).
 - [Recorded testing results](docs/testing-results.md), with the scope and date of each recorded run.
 
@@ -211,8 +212,8 @@ SQLite-based E2E tests do not validate PostgreSQL advisory locking, hosted datab
 
 ## Current limitations and next improvements
 
-- **Payments:** plans, trials, entitlements, usage and a signed webhook handler exist; the paid checkout path still returns a not-configured response. A gateway integration and reconciliation tests are needed before accepting payments.
-- **Authentication deployment:** the repository currently documents a Google sign-in callback-cookie problem between separate `.vercel.app` domains. Email/password login is the documented alternative; custom-domain or redirect-code handling needs deployment verification.
+- **Payments:** subscriptions go through Mercado Pago ([gateway](apps/api/services/billing_gateway.py)) once its credentials are set, and are tested against simulated answers only. A real payment, a cancellation and a refund still have to be exercised with a test account before selling.
+- **Google sign-in:** the callback hands the browser a one-time code instead of a cookie, so it works between separate `.vercel.app` domains. It is off until the credentials are set and has not been exercised against Google yet.
 - **Long-running AI work:** serverless requests have duration limits. Selected workflows checkpoint state, but durable background execution is a separate design concern.
 - **Maintainability:** `apps/api/main.py` still holds most routes and cross-cutting concerns. Extraction into routers has started, one domain per change: the 37 `/api/coding` routes now live in [routers/coding.py](apps/api/routers/coding.py) as an `APIRouter(prefix="/api/coding")` mounted with `app.include_router`. Configuration, the engine, request auth and the helpers several areas share moved to [deps.py](apps/api/deps.py) and [learning.py](apps/api/learning.py), which routers import instead of `main`, so there is no import cycle; `main.py` re-exports them. Each step is a pure move, checked by comparing the generated OpenAPI before and after (identical apart from the new `coding` tag) and by the test scripts. Study, objectives, study-log and admin are next.
 - **Operational evidence:** generation cost records are estimates. Provider token usage, PostgreSQL concurrency tests, load measurements and restore drills would strengthen the operational story.

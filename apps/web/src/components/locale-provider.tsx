@@ -7,11 +7,13 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import {
   DEFAULT_LOCALE,
   LOCALE_STORAGE_KEY,
+  loadDictionary,
   normalizeLocalePreference,
   resolveLocalePreference,
   resolveSystemLocale,
@@ -49,11 +51,16 @@ function readStoredPreference(): LocalePreference {
   }
 }
 
+// Asked for as soon as this file runs, not after hydration, so an English reader
+// waits as little as possible for the text.
+if (typeof window !== 'undefined') {
+  loadDictionary(resolveLocalePreference(readStoredPreference(), readSystemLocale())).catch(() => undefined);
+}
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   // The first client render has to match the HTML the server sent, exactly as
   // ThemeProvider does, so it starts from the default and adopts the real
-  // locale one tick later. The adoption runs in a layout effect, before the
-  // browser paints, so the reader does not see the other language first.
+  // locale one tick later, or once its dictionary has arrived.
   const [preference, setPreferenceState] = useState<LocalePreference>('system');
   const [locale, setLocale] = useState<ResolvedLocale>(DEFAULT_LOCALE);
 
@@ -62,12 +69,23 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   // immediately after this line, and they read it through t() as they go.
   setActiveLocale(locale);
 
-  useIsomorphicLayoutEffect(() => {
-    const stored = readStoredPreference();
-    const resolved = resolveLocalePreference(stored, readSystemLocale());
-    setPreferenceState(stored);
-    setLocale(resolved);
+  // Only the last language asked for may be drawn, whichever loads first.
+  const wanted = useRef<ResolvedLocale>(DEFAULT_LOCALE);
+  const adopt = useCallback((next: LocalePreference) => {
+    const resolved = resolveLocalePreference(next, readSystemLocale());
+    wanted.current = resolved;
+    setPreferenceState(next);
+    loadDictionary(resolved)
+      .then(() => {
+        if (wanted.current === resolved) setLocale(resolved);
+      })
+      // Without the dictionary the Portuguese on screen is still readable.
+      .catch(() => undefined);
   }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    adopt(readStoredPreference());
+  }, [adopt]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -82,9 +100,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Not being able to remember the choice is no reason to refuse it.
     }
-    setPreferenceState(normalized);
-    setLocale(resolveLocalePreference(normalized, readSystemLocale()));
-  }, []);
+    adopt(normalized);
+  }, [adopt]);
 
   const value = useMemo(
     () => ({ preference, locale, setPreference }),

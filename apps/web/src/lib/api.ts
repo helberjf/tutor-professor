@@ -37,6 +37,11 @@ function setSessionToken(token: string) {
   invalidateUserMeCache();
 }
 
+/** Whether this browser has signed in before. A hint for the first paint, never proof. */
+export function hasStoredSession(): boolean {
+  return !USE_TOKEN_AUTH || getSessionToken() !== null;
+}
+
 function clearSessionToken() {
   if (typeof window === 'undefined') return;
   window.localStorage.removeItem(SESSION_TOKEN_STORAGE_KEY);
@@ -459,6 +464,8 @@ export interface OnboardingState {
   target_language: string;
   base_language: string;
   placement_available: boolean;
+  /** Missing on an API from before the terms were recorded. */
+  terms_accepted?: boolean;
 }
 
 export interface OnboardingResult {
@@ -647,40 +654,11 @@ export interface DiverseLessonBlock {
   created_at?: string | null;
 }
 
-export interface CatalogSubject {
-  name: string;
-  topics: CodingTopic[];
-}
-
-export interface CodingDay {
-  id: number | null;
-  study_date: string;
-  subjects: Record<string, CodingTopic[]>;
-  created_at: string | null;
-  updated_at: string | null;
-}
-
-export interface CodingDayUpdatePayload {
-  subjects: Record<string, CodingTopic[]>;
-}
-
 export interface DiverseSubject {
   id: string;
   name: string;
   topics: CodingTopic[];
   lessons?: DiverseLessonBlock[];
-}
-
-export interface DiverseDay {
-  id: number | null;
-  study_date: string;
-  custom_subjects: DiverseSubject[];
-  created_at: string | null;
-  updated_at: string | null;
-}
-
-export interface DiverseDayUpdatePayload {
-  custom_subjects: DiverseSubject[];
 }
 
 export interface ChildProgressSummary {
@@ -943,12 +921,6 @@ export interface GeneratePagePayload {
   context_pages: Array<{ page_number: number; text_en: string; text_pt: string; vocabulary: string[] }>;
 }
 
-export interface GenerateBookPayload {
-  level: number;      // 0 = usa o nível atual do estudante
-  num_pages: number;  // 1-5
-  theme: string;      // contexto obrigatório do livro
-}
-
 // Uma conta nova fica em "pending" ate o administrador aprovar.
 export type AccountStatus = 'pending' | 'approved' | 'rejected';
 
@@ -965,6 +937,8 @@ export interface UserProfile {
   // Which optional modules this account switched on. Absent on an older backend,
   // in which case the UI falls back to showing everything it always showed.
   modules?: Record<string, boolean>;
+  // What this account sees before everybody else. Absent on an older backend.
+  experiments?: string[];
 }
 
 export interface BillingPlan {
@@ -977,6 +951,7 @@ export interface BillingPlan {
   // -1 means unlimited, in both fields.
   max_children: number;
   monthly_ai_generations: number;
+  daily_ai_generations?: number;
   trial_days: number;
 }
 
@@ -989,8 +964,12 @@ export interface BillingSubscription {
   children_used: number;
   generations_used: number;
   generations_remaining: number;
-  month_cost_cents: number;
   provider: string;
+  daily_ai_limit?: number;
+  payments_enabled?: boolean;
+  can_cancel?: boolean;
+  checkout_pending?: boolean;
+  trial_available?: boolean;
 }
 
 export interface ModuleInfo {
@@ -1009,20 +988,19 @@ export interface UserRegisterPayload {
   first_name: string;
   last_name: string;
   email: string;
-  /** Omitted for foreigners, who have no CPF. */
-  cpf?: string;
-  is_foreign?: boolean;
   password: string;
-  child_name?: string;
-  /** ISO date of birth: it decides the age band and whether a minor is studying. */
-  birth_date?: string | null;
-  target_language?: string;
-  /** Language lessons are explained in — chosen at signup, not guessed from the device locale. */
-  base_language?: string;
-  ai_provider?: string;
-  ai_api_key?: string;
-  ai_model?: string;
-  ai_base_url?: string;
+  /** Recorded by the API with the date and the version of the text. */
+  accept_terms: boolean;
+}
+
+/** What the API of this deployment offers, readable without an account. */
+export interface PublicConfig {
+  google_login: boolean;
+  demo: boolean;
+  signup_mode: 'manual' | 'open';
+  email: boolean;
+  payments: boolean;
+  terms_version: string;
 }
 
 // Admin Learn types
@@ -1091,26 +1069,10 @@ export interface AdminFlashcardPayload {
   code_example?: string;
 }
 
-export interface GenerateFlashcardsPayload {
-  subject?: string;
-  count?: number;
-  suggest_subject?: boolean;
-  avoid_topics?: string[];
-  context?: string;
-  api_key?: string;
-  provider?: string;
-  generation_mode?: 'discovery' | 'topic' | 'lesson';
-}
-
 export interface GeneratedFlashcard {
   topic: string;
   answer: string;
   code_example?: string | null;
-}
-
-export interface GenerateFlashcardsResponse {
-  subject: string;
-  flashcards: GeneratedFlashcard[];
 }
 
 export interface UserAISettings {
@@ -1207,6 +1169,18 @@ export interface AdminNotification {
   user_email: string;
   status: AccountStatus;
   occurred_at: string;
+}
+
+export interface AdminSystemHealth {
+  status: string;
+  database: string;
+  timestamp: string;
+  // "ok" or "off". Absent on an older backend.
+  email?: string;
+  google_login?: string;
+  payments?: string;
+  payment_notifications?: string;
+  signup_mode?: string;
 }
 
 export interface AdminOverview {
@@ -2507,6 +2481,8 @@ export const api = {
     base_language?: string;
     correct_levels: number[];
     skipped_placement?: boolean;
+    accept_terms?: boolean;
+    accept_supervision?: boolean;
   }) =>
     fetchAPI<OnboardingResult>('/api/onboarding/complete', {
       method: 'POST',
@@ -2517,24 +2493,6 @@ export const api = {
     fetchAPI<StudyDay>(`/api/study/day/${studyDate}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
-    }),
-  getCodingDay: (studyDate: string) => fetchAPI<CodingDay>(`/api/study/coding/${studyDate}`),
-  saveCodingDay: (studyDate: string, payload: CodingDayUpdatePayload) =>
-    fetchAPI<CodingDay>(`/api/study/coding/${studyDate}`, {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }),
-  getDiverseCatalog: () => fetchAPI<CatalogSubject[]>('/api/study/diverse/catalog'),
-  getDiverseDay: (studyDate: string) => fetchAPI<DiverseDay>(`/api/study/diverse/${studyDate}`),
-  saveDiverseDay: (studyDate: string, payload: DiverseDayUpdatePayload) =>
-    fetchAPI<DiverseDay>(`/api/study/diverse/${studyDate}`, {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }),
-  importDiverseSubject: (studyDate: string, subject: DiverseSubject) =>
-    fetchAPI<DiverseDay>(`/api/study/diverse/${studyDate}/subjects/import`, {
-      method: 'POST',
-      body: JSON.stringify(subject),
     }),
   generateDiverseQuestions: (payload: {
     study_date: string;
@@ -2578,15 +2536,6 @@ export const api = {
     fetchAPI<SpeakResponse>('/api/audio/speak', {
       method: 'POST',
       body: JSON.stringify({ text, language }),
-    }),
-  parentLogin: (password: string) =>
-    fetchAPI<{ status: string }>('/api/parent/login', {
-      method: 'POST',
-      body: JSON.stringify({ password }),
-    }),
-  parentLogout: () =>
-    fetchAPI<{ status: string }>('/api/parent/logout', {
-      method: 'POST',
     }),
   userRegister: (payload: UserRegisterPayload) =>
     fetchAPI<UserProfile>('/api/auth/register', {
@@ -2700,10 +2649,12 @@ export const api = {
     }),
   listBillingPlans: () => fetchAPI<BillingPlan[]>('/api/billing/plans'),
   getMySubscription: () => fetchAPI<BillingSubscription>('/api/billing/subscription'),
-  startCheckout: (planCode: string) =>
+  cancelSubscription: () =>
+    fetchAPI<BillingSubscription>('/api/billing/cancel', { method: 'POST' }),
+  startCheckout: (planCode: string, payerEmail?: string) =>
     fetchAPI<{ checkout_url: string | null; detail: string }>('/api/billing/checkout', {
       method: 'POST',
-      body: JSON.stringify({ plan_code: planCode }),
+      body: JSON.stringify({ plan_code: planCode, payer_email: payerEmail || undefined }),
     }),
   getAccountModules: () => fetchAPI<ModuleSettings>('/api/account/modules'),
   updateAccountModules: async (modules: Record<string, boolean>) => {
@@ -2725,14 +2676,29 @@ export const api = {
       clearSessionToken();
     }
   },
-  getGoogleLoginUrl: async (next = '/account') => {
+  /** Best effort: a report that fails must never add a second error. */
+  reportClientError: (payload: { message: string; path: string; digest?: string }) =>
+    fetchAPI<void>('/api/client-errors', { method: 'POST', body: JSON.stringify(payload) }).catch(() => undefined),
+  getPublicConfig: () => fetchAPI<PublicConfig>('/api/auth/config'),
+  getGoogleLoginUrl: async (next: string, challenge: string) => {
     const apiBaseUrl = await resolveApiBaseUrl();
     if (!apiBaseUrl) {
       throw new ApiError('Este aparelho ainda não está conectado a um backend.', {
         code: 'unconfigured',
       });
     }
-    return `${apiBaseUrl}/api/auth/google/start?next=${encodeURIComponent(next)}`;
+    return `${apiBaseUrl}/api/auth/google/start?${new URLSearchParams({ next, challenge })}`;
+  },
+  exchangeGoogleLogin: async (code: string, verifier: string) => {
+    const result = await fetchAPI<{ status: string; token?: string; account_status: AccountStatus }>(
+      '/api/auth/google/exchange',
+      { method: 'POST', body: JSON.stringify({ code, verifier }) },
+    );
+    if (USE_TOKEN_AUTH && result.token) {
+      setSessionToken(result.token);
+      clearActiveChildId();
+    }
+    return result;
   },
   getParentSettings: () => fetchAPI<ParentSettings>('/api/parent/settings'),
   listParentChildren: () => fetchAPI<ChildProfile[]>('/api/parent/children'),
@@ -2755,11 +2721,6 @@ export const api = {
   // Books
   listBooks: () => fetchAPI<BookSummary[]>('/api/books'),
   getBook: (bookId: number) => fetchAPI<Book>(`/api/books/${bookId}`),
-  generateBook: (payload: GenerateBookPayload) =>
-    fetchAPI<Book>('/api/books/generate', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
   generateBookOutline: (payload: GenerateBookOutlinePayload) =>
     fetchAPI<BookOutline>('/api/books/outline', {
       method: 'POST',
@@ -2786,7 +2747,7 @@ export const api = {
   // Admin Learn
   adminCheck: () => fetchAPI<{ is_admin: boolean; email: string }>('/api/admin/check'),
   adminSystemHealth: () =>
-    fetchAPI<{ status: string; database: string; timestamp: string }>('/api/admin/health'),
+    fetchAPI<AdminSystemHealth>('/api/admin/health'),
   adminListUserStudyStreaks: (userId: number) =>
     fetchAPI<AdminStudyStreak[]>(`/api/admin/users/${userId}/study-streaks`),
 
@@ -2836,11 +2797,6 @@ export const api = {
     }),
   adminDeleteFlashcard: (id: number) =>
     fetchAPI<void>(`/api/admin/learn/flashcards/${id}`, { method: 'DELETE' }),
-  generateStudyFlashcards: (payload: GenerateFlashcardsPayload) =>
-    fetchAPI<GenerateFlashcardsResponse>('/api/study/diverse/generate-flashcards', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
   getAIProviders: () => fetchAPI<AIProvider[]>('/api/ai/providers'),
   getUserAISettings: () => fetchAPI<UserAISettings>('/api/ai/settings'),
   saveUserAISettings: (payload: UserAISettingsPayload) =>
@@ -2873,15 +2829,6 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
-  createExam: (payload: {
-    name: string;
-    code?: string;
-    subject_id?: number | null;
-    question_count?: number;
-    passing_percent?: number;
-    domains?: ExamDomain[];
-  }) =>
-    fetchAPI<Exam>('/api/exams', { method: 'POST', body: JSON.stringify(payload) }),
   startExamAttempt: (examId: number) =>
     fetchAPI<ExamAttemptStart>(`/api/exams/${examId}/attempts`, { method: 'POST' }),
   recordExamAnswer: (attemptId: number, payload: { exam_question_id: number; selected_options: string[] }) =>
@@ -2891,7 +2838,6 @@ export const api = {
     }),
   finishExamAttempt: (attemptId: number) =>
     fetchAPI<ExamAttemptResult>(`/api/exams/attempts/${attemptId}/finish`, { method: 'POST' }),
-  getExamAttempts: (examId: number) => fetchAPI<ExamAttempt[]>(`/api/exams/${examId}/attempts`),
   getStudyQuestions: (target: StudyQuestionTarget) =>
     fetchAPI<StudyQuestion[]>(
       `/api/study/questions?area=${encodeURIComponent(target.area)}` +
@@ -2924,8 +2870,6 @@ export const api = {
   getStudyDisciplines: () => fetchAPI<StudyDiscipline[]>('/api/general/disciplines'),
   createStudyDiscipline: (payload: { name: string; description?: string; icon_emoji?: string }) =>
     fetchAPI<StudyDiscipline>('/api/general/disciplines', { method: 'POST', body: JSON.stringify(payload) }),
-  updateStudyDiscipline: (id: number, payload: { name?: string; description?: string; icon_emoji?: string }) =>
-    fetchAPI<StudyDiscipline>(`/api/general/disciplines/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteStudyDiscipline: (id: number) =>
     fetchAPI<void>(`/api/general/disciplines/${id}`, { method: 'DELETE' }),
   // Controle de estudos

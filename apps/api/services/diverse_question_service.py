@@ -59,6 +59,12 @@ def validate_generated_question_batch(
     return validated
 
 
+def _items(value: Any) -> list:
+    """This runs before validation, so a list may still be anything."""
+
+    return value if isinstance(value, list) else []
+
+
 def normalize_text(value: str) -> str:
     """Return the accent- and punctuation-insensitive key used for deduplication."""
     plain = unicodedata.normalize("NFD", str(value or ""))
@@ -96,7 +102,7 @@ def has_canonical_subject_identities(raw_subjects: Any) -> bool:
             return False
         subject_ids.add(subject_id)
 
-        lessons = subject.get("lessons") or []
+        lessons = _items(subject.get("lessons"))
         if not isinstance(lessons, list):
             return False
         lesson_ids: set[str] = set()
@@ -124,7 +130,7 @@ def capture_original_identity_metadata(raw_subjects: Any) -> dict:
     }
     metadata_subjects: list[dict] = []
     for subject, subject_id in zip(subjects, supplied_subject_ids):
-        raw_lessons = subject.get("lessons") or [] if isinstance(subject, dict) else []
+        raw_lessons = _items(subject.get("lessons")) if isinstance(subject, dict) else []
         lessons = raw_lessons if isinstance(raw_lessons, list) else []
         supplied_lesson_ids = [
             _limited_text(lesson.get("id"), 80) if isinstance(lesson, dict) else ""
@@ -153,7 +159,7 @@ def capture_original_identity_metadata(raw_subjects: Any) -> dict:
 
 def normalize_subjects(raw_subjects: Any) -> list[dict]:
     """Normalize a Diverse subject list while assigning persistent unique identities."""
-    source_subjects = [item for item in (raw_subjects or []) if isinstance(item, dict)]
+    source_subjects = [item for item in _items(raw_subjects) if isinstance(item, dict)]
     reserved_ids = {
         subject_id
         for item in source_subjects
@@ -306,7 +312,7 @@ def normalize_subject(raw: dict) -> dict:
             question_id = aliases[question_id]
         return question_id
 
-    for item in source.get("topics") or []:
+    for item in _items(source.get("topics")):
         if not isinstance(item, dict):
             continue
         key = normalize_text(item.get("topic"))
@@ -332,7 +338,7 @@ def normalize_subject(raw: dict) -> dict:
 
     lessons: list[dict] = []
     source_lessons = [
-        lesson for lesson in (source.get("lessons") or []) if isinstance(lesson, dict)
+        lesson for lesson in _items(source.get("lessons")) if isinstance(lesson, dict)
     ]
     reserved_lesson_ids = {
         lesson_id
@@ -355,12 +361,12 @@ def normalize_subject(raw: dict) -> dict:
             )
         used_lesson_ids.add(lesson_id)
         ids: list[str] = []
-        for raw_id in raw_lesson.get("topic_ids") or []:
+        for raw_id in _items(raw_lesson.get("topic_ids")):
             question_id = _limited_text(raw_id, 80)
             if question_id:
                 ids.append(aliases.get(question_id, question_id))
 
-        for item in raw_lesson.get("topics") or []:
+        for item in _items(raw_lesson.get("topics")):
             if not isinstance(item, dict):
                 continue
             key = normalize_text(item.get("topic"))

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, Download, Loader2, Trash2 } from 'lucide-react';
@@ -107,6 +108,10 @@ export function AccountDataSection() {
                 className="min-h-12 rounded-2xl border-2 border-rose-200 bg-white px-4 text-base font-semibold text-slate-700 outline-none transition focus:border-rose-500"
               />
             </label>
+            <p className="text-sm font-semibold text-rose-700">
+              {t("Entrou com o Google e ainda não tem senha?")}{' '}
+              <Link href="/forgot-password" className="font-black underline">{t("Crie uma aqui")}</Link>
+            </p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="submit"

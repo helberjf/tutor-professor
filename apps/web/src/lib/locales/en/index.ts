@@ -4,6 +4,7 @@ import { COMMON_EN } from './common';
 import { STUDY_EN } from './study';
 import { STUDY_LOG_EN } from './study-log';
 import { OBJECTIVES_EN } from './objectives';
+import { PUBLIC_EN } from './public';
 
 /**
  * Portuguese source text → English.
@@ -20,4 +21,5 @@ export const EN_DICTIONARY: Record<string, string> = {
   ...STUDY_LOG_EN,
   ...CODING_EN,
   ...OBJECTIVES_EN,
+  ...PUBLIC_EN,
 };

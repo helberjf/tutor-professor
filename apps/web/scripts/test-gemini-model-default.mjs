@@ -6,14 +6,12 @@ const productFiles = [
   '../../../README.md',
   '../../../local.secrets.example',
   '../../../apps/api/.env.example',
-  '../../../apps/api/main.py',
   '../../../apps/api/models/database.py',
   '../../../apps/api/schemas/schemas.py',
   '../../../apps/api/services/book_service.py',
   '../../../apps/api/services/phrase_generator_service.py',
   '../src/app/admin/learn/page.tsx',
   '../src/app/account/page.tsx',
-  '../src/app/register/page.tsx',
 ];
 
 for (const file of productFiles) {

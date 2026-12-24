@@ -563,20 +563,19 @@ export default function StudyPage() {
               <span className="sm:hidden">{translate("Controle")}</span>
               <span className="hidden sm:inline">{translate("Controle de estudos")}</span>
             </Link>
-            <span className="app-tag w-fit text-xs">{translate("Painel de disciplina")}</span>
           </div>
         </div>
 
         {/* Tab switcher */}
         <div className="mb-6 flex gap-2 overflow-x-auto rounded-[1.4rem] border-2 border-slate-200 bg-white p-1.5 shadow-sm">
-          <TabButton active={activeTab === 'dashboard'} onClick={() => selectStudyTab('dashboard')} icon={<BarChart2 size={17} />} label={translate("Dashboard")} />
+          <TabButton active={activeTab === 'dashboard'} onClick={() => selectStudyTab('dashboard')} icon={<BarChart2 size={17} />} label={translate("Resumo")} />
           <TabButton active={activeTab === 'english'} onClick={() => selectStudyTab('english')} icon={<BookOpen size={17} />} label={studyLanguageNativeName(studyLanguage)} />
           <TabButton
             active={activeTab === 'diverse' || activeTab === 'coding'}
             onClick={selectDiverseOverview}
             icon={<Layers size={17} />}
             label={translate("Outras Disciplinas")}
-            mobileLabel={translate("Disciplinas")}
+            mobileLabel={translate("Matérias")}
           />
         </div>
 

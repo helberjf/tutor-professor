@@ -4,8 +4,9 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Clock, LogOut, RefreshCw, ShieldX } from 'lucide-react';
 
-import { api, type AccountStatus, type UserProfile } from '@/lib/api';
+import { ApiError, api, type AccountStatus, type UserProfile } from '@/lib/api';
 import { t } from '@/lib/i18n';
+import { usePublicConfig } from '@/lib/public-config';
 
 /**
  * Shown in place of the app while an account waits in the administrator's queue.
@@ -24,6 +25,19 @@ export function AccountReviewNotice({
   const [loggingOut, setLoggingOut] = useState(false);
   const status: AccountStatus = user.status;
   const rejected = status === 'rejected';
+  const config = usePublicConfig();
+  // Which door this deployment has: confirming the e-mail, or a person approving.
+  const byEmail = !rejected && config?.signup_mode === 'open';
+  const [resent, setResent] = useState('');
+
+  async function resendEmail() {
+    setResent('');
+    try {
+      setResent((await api.resendVerificationEmail(user.email)).detail);
+    } catch (err) {
+      setResent(err instanceof ApiError ? (err.detail ?? err.message) : t("Não foi possível reenviar agora."));
+    }
+  }
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -49,16 +63,21 @@ export function AccountReviewNotice({
           </div>
 
           <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-400">
-            {rejected ? t("Acesso recusado") : t("Conta em análise")}
+            {rejected ? t("Acesso recusado") : byEmail ? t("Falta só um passo") : t("Conta em análise")}
           </p>
           <h1 className="mt-2 text-3xl font-black text-slate-800 md:text-4xl">
-            {rejected ? t("Seu acesso foi recusado") : t("Aguardando aprovação")}
+            {rejected ? t("Seu acesso foi recusado") : byEmail ? t("Confirme o seu e-mail") : t("Aguardando aprovação")}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-600">
             {rejected
               ? t("O administrador não liberou esta conta. Se você acha que foi um engano, fale com quem administra o app.")
-              : t("Sua conta foi criada e está na fila do administrador. Assim que ela for aprovada, é só recarregar esta página para entrar.")}
+              : byEmail
+                ? t("Enviamos um link de confirmação. Abra o e-mail, toque no link e volte aqui. Confira também a caixa de spam.")
+                : config?.email
+                  ? t("Sua conta foi criada. Avisaremos por e-mail assim que ela for liberada.")
+                  : t("Sua conta foi criada e está aguardando liberação. Volte daqui a pouco e toque em Verificar de novo.")}
           </p>
+          {resent ? <p role="status" className="mt-3 text-sm font-bold text-primary-dark">{resent}</p> : null}
 
           <p className="mt-4 break-all text-sm font-bold text-slate-500">{user.email}</p>
 
@@ -72,6 +91,15 @@ export function AccountReviewNotice({
               >
                 <RefreshCw size={17} />
                 {t("Verificar de novo")}
+              </button>
+            ) : null}
+            {byEmail ? (
+              <button
+                type="button"
+                onClick={() => void resendEmail()}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-slate-200 px-6 py-3 text-base font-bold text-slate-600 transition hover:border-primary hover:text-primary"
+              >
+                {t("Reenviar e-mail")}
               </button>
             ) : null}
             <button

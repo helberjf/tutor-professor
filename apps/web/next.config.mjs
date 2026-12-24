@@ -41,6 +41,10 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Only CI sets this, right after running both checks by themselves.
+  ...(process.env.SKIP_BUILD_CHECKS === '1'
+    ? { eslint: { ignoreDuringBuilds: true }, typescript: { ignoreBuildErrors: true } }
+    : {}),
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

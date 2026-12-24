@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronDown, ChevronRight, Code2, KeyRound, Loader2, Plus, RotateCcw, Trash2, Users, X } from 'lucide-react';
 import Link from 'next/link';
 
-import { ApiError, api, type AdminFlashcard, type AdminFlashcardPayload, type AdminModule, type AdminModuleDetail, type AdminModuleQuizQuestion, type AdminUser, type AIProvider } from '@/lib/api';
+import { api, type AdminFlashcard, type AdminFlashcardPayload, type AdminModule, type AdminModuleDetail, type AdminModuleQuizQuestion, type AdminUser, type AIProvider } from '@/lib/api';
 import { StatusCard } from '@/components/status-card';
 import { t } from '@/lib/i18n';
 

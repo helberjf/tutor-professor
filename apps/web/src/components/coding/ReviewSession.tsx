@@ -162,7 +162,7 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
                   <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">{t("Verso")}</p>
                   <p className="leading-relaxed text-slate-700">{card.back}</p>
                   {card.code_example && (
-                    <SyntaxCodeBlock code={card.code_example} language="typescript" className="mt-3 p-3" />
+                    <SyntaxCodeBlock code={card.code_example} language="typescript" className="mt-3" padding="p-3" />
                   )}
                 </div>
                 {state.done ? (
@@ -231,7 +231,7 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
                 <p className="font-black">{choiceCorrect ? t("✅ Correto!") : t("❌ Incorreto.")}</p>
                 <p className="mt-1 leading-relaxed">{card.back}</p>
                 {card.code_example && (
-                  <SyntaxCodeBlock code={card.code_example} language="typescript" className="mt-3 p-3" />
+                  <SyntaxCodeBlock code={card.code_example} language="typescript" className="mt-3" padding="p-3" />
                 )}
               </div>
             )}

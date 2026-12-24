@@ -67,7 +67,7 @@ export function DeepeningMarkdown({ content, fallbackLanguage }: DeepeningMarkdo
               key={key}
               code={block.code}
               language={block.language || fallbackLanguage}
-              className="mt-5 text-[0.8em]"
+              className="mt-5" textSize="text-[0.8em]"
             />
           );
         }

@@ -1,10 +1,17 @@
 name: CI
 
+# Documentation alone changes nothing that is checked here, except the two legal
+# texts, which a test reads.
 on:
   push:
     branches: [main]
+    paths: &code ['**', '!docs/**', 'docs/termos.md', 'docs/privacidade.md']
   pull_request:
+    paths: *code
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,6 +21,7 @@ jobs:
   web:
     name: Web (lint, types, build)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: apps/web
@@ -30,30 +38,46 @@ jobs:
           cache: pnpm
           cache-dependency-path: apps/web/pnpm-lock.yaml
 
+      - name: Reuse the last build's cache
+        uses: actions/cache@v6
+        with:
+          path: apps/web/.next/cache
+          key: next-${{ hashFiles('apps/web/pnpm-lock.yaml') }}-${{ hashFiles('apps/web/src/**') }}
+          restore-keys: next-${{ hashFiles('apps/web/pnpm-lock.yaml') }}-
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Build
-        run: pnpm build
-
-      - name: Frontend script tests
+      - name: Lint and typecheck
         run: |
+          pnpm lint & lint=$!
+          pnpm typecheck & types=$!
           status=0
-          for file in scripts/*.mjs; do
-            echo "--- $file"
-            node "$file" || status=1
-          done
+          wait $lint || status=1
+          wait $types || status=1
           exit $status
 
+      # Types and lint were just checked: the build does not repeat them.
+      - name: Build
+        run: pnpm build
+        env:
+          SKIP_BUILD_CHECKS: '1'
+
+      - name: Page sizes
+        run: node scripts/check-page-sizes.mjs
+
+      - name: Frontend script tests
+        run: python3 ../../scripts/run_tests.py web
+
   api:
-    name: API (tests)
+    name: API tests (${{ matrix.shard }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # The other half still has something to say when one fails.
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
     steps:
       - uses: actions/checkout@v7
 
@@ -66,23 +90,21 @@ jobs:
       - name: Install dependencies
         run: pip install -r apps/api/requirements.txt
 
-      - name: Lint (ruff)
-        run: |
-          pip install ruff==0.17.8
-          ruff check .
-
       - name: Test scripts
-        run: |
-          status=0
-          for file in scripts/test_*.py; do
-            echo "--- $file"
-            python "$file" || status=1
-          done
-          exit $status
+        run: python scripts/run_tests.py api --shard ${{ matrix.shard }}
+
+  python-lint:
+    name: Python lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run ruff==0.17.8 check .
 
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: apps/web

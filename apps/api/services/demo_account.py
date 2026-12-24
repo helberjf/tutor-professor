@@ -77,6 +77,7 @@ _ALLOWED_WRITES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
     (method, re.compile(pattern))
     for method, pattern in (
         ("POST", r"/api/parent/logout"),
+        ("POST", r"/api/client-errors"),
         ("POST", r"/api/review/attempt"),
         ("POST", r"/api/quiz/submit"),
         ("PUT", r"/api/study/resume"),

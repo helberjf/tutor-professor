@@ -3,43 +3,49 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Activity, BarChart3, BookOpen, Bot, Brain, CalendarDays, ChevronDown, ClipboardList, GraduationCap, History, Home, Languages, Library, LogIn, LogOut, Menu, NotebookPen, Settings, Target, Timer, Trophy, UserPlus, Users, Wifi, X, Zap } from 'lucide-react';
+import { Activity, BarChart3, BookMarked, BookOpen, Bot, Brain, CalendarDays, ChevronDown, ClipboardList, CreditCard, GraduationCap, History, Home, Languages, Library, LogIn, LogOut, Menu, NotebookPen, Play, Settings, Target, Timer, Trophy, UserPlus, X, Zap } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
 import { api } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
+// Three questions a student has: what do I study now, how am I doing, what else
+// is there. Everything that is not one of the first five waits in a group.
 const primaryLinks = [
   { href: '/', label: 'Início', icon: Home },
-  { href: '/study?tab=diverse', label: 'Matérias', icon: ClipboardList },
   { href: '/lesson', label: 'Idiomas', icon: Languages },
+  { href: '/study?tab=diverse', label: 'Matérias', icon: Library },
   { href: '/quiz', label: 'Questões', icon: ClipboardList },
   { href: '/review', label: 'Revisão', icon: Brain },
   { href: '/exams', label: 'Simulados', icon: Trophy },
-  { href: '/dashboard', label: 'Dashboard', icon: BarChart3 },
-  { href: '/study-log', label: 'Controle de estudos', icon: NotebookPen },
-  { href: '/objectives', label: 'Objetivos', icon: Target },
 ];
 
 const moreGroups = [
-  { label: 'Aprender', links: [
-    { href: '/lesson/history', label: 'Histórico de lições', icon: History },
-    { href: '/grammar', label: 'Gramática', icon: BookOpen },
-    { href: '/books', label: 'Livros', icon: Library },
-    { href: '/chat', label: 'Tutor IA', icon: Bot },
-    { href: '/quick-review', label: 'Revisão rápida', icon: Zap },
-    { href: '/session', label: 'Sessão de estudo', icon: Brain },
-  ] },
-  { label: 'Organizar estudos', links: [
+  { label: 'Acompanhar e planejar', links: [
+    { href: '/dashboard', label: 'Dashboard', icon: BarChart3 },
+    { href: '/objectives', label: 'Objetivos', icon: Target },
     { href: '/study', label: 'Planejamento', icon: CalendarDays },
+    { href: '/study-log', label: 'Controle de estudos', icon: NotebookPen },
     { href: '/activity-log', label: 'Histórico de atividades', icon: Activity },
     { href: '/study#pomodoro', label: 'Pomodoro', icon: Timer },
   ] },
-  { label: 'Conta', links: [
-    { href: '/account', label: 'Minha conta', icon: Settings },
-    { href: '/parents', label: 'Área dos responsáveis', icon: Users },
-    { href: '/connect', label: 'Conexão', icon: Wifi },
+  { label: 'Mais formas de estudar', links: [
+    { href: '/chat', label: 'Tutor IA', icon: Bot },
+    { href: '/session', label: 'Sessão de estudo', icon: Play },
+    { href: '/quick-review', label: 'Revisão rápida', icon: Zap },
+    { href: '/grammar', label: 'Gramática', icon: BookOpen },
+    { href: '/books', label: 'Livros', icon: BookMarked },
+    { href: '/lesson/history', label: 'Histórico de lições', icon: History },
   ] },
+];
+
+const accountLink = { href: '/account', label: 'Minha conta', icon: Settings };
+
+// Without an account every study page only answers with the login, so the menu
+// offers what a visitor can open.
+const visitorLinks = [
+  { href: '/', label: 'Início', icon: Home },
+  { href: '/planos', label: 'Planos', icon: CreditCard },
 ];
 
 const authLinks = [
@@ -56,6 +62,11 @@ export function Navbar() {
   const [firstName, setFirstName] = useState('');
   const menuButton = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const isVisitor = authStatus === 'unauthenticated';
+  const links = isVisitor ? visitorLinks : [...primaryLinks, accountLink];
+  // A page inside a group opens it, so the reader always sees where they are.
+  const insideGroup = moreGroups.some(group => group.links.some(link => link.href === pathname));
 
   function closeMenu() {
     dialogRef.current?.close();
@@ -148,7 +159,7 @@ export function Navbar() {
           </div>
           <nav aria-label={t('Navegação principal')} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <ul className="space-y-0.5">
-              {primaryLinks.map(({ href, label, icon: Icon }) => {
+              {links.map(({ href, label, icon: Icon }) => {
                 const selected = pathname === href.split('?')[0];
                 return (
                   <li key={href}>
@@ -159,7 +170,8 @@ export function Navbar() {
                 );
               })}
             </ul>
-            <details className="group mt-3 border-t border-[var(--line-soft)]">
+            {isVisitor ? null : (
+            <details key={pathname} open={insideGroup} className="group mt-3 border-t border-[var(--line-soft)]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-3 text-sm font-black text-slate-800 [&::-webkit-details-marker]:hidden">
                 {t('Mais opções')} <ChevronDown aria-hidden size={17} className="transition group-open:rotate-180" />
               </summary>
@@ -178,11 +190,8 @@ export function Navbar() {
                   </ul>
                 </section>
               ))}
-              <div className="grid gap-3 pb-2">
-                <LanguageToggle className="w-full" />
-                <ThemeToggle className="w-full" />
-              </div>
             </details>
+            )}
             {authStatus === 'authenticated' && (
               <button type="button" onClick={() => void handleLogout()} className="mt-2 flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-bold text-slate-800 hover:bg-primary-light">
                 <LogOut aria-hidden size={18} /> {t('Sair')}
@@ -193,6 +202,10 @@ export function Navbar() {
                 <Icon aria-hidden size={18} /> {t(label)}
               </Link>
             ))}
+            <div className="mt-3 grid gap-3 border-t border-[var(--line-soft)] pt-4">
+              <LanguageToggle className="w-full" />
+              <ThemeToggle className="w-full" />
+            </div>
           </nav>
         </div>
       </dialog>

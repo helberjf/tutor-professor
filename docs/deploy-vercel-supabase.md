@@ -290,8 +290,31 @@ deva usá-la lá, e a ausência é uma trava.
 `AI_RATE_LIMIT`, `LOG_FORMAT=json`.
 
 **Google OAuth:** `GOOGLE_REDIRECT_URI` passa a ser `https://<api>/api/auth/google/callback`,
-e esse endereço precisa ser adicionado no console do Google. Veja a limitação
-conhecida em §7.
+e esse endereço precisa ser adicionado no console do Google, com `https://<web>` como
+origem JavaScript autorizada. Defina `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e
+`GOOGLE_REDIRECT_URI`; enquanto faltar um deles, o botão não aparece. Web e API ficam em
+domínios diferentes, então o callback não grava cookie: ele devolve ao frontend um código
+de uso único, que só o navegador que começou o login consegue trocar pela sessão.
+
+**Para vender** (o painel `/admin` mostra o que ainda falta):
+
+| Variável | Onde | Para quê |
+|---|---|---|
+| `EMAIL_PROVIDER=smtp` + `SMTP_*` | API | Confirmação de e-mail, senha nova e avisos |
+| `BILLING_PROVIDER=mercadopago` | API | Liga a assinatura |
+| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET` | API | Credenciais do Mercado Pago |
+| `SIGNUP_MODE=open` | API | Entrar sem esperar aprovação. Só depois do e-mail funcionar |
+| `TERMS_VERSION` | API | Versão dos termos gravada em cada aceite |
+| `INTERNAL_EMAILS`, `EXPERIMENT_STAGES` | API | Quem vê os experimentos primeiro (ver `saas-operacao.md`) |
+| `NEXT_PUBLIC_SITE_URL` | Web | Endereço oficial, quando houver domínio próprio |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Web | Contato mostrado no site |
+| `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_LEGAL_DOCUMENT`, `NEXT_PUBLIC_LEGAL_ADDRESS` | Web | Quem presta o serviço, nos termos e na política |
+
+A documentação automática da API (`/docs`) fica desligada na Vercel;
+`EXPOSE_API_DOCS=true` liga.
+
+**Ordem de publicação:** migração do banco, depois a API, depois o frontend. A migração
+não roda sozinha na Vercel, e a API nova lê colunas que só existem depois dela.
 
 ---
 
@@ -341,16 +364,9 @@ com o seu PC desligado o app continua funcionando, só com voz de menor qualidad
 
 ## 7. Limitações conhecidas
 
-- **Login com Google fica quebrado entre domínios** — e já está hoje, entre a Vercel e
-  o túnel. `.vercel.app` está na Public Suffix List, então não existe domínio de cookie
-  compartilhado a nenhum preço, e o callback grava o cookie no domínio da API, que o
-  frontend não consegue ler. Login por e-mail e senha não é afetado. O conserto é
-  trocar o cookie por um código de uso único no redirect; está escopado e fora desta
-  migração.
 - **Preview deployments do frontend serão bloqueados por CORS**, porque
   `allow_origins` é comparação exata de string. Suportá-los exige `allow_origin_regex`.
 - **Cold start** de 1 a 3 segundos depois de ociosidade: o `main.py` é grande e carrega
   SQLAlchemy e cryptography junto.
-- **Um domínio próprio resolve os dois primeiros de uma vez** (`app.` e `api.` do mesmo
-  domínio tornam os cookies first-party) e ainda dá o hostname fixo do §6. Se em algum
+- **Um domínio próprio** (`app.` e `api.` do mesmo domínio) torna os cookies first-party e ainda dá o hostname fixo do §6. Se em algum
   momento você registrar um, é a melhoria de maior alcance por menos trabalho.

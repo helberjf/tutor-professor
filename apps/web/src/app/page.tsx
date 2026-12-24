@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Layers, Library, LogIn, NotebookPen, PlayCircle, Sparkles, Target, UserPlus, WifiOff, Zap } from 'lucide-react';
 
-import { ApiError, api, type LevelAnalysis, type Progress, type StudyMotivation, type StudyResume, type StudySessionState } from '@/lib/api';
+import { ApiError, api, hasStoredSession, type LevelAnalysis, type Progress, type StudyMotivation, type StudyResume, type StudySessionState } from '@/lib/api';
 import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
 import { t } from '@/lib/i18n';
 import { StudyMotivationPanel } from '@/components/study-motivation-panel';
 import { HomeStudyProgress } from '@/components/home-study-progress';
 import { DemoButton } from '@/components/demo-access';
+import { PublicLanding } from '@/components/public-landing';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
@@ -23,6 +24,7 @@ export default function HomePage() {
   const [sessionState, setSessionState] = useState<StudySessionState | null>(null);
   const [studyResume, setStudyResume] = useState<StudyResume | null>(null);
   const [status, setStatus] = useState<HomeStatus>('loading');
+  const [oneTapHome, setOneTapHome] = useState(false);
   const [connection, setConnection] = useState(() => getApiConnectionDetails());
 
   useEffect(() => {
@@ -38,10 +40,13 @@ export default function HomePage() {
       return;
     }
 
-    setStatus('loading');
+    // Somebody who never signed in here is a visitor: show the page now instead
+    // of after the server answers, which on a cold start takes seconds.
+    setStatus(hasStoredSession() ? 'loading' : 'unauthenticated');
     api
       .getUserMe()
-      .then(() => {
+      .then((profile) => {
+        setOneTapHome(profile.experiments?.includes('one_tap_home') ?? false);
         // Authenticated — now fetch progress. The level analysis rides along
         // because it is the only source of the real next-level target; without
         // it the progress bar has nothing honest to measure against.
@@ -85,6 +90,8 @@ export default function HomePage() {
   const hasOpenSession = Boolean(sessionState?.has_session && sessionState.remaining > 0);
   const resumeDestination = getResumeDestination(studyResume, sessionState);
   const queueHint = describeQueue(sessionState, hasOpenSession);
+  // An open session already is the "Continuar" button.
+  const oneTap = oneTapHome && !hasOpenSession;
 
   return (
     <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-6 md:px-8 md:py-10">
@@ -96,16 +103,6 @@ export default function HomePage() {
           <div className="mb-6 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-700">
             <WifiOff size={16} className="shrink-0" />
             <span>{t("O tutor está temporariamente indisponível. Tente novamente em instantes.")}</span>
-          </div>
-        )}
-
-        {/* Login notice for unauthenticated users — the hero below already has the Entrar/Cadastrar buttons */}
-        {isUnauthenticated && (
-          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-6 py-5 text-center sm:text-left">
-            <LogIn size={20} className="shrink-0 text-sky-600" />
-            <span className="flex-1 text-sm font-semibold text-sky-700">
-              {t("Faça cadastro ou entre para acessar as lições, quiz e livros.")}
-            </span>
           </div>
         )}
 
@@ -121,7 +118,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-3 max-w-2xl text-base font-semibold leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-8">
               {isUnauthenticated
-                ? t("Crie sua conta gratuita e comece com lições, revisão e livros no mesmo lugar.")
+                ? t("Idiomas, matérias da escola, concursos ou certificações: lições, questões e revisão no mesmo lugar, no seu ritmo.")
                 : t("Escolha uma matéria ou retome sua última aula.")}
             </p>
             </div>
@@ -159,6 +156,15 @@ export default function HomePage() {
                   {/* Continuing comes first: to a student who was already in the
                       middle of a session, it is the only thing on this screen
                       they are looking for. */}
+                  {oneTap && (
+                    <Link href="/session" className="home-study-action home-study-action-primary sm:col-span-2">
+                      <Brain size={28} className="shrink-0" aria-hidden />
+                      <span className="min-w-0">
+                        <span className="block text-lg font-black">{t("Estudar agora")}</span>
+                        <span className="mt-1 block text-sm font-medium leading-5 text-white/85">{t("A fila de hoje, um cartão por vez")}</span>
+                      </span>
+                    </Link>
+                  )}
                   {resumeDestination && (
                     <Link
                       href={resumeDestination.href}
@@ -180,12 +186,12 @@ export default function HomePage() {
                       below the fold. */}
                   <Link
                     href="/study?tab=diverse"
-                    className={`home-study-action${resumeDestination ? '' : ' home-study-action-primary'}`}
+                    className={`home-study-action${resumeDestination || oneTap ? '' : ' home-study-action-primary'}`}
                   >
                     <Layers size={24} className="shrink-0" aria-hidden />
                     <span className="min-w-0">
                       <span className="block text-base font-black">{t("Estudar outras matérias")}</span>
-                      <span className={`mt-1 block text-sm font-medium leading-5 ${resumeDestination ? 'text-slate-500' : 'text-white/85'}`}>{t("Abrir matérias e aulas")}</span>
+                      <span className={`mt-1 block text-sm font-medium leading-5 ${resumeDestination || oneTap ? 'text-slate-500' : 'text-white/85'}`}>{t("Abrir matérias e aulas")}</span>
                     </span>
                   </Link>
                   <Link href="/lesson" className="home-study-action">
@@ -237,6 +243,10 @@ export default function HomePage() {
 
         {/* Daily goal, exam countdown, the year of studied days and the reminder */}
         {isAuthenticated && <StudyMotivationPanel onStateChange={setMotivation} />}
+
+        {isUnauthenticated && (
+          <h2 className="mt-10 text-2xl font-black text-slate-800 sm:text-3xl">{t("O que você encontra aqui")}</h2>
+        )}
 
         {/* Activity cards */}
         <section className={`mt-4 grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 ${isAuthenticated ? 'hidden md:grid' : 'grid'}`}>
@@ -353,6 +363,8 @@ export default function HomePage() {
             disabled={cardsDisabled}
           />
         </section>
+
+        {isUnauthenticated && <PublicLanding />}
 
         {/* Difficult words — only when there's data */}
         {isAuthenticated && progress?.difficult_words && progress.difficult_words.length > 0 && (

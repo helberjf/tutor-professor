@@ -51,8 +51,3 @@ export function useModules(): ModulesState {
 
   return { modules, loading };
 }
-
-export function useModuleEnabled(moduleId: string): boolean {
-  const { modules } = useModules();
-  return modules[moduleId] ?? false;
-}

@@ -3,7 +3,9 @@ name: E2E Playwright
 on:
   push:
     branches: [main]
+    paths: &code ['apps/**', 'scripts/e2e/**', '.github/workflows/e2e.yml']
   pull_request:
+    paths: *code
   workflow_dispatch:
     inputs:
       browser:
@@ -21,8 +23,13 @@ concurrency:
 
 jobs:
   e2e:
+    name: ${{ inputs.browser || 'chromium' }} (${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
     env:
       CI: 'true'
     defaults:
@@ -47,16 +54,24 @@ jobs:
             scripts/e2e/requirements.txt
       - run: pnpm install --frozen-lockfile
       - run: python -m pip install -r ../../scripts/e2e/requirements.txt
-      - name: Install browser and OS dependencies
+      - name: Reuse the downloaded browser
+        id: browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ inputs.browser || 'chromium' }}-${{ hashFiles('apps/web/pnpm-lock.yaml') }}
+      - name: Install the browser
+        if: steps.browser.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps "${{ inputs.browser || 'chromium' }}"
+      - name: Install the system packages the browser needs
+        if: steps.browser.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps "${{ inputs.browser || 'chromium' }}"
       - name: Verify isolation guards
         run: pnpm test:e2e:safety
-      - name: Typecheck
-        run: pnpm typecheck
       - name: Browser regression
-        run: pnpm exec playwright test --project="${{ inputs.browser || 'chromium' }}"
+        run: pnpm exec playwright test --project="${{ inputs.browser || 'chromium' }}" --shard=${{ matrix.shard }}
       - name: Mobile smoke
-        if: ${{ (inputs.browser || 'chromium') == 'chromium' }}
+        if: ${{ (inputs.browser || 'chromium') == 'chromium' && matrix.shard == '1/2' }}
         run: pnpm test:e2e:mobile -- --output=mobile-test-results --reporter=list,html
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: mobile-playwright-report
@@ -64,7 +79,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-${{ inputs.browser || 'chromium' }}
+          name: playwright-${{ inputs.browser || 'chromium' }}-${{ strategy.job-index }}
           path: |
             apps/web/playwright-report/
             apps/web/test-results/

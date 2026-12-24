@@ -41,15 +41,6 @@ function errorMessage(err: unknown, fallback: string) {
   return err instanceof Error ? err.message : fallback;
 }
 
-function formFromPlan(plan: StudyPlan): PlanForm {
-  return {
-    goal: plan.goal,
-    profile: plan.profile,
-    weekly_hours: plan.weekly_hours,
-    target_date: plan.target_date,
-  };
-}
-
 /**
  * "Criar plano": pick AI or a ready-made model, say where you want to get,
  * review the draft, and only then save it. In revision mode the same wizard

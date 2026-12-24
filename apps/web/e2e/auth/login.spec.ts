@@ -37,13 +37,26 @@ test('API rejeita senha fraca, CPF inválido e cadastro duplicado', async ({ req
   expect((await request.post(`${API_URL}/api/auth/register`, { data: payload })).status()).toBe(409);
 });
 
-test('formulário de cadastro valida CPF e confirmação de senha ao preencher', async ({ page }) => {
+test('cadastro pela tela pede só o essencial e leva ao primeiro acesso', async ({ page }) => {
   await page.goto('/register');
-  await page.getByRole('textbox', { name: 'CPF', exact: true }).fill('11111111111');
-  await expect(page.getByText(/CPF inválido/)).toBeVisible();
+  await page.getByRole('button', { name: 'Criar conta grátis' }).click();
+  await expect(page.getByText('Informe o nome.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Aceite os termos para criar a conta.', { exact: true })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Nome', exact: true }).fill('Pessoa');
+  await page.getByRole('textbox', { name: 'Sobrenome', exact: true }).fill('Nova');
+  await page.getByRole('textbox', { name: 'E-mail', exact: true }).fill(`nova-${Date.now()}@example.test`);
   await page.getByLabel(/^Senha/).fill('E2e!Synthetic123');
-  await page.getByLabel(/^Confirmar senha/).fill('Different!123');
-  await expect(page.getByText(/senhas não coincidem/i)).toBeVisible();
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Criar conta grátis' }).click();
+  await expect(page).toHaveURL(/\/onboarding$/);
+});
+
+test('o botão do Google só aparece quando a API o oferece', async ({ page }) => {
+  await page.goto('/login');
+  await expect(page.getByRole('heading', { name: 'Entrar na sua conta' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Google/ })).toHaveCount(0);
+  await page.goto('/login?google=expirou');
+  await expect(page.getByText('O login com Google expirou. Tente de novo.')).toBeVisible();
 });
 
 test('token de recuperação inválido é recusado pela API real', async ({ request }) => {

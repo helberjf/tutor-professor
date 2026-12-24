@@ -79,6 +79,8 @@ assert.equal(normalizeLocalePreference(undefined), 'system');
 assert.equal(getActiveLocale(), 'pt-BR', 'the default locale is Portuguese');
 assert.equal(t('Entrar'), 'Entrar', 'Portuguese renders the source untouched');
 
+const { EN_DICTIONARY } = loadModule('../src/lib/locales/en/index.ts');
+i18n.registerDictionary('en', EN_DICTIONARY);
 setActiveLocale('en');
 assert.equal(t('Entrar'), 'Sign in');
 assert.equal(t('Voltar ao início'), 'Back to home');
@@ -93,7 +95,6 @@ setActiveLocale('pt-BR');
 assert.equal(t('Entrar'), 'Entrar', 'switching back restores Portuguese');
 
 // ── Nothing may ship a half-built dictionary ──────────────────────────────────
-const { EN_DICTIONARY } = loadModule('../src/lib/locales/en/index.ts');
 const entries = Object.entries(EN_DICTIONARY);
 assert.ok(entries.length > 900, `the dictionary looks truncated: ${entries.length} entries`);
 for (const [pt, en] of entries) {
@@ -116,6 +117,11 @@ assert.match(
   provider,
   /useIsomorphicLayoutEffect/,
   'adoption must run before paint, or the reader sees the other language first',
+);
+assert.doesNotMatch(
+  readFileSync(new URL('../src/lib/i18n.ts', import.meta.url), 'utf8'),
+  /^import .*locales/m,
+  'the English dictionary must not travel with every page',
 );
 assert.match(provider, /key=\{locale\}/, 'a language change must re-render the tree');
 

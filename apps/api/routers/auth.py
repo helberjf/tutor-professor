@@ -434,7 +434,7 @@ def _google_failure(reason: str) -> RedirectResponse:
 @router.get("/api/auth/google/start")
 def google_auth_start(next: str = "/parents", challenge: str = "") -> RedirectResponse:
     if not google_oauth_configured():
-        return _google_failure("indisponivel")
+        return _google_failure("desligado")
     if not _CHALLENGE.fullmatch(challenge):
         return _google_failure("falhou")
 
@@ -469,7 +469,7 @@ def google_auth_callback(
     session: Session = Depends(get_session),
 ) -> RedirectResponse:
     if not google_oauth_configured():
-        return _google_failure("indisponivel")
+        return _google_failure("desligado")
     expected_state = request.cookies.get(GOOGLE_OAUTH_STATE_COOKIE_NAME) or ""
     challenge = request.cookies.get(GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME) or ""
     if (

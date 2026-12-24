@@ -6,7 +6,7 @@ import {
   Save, Search, Settings2, Sparkles, Trash2, X, Zap,
 } from 'lucide-react';
 import {
-  api, type DeckCard, type DeckConfig, type DeckOverview, type DeckRating, type DeckStats, type DeckStudyCard,
+  type DeckCard, type DeckConfig, type DeckOverview, type DeckRating, type DeckStats, type DeckStudyCard,
   type ProgrammingTopic,
 } from '@/lib/api';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
@@ -483,7 +483,7 @@ function StudyTab({ subjectId, subjectName, stats, onFinished, onLogged }: { sub
                 <div className="mt-4 rounded-2xl bg-slate-50 p-4">
                   <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-400">{t("Verso")}</p>
                   <p className="leading-relaxed text-slate-700">{card.back}</p>
-                  {card.code_example && <SyntaxCodeBlock code={card.code_example} language={subjectName} className="mt-3 p-3" />}
+                  {card.code_example && <SyntaxCodeBlock code={card.code_example} language={subjectName} className="mt-3" padding="p-3" />}
                 </div>
 
                 {typingMode && comparison && <AnswerDiff comparison={comparison} attempts={attempts} />}
@@ -827,7 +827,7 @@ function CardRow({ card, subjectName, onReload, locked }: { card: DeckCard; subj
         )}
         {showCode && card.code_example && (
           <div className="mt-3 min-w-0 overflow-hidden rounded-xl border border-slate-200">
-            <SyntaxCodeBlock code={card.code_example} language={subjectName} className="p-3" />
+            <SyntaxCodeBlock code={card.code_example} language={subjectName} padding="p-3" />
           </div>
         )}
         <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-bold">

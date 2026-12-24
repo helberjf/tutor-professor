@@ -62,12 +62,11 @@ class HomeEntrarTests(unittest.TestCase):
             f"the home page should offer Entrar once, found {len(occurrences)}",
         )
 
-    def test_the_login_notice_carries_no_buttons_of_its_own(self) -> None:
+    def test_nothing_above_the_hero_repeats_its_buttons(self) -> None:
         home = read(HOME_PAGE)
-        notice = home[home.index("Login notice for unauthenticated users"):]
-        notice = notice[: notice.index("{/* Hero */}")]
-        self.assertNotIn("/login", notice, "the notice must not repeat the hero's buttons")
-        self.assertNotIn("/register", notice)
+        above = home[home.index("return (\n    <main"): home.index("{/* Hero */}")]
+        self.assertNotIn("/login", above, "a notice must not repeat the hero's buttons")
+        self.assertNotIn("/register", above)
 
 
 class AccountAreaTests(unittest.TestCase):

@@ -72,20 +72,6 @@ assert.equal(bandLabel('18+'), '18 anos ou mais');
 assert.equal(bandLabel(null), '', 'no band, no label');
 
 // ── the screens that have to ask ───────────────────────────────────────────
-const registerPage = readFileSync(resolve(root, 'src/app/register/page.tsx'), 'utf8');
-assert.match(registerPage, /type="date"/, 'signup must ask for the date of birth');
-assert.match(registerPage, /birth_date: form\.birth_date/, 'signup must send it');
-assert.match(
-  registerPage,
-  /acompanhado por um adulto responsável/,
-  'a minor at signup must be told the supervision clause',
-);
-assert.match(
-  registerPage,
-  /supervisionAccepted/,
-  'the supervision clause must be acknowledged, not just displayed',
-);
-
 const accountPage = readFileSync(resolve(root, 'src/app/account/page.tsx'), 'utf8');
 assert.match(accountPage, /Data de nascimento/, 'the account area must ask for the date');
 assert.match(accountPage, /formIsMinor/, 'the account area must know when it is a minor profile');
@@ -98,5 +84,11 @@ assert.doesNotMatch(
 const onboardingPage = readFileSync(resolve(root, 'src/app/onboarding/page.tsx'), 'utf8');
 assert.match(onboardingPage, /type="date"/, 'the guided first run must ask for the date');
 assert.doesNotMatch(onboardingPage, /AGE_GROUPS/, 'no band buttons left to pick from');
+assert.match(onboardingPage, /birth_date: birthDate/, 'the guided first run must send it');
+assert.match(
+  onboardingPage,
+  /accept_supervision: minor && supervisionAccepted/,
+  'the supervision clause must be acknowledged, not just displayed',
+);
 
 console.log('age band tests passed');

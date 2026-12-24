@@ -23,6 +23,8 @@ from cryptography.fernet import Fernet, InvalidToken
 
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.routing import APIRoute
@@ -30,14 +32,14 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import case, func, inspect, text, update
-from sqlalchemy.exc import IntegrityError, OperationalError
+from sqlalchemy.exc import DataError, IntegrityError, OperationalError
 from sqlalchemy.pool import NullPool
 from sqlalchemy.orm.attributes import set_committed_value
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from database_bootstrap import bootstrap_database
 from services.key_vault import KeyVaultError, build_key_vault, derive_fernet_key
-from services import account_data, billing_service, demo_account
+from services import account_data, billing_service, demo_account, experiments
 from services import exam_question_generation_service as exam_generation
 from models.database import ExamPaper
 from schemas.schemas import (
@@ -395,6 +397,7 @@ from services.offline_question_service import (
     build_placement_questions,
     level_from_placement,
 )
+from services.study_log_service import STUDY_LANGUAGE_LABELS_PT
 from services.study_queue_service import (
     DEFAULT_QUEUE_LIMIT,
     build_study_queue,
@@ -486,8 +489,6 @@ from learning import (  # noqa: E402
 )
 from routers.coding import router as coding_router  # noqa: E402
 
-PROJECT_ROOT = BASE_DIR.parent.parent
-
 ADMIN_PASSWORD_HASH = os.getenv("ADMIN_PASSWORD_HASH", "").strip()
 
 # A registered account only reaches the app once the administrator approves it.
@@ -553,6 +554,39 @@ app = FastAPI(
     redoc_url="/redoc" if EXPOSE_API_DOCS else None,
     openapi_url="/openapi.json" if EXPOSE_API_DOCS else None,
 )
+
+# ── Values nothing can store ──────────────────────────────────────────────────
+# An identifier larger than the column, a NUL character, half of an emoji: they
+# pass as valid JSON and only fail at the database, which used to answer 500.
+# Whoever sent it gets a 422; the log still says where it happened, because the
+# same exceptions can come from a mistake of ours.
+UNUSABLE_VALUE_DETAIL = "Algum valor enviado não pode ser usado. Confira os dados e tente de novo."
+
+
+@app.exception_handler(RequestValidationError)
+async def _invalid_request(request: Request, exc: RequestValidationError) -> Response:
+    # What was typed stays out of the answer: it can be a password, and it can be
+    # text that no JSON response is able to carry.
+    errors = [{key: error[key] for key in ("type", "loc", "msg") if key in error} for error in exc.errors()]
+    return Response(
+        json.dumps({"detail": jsonable_encoder(errors)}, ensure_ascii=True),
+        status_code=422,
+        media_type="application/json",
+    )
+
+
+@app.exception_handler(DataError)
+@app.exception_handler(OverflowError)
+@app.exception_handler(UnicodeEncodeError)
+@app.exception_handler(ValueError)
+async def _unusable_value(request: Request, exc: Exception) -> Response:
+    # psycopg2 reports a NUL character as a plain ValueError. Any other is a bug.
+    known = isinstance(exc, (DataError, OverflowError, UnicodeEncodeError)) or "NUL (0x00)" in str(exc)
+    if not known:
+        raise exc
+    logger.warning("unusable value on %s %s", request.method, request.url.path, exc_info=exc)
+    return JSONResponse(status_code=422, content={"detail": UNUSABLE_VALUE_DETAIL})
+
 
 # ── The account behind a request ──────────────────────────────────────────────
 # The access log, the rate limiter and the module gate below all want to know
@@ -725,10 +759,12 @@ AI_RATE_RULE = RateLimitRule(
 # Behind Caddy the socket address is the proxy, so the real client only shows up
 # in the forwarded header. Trusting it when there is no proxy would let anyone
 # set their own address and walk around the limit, hence the switch.
-TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "false").lower() == "true"
+# Vercel is always a proxy, and it overwrites whatever address the caller sent.
+TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "true" if os.getenv("VERCEL") else "false").lower() == "true"
 RATE_LIMITED_AUTH_PATHS = {
     "/api/auth/demo",
     "/api/auth/google/exchange",
+    "/api/client-errors",
     "/api/auth/login",
     "/api/auth/register",
     "/api/auth/password/forgot",
@@ -821,7 +857,12 @@ async def _access_log(request: Request, call_next):
 
     try:
         response = await call_next(request)
-    except Exception:
+    except Exception as exc:
+        # Somebody who changes screens before the answer arrives is not an error,
+        # and its traceback would bury the ones that are.
+        if str(exc) == "No response returned." and await request.is_disconnected():
+            logger.info("client left before the answer: %s %s", request.method, path)
+            return Response(status_code=499)
         logger.exception(
             "request failed",
             extra={
@@ -1608,11 +1649,12 @@ def _persist_generated_language_lesson(
         [question.model_dump() for question in draft.questions],
         [],
     )
+    language_label = STUDY_LANGUAGE_LABELS_PT.get(child.target_language, child.target_language)
     lesson = Lesson(
         id=next_day,
-        title=f"{child.target_language} de hoje - Dia {next_day}",
+        title=f"{language_label} de hoje - Dia {next_day}",
         theme="Frases do dia",
-        objective=f"Aprenda 3 frases úteis em {child.target_language.lower()} hoje.",
+        objective=f"Aprenda 3 frases úteis em {language_label.lower()} hoje.",
         content={
             "daily_goal": "3 frases para hoje",
             "phrase_breakdowns": [
@@ -2132,6 +2174,7 @@ def build_user_response(user: User) -> UserResponseSchema:
         is_admin=user_is_admin(user),
         is_demo=demo_account.is_demo_email(user.email),
         modules=resolve_modules(user.enabled_modules),
+        experiments=experiments.enabled_for(user.email, is_admin=user_is_admin(user)),
     )
 
 
@@ -4456,12 +4499,6 @@ def verify_admin_password_override(email: str, password: str) -> bool:
     if email.lower().strip() != ADMIN_EMAIL:
         return False
     return verify_password(password, ADMIN_PASSWORD_HASH)
-
-
-def _derive_fernet_key() -> bytes:
-    """Kept for the legacy envelope and for tests that assert the old shape."""
-
-    return derive_fernet_key(SESSION_SECRET)
 
 
 def encrypt_api_key(api_key: str) -> str:
@@ -6976,6 +7013,7 @@ from routers.activity import router as activity_router  # noqa: E402
 from routers.objectives import router as objectives_router  # noqa: E402
 from routers.books import router as books_router  # noqa: E402
 from routers.admin import router as admin_router  # noqa: E402
+from routers.client_errors import router as client_errors_router  # noqa: E402
 app.include_router(lessons_router)
 app.include_router(quiz_router)
 app.include_router(review_router)
@@ -6997,6 +7035,7 @@ app.include_router(activity_router)
 app.include_router(objectives_router)
 app.include_router(books_router)
 app.include_router(admin_router)
+app.include_router(client_errors_router)
 
 # Re-exported so scripts and tests that call `main.<handler>` keep working.
 from routers.lessons import (  # noqa: E402

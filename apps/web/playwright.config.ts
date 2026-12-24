@@ -5,7 +5,8 @@ export default defineConfig({
   testDir: './e2e',
   globalSetup: './e2e/support/global-setup.ts',
   globalTeardown: './e2e/support/global-teardown.ts',
-  testIgnore: ['**/recordings/**', '**/evidence-check/**'],
+  // The fuzzer is random and slow, so it only runs when asked for.
+  testIgnore: ['**/recordings/**', '**/evidence-check/**', ...(process.env.E2E_FUZZ ? [] : ['**/fuzz/**'])],
   fullyParallel: false,
   workers: 1,
   forbidOnly: !!process.env.CI,
@@ -40,7 +41,7 @@ export default defineConfig({
     command: 'node scripts/e2e/environment.mjs',
     url: WEB_URL,
     reuseExistingServer: false,
-    timeout: 180_000,
+    timeout: process.env.E2E_COMPILED ? 420_000 : 180_000,
     stdout: 'pipe',
     stderr: 'pipe',
     gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },

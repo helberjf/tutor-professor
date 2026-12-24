@@ -28,7 +28,7 @@ assert.match(registerPage, /required\?: boolean;/);
 assert.match(registerPage, /function Field\(\{ id, label, icon, error, required = false, children \}: FieldProps\)/);
 assert.match(registerPage, /aria-hidden="true"[\s\S]*\*/);
 
-for (const id of ['first_name', 'last_name', 'child_name', 'email', 'cpf', 'password', 'confirm']) {
+for (const id of ['first_name', 'last_name', 'email', 'password']) {
   assert.match(
     fieldLine(id),
     /\srequired(?:\s|>)/,
@@ -36,10 +36,12 @@ for (const id of ['first_name', 'last_name', 'child_name', 'email', 'cpf', 'pass
   );
 }
 
-assert.match(registerPage, /Idioma para aprender[\s\S]*aria-hidden="true"[\s\S]*\*/);
-assert.doesNotMatch(fieldLine('ai_api_key'), /\srequired(?:\s|>)/);
-assert.doesNotMatch(registerPage, /next\.ai_api_key = 'Informe sua chave de API\.'/);
-assert.match(registerPage, /const aiApiKey = form\.ai_api_key\.trim\(\);/);
-assert.match(registerPage, /ai_api_key: aiApiKey \|\| undefined,/);
+// The form asks only for what an account needs; the rest belongs to the guided
+// first run. Each of these once made a visitor stop before seeing the product.
+assert.doesNotMatch(registerPage, /cpf|birth_date|child_name|target_language|ai_api_key/i);
+assert.match(registerPage, /accept_terms: true/, 'the acceptance must reach the API');
+assert.match(registerPage, /href="\/termos"/, 'the terms must be readable before accepting');
+assert.match(registerPage, /href="\/privacidade"/, 'the privacy policy must be readable before accepting');
+assert.match(registerPage, /<GoogleLoginButton next="\/onboarding"/);
 
 console.log('register required marker checks passed.');

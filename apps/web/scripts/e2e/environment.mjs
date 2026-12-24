@@ -102,9 +102,21 @@ export async function startEnvironment({ onStop = async () => {} } = {}) {
     children.push(api);
     const ready = await (await waitFor(`${API_URL}/__e2e__/ready`, children)).json();
     if (ready.run_id !== runId || ready.service !== 'tutor-e2e') throw new Error('E2E: API sem marcador da execução.');
-    const web = spawn(process.execPath, [join(webDir, 'node_modules/next/dist/bin/next'), 'dev', stagedWeb,
+    const next = join(webDir, 'node_modules/next/dist/bin/next');
+    const webEnv = { ...env, NODE_OPTIONS: `--require=${JSON.stringify(join(webDir, 'scripts/e2e/network-guard.cjs'))}` };
+    // The compiled site: slower to start, far faster per screen, and what
+    // customers actually get. The fuzzer opens too many screens for `next dev`.
+    const compiled = process.env.E2E_COMPILED === '1';
+    if (compiled) {
+      webEnv.NODE_ENV = 'production';
+      const build = spawnSync(process.execPath, [next, 'build', stagedWeb], {
+        cwd: stagedWeb, env: { ...webEnv, SKIP_BUILD_CHECKS: '1' }, stdio: 'inherit', windowsHide: true,
+      });
+      if (build.status !== 0) throw new Error('E2E: o build do site falhou.');
+    }
+    const web = spawn(process.execPath, [next, compiled ? 'start' : 'dev', stagedWeb,
       '--hostname', '127.0.0.1', '--port', '3100'], {
-      cwd: stagedWeb, env: { ...env, NODE_OPTIONS: `--require=${JSON.stringify(join(webDir, 'scripts/e2e/network-guard.cjs'))}` },
+      cwd: stagedWeb, env: webEnv,
       stdio: 'inherit', windowsHide: true, detached: process.platform !== 'win32',
     });
     web.on('error', error => console.error('E2E Next:', error.message));

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-const root = new URL('../../../', import.meta.url);
+import { apiFunction, apiSource } from './support/api-source.mjs';
+
 const webSrc = new URL('../src/', import.meta.url);
 
 function read(relativePath) {
@@ -15,12 +16,8 @@ assert.match(accountPage, /await api\.userLogout\(\)/, 'account logout must clea
 assert.doesNotMatch(accountPage, /await api\.parentLogout\(\)/, 'account logout must not use the legacy parent-only logout');
 assert.match(accountPage, /router\.replace\('\/login\?next=\/account'\)/, 'logout should leave private pages immediately');
 
-const apiMain = readFileSync(new URL('apps/api/main.py', root), 'utf8');
-const clearSessionStart = apiMain.indexOf('def clear_parent_session(');
-const clearSessionEnd = apiMain.indexOf('\ndef require_parent_session(', clearSessionStart);
-assert.notEqual(clearSessionStart, -1, 'clear_parent_session should exist');
-assert.notEqual(clearSessionEnd, -1, 'clear_parent_session block should be bounded');
-const clearSessionBlock = apiMain.slice(clearSessionStart, clearSessionEnd);
+const clearSessionBlock = apiFunction(apiSource(), 'clear_parent_session');
+assert.notEqual(clearSessionBlock, '', 'clear_parent_session should exist');
 assert.match(
   clearSessionBlock,
   /get_request_user_session\(request=request, session=session\)/,

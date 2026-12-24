@@ -26,6 +26,8 @@ function renderComponent(file, name, states, props = {}) {
       useEffect: () => {},
     };
     if (specifier === '@/lib/api') return { api: {}, ApiError: class extends Error {} };
+    if (specifier === '@/lib/pomodoro') return { formatTimer: () => '00:00', getTodaysFocusSeconds: () => 0 };
+    if (specifier === '@/hooks/use-focus-timer') return { useFocusTimer: () => ({ state: { completedByDate: {} } }), readFocusTimer: () => ({ completedByDate: {} }) };
     if (specifier === 'next/navigation') return { useRouter: () => ({ replace: () => {} }) };
     if (specifier === 'next/link') return { default: ({ children, href, ...props }) => React.createElement('a', { href, ...props }, children) };
     if (specifier.startsWith('@/components/')) return new Proxy({}, { get: (_, name) => () => React.createElement('section', null, String(name)) });

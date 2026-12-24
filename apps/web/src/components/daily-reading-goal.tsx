@@ -123,7 +123,7 @@ export function DailyGoalCard({ state, onChange }: { state: StudyMotivation; onC
               <input type="number" required min={1} max={200} step={1} value={amount} onChange={event => setAmount(event.target.value)} className="min-h-11 w-full rounded-xl border-2 border-slate-200 px-3 sm:max-w-40" />
             </label>
             <div className="flex flex-wrap gap-2">
-              <button type="submit" className="flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-black text-white">{saving ? <Loader2 size={14} className="animate-spin" /> : null}{t('Salvar meta')}</button>
+              <button type="submit" className="flex min-h-11 items-center gap-2 rounded-xl bg-primary-dark px-4 text-sm font-black text-white">{saving ? <Loader2 size={14} className="animate-spin" /> : null}{t('Salvar meta')}</button>
               {goal ? <button type="button" onClick={() => void save(null)} className="min-h-11 rounded-xl px-3 text-sm font-bold text-slate-500 hover:bg-slate-100">{t('Sem meta')}</button> : null}
               {editing ? <button type="button" onClick={() => { setEditing(false); setError(''); }} className="min-h-11 rounded-xl px-3 text-sm font-bold text-slate-500 hover:bg-slate-100">{t('Cancelar')}</button> : null}
             </div>

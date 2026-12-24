@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { BookOpen, CalendarDays, CheckCircle2, Circle, ClipboardList, Flame, Loader2, NotebookPen, Plus, RotateCcw, Save, Sparkles, Trash2, X, Zap } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Circle, ClipboardList, Flame, Loader2, NotebookPen, Plus, RotateCcw, Save, Sparkles, Trash2 } from 'lucide-react';
 
 import { formatMinutes } from '@/components/study-log/study-log-helpers';
 import { ApiError, api, type StudyDashboard, type StudyLogEntryItem } from '@/lib/api';
@@ -239,8 +239,8 @@ export function EnglishTab({
               )}
             </div>
 
-            <div>
-              <span className="text-sm font-black text-slate-700">{t("Distrações percebidas")}</span>
+            <details open={distractions.length > 0} className="rounded-[1.25rem] border-2 border-slate-100 px-4 py-1">
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-black text-slate-700">{t("Anotar distrações")}</summary>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input
               aria-label={t("Celular, video, notificação")} value={newDistraction} onChange={(e) => setNewDistraction(e.target.value)}
@@ -267,7 +267,7 @@ export function EnglishTab({
               ) : (
                 <p className="mt-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-500">{t("Nenhuma distração registrada.")}</p>
               )}
-            </div>
+            </details>
 
             {error && !error.isOffline && !error.isUnconfigured ? (
               <p className="rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{error.message}</p>
@@ -306,32 +306,11 @@ export function EnglishTab({
             onToggle={onTogglePomodoro} onSwitch={onSwitchPomodoro} onRequestNotifications={onRequestNotifications}
           />
 
-          <div className="app-surface border-emerald-100 p-5 md:p-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700"><BookOpen size={24} /></div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{t("Dica")}</p>
-                <h2 className="text-xl font-black text-slate-800">{t("Uma coisa por vez")}</h2>
-              </div>
-            </div>
-            <div className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
-              <p>{t("Escreva o plano antes de dormir ou no comeco do dia.")}</p>
-              <p>{t("Depois do estudo, registre no Controle de estudos o que realmente fez. Isso alimenta os dias seguidos.")}</p>
-              <p>{t("Use as distrações como observação, sem culpa.")}</p>
-            </div>
-          </div>
-
           {/* Generate lesson with AI */}
-          <div className="app-surface border-violet-100 p-5 md:p-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
-                <Sparkles size={24} />
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{t("IA")}</p>
-                <h2 className="text-xl font-black text-slate-800">{t("Criar lição")}</h2>
-              </div>
-            </div>
+          <details className="app-surface border-violet-100 px-5 py-2 md:px-6">
+            <summary className="flex min-h-12 cursor-pointer items-center gap-3 text-base font-black text-slate-800">
+              <Sparkles aria-hidden size={20} className="text-violet-600" /> {t("Criar lição com IA")}
+            </summary>
             <p className="mt-4 text-sm leading-6 text-slate-600">{tf("Gere uma nova lição de {language} com inteligência artificial.", { language: studyLanguageInSentence(studyLanguage) })}</p>
             <button
               type="button"
@@ -347,12 +326,12 @@ export function EnglishTab({
                 {lessonGenMessage}
               </p>
             )}
-          </div>
+          </details>
 
           {historyDays.length > 0 && (
-            <div className="app-surface border-slate-100 p-5 md:p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t("Histórico recente")}</p>
-              <div className="mt-4 space-y-3">
+            <details className="app-surface border-slate-100 px-5 py-2 md:px-6">
+              <summary className="flex min-h-12 cursor-pointer items-center text-base font-black text-slate-800">{t("Histórico recente")}</summary>
+              <div className="mt-2 space-y-3 pb-3">
                 {historyDays.map((item) => (
                   <div key={item.study_date}
                     className={`w-full rounded-[1.15rem] border-2 p-4 ${item.study_date === selectedDate ? 'border-primary bg-primary-light' : 'border-slate-100 bg-white'}`}>
@@ -366,7 +345,7 @@ export function EnglishTab({
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
         </aside>
       </div>

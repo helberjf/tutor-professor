@@ -32,6 +32,7 @@ from models.database import (
     ExamAttemptAnswer,
     ExamQuestion,
     ExamPaper,
+    FocusSession,
     LeetCodeMethod,
     Lesson,
     LessonItem,
@@ -161,6 +162,7 @@ def export_account(session: Session, user: User) -> dict[str, Any]:
         "review_items": _dump(_rows(session, ReviewItem, ReviewItem.child_id, child_ids)),
         "quiz_attempts": _dump(_rows(session, QuizAttempt, QuizAttempt.child_id, child_ids)),
         "study_days": _dump(_rows(session, StudyDay, StudyDay.child_id, child_ids)),
+        "focus_sessions": _dump(_rows(session, FocusSession, FocusSession.child_id, child_ids)),
         "study_log_entries": _dump(
             _rows(session, StudyLogEntry, StudyLogEntry.child_id, child_ids)
         ),
@@ -234,6 +236,9 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
             return
         for record in records:
             session.delete(record)
+        # No ORM relationship tells the unit of work which table goes first, and
+        # PostgreSQL checks every key, so each table goes out in this order.
+        session.flush()
         deleted[model.__name__] = deleted.get(model.__name__, 0) + len(records)
 
     child_ids = child_ids_for_user(session, user.id)
@@ -288,16 +293,14 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     remove(StudyLogAnalysis, StudyLogAnalysis.child_id, child_ids)
     remove(StudyLogEntry, StudyLogEntry.child_id, child_ids)
     remove(StudyDay, StudyDay.child_id, child_ids)
+    remove(FocusSession, FocusSession.child_id, child_ids)
     remove(DiverseDay, DiverseDay.child_id, child_ids)
     remove(CodingDay, CodingDay.child_id, child_ids)
     remove(DailyActivity, DailyActivity.child_id, child_ids)
     remove(LeetCodeMethod, LeetCodeMethod.child_id, child_ids)
     remove(ObjectiveItem, ObjectiveItem.child_id, child_ids)
     remove(Objective, Objective.child_id, child_ids)
-    # After the objectives, which point at the plan that created them. There is
-    # no ORM relationship between the two, so flush first rather than trust the
-    # unit of work to order the deletes for a database that checks the key.
-    session.flush()
+    # After the objectives, which point at the plan that created them.
     remove(StudyPlan, StudyPlan.child_id, child_ids)
 
     remove(ChildProfile, ChildProfile.user_id, [user.id])

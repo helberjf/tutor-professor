@@ -7,7 +7,7 @@ export default async function globalTeardown() {
   const expected = process.env.E2E_EXPECTED_RUN_ID;
   if (!expected) return;
   if (!/^[a-f0-9-]{36}$/.test(expected)) throw new Error('E2E: marcador inválido.');
-  const ready = await fetch(`${API_URL}/__e2e__/ready`, { signal: AbortSignal.timeout(2000) });
+  const ready = await fetch(`${API_URL}/__e2e__/ready`, { signal: AbortSignal.timeout(15_000) });
   const marker = await ready.json();
   if (marker.run_id !== expected) throw new Error('E2E: teardown recusado; execução diferente.');
   const shutdown = await fetch(`${API_URL}/__e2e__/shutdown`, {

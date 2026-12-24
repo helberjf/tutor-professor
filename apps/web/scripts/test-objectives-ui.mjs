@@ -103,7 +103,7 @@ assert.match(
 );
 assert.match(
   read('../src/components/navbar.tsx'),
-  /href: '\/objectives', label: "Objetivos"/,
+  /href: '\/objectives', label: 'Objetivos'/,
   'the menu should reach the objectives page',
 );
 assert.match(

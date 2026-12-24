@@ -1,3 +1,41 @@
+# Testes
+
+## Tudo de uma vez
+
+```powershell
+python scripts/run_tests.py            # API e web
+python scripts/run_tests.py api        # só scripts/test_*.py
+python scripts/run_tests.py web        # só apps/web/scripts/test-*.mjs
+python scripts/run_tests.py billing    # os que têm "billing" no nome
+```
+
+Roda quatro por vez (`--jobs` muda) e mostra só a saída do que falhou. O CI usa o mesmo
+comando, com a API dividida em duas partes (`--shard 1/2`).
+`test-exam-generation-browser.mjs` fica de fora: precisa de um site já aberto na porta 3198.
+
+## Procurar travamentos (fuzzing)
+
+```powershell
+python scripts/fuzz_api.py --seconds 60 --seed 7
+cd apps/web
+pnpm test:e2e:fuzz
+```
+
+- **API:** monta pedidos estranhos para todas as rotas a partir do OpenAPI. Travamento é
+  exceção ou resposta 500. Usa um SQLite temporário, com chaves estrangeiras ligadas, ou o
+  PostgreSQL local de `FUZZ_DATABASE_URL`, cujo nome precisa começar com `fuzz`. Cria e apaga
+  tudo o que alcança, por isso recusa qualquer outro banco.
+- **Telas:** clica e escreve ao acaso em cada tela, e abre cada uma com a API falhando. A tela
+  não pode ficar em branco nem lançar erro. `FUZZ_SEED` repete uma execução e `FUZZ_STEPS`
+  aumenta o número de passos.
+
+Um travamento encontrado vira teste em `scripts/test_fuzz_regressions.py`.
+
+## Tamanho das páginas
+
+`node scripts/check-page-sizes.mjs`, em `apps/web` e depois de `pnpm build`, falha quando uma
+página passa do limite de download.
+
 # Testes E2E com Playwright
 
 O projeto mantém seus testes Python/Node, lint, tipos e build. A camada nova usa

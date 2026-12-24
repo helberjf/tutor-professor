@@ -8,7 +8,7 @@ import { StatusCard } from '@/components/status-card';
 import { ApiError, api, type LessonSummary } from '@/lib/api';
 import { useStudyLanguage } from '@/hooks/use-study-language';
 import { t, tf } from '@/lib/i18n';
-import { studyLanguageInSentence } from '@/lib/study-language';
+import { lessonTitle, studyLanguageInSentence } from '@/lib/study-language';
 
 export default function LessonHistoryPage() {
   const language = studyLanguageInSentence(useStudyLanguage());
@@ -102,7 +102,7 @@ export default function LessonHistoryPage() {
                         <CheckCircle2 className="text-accent-dark" size={22} />
                       </div>
                       <div>
-                        <p className="text-lg font-black text-slate-800">{lesson.title}</p>
+                        <p className="text-lg font-black text-slate-800">{lessonTitle(lesson.title)}</p>
                         <p className="text-sm text-slate-500">{lesson.theme}</p>
                       </div>
                     </div>
@@ -140,7 +140,7 @@ export default function LessonHistoryPage() {
                         <BookOpen className="text-primary-dark" size={22} />
                       </div>
                       <div>
-                        <p className="text-lg font-black text-slate-800">{lesson.title}</p>
+                        <p className="text-lg font-black text-slate-800">{lessonTitle(lesson.title)}</p>
                         <p className="text-sm text-slate-500">{lesson.theme}</p>
                       </div>
                     </div>

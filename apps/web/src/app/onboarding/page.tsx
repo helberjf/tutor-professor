@@ -66,6 +66,13 @@ export default function OnboardingPage() {
   const minor = isMinorIsoDate(birthDate);
   const birthProblem = birthDateError(birthDate);
 
+  // An account that came through Google never saw the sign-up form, so the terms
+  // are asked here. Only an explicit "false" from the API asks: an older API
+  // does not know the answer and could not record it either.
+  const [needsTerms, setNeedsTerms] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [supervisionAccepted, setSupervisionAccepted] = useState(false);
+
   const mountedRef = useRef(true);
   useEffect(() => {
     mountedRef.current = true;
@@ -86,6 +93,7 @@ export default function OnboardingPage() {
           router.replace('/');
           return;
         }
+        setNeedsTerms(state.terms_accepted === false);
         if (state.child_name) setName(state.child_name);
         if (state.birth_date) setBirthDate(state.birth_date);
         if (state.target_language) setLanguage(state.target_language);
@@ -121,6 +129,8 @@ export default function OnboardingPage() {
         base_language: baseLanguage,
         correct_levels: levels,
         skipped_placement: skipped,
+        accept_terms: needsTerms ? termsAccepted : undefined,
+        accept_supervision: minor && supervisionAccepted,
       });
       if (!mountedRef.current) return;
       setPlacedLevel(result.level);
@@ -219,6 +229,15 @@ export default function OnboardingPage() {
                 <p className="text-sm font-bold leading-6 text-amber-800">
                   {t("Menor de 18 anos: pelos termos de uso, o estudo deve ser acompanhado por um adulto responsável, que responde pela conta.")}
                 </p>
+                <label className="mt-3 flex items-start gap-2.5 text-sm font-bold text-amber-900">
+                  <input
+                    type="checkbox"
+                    checked={supervisionAccepted}
+                    onChange={(event) => setSupervisionAccepted(event.target.checked)}
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-amber-600"
+                  />
+                  <span>{t("Sou o responsável legal por este estudante e acompanho o uso do aplicativo.")}</span>
+                </label>
               </div>
             )}
 
@@ -246,10 +265,32 @@ export default function OnboardingPage() {
               </div>
             </div>
 
+            {needsTerms ? (
+              <label className="mt-5 flex items-start gap-2.5 text-sm font-semibold leading-6 text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={termsAccepted}
+                  onChange={(event) => setTermsAccepted(event.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-sky-600"
+                />
+                <span>
+                  {t("Tenho 18 anos ou mais e aceito os")}{' '}
+                  <Link href="/termos" target="_blank" className="font-bold text-primary-dark underline">{t("termos de uso")}</Link>{' '}
+                  {t("e a")}{' '}
+                  <Link href="/privacidade" target="_blank" className="font-bold text-primary-dark underline">{t("política de privacidade")}</Link>.
+                </span>
+              </label>
+            ) : null}
+
             <button
               type="button"
               onClick={() => setStep('language')}
-              disabled={!name.trim() || Boolean(birthProblem)}
+              disabled={
+                !name.trim()
+                || Boolean(birthProblem)
+                || (minor && !supervisionAccepted)
+                || (needsTerms && !termsAccepted)
+              }
               className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-sky-700 px-5 text-base font-black text-white transition hover:bg-sky-800 disabled:opacity-40"
             >
               {t("Continuar")} <ArrowRight size={18} />

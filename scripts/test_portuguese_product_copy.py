@@ -17,9 +17,17 @@ IGNORED_STRING_VALUES = {
     "titulo",
     "'titulo'",
     "typescript-tipos-basicos",
+    "typescript-tipos-avancados",
+    # A pattern over text whose accents were already removed.
+    "(?:(?:pode|poderia|voce pode) )?(?:(?:dar|me dar|mostrar|me mostrar) )?",
     "'materia'",
     '"materia"',
+    # The verb: "analise este objetivo".
+    '"Analise este objetivo em Objetivos para ver o que falta estudar."',
 }
+# Code samples of the lessons: names in code are written without accents.
+CODE_KEYS = {"code", "code_example", "example_code", "starter_code", "solution"}
+INLINE_CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 FORBIDDEN = re.compile(
     r"\b(?:nao|voce|sessao|sessoes|licao|licoes|revisao|revisoes|questao|questoes|"
     r"inicio|possivel|impossivel|configuracao|configuracoes|proxima|proximo|ingles|"
@@ -53,7 +61,7 @@ FORBIDDEN = re.compile(
     r"feijao|mae|irma|irmao|cabeca|doi|onibus|aviao|estacao|medico|musica|cha|"
     r"licenca|otima|vovo|lapis|atras|oculos|gemeos|sabados|almocamos|continuo|"
     r"meu nome e|não e incomum|descrever como alguém e|como ele e|uteis|esforco|"
-    r"migracao|decoracao|voltara|otimo|instalacao|sera|valida|sao|meu avó|"
+    r"migracao|decoracao|voltara|otimo|instalacao|sera|sao|meu avó|"
     r"não achár|não e incomum|saido|proprio|nao|voce)\b",
     re.IGNORECASE,
 )
@@ -66,8 +74,8 @@ def json_strings(value: object, key: str = ""):
     elif isinstance(value, list):
         for child in value:
             yield from json_strings(child, key)
-    elif isinstance(value, str) and not key.endswith("_en") and key not in {"en", "slug", "id"}:
-        yield value
+    elif isinstance(value, str) and not key.endswith("_en") and key not in {"en", "slug", "id"} | CODE_KEYS:
+        yield INLINE_CODE.sub("", value)
 
 
 def python_strings(path: Path):

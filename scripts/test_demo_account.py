@@ -202,6 +202,7 @@ def test_every_write_route_is_closed_unless_listed() -> None:
         sorted(allowed)
         == sorted(
             [
+                "POST /api/client-errors",
                 "POST /api/parent/logout",
                 "POST /api/review/attempt",
                 "POST /api/quiz/submit",

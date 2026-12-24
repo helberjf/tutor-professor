@@ -91,12 +91,6 @@ class WordByWordPairSchema(BaseModel):
     pt: str = Field(min_length=1, max_length=120)
 
 
-class PhraseBreakdownSchema(BaseModel):
-    phrase_en: str = Field(min_length=1, max_length=120)
-    phrase_pt: str = Field(min_length=1, max_length=160)
-    word_by_word: List[WordByWordPairSchema] = Field(default_factory=list)
-
-
 class GeneratedPhraseSchema(BaseModel):
     phrase_en: str = Field(min_length=1, max_length=120)
     phrase_pt: str = Field(min_length=1, max_length=160)
@@ -159,11 +153,6 @@ class QuizSubmitResponseSchema(BaseModel):
     status: str
     encouragement: str
 
-
-class ReviewSchema(FromAttributesModel):
-    word_en: str
-    word_pt: str
-    difficulty_score: float
 
 class VocabularyReviewCardSchema(BaseModel):
     card_type: Literal["vocabulary"] = "vocabulary"
@@ -610,7 +599,7 @@ class DiverseDaySchema(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def normalize_subject_identities(cls, value: Any) -> Any:
-        if not isinstance(value, dict):
+        if not isinstance(value, dict) or not isinstance(value.get("custom_subjects") or [], list):
             return value
         from services.diverse_question_service import normalize_subjects
 
@@ -635,7 +624,7 @@ class DiverseDayUpdateSchema(BaseModel):
         from services.diverse_question_service import capture_original_identity_metadata
 
         raw_subjects = []
-        if isinstance(value, dict):
+        if isinstance(value, dict) and isinstance(value.get("custom_subjects") or [], list):
             raw_subjects = [
                 subject.model_dump(mode="python") if isinstance(subject, BaseModel) else subject
                 for subject in (value.get("custom_subjects") or [])
@@ -648,7 +637,7 @@ class DiverseDayUpdateSchema(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def normalize_subject_identities(cls, value: Any) -> Any:
-        if not isinstance(value, dict):
+        if not isinstance(value, dict) or not isinstance(value.get("custom_subjects") or [], list):
             return value
         from services.diverse_question_service import normalize_subjects
 
@@ -1677,6 +1666,8 @@ class UserResponseSchema(FromAttributesModel):
     # Which optional modules this account switched on. The frontend hides the
     # navigation for anything switched off.
     modules: dict[str, bool] = {}
+    # What this account sees before everybody else (services/experiments.py).
+    experiments: list[str] = []
 
 
 class PlanSchema(BaseModel):

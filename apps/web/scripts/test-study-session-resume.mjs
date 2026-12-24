@@ -58,7 +58,7 @@ assert.match(
 );
 assert.match(
   homePage,
-  /Continuar de onde parou[\s\S]{0,1500}Estudar idiomas/,
+  /Continuar de onde parou[\s\S]{0,2000}<Link href="\/lesson"/,
   'continuing should come before the plain lessons entry, not after it',
 );
 assert.match(
@@ -145,7 +145,7 @@ assert.match(
 );
 assert.match(
   loginPage,
-  /if \(next !== '\/'\) return next;/,
+  /if \(wasAsked && next !== '\/'\) return next;/,
   'an explicit ?next= link must always win over the onboarding redirect',
 );
 

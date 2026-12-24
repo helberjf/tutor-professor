@@ -46,7 +46,7 @@ function loadModule(specifier, fromUrl = import.meta.url) {
   return module.exports;
 }
 
-const { setActiveLocale, tf } = loadModule('../src/lib/i18n.ts');
+const { registerDictionary, setActiveLocale, tf } = loadModule('../src/lib/i18n.ts');
 const { EN_DICTIONARY } = loadModule('../src/lib/locales/en/index.ts');
 const {
   studyLanguageName,
@@ -64,6 +64,7 @@ assert.equal(studyLanguageNativeName('English'), 'English', 'the tab keeps readi
 assert.equal(studyLanguageName(null), 'Inglês', 'no answer yet falls back to English');
 assert.equal(studyLanguageNativeName('Japanese'), 'Japanese', 'an unknown value shows as stored rather than as English');
 
+registerDictionary('en', EN_DICTIONARY);
 setActiveLocale('en');
 assert.equal(studyLanguageName('French'), 'French');
 assert.equal(studyLanguageInSentence('French'), 'French', 'English capitalises language names');

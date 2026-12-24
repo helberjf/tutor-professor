@@ -1,15 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { apiFunction, apiSource } from './support/api-source.mjs';
 
-const apiMain = readFileSync(new URL('../../../apps/api/main.py', import.meta.url), 'utf8');
-
-const endpointStart = apiMain.indexOf('def generate_parent_lesson(');
-assert.notEqual(endpointStart, -1, 'generate_parent_lesson endpoint should exist');
-
-const endpointEnd = apiMain.indexOf('# ═', endpointStart);
-assert.notEqual(endpointEnd, -1, 'generate_parent_lesson endpoint block should be bounded by next section');
-
-const endpoint = apiMain.slice(endpointStart, endpointEnd);
+const endpoint = apiFunction(apiSource(), 'generate_parent_lesson');
+assert.notEqual(endpoint, '', 'generate_parent_lesson endpoint should exist');
 
 assert.doesNotMatch(
   endpoint,

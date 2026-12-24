@@ -9,6 +9,7 @@
     "test:e2e:build": "node scripts/e2e/check-build.mjs",
     "test:e2e:evidence": "node scripts/e2e/check-evidence.mjs",
     "test:e2e": "playwright test --project=chromium",
+    "test:e2e:fuzz": "node scripts/e2e/fuzz.mjs",
     "test:e2e:mobile": "playwright test --project=mobile-chromium",
     "test:e2e:browsers": "playwright test --project=chromium --project=firefox --project=webkit",
     "test:e2e:ui": "playwright test --project=chromium --ui",
@@ -28,12 +29,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "clsx": "^2.1.0",
     "lucide-react": "^0.331.0",
     "next": "15.5.24",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwind-merge": "^2.2.1"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

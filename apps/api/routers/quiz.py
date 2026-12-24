@@ -71,8 +71,12 @@ def submit_quiz(
 ) -> QuizSubmitResponseSchema:
     main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
+    # The lesson may have been deleted while the quiz was open. The result counts
+    # all the same, without a link to a lesson that is gone.
+    lesson = session.get(Lesson, payload.lesson_id) if payload.lesson_id else None
+    lesson_id = lesson.id if lesson else None
     attempt = QuizAttempt(
-        lesson_id=payload.lesson_id,
+        lesson_id=lesson_id,
         score=payload.score,
         total_questions=payload.total_questions,
         child_id=child.id,
@@ -83,7 +87,6 @@ def submit_quiz(
     score_percentage = (payload.score / payload.total_questions * 100) if payload.total_questions > 0 else 0
     
     # Obtém o título da lição se disponível
-    lesson = session.get(Lesson, payload.lesson_id) if payload.lesson_id else None
     quiz_title = f"Quiz: {lesson.title}" if lesson else "Quiz"
 
     # Registra atividade no histórico diário
@@ -92,7 +95,7 @@ def submit_quiz(
         child_id=child.id or 0,
         activity_type="quiz",
         activity_title=quiz_title,
-        activity_id=payload.lesson_id,
+        activity_id=lesson_id,
         result_score=score_percentage,
         result_details={
             "score": payload.score,

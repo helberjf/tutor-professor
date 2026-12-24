@@ -1,11 +1,13 @@
-import { twMerge } from 'tailwind-merge';
-
 import { normalizeCodeLanguage, tokenizeCode, type CodeTokenKind } from './syntax-highlighter';
 
 interface SyntaxCodeBlockProps {
   code: string;
   language?: string | null;
+  /** Margins and the like. A size, padding or radius goes in its own prop below. */
   className?: string;
+  textSize?: string;
+  padding?: string;
+  rounded?: string;
 }
 
 const TOKEN_CLASS: Record<CodeTokenKind, string> = {
@@ -20,19 +22,22 @@ const TOKEN_CLASS: Record<CodeTokenKind, string> = {
   punctuation: 'text-[#c9d1d9]',
 };
 
-export function SyntaxCodeBlock({ code, language, className = '' }: SyntaxCodeBlockProps) {
+export function SyntaxCodeBlock({
+  code,
+  language,
+  className = '',
+  textSize = 'text-xs',
+  padding = 'p-4',
+  rounded = 'rounded-2xl',
+}: SyntaxCodeBlockProps) {
   const normalizedLanguage = normalizeCodeLanguage(language);
   const tokens = tokenizeCode(code, normalizedLanguage);
 
   return (
     <pre
-      // twMerge, not template concatenation: a caller passing its own text size
-      // has to actually replace `text-xs`, and two conflicting Tailwind classes
-      // in one string resolve by stylesheet order rather than by intent.
-      className={twMerge(
-        'max-w-full overflow-x-hidden whitespace-pre-wrap break-words rounded-2xl border border-slate-800 bg-[#0d1117] p-4 font-mono text-xs leading-relaxed text-slate-100 shadow-inner [overflow-wrap:anywhere]',
-        className,
-      )}
+      // One class per property: two conflicting Tailwind classes in one string
+      // resolve by stylesheet order rather than by intent.
+      className={`max-w-full overflow-x-hidden whitespace-pre-wrap break-words ${rounded} border border-slate-800 bg-[#0d1117] ${padding} font-mono ${textSize} leading-relaxed text-slate-100 shadow-inner [overflow-wrap:anywhere] ${className}`}
       data-language={normalizedLanguage}
     >
       <code>

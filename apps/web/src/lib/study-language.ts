@@ -34,6 +34,16 @@ export function studyLanguageInSentence(language: string | null | undefined): st
   return getActiveLocale() === 'pt-BR' ? name.toLocaleLowerCase('pt-BR') : name;
 }
 
+/**
+ * Lessons made before the title was translated are stored as "English de hoje -
+ * Dia 7". They read like the others, without rewriting anybody's rows.
+ */
+export function lessonTitle(title: string): string {
+  const [language] = title.split(' de hoje', 1);
+  const names = namesFor(language);
+  return names && title.length > language.length ? names.label + title.slice(language.length) : title;
+}
+
 /** "Français" whatever the app's language, like the "English" the tab always showed. */
 export function studyLanguageNativeName(language: string | null | undefined): string {
   return namesFor(language)?.nativeName ?? (language?.trim() || STUDY_LANGUAGE_NAMES[DEFAULT_STUDY_LANGUAGE].nativeName);

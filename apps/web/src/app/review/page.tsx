@@ -481,7 +481,7 @@ export default function ReviewPage() {
   }
 
   const generationPanel = (
-    <section className="app-surface mb-6 border-violet-200 p-5" aria-labelledby="generate-review-title">
+    <section className="app-surface mt-8 border-violet-200 p-5" aria-labelledby="generate-review-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="app-tag inline-flex items-center gap-1 text-xs"><Sparkles size={12} /> {t("IA")}</p>
@@ -573,12 +573,12 @@ export default function ReviewPage() {
       <main className="min-h-screen px-4 py-6 md:px-8 md:py-10">
         <div className="mx-auto max-w-lg">
           <Link href="/" className="-ml-2 mb-5 inline-flex min-h-11 items-center gap-2 px-2 text-sm font-bold text-primary-dark"><ArrowLeft size={18} /> {t("Voltar")}</Link>
-          {generationPanel}
           <div className="app-surface p-7 text-center">
             <Brain className="mx-auto text-slate-300" size={44} />
             <h1 className="mt-4 text-2xl font-black text-slate-800">{t("Nada pendente para revisar")}</h1>
-            <p className="mt-2 text-sm text-slate-500">{t("Você pode criar a próxima lição com IA usando o formulário acima.")}</p>
+            <p className="mt-2 text-sm text-slate-500">{t("Você pode criar a próxima lição com IA no botão abaixo.")}</p>
           </div>
+          {generationPanel}
         </div>
       </main>
     );
@@ -599,7 +599,6 @@ export default function ReviewPage() {
           </div>
         </div>
 
-        {generationPanel}
 
         <div className="mb-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
           <div className="h-full rounded-full bg-emerald-700 transition-all duration-500" style={{ width: `${progressWidth}%` }} />
@@ -810,6 +809,7 @@ export default function ReviewPage() {
         {card.difficulty_score > 0 && (
           <p className="mt-4 text-center text-xs font-bold text-slate-400">{t("Dificuldade:")} {Math.round(card.difficulty_score * 100)}% · {card.error_count} erros anteriores</p>
         )}
+        {generationPanel}
       </div>
     </main>
   );

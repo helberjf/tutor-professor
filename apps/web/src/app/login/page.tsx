@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, Suspense } from 'react';
-import { ArrowLeft, Chrome, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
 
 import { DemoButton } from '@/components/demo-access';
+import { GoogleLoginButton } from '@/components/google-login-button';
 import { ApiError, api } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
@@ -18,7 +19,7 @@ import { t } from '@/lib/i18n';
  *  and falls back to the default.
  */
 function resolveNext(raw: string | null): string {
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\')) {
     return '/study';
   }
   return raw;
@@ -33,8 +34,8 @@ function resolveNext(raw: string | null): string {
  * for (`?next=`) always wins — being sent somewhere else after clicking a real
  * link is worse than a missed introduction.
  */
-async function destinationAfterLogin(next: string): Promise<string> {
-  if (next !== '/') return next;
+async function destinationAfterLogin(next: string, wasAsked: boolean): Promise<string> {
+  if (wasAsked && next !== '/') return next;
   try {
     const state = await api.getOnboardingState();
     return state.completed ? next : '/onboarding';
@@ -42,6 +43,15 @@ async function destinationAfterLogin(next: string): Promise<string> {
     return next;
   }
 }
+
+/** Why the Google sign-in came back without signing anybody in. */
+const GOOGLE_PROBLEMS: Record<string, string> = {
+  cancelado: 'O login com Google foi cancelado.',
+  email: 'O Google não confirmou o e-mail desta conta. Entre com e-mail e senha.',
+  expirou: 'O login com Google expirou. Tente de novo.',
+  falhou: 'Não foi possível entrar com o Google agora. Tente de novo ou use e-mail e senha.',
+  desligado: 'O login com Google não está disponível. Use e-mail e senha.',
+};
 
 function LoginForm() {
   const router = useRouter();
@@ -52,8 +62,8 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const [error, setError] = useState('');
+  const googleProblem = GOOGLE_PROBLEMS[searchParams.get('google') ?? ''];
+  const [error, setError] = useState(googleProblem ? t(googleProblem) : '');
   const [lockedOut, setLockedOut] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -66,7 +76,7 @@ function LoginForm() {
 
     try {
       await api.userLogin(email.trim(), password);
-      router.push(await destinationAfterLogin(next));
+      router.push(await destinationAfterLogin(next, searchParams.has('next')));
       router.refresh();
     } catch (err) {
       // 429 traz o tempo restante do bloqueio por tentativas; mostrar a mensagem
@@ -81,21 +91,6 @@ function LoginForm() {
       setLockedOut(err instanceof ApiError && err.status === 429);
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function handleGoogleLogin() {
-    setGoogleLoading(true);
-    setError('');
-    try {
-      window.location.href = await api.getGoogleLoginUrl(next);
-    } catch (err) {
-      const message =
-        err instanceof ApiError
-          ? (err.detail ?? err.message)
-          : t("Não foi possível iniciar o login com Google.");
-      setError(message);
-      setGoogleLoading(false);
     }
   }
 
@@ -122,7 +117,6 @@ function LoginForm() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-sky-100 via-amber-50 to-emerald-100 shadow-[0_16px_40px_rgba(14,165,233,0.15)]">
             <ShieldCheck className="text-primary-dark" size={32} />
           </div>
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-slate-400">{t("Área restrita")}</p>
           <h1 className="mt-2 text-3xl font-black text-slate-800 md:text-4xl">{t("Entrar na sua conta")}</h1>
           <p className="mt-2 text-sm text-slate-500">
             {t("Não tem conta?")}{' '}
@@ -134,21 +128,7 @@ function LoginForm() {
 
         <div className="app-surface border-slate-200/60 p-5 sm:p-7 md:p-9">
           <DemoButton className="mb-3" />
-          <button
-            type="button"
-            onClick={() => void handleGoogleLogin()}
-            disabled={loading || googleLoading}
-            className="mb-5 flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-700 transition hover:border-primary hover:text-primary disabled:opacity-60"
-          >
-            <Chrome size={18} />
-            {googleLoading ? t("Abrindo Google…") : t("Entrar com Google")}
-          </button>
-
-          <div className="mb-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-black uppercase tracking-[0.18em] text-slate-300">{t("ou")}</span>
-            <div className="h-px flex-1 bg-slate-200" />
-          </div>
+          <GoogleLoginButton next={next} disabled={loading} />
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* Email */}

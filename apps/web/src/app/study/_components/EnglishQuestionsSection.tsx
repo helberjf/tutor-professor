@@ -7,7 +7,7 @@ import { ClipboardList, Loader2, SpellCheck2 } from 'lucide-react';
 import { StudyQuestionsPanel } from '@/components/questions/StudyQuestionsPanel';
 import { api, type LessonSummary } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
-import { studyLanguageInSentence } from '@/lib/study-language';
+import { lessonTitle, studyLanguageInSentence } from '@/lib/study-language';
 
 // Keys the saved questions in the database, so it stays the same whatever the
 // language studied or the language on screen.
@@ -85,7 +85,7 @@ export function EnglishQuestionsSection({ studyLanguage, mode = 'all' }: { study
             >
               {lessons.map((lesson) => (
                 <option key={lesson.id} value={lesson.id}>
-                  {lesson.title}
+                  {lessonTitle(lesson.title)}
                 </option>
               ))}
             </select>
@@ -147,7 +147,7 @@ export function EnglishQuestionsSection({ studyLanguage, mode = 'all' }: { study
             >
               {lessons.map((lesson) => (
                 <option key={lesson.id} value={lesson.id}>
-                  {lesson.title}
+                  {lessonTitle(lesson.title)}
                 </option>
               ))}
             </select>

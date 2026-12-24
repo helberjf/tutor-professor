@@ -26,6 +26,8 @@ function harness(file, name, method, initial, effectIndex, props) {
     } };
     if (specifier === '@/lib/api') return { api, ApiError: class extends Error {} };
     if (specifier === '@/lib/i18n') return { t: text => text, tf: text => text };
+    if (specifier === '@/lib/pomodoro') return { formatTimer: () => '00:00', getTodaysFocusSeconds: () => 0 };
+    if (specifier === '@/hooks/use-focus-timer') return { useFocusTimer: () => ({ state: { completedByDate: {} } }), readFocusTimer: () => ({ completedByDate: {} }) };
     if (specifier === 'next/navigation') return { useRouter: () => ({}) };
     if (specifier === 'next/link') return { default: () => null };
     if (specifier.startsWith('@/components/')) return new Proxy({}, { get: () => () => null });
@@ -44,7 +46,7 @@ function harness(file, name, method, initial, effectIndex, props) {
 const cases = [
   { name: 'period', file: 'components/dashboard-overview.tsx', component: 'DashboardOverview', method: 'getActivitySummary', initial: [null, 'year', null, true, 0], effect: 1, props: { dashboard, pomodoroState: { completedByDate: {} } }, data: value => ({ questions_answered: value }), read: state => state[2]?.questions_answered, error: state => state[7] },
   { name: 'calendar', file: 'components/dashboard-overview.tsx', component: 'DashboardOverview', method: 'getActivityMonth', initial: [null, 'year', null, true, 0], effect: 0, props: { dashboard, pomodoroState: { completedByDate: {} } }, data: value => [{ total_activities: value }], read: state => state[0]?.[0]?.total_activities, error: state => state[6] },
-  { name: 'dashboard', file: 'app/dashboard/page.tsx', component: 'default', method: 'getStudyDashboard', initial: ['authenticated', null, true, null, { completedByDate: {} }], effect: 1, data: value => ({ ...dashboard, study_streak_count: value }), read: state => state[1]?.study_streak_count, error: state => state[3] },
+  { name: 'dashboard', file: 'app/dashboard/page.tsx', component: 'default', method: 'getStudyDashboard', initial: ['authenticated', null, true, null, { completedByDate: {} }], effect: 2, data: value => ({ ...dashboard, study_streak_count: value }), read: state => state[1]?.study_streak_count, error: state => state[3] },
   { name: 'weekly chart', file: 'components/weekly-activity-chart.tsx', component: 'WeeklyActivityChart', method: 'getWeekActivities', initial: [[], true, null], effect: 0, data: value => [{ activity_date: '2026-10-09', total_activities: value, activities_by_type: { coding: value } }], read: state => state[0]?.[0]?.total, error: state => state[2] },
 ];
 const failures = [];

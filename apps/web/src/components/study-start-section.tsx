@@ -86,9 +86,6 @@ export function StudyStartSection() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t("Iniciar estudo")}</p>
           <h2 className="mt-1 text-2xl font-black text-slate-800">{tf("Comece pela lição de {language}", { language })}</h2>
-          <p className="mt-1 max-w-3xl text-sm font-medium leading-6 text-slate-500">
-            {tf("A sugestão para {language} é estudar 3 frases por dia. Ainda assim, cada modo fica livre para abrir sozinho.", { language })}
-          </p>
         </div>
         <div className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-black text-slate-600">
           <Languages size={16} />
@@ -109,24 +106,24 @@ export function StudyStartSection() {
         </span>
       </Link>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
         {studyActions.map((action) => {
           const Icon = action.icon;
           return (
             <Link
               key={action.href}
               href={action.href}
-              className={`group flex min-h-[8.5rem] flex-col justify-between rounded-[1.25rem] border-2 p-4 transition hover:-translate-y-0.5 hover:shadow-md ${action.tone}`}
+              className={`group flex min-h-14 items-center gap-3 rounded-[1.25rem] border-2 p-3 lg:min-h-[8.5rem] lg:flex-col lg:items-stretch lg:justify-between lg:p-4 transition hover:-translate-y-0.5 hover:shadow-md ${action.tone}`}
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80">
                   <Icon size={22} />
                 </span>
-                <ArrowRight size={18} className="opacity-70 transition group-hover:translate-x-0.5" />
+                <ArrowRight size={18} className="hidden opacity-70 transition group-hover:translate-x-0.5 lg:block" />
               </span>
               <span>
                 <span className="block text-base font-black">{t(action.title)}</span>
-                <span className="mt-1 block text-xs font-bold leading-5 opacity-80">{tf(action.description, { language })}</span>
+                <span className="mt-1 hidden text-xs font-bold leading-5 opacity-80 lg:block">{tf(action.description, { language })}</span>
               </span>
             </Link>
           );

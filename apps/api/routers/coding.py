@@ -2490,7 +2490,8 @@ def update_deck_config(
     child = get_requested_child(request=request, session=session)
     _require_owned_subject(session, child, subject_id)
     config = get_or_create_deck_config(session, child.id or 0, subject_id)
-    data = payload.model_dump(exclude_unset=True)
+    # No setting can be empty: null means "leave it as it is".
+    data = payload.model_dump(exclude_none=True)
     for key, value in data.items():
         setattr(config, key, value)
     config.updated_at = datetime.utcnow()

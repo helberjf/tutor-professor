@@ -67,6 +67,7 @@ TENANT_FREE_ROUTES = {
     "/api/auth/google/callback",
     "/api/auth/google/exchange",
     "/api/auth/config",
+    "/api/client-errors",
     "/api/billing/cancel",
     "/api/billing/webhook/mercadopago",
     "/api/auth/email/resend",

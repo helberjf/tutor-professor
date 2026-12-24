@@ -35,7 +35,6 @@ MAX_CONTENT_CHARS = 100_000
 # What one provider call reads. Past this the sheet covers the start and says so.
 MAX_AI_INPUT_CHARS = 40_000
 MAX_SUMMARY_CHARS = 12_000
-MAX_DURATION_MINUTES = 24 * 60
 MAX_SUBJECT_OPTIONS_IN_PROMPT = 60
 PROVISIONAL_TITLE_CHARS = 120
 

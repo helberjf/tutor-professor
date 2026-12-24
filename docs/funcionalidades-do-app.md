@@ -57,26 +57,29 @@ O app foi pensado como um ambiente completo para aprendizado guiado, com foco em
 
 ---
 
-## 2. Funcionalidades para responsáveis e pais
+## 2. Conta e perfis
 
 ### 2.1 Cadastro e login
-- Cadastro de responsável com validação de dados.
-- Login seguro com sessão persistida.
-- Estrutura que separa dados de cada família e responsável.
+- Cadastro com nome, e-mail, senha e aceite dos termos. Não pede CPF.
+- Entrar com e-mail e senha ou, quando configurado, com Google.
+- Primeiros passos em uma tela: quem vai estudar, data de nascimento, idioma e nível.
+- Página de planos, termos de uso e política de privacidade abertos a visitantes.
+- Assinar e cancelar um plano na área da conta, quando o pagamento está configurado.
+- Cada conta só enxerga os próprios dados.
 
-### 2.2 Perfil de filhos
+### 2.2 Perfis de estudante
 - Criação e gerenciamento de perfis de estudantes.
 - Configuração de idioma alvo e preferências de áudio.
 - Organização do progresso por aluno.
 - Possibilidade de diferentes níveis de aprendizado para cada estudante.
 
-### 2.3 Dashboard dos pais
+### 2.3 Dashboard
 - Painel com resumo por aluno.
 - Acompanhamento de dias estudados, temas e atividades.
 - Visualização de última atividade, progresso e palavras com dificuldade.
 - Apoio ao monitoramento do comportamento de estudo do estudante.
 
-### 2.4 Configurações do responsável
+### 2.4 Configurações da conta
 - Ajustes de conta e preferências gerais.
 - Configuração de provedor de IA.
 - Gerenciamento do ambiente de estudo e integração de ferramentas.

@@ -1,13 +1,20 @@
 'use client';
 
+import { useEffect } from 'react';
+
 import { StatusCard } from '@/components/status-card';
 import { t } from '@/lib/i18n';
+import { reportScreenError } from '@/lib/report-error';
 
 export default function GlobalError({
+  error,
   reset,
 }: {
+  error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => reportScreenError(error), [error]);
+
   return (
     <StatusCard
       tone="error"

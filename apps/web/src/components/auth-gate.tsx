@@ -94,11 +94,14 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <WifiOff size={28} />
         </div>
         <div>
-          <h1 className="text-2xl font-black text-slate-800">{t("Servidor offline")}</h1>
-          <p className="mt-2 max-w-md text-sm font-semibold leading-6 text-slate-500">
-          {t("Inicie a API e o Cloudflare Tunnel para entrar nesta área.")}
+          <h1 className="text-2xl font-black text-slate-800">{t("Sem conexão com o tutor")}</h1>
+          <p className="mt-2 max-w-md text-base font-semibold leading-7 text-slate-600">
+            {t("Confira a sua internet e tente de novo. O que você já estudou está salvo.")}
           </p>
         </div>
+        <button type="button" onClick={recheck} className="app-button bg-primary-dark">
+          {t("Tentar de novo")}
+        </button>
       </main>
     );
   }

@@ -307,106 +307,112 @@ export function DashboardOverview({
         )}
       </div>
 
-      {windowLoading && <p role="status" className="text-sm font-bold text-slate-500">{t("Carregando histórico de atividades...")}</p>}
-      {windowError && <p role="alert" className="text-sm font-bold text-rose-700">{windowError}</p>}
+      {/* The day by day fills several phone screens, so it opens on demand. */}
+      <details className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 px-4 py-1">
+        <summary className="flex min-h-12 cursor-pointer items-center text-base font-black text-slate-800">{t("Ver histórico dia a dia")}</summary>
+        <div className="space-y-5 pb-4 pt-2">
+          {windowLoading && <p role="status" className="text-sm font-bold text-slate-500">{t("Carregando histórico de atividades...")}</p>}
+          {windowError && <p role="alert" className="text-sm font-bold text-rose-700">{windowError}</p>}
 
-      <div className="flex flex-wrap items-center gap-2 rounded-[1.4rem] border-2 border-slate-100 bg-white/90 px-4 py-3">
-        <p className="mr-auto text-sm font-black text-slate-700">
-          {t("Janela de 30 dias ·")} <span className="font-bold text-slate-500">{formatDateLabel(windowStart)} {t("até")} {formatDateLabel(windowEnd)}</span>
-        </p>
-        <button
-          type="button"
-          onClick={() => setWindowOffset((current) => current + 1)}
-          className="inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50"
-        >
-          <ChevronLeft size={16} /> {t("30 dias antes")}
-        </button>
-        <button
-          type="button"
-          onClick={() => setWindowOffset((current) => Math.max(0, current - 1))}
-          disabled={windowOffset === 0}
-          className="inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent"
-        >
-          {t("30 dias depois")} <ChevronRight size={16} />
-        </button>
-        {windowOffset === 0 ? null : (
-          <button
-            type="button"
-            onClick={() => setWindowOffset(0)}
-            className="inline-flex min-h-11 items-center rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50"
-          >
-            {t("Voltar para hoje")}
-          </button>
-        )}
-      </div>
-
-      <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Pomodoros —")} {windowLabel}</p>
-        <div className="flex items-end gap-[3px]" style={{ height: '72px' }}>
-          {allDays.map((day) => (
-            <div
-              key={day.date}
-              className="flex flex-1 flex-col items-center"
-              title={`${day.date}: ${day.pomodoroCount} pomodoro${day.pomodoroCount !== 1 ? 's' : ''}`}
+          <div className="flex flex-wrap items-center gap-2 rounded-[1.4rem] border-2 border-slate-100 bg-white/90 px-4 py-3">
+            <p className="mr-auto text-sm font-black text-slate-700">
+              {t("Janela de 30 dias ·")} <span className="font-bold text-slate-500">{formatDateLabel(windowStart)} {t("até")} {formatDateLabel(windowEnd)}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setWindowOffset((current) => current + 1)}
+              className="inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50"
             >
-              <div
-                className={`w-full rounded-t-sm transition-all ${day.pomodoroCount > 0 ? 'bg-sky-400' : 'bg-slate-100'}`}
-                style={{ height: `${Math.max(3, (day.pomodoroCount / maxPomodoros) * 68)}px` }}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="mt-1.5 flex justify-between text-[10px] font-semibold text-slate-400">
-          <span>{formatDateLabel(windowStart)}</span>
-          <span>{formatDateLabel(windowEnd)}</span>
-        </div>
-      </div>
+              <ChevronLeft size={16} /> {t("30 dias antes")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setWindowOffset((current) => Math.max(0, current - 1))}
+              disabled={windowOffset === 0}
+              className="inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              {t("30 dias depois")} <ChevronRight size={16} />
+            </button>
+            {windowOffset === 0 ? null : (
+              <button
+                type="button"
+                onClick={() => setWindowOffset(0)}
+                className="inline-flex min-h-11 items-center rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50"
+              >
+                {t("Voltar para hoje")}
+              </button>
+            )}
+          </div>
 
-      <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Atividade —")} {windowLabel}</p>
-        <div className="flex flex-wrap gap-1.5">
-          {allDays.map((day) => (
-            <div
-              key={day.date}
-              title={`${day.date}: ${day.activityCount} atividade${day.activityCount === 1 ? '' : 's'}`}
-              className={`h-5 w-5 rounded-[4px] ${
-                day.activityCount > 0 ? 'bg-emerald-400' : day.pomodoroCount > 0 ? 'bg-sky-300' : 'bg-slate-100'
-              }`}
-            />
-          ))}
-        </div>
-        <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
-          <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-emerald-400" /> {t("Atividade registrada")}</span>
-          <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-sky-300" /> {t("Só pomodoro")}</span>
-          <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-slate-100 border border-slate-200" /> {t("Sem atividade")}</span>
-        </div>
-      </div>
-
-      <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Histórico recente")}</p>
-        <div className="space-y-1">
-          {allDays.slice(-14).reverse().map((day) => (
-            <div key={day.date} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-slate-50">
-              <span className="w-24 shrink-0 text-xs font-bold text-slate-700 sm:w-32 sm:text-sm">{formatDateLabel(day.date)}</span>
-              <span className={`flex-1 text-xs font-semibold ${day.activityCount > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
-                {day.activityCount > 0 ? `${day.activityCount} atividade${day.activityCount === 1 ? '' : 's'}` : day.isStudyDay ? 'Estudo' : '—'}
-              </span>
-              {day.pomodoroCount > 0 ? (
-                <span className="flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-700">
-                  <Timer size={11} /> {day.pomodoroCount}
-                </span>
-              ) : (
-                <span className="w-12" />
-              )}
+          <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Pomodoros —")} {windowLabel}</p>
+            <div className="flex items-end gap-[3px]" style={{ height: '72px' }}>
+              {allDays.map((day) => (
+                <div
+                  key={day.date}
+                  className="flex flex-1 flex-col items-center"
+                  title={`${day.date}: ${day.pomodoroCount} pomodoro${day.pomodoroCount !== 1 ? 's' : ''}`}
+                >
+                  <div
+                    className={`w-full rounded-t-sm transition-all ${day.pomodoroCount > 0 ? 'bg-sky-400' : 'bg-slate-100'}`}
+                    style={{ height: `${Math.max(3, (day.pomodoroCount / maxPomodoros) * 68)}px` }}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="mt-1.5 flex justify-between text-[10px] font-semibold text-slate-400">
+              <span>{formatDateLabel(windowStart)}</span>
+              <span>{formatDateLabel(windowEnd)}</span>
+            </div>
+          </div>
+
+          <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Atividade —")} {windowLabel}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {allDays.map((day) => (
+                <div
+                  key={day.date}
+                  title={`${day.date}: ${day.activityCount} atividade${day.activityCount === 1 ? '' : 's'}`}
+                  className={`h-5 w-5 rounded-[4px] ${
+                    day.activityCount > 0 ? 'bg-emerald-400' : day.pomodoroCount > 0 ? 'bg-sky-300' : 'bg-slate-100'
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-emerald-400" /> {t("Atividade registrada")}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-sky-300" /> {t("Só pomodoro")}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-[3px] bg-slate-100 border border-slate-200" /> {t("Sem atividade")}</span>
+            </div>
+          </div>
+
+          <div className="rounded-[1.4rem] border-2 border-slate-100 bg-white/90 p-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{t("Histórico recente")}</p>
+            <div className="space-y-1">
+              {allDays.slice(-14).reverse().map((day) => (
+                <div key={day.date} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-slate-50">
+                  <span className="w-24 shrink-0 text-xs font-bold text-slate-700 sm:w-32 sm:text-sm">{formatDateLabel(day.date)}</span>
+                  <span className={`flex-1 text-xs font-semibold ${day.activityCount > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
+                    {day.activityCount > 0 ? `${day.activityCount} atividade${day.activityCount === 1 ? '' : 's'}` : day.isStudyDay ? 'Estudo' : '—'}
+                  </span>
+                  {day.pomodoroCount > 0 ? (
+                    <span className="flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-700">
+                      <Timer size={11} /> {day.pomodoroCount}
+                    </span>
+                  ) : (
+                    <span className="w-12" />
+                  )}
+                </div>
+              ))}
+            </div>
+            {dashboard?.last_study_date && (
+              <p className="mt-3 text-xs text-slate-400">
+                {t("Último estudo registrado:")} <span className="font-bold">{formatDateLabel(dashboard.last_study_date)}</span>
+              </p>
+            )}
+          </div>
         </div>
-        {dashboard?.last_study_date && (
-          <p className="mt-3 text-xs text-slate-400">
-            {t("Último estudo registrado:")} <span className="font-bold">{formatDateLabel(dashboard.last_study_date)}</span>
-          </p>
-        )}
-      </div>
+      </details>
     </div>
   );
 }

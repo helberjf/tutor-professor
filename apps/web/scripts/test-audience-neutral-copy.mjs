@@ -64,14 +64,13 @@ assert.deepEqual(offenders, [], `copy that still says this app is for children:\
 // birthday, and it never told the product whether a minor was studying.
 const onboarding = readFileSync(resolve(srcRoot, 'app/onboarding/page.tsx'), 'utf8');
 const account = readFileSync(resolve(srcRoot, 'app/account/page.tsx'), 'utf8');
-const register = readFileSync(resolve(srcRoot, 'app/register/page.tsx'), 'utf8');
-for (const [source, name] of [[onboarding, 'onboarding'], [account, 'account'], [register, 'register']]) {
+for (const [source, name] of [[onboarding, 'onboarding'], [account, 'account']]) {
   assert.match(source, /type="date"/, `${name} should ask for the date of birth`);
   assert.match(source, /age-band/, `${name} should derive the band from that date`);
 }
 assert.match(
-  register,
-  /acompanhado por um adulto responsável/,
+  onboarding,
+  /accept_supervision: minor && supervisionAccepted/,
   'signing a minor up must state the supervision clause from the terms',
 );
 
@@ -80,6 +79,6 @@ const parentsRedirect = readFileSync(resolve(srcRoot, 'app/parents/page.tsx'), '
 assert.match(parentsRedirect, /redirect\('\/account'\)/, '/parents must keep working as a redirect');
 
 const navbar = readFileSync(resolve(srcRoot, 'components/navbar.tsx'), 'utf8');
-assert.match(navbar, /href: '\/account', label: "Área da conta"/, 'the navbar should name the account area');
+assert.match(navbar, /href: '\/account', label: 'Minha conta'/, 'the navbar should name the account area');
 
 console.log('audience-neutral copy tests passed');

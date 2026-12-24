@@ -1244,7 +1244,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                     <p className="text-sm font-black text-slate-800">{fc.front}</p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">{fc.back}</p>
                     {fc.code_example && (
-                      <SyntaxCodeBlock code={fc.code_example} language={subjectName} className="mt-2 rounded-xl p-3" />
+                      <SyntaxCodeBlock code={fc.code_example} language={subjectName} className="mt-2" rounded="rounded-xl" padding="p-3" />
                     )}
                   </div>
                   <button type="button" onClick={() => handleDeleteFlashcard(fc.id)} disabled={generating || generatingAdditionalFlashcards} className="shrink-0 rounded-xl p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-500 disabled:opacity-40">
@@ -1728,7 +1728,7 @@ function ReadingStudyModal({
               </p>
               {step.section.code_example && (
                 <div className="mt-6 overflow-hidden rounded-2xl">
-                  <SyntaxCodeBlock code={step.section.code_example} language={subjectName} className="text-[0.72em]" />
+                  <SyntaxCodeBlock code={step.section.code_example} language={subjectName} textSize="text-[0.72em]" />
                 </div>
               )}
             </article>

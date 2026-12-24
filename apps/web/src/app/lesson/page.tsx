@@ -12,6 +12,7 @@ import { playAudioWithFallback } from '@/lib/browser-speech';
 import { isUncertainLessonQuestionGenerationError, mergeLessonQuestionsById, validateConfirmedLessonQuestionBatch } from '@/lib/lesson-question-state';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { rememberStudyLocation } from '@/lib/study-resume';
+import { lessonTitle } from '@/lib/study-language';
 import { t } from '@/lib/i18n';
 
 export default function LessonPage() {
@@ -712,7 +713,7 @@ function LessonPageContent() {
 
               {/* Phrase */}
               <div className="flex flex-wrap items-center gap-2">
-                <p className="app-tag text-xs">{lesson.title}</p>
+                <p className="app-tag text-xs">{lessonTitle(lesson.title)}</p>
               </div>
               <h1 className="mt-3 break-words text-2xl font-black leading-tight text-slate-800 sm:text-3xl md:text-4xl">{currentItem.word_en}</h1>
               <p className="mt-2 text-base leading-7 text-slate-500 md:text-lg md:leading-8">

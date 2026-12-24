@@ -2,7 +2,8 @@
 
 > **Este é um rascunho técnico, não um documento jurídico pronto.** Ele descreve
 > com precisão o que o software realmente faz hoje, para que um advogado possa
-> transformá-lo em uma política válida. Não publique como está: os campos entre
+> transformá-lo em uma política válida. A versão curta está publicada em
+> `/privacidade`; antes de vender, os campos entre
 > `[colchetes]` precisam ser preenchidos e o texto precisa de revisão jurídica,
 > especialmente quanto às contas que criam perfis de menores de idade.
 
@@ -30,7 +31,8 @@ senha e não recebe e-mail: ele existe dentro da conta do titular. Quando o perf
 |---|---|---|
 | Nome e sobrenome | Identificar a conta | Execução de contrato |
 | E-mail | Login, verificação, redefinição de senha | Execução de contrato |
-| CPF (armazenado apenas como hash) | Evitar contas duplicadas | Execução de contrato |
+| CPF (apenas como hash, só em contas criadas até dezembro de 2026) | Evitava contas duplicadas; não é mais pedido | Execução de contrato |
+| Data, hora e versão dos termos aceitos | Provar o aceite | Execução de contrato |
 | Senha (hash PBKDF2-HMAC-SHA256, 260.000 iterações, salt por senha) | Autenticação | Execução de contrato |
 | Data e hora de acessos, IP da requisição (em log) | Segurança e limite de abuso | Legítimo interesse |
 | Chave de API de IA, se você fornecer (criptografada) | Usar seu próprio provedor de IA | Execução de contrato |
@@ -44,13 +46,12 @@ senha e não recebe e-mail: ele existe dentro da conta do titular. Quando o perf
 | Idioma de origem e idioma-alvo | Escolher o conteúdo |
 | Respostas, acertos, erros e datas de estudo | Repetição espaçada e relatório de progresso |
 
-Não pedimos endereço, escola, telefone, foto ou data de nascimento exata de
-ninguém. **Quando o perfil for de uma criança ou adolescente, recomendamos usar
+Não pedimos endereço, escola, telefone ou foto de ninguém. **Quando o perfil for de uma criança ou adolescente, recomendamos usar
 apenas o primeiro nome ou um apelido.**
 
 ## 3. Consentimento do responsável
 
-O cadastro é feito por um adulto. A data de nascimento informada no cadastro é o
+O cadastro é feito por um adulto. A data de nascimento informada ao criar o perfil é o
 que diz se o perfil é de um menor de idade; quando for, o titular declara ser o
 responsável legal por essa pessoa e que **o uso será acompanhado por um adulto**,
 como está nos Termos de Uso (item 1.1). Registramos a data e a hora desse aceite
@@ -60,9 +61,11 @@ junto com a conta.
 
 Parte do conteúdo é gerada por um provedor de IA externo ([nome do provedor]).
 
-- O que é enviado ao provedor: o tema ou assunto de estudo, o nível e o idioma.
-- O que **não** é enviado: o nome do estudante, o e-mail do titular, o CPF ou
-  qualquer identificador da conta.
+- O que é enviado ao provedor: o tema ou assunto de estudo, o nível, o idioma, a
+  faixa de idade, os textos escritos no chat e, quando a pessoa pede uma análise,
+  as anotações e os resultados de estudo.
+- O que o aplicativo **não** envia: o nome do estudante, a data de nascimento, o
+  e-mail do titular ou qualquer identificador da conta.
 - Se você configurar a sua própria chave de API, as chamadas saem sob a sua
   conta no provedor e passam a seguir a política dele.
 - Temos [acordo de tratamento de dados / DPA] com o provedor e o treinamento de

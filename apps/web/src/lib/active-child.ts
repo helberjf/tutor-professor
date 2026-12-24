@@ -73,27 +73,6 @@ export function clearActiveChildId() {
   window.dispatchEvent(new Event(ACTIVE_CHILD_CHANGE_EVENT));
 }
 
-export function subscribeToActiveChildIdChange(callback: () => void) {
-  if (!isBrowser()) {
-    return () => undefined;
-  }
-
-  const notify = () => callback();
-  const handleStorage = (event: StorageEvent) => {
-    if (event.key === ACTIVE_CHILD_ID_STORAGE_KEY) {
-      notify();
-    }
-  };
-
-  window.addEventListener('storage', handleStorage);
-  window.addEventListener(ACTIVE_CHILD_CHANGE_EVENT, notify);
-
-  return () => {
-    window.removeEventListener('storage', handleStorage);
-    window.removeEventListener(ACTIVE_CHILD_CHANGE_EVENT, notify);
-  };
-}
-
 function childProgressScore(summary: ActiveChildProgressSummary | undefined) {
   if (!summary) {
     return 0;
