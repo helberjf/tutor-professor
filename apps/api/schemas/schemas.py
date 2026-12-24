@@ -396,6 +396,8 @@ class OnboardingStateSchema(BaseModel):
     target_language: str = "English"
     base_language: str = "Portuguese"
     placement_available: bool = False
+    # False for an account that came through Google and never saw the form.
+    terms_accepted: bool = False
 
 
 class CompleteOnboardingSchema(BaseModel):
@@ -410,6 +412,8 @@ class CompleteOnboardingSchema(BaseModel):
     # valid answer: it means "start at the beginning".
     correct_levels: List[int] = Field(default_factory=list, max_length=20)
     skipped_placement: bool = False
+    accept_terms: Optional[bool] = None
+    accept_supervision: bool = False
 
 
 class OnboardingResultSchema(BaseModel):
@@ -1612,7 +1616,8 @@ class UserRegisterSchema(BaseModel):
     first_name: str = Field(min_length=1, max_length=80)
     last_name: str = Field(min_length=1, max_length=80)
     email: str = Field(min_length=5, max_length=254)
-    # Required unless the person says they are a foreigner (no CPF to give).
+    # Not asked for any more: studying does not need it, and the payment gateway
+    # collects it from whoever pays. Still checked when an older client sends it.
     cpf: Optional[str] = Field(default=None, max_length=18)
     is_foreign: bool = False
     # The real rule lives in services/password_policy.py so that the message can
@@ -1630,6 +1635,26 @@ class UserRegisterSchema(BaseModel):
     ai_api_key: Optional[str] = Field(default=None, max_length=500)
     ai_model: Optional[str] = Field(default=None, max_length=120)
     ai_base_url: Optional[str] = Field(default=None, max_length=300)
+    # None comes from a client that predates the record; False is a refusal.
+    accept_terms: Optional[bool] = None
+    accept_supervision: bool = False
+
+
+class GoogleLoginExchangeSchema(BaseModel):
+    code: str = Field(min_length=20, max_length=200)
+    verifier: str = Field(min_length=20, max_length=200)
+
+
+class PublicConfigSchema(BaseModel):
+    """What the screens before the login need to know about this deployment."""
+
+    google_login: bool
+    demo: bool
+    # "manual" (an administrator approves) or "open" (confirming the e-mail is enough).
+    signup_mode: str
+    email: bool
+    payments: bool
+    terms_version: str
 
 
 class UserLoginSchema(BaseModel):
@@ -1664,6 +1689,7 @@ class PlanSchema(BaseModel):
     # -1 means unlimited, in both fields.
     max_children: int
     monthly_ai_generations: int
+    daily_ai_generations: int = 0
     trial_days: int
 
 
@@ -1679,10 +1705,21 @@ class SubscriptionSchema(BaseModel):
     # What the account has cost so far this month, in the platform's currency.
     month_cost_cents: int = 0
     provider: str = "none"
+    # The AI generations this account gets per day, plan included.
+    daily_ai_limit: int = 0
+    # Whether there is a gateway to pay at, a charge that can be cancelled, and a
+    # checkout somebody opened and has not finished.
+    payments_enabled: bool = False
+    can_cancel: bool = False
+    checkout_pending: bool = False
+    trial_available: bool = False
 
 
 class CheckoutRequestSchema(BaseModel):
     plan_code: str
+    # Mercado Pago refuses the payment when the payer's account there uses another
+    # address, so the person may give the one they pay with.
+    payer_email: Optional[str] = Field(default=None, max_length=254)
 
 
 class CheckoutResponseSchema(BaseModel):

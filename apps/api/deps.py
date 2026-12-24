@@ -26,9 +26,21 @@ from sqlalchemy.orm.attributes import set_committed_value
 from sqlalchemy.pool import NullPool
 from sqlmodel import create_engine, select, Session
 
-from models.database import ChildProfile, UsageRecord, User, UserAISettings, UserSession
+from models.database import (
+    ChildProfile,
+    Subscription,
+    UsageRecord,
+    User,
+    UserAISettings,
+    UserSession,
+)
 from services.audio_store import build_audio_store
-from services.billing_service import period_key
+from services.billing_service import (
+    SUBSCRIPTION_CANCELED,
+    effective_status,
+    get_plan,
+    period_key,
+)
 from services.key_vault import build_key_vault
 from services.phrase_generator_service import (
     AI_PROVIDER_DEFAULT_MODELS,
@@ -101,7 +113,7 @@ PENDING_ACCOUNT_DETAIL = (
 )
 REJECTED_ACCOUNT_DETAIL = "Seu acesso foi recusado pelo administrador."
 NO_AI_CREDITS_DETAIL = (
-    "Seus créditos de IA de hoje acabaram. Eles voltam amanhã, ou o administrador pode ajustar o seu limite."
+    "Seus créditos de IA de hoje acabaram. Eles voltam amanhã. Para usar mais por dia, veja os planos em Conta."
 )
 
 
@@ -609,13 +621,47 @@ def user_has_ai_credit(user: User) -> bool:
     return user.ai_unlimited or user_is_admin(user) or user.ai_credits > 0
 
 
+def daily_ai_credit_limit(session: Session, user: User) -> int:
+    """What the account gets per day: its own limit, or its plan's if that is higher.
+
+    Taking the higher of the two keeps a limit the administrator raised by hand,
+    and makes paying for a plan worth what the plans page promises.
+    """
+
+    limit = max(0, user.ai_daily_credit_limit)
+    if user.id is None:
+        return limit
+    record = session.exec(select(Subscription).where(Subscription.user_id == user.id)).first()
+    if record is None:
+        return limit
+    status = effective_status(
+        stored_status=record.status,
+        trial_ends_at=record.trial_ends_at,
+        current_period_end=record.current_period_end,
+    )
+    if status == SUBSCRIPTION_CANCELED:
+        return limit
+    return max(limit, get_plan(record.plan_code).daily_ai_generations)
+
+
+def raise_ai_credits_to_plan(session: Session, user: User) -> None:
+    """Make a plan that just started count today, not only from tomorrow."""
+
+    refresh_daily_ai_credits(session, user)
+    available = daily_ai_credit_limit(session, user) - user.ai_credits_used_today
+    if available > user.ai_credits:
+        user.ai_credits = available
+        session.add(user)
+        session.commit()
+
+
 def refresh_daily_ai_credits(session: Session, user: User) -> None:
     """Refill one account once per local calendar day."""
 
     today = activity_today()
     if user.ai_credits_reset_date == today:
         return
-    user.ai_credits = max(0, user.ai_daily_credit_limit)
+    user.ai_credits = daily_ai_credit_limit(session, user)
     user.ai_credits_used_today = 0
     user.ai_credits_reset_date = today
     session.add(user)

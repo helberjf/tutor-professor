@@ -15,6 +15,8 @@ from schemas.schemas import ModuleSettingsSchema
 from schemas.schemas import ModuleSettingsUpdateSchema
 from schemas.schemas import PasswordChangeSchema
 from services import account_data
+from services import billing_gateway
+from services.mercadopago_service import PaymentGatewayError
 from services.modules import apply_module_changes
 from services.password_policy import password_policy_detail
 from services.password_policy import validate_password_strength
@@ -94,6 +96,17 @@ def delete_own_account(
         )
     if not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Senha incorreta.")
+
+    # First, because once the rows are gone nobody can stop the card from being
+    # charged for an account that no longer exists.
+    try:
+        billing_gateway.cancel_account_subscription(session, user.id or 0)
+    except PaymentGatewayError as exc:
+        logger.exception("Could not cancel the subscription of account %s", user.id)
+        raise HTTPException(
+            status_code=502,
+            detail="Não conseguimos cancelar a sua assinatura agora. Nada foi apagado; tente de novo em instantes.",
+        ) from exc
 
     email = user.email
     deleted = account_data.delete_account(session, user)

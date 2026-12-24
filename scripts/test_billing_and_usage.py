@@ -244,42 +244,58 @@ def test_usage_is_recorded_and_priced() -> None:
         require(cost == 3, f"30000 micros is 3 cents, got {cost}")
 
 
-def test_plan_credits_top_up_once_per_period() -> None:
-    """The plan allowance arrives as credits, and only once a period."""
+def test_a_plan_raises_the_daily_ai_limit() -> None:
+    """Paying for a plan has to be worth what the plans page promises."""
 
     with Session(main.engine) as session:
         user = session.exec(select(main.User).where(main.User.email == EMAIL)).first()
         require(user is not None and user.id is not None, "the account should exist")
         # The webhook checks left this account on the study plan.
-        user.ai_credits = 0
-        user.ai_credits_period = None
-        session.add(user)
-        session.commit()
-
-        main.top_up_plan_credits(session, user)
         plan = main.get_plan("study")
+        require(plan.daily_ai_generations == 50, f"1500 a month is 50 a day, got {plan.daily_ai_generations}")
         require(
-            user.ai_credits == plan.monthly_ai_generations,
-            f"expected {plan.monthly_ai_generations} credits, got {user.ai_credits}",
+            main.daily_ai_credit_limit(session, user) == 50,
+            "the study plan must lift the daily limit",
         )
 
-        # Spending them and asking again in the same period must not refill.
-        user.ai_credits = 5
+        user.ai_credits = 1
+        user.ai_credits_used_today = 2
         session.add(user)
         session.commit()
-        main.top_up_plan_credits(session, user)
-        require(user.ai_credits == 5, f"a second top-up in the same period refilled: {user.ai_credits}")
+        main.raise_ai_credits_to_plan(session, user)
+        require(user.ai_credits == 48, f"a plan that just started counts today, got {user.ai_credits}")
 
-        # Credits the administrator granted by hand survive the next period.
-        user.ai_credits = plan.monthly_ai_generations + 500
-        user.ai_credits_period = "1999-01"
+        # A limit the administrator raised above the plan is kept.
+        user.ai_daily_credit_limit = 80
         session.add(user)
         session.commit()
-        main.top_up_plan_credits(session, user)
-        require(
-            user.ai_credits == plan.monthly_ai_generations + 500,
-            f"the top-up took away granted credits: {user.ai_credits}",
-        )
+        require(main.daily_ai_credit_limit(session, user) == 80, "a higher limit set by hand must win")
+        user.ai_daily_credit_limit = 3
+        session.add(user)
+
+        # Cancelled, but the month was paid for: it lasts until it ends.
+        record = main.get_subscription(session, user.id)
+        record.status = "canceled"
+        record.current_period_end = datetime.utcnow() + timedelta(days=5)
+        session.add(record)
+        session.commit()
+        require(main.get_entitlement(session, user).plan.code == "study", "the paid period must be honoured")
+        record.current_period_end = datetime.utcnow() - timedelta(minutes=1)
+        session.add(record)
+        session.commit()
+        require(main.get_entitlement(session, user).plan.code == "free", "after it, the free plan")
+        require(main.daily_ai_credit_limit(session, user) == 3, "and the free daily limit")
+
+        # No news from the gateway: a few days of grace, then free.
+        record.status = "active"
+        record.current_period_end = datetime.utcnow() - timedelta(days=3)
+        session.add(record)
+        session.commit()
+        require(main.get_entitlement(session, user).plan.code == "study", "a late charge has a grace period")
+        record.current_period_end = datetime.utcnow() - timedelta(days=8)
+        session.add(record)
+        session.commit()
+        require(main.get_entitlement(session, user).plan.code == "free", "an unpaid plan must end")
 
 
 def main_entry() -> None:
@@ -289,7 +305,7 @@ def main_entry() -> None:
     asyncio.run(run_http_checks())
     asyncio.run(run_webhook_checks())
     test_usage_is_recorded_and_priced()
-    test_plan_credits_top_up_once_per_period()
+    test_a_plan_raises_the_daily_ai_limit()
     print("billing and usage: ok")
 
 

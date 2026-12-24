@@ -65,9 +65,22 @@ class EmailService:
             )
             self.provider = PROVIDER_CONSOLE
 
+    @property
+    def is_configured(self) -> bool:
+        """Whether a message actually leaves this machine."""
+
+        return self.provider != PROVIDER_CONSOLE
+
     def send(self, message: EmailMessageSpec) -> bool:
         """Deliver the message. Returns False when delivery failed."""
 
+        if self.provider == PROVIDER_CONSOLE and os.getenv("VERCEL"):
+            # The body carries links that open the account. On a hosted
+            # deployment the console is a log other people may read.
+            logger.warning(
+                "E-mail not sent, EMAIL_PROVIDER is not configured: subject=%s", message.subject
+            )
+            return False
         if self.provider == PROVIDER_CONSOLE:
             logger.info(
                 "[email:console] to=%s subject=%s\n%s",

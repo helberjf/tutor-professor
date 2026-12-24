@@ -5,6 +5,7 @@ local development data.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import sys
 import asyncio
@@ -13,6 +14,7 @@ import threading
 import time
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -2442,7 +2444,11 @@ async def run() -> None:
         assert_status(await client.post("/api/auth/logout"), 200, "auth logout")
         assert_status(await client.get("/api/auth/me"), 401, "me after logout")
 
-        google_start_response = await client.get("/api/auth/google/start?next=/parents", follow_redirects=False)
+        google_verifier = "v" * 43
+        google_start_response = await client.get(
+            f"/api/auth/google/start?next=/parents&challenge={hashlib.sha256(google_verifier.encode()).hexdigest()}",
+            follow_redirects=False,
+        )
         if google_start_response.status_code not in (302, 307):
             raise AssertionError(f"google start: expected redirect, got {google_start_response.status_code}: {google_start_response.text}")
         google_state = client.cookies.get("google_oauth_state")
@@ -2474,6 +2480,14 @@ async def run() -> None:
             raise AssertionError(
                 f"google callback: expected redirect, got {google_callback_response.status_code}: {google_callback_response.text}"
             )
+        google_login_code = parse_qs(urlsplit(google_callback_response.headers["location"]).fragment)["code"][0]
+        assert_status(
+            await client.post(
+                "/api/auth/google/exchange", json={"code": google_login_code, "verifier": google_verifier}
+            ),
+            200,
+            "google code exchange",
+        )
         google_me_response = await client.get("/api/auth/me")
         assert_status(google_me_response, 200, "me after google login")
         if google_me_response.json()["email"] != "google@example.com":

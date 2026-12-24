@@ -3,6 +3,8 @@
 Shared helpers still live in main.py for now; names the test scripts patch
 on `main` are read through `main.<name>` so those patches keep working.
 """
+import hmac
+import re
 import requests
 import secrets
 import uuid
@@ -13,6 +15,7 @@ from deps import USER_STATUS_APPROVED
 from deps import activity_today
 from deps import get_request_user_session
 from deps import get_session
+from deps import logger
 from fastapi import Depends
 from fastapi import HTTPException
 from fastapi import Request
@@ -22,12 +25,15 @@ from models.database import ChildProfile
 from models.database import User
 from models.database import UserSession
 from schemas.schemas import EmailRequestSchema
+from schemas.schemas import GoogleLoginExchangeSchema
 from schemas.schemas import PasswordResetRequestSchema
+from schemas.schemas import PublicConfigSchema
 from schemas.schemas import UserAISettingsUpdateSchema
 from schemas.schemas import UserLoginSchema
 from schemas.schemas import UserRegisterSchema
 from schemas.schemas import UserResponseSchema
 from schemas.schemas import VerifyEmailSchema
+from services import billing_gateway
 from services import demo_account
 from services.audience import resolve_age_group
 from services.password_policy import password_policy_detail
@@ -38,11 +44,14 @@ from urllib.parse import urlencode
 from fastapi import APIRouter
 from main import (
     AUTH_TOKEN_EMAIL_VERIFICATION,
+    AUTH_TOKEN_GOOGLE_LOGIN,
     AUTH_TOKEN_PASSWORD_RESET,
     DEFAULT_DAILY_AI_CREDITS,
     GENERIC_EMAIL_SENT_DETAIL,
     GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET,
+    GOOGLE_LOGIN_CODE_TTL,
+    GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME,
     GOOGLE_OAUTH_NEXT_COOKIE_NAME,
     GOOGLE_OAUTH_STATE_COOKIE_NAME,
     GOOGLE_REDIRECT_URI,
@@ -51,23 +60,30 @@ from main import (
     PARENT_COOKIE_SECURE,
     SIGNUP_MODE,
     SIGNUP_MODE_OPEN,
+    TERMS_VERSION,
     USER_STATUS_PENDING,
     account_lock_remaining_seconds,
     build_frontend_redirect,
     build_user_response,
+    child_needs_supervision,
     clear_failed_logins,
     clear_parent_session,
     consume_auth_token,
     create_parent_session,
     demo_login_available,
     effective_user_status,
+    email_service,
     get_or_create_google_user,
+    google_login_challenge,
     google_oauth_configured,
     hash_cpf,
     hash_password,
+    issue_auth_token,
     normalize_oauth_next,
+    notify_admin_of_signup,
     oauth_destination,
     password_needs_rehash,
+    record_terms_acceptance,
     register_failed_login,
     revoke_all_sessions_for_user,
     save_ai_settings_for_user,
@@ -82,6 +98,24 @@ from main import (
 
 
 router = APIRouter()
+
+# What the website sends to start a Google sign-in: the SHA-256 of a secret it
+# keeps to itself.
+_CHALLENGE = re.compile(r"^[0-9a-f]{64}$")
+
+
+@router.get("/api/auth/config", response_model=PublicConfigSchema)
+def public_config() -> PublicConfigSchema:
+    """What this deployment offers, so no screen shows a button that cannot work."""
+
+    return PublicConfigSchema(
+        google_login=google_oauth_configured(),
+        demo=demo_login_available(),
+        signup_mode=SIGNUP_MODE,
+        email=email_service.is_configured,
+        payments=billing_gateway.is_configured(),
+        terms_version=TERMS_VERSION,
+    )
 
 
 @router.post("/api/auth/email/resend", status_code=202)
@@ -164,8 +198,11 @@ def user_register(
     payload: UserRegisterSchema,
     session: Session = Depends(get_session),
 ) -> UserResponseSchema:
-    if not payload.is_foreign and not validate_cpf(payload.cpf or ""):
+    has_cpf = bool((payload.cpf or "").strip()) and not payload.is_foreign
+    if has_cpf and not validate_cpf(payload.cpf or ""):
         raise HTTPException(status_code=422, detail="CPF inválido.")
+    if payload.accept_terms is False:
+        raise HTTPException(status_code=422, detail="Aceite os termos de uso para criar a conta.")
 
     # The browser shows the same rules while typing, but this is the check that
     # actually holds: a direct HTTP call never runs the client-side meter.
@@ -177,10 +214,10 @@ def user_register(
     if demo_account.is_demo_email(email) or session.exec(select(User).where(User.email == email)).first():
         raise HTTPException(status_code=409, detail="Este e-mail já está cadastrado.")
 
-    if payload.is_foreign:
-        # The column is unique and not null; a foreigner has no CPF, so the
-        # account gets a one-off marker (same idea as the Google sign-up).
-        cpf_hash = f"foreign:{uuid.uuid4().hex}"
+    if not has_cpf:
+        # The column is unique and not null, and nobody has to give a CPF, so
+        # the account gets a one-off marker (same idea as the Google sign-up).
+        cpf_hash = f"none:{uuid.uuid4().hex}"
     else:
         cpf_hash = hash_cpf(payload.cpf or "")
         if session.exec(select(User).where(User.cpf_hash == cpf_hash)).first():
@@ -202,6 +239,8 @@ def user_register(
         ai_daily_credit_limit=DEFAULT_DAILY_AI_CREDITS,
         ai_credits_reset_date=activity_today(),
     )
+    if payload.accept_terms:
+        record_terms_acceptance(user)
     session.add(user)
     session.commit()
     session.refresh(user)
@@ -210,6 +249,7 @@ def user_register(
         # In open mode this is the barrier that replaces the approval queue; in
         # manual mode it is still what makes a password reset possible later.
         send_verification_email(user, session)
+        notify_admin_of_signup(user)
 
     child_name = (payload.child_name or payload.first_name).strip() or "Estudante"
     birth_date = validate_birth_date(payload.birth_date)
@@ -221,6 +261,8 @@ def user_register(
         base_language=(payload.base_language or "Portuguese").strip(),
         user_id=user.id,
     )
+    if payload.accept_supervision and child_needs_supervision(child):
+        child.supervision_accepted_at = datetime.utcnow()
     session.add(child)
     session.commit()
 
@@ -355,10 +397,46 @@ def user_logout(
     return {"status": "success"}
 
 
+# ── Google ────────────────────────────────────────────────────────────────────
+# The API and the website live on different domains, so a cookie set here is one
+# the website never sees. The callback hands over a one-time code instead, and
+# the website trades it for its session. The code is useless without the secret
+# the same browser tab kept when it started (`verifier`), which is what stops
+# somebody from sending a link that signs another person in to the wrong account.
+
+
+def _google_cookie_options() -> dict:
+    return {
+        "httponly": True,
+        "secure": PARENT_COOKIE_SECURE,
+        "samesite": PARENT_COOKIE_SAMESITE,
+        "domain": PARENT_COOKIE_DOMAIN,
+    }
+
+
+def _finish_google_redirect(target: str) -> RedirectResponse:
+    redirect = RedirectResponse(target)
+    for cookie in (
+        GOOGLE_OAUTH_STATE_COOKIE_NAME,
+        GOOGLE_OAUTH_NEXT_COOKIE_NAME,
+        GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME,
+    ):
+        redirect.delete_cookie(key=cookie, **_google_cookie_options())
+    return redirect
+
+
+def _google_failure(reason: str) -> RedirectResponse:
+    """Back to the sign-in screen, which explains it, instead of raw JSON."""
+
+    return _finish_google_redirect(build_frontend_redirect(f"/login?google={reason}"))
+
+
 @router.get("/api/auth/google/start")
-def google_auth_start(next: str = "/parents") -> RedirectResponse:
+def google_auth_start(next: str = "/parents", challenge: str = "") -> RedirectResponse:
     if not google_oauth_configured():
-        raise HTTPException(status_code=503, detail="OAuth do Google não está configurado no backend.")
+        return _google_failure("indisponivel")
+    if not _CHALLENGE.fullmatch(challenge):
+        return _google_failure("falhou")
 
     state = secrets.token_urlsafe(32)
     redirect = RedirectResponse(
@@ -374,24 +452,12 @@ def google_auth_start(next: str = "/parents") -> RedirectResponse:
             }
         )
     )
-    redirect.set_cookie(
-        key=GOOGLE_OAUTH_STATE_COOKIE_NAME,
-        value=state,
-        httponly=True,
-        secure=PARENT_COOKIE_SECURE,
-        samesite=PARENT_COOKIE_SAMESITE,
-        domain=PARENT_COOKIE_DOMAIN,
-        max_age=600,
-    )
-    redirect.set_cookie(
-        key=GOOGLE_OAUTH_NEXT_COOKIE_NAME,
-        value=normalize_oauth_next(next),
-        httponly=True,
-        secure=PARENT_COOKIE_SECURE,
-        samesite=PARENT_COOKIE_SAMESITE,
-        domain=PARENT_COOKIE_DOMAIN,
-        max_age=600,
-    )
+    for key, value in (
+        (GOOGLE_OAUTH_STATE_COOKIE_NAME, state),
+        (GOOGLE_OAUTH_NEXT_COOKIE_NAME, normalize_oauth_next(next)),
+        (GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME, challenge),
+    ):
+        redirect.set_cookie(key=key, value=value, max_age=600, **_google_cookie_options())
     return redirect
 
 
@@ -403,12 +469,18 @@ def google_auth_callback(
     session: Session = Depends(get_session),
 ) -> RedirectResponse:
     if not google_oauth_configured():
-        raise HTTPException(status_code=503, detail="OAuth do Google não está configurado no backend.")
-    expected_state = request.cookies.get(GOOGLE_OAUTH_STATE_COOKIE_NAME)
-    if not state or not expected_state or state != expected_state:
-        raise HTTPException(status_code=400, detail="State do Google inválido.")
+        return _google_failure("indisponivel")
+    expected_state = request.cookies.get(GOOGLE_OAUTH_STATE_COOKIE_NAME) or ""
+    challenge = request.cookies.get(GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME) or ""
+    if (
+        not state
+        or not hmac.compare_digest(state.encode("utf-8"), expected_state.encode("utf-8"))
+        or not _CHALLENGE.fullmatch(challenge)
+    ):
+        return _google_failure("expirou")
     if not code:
-        raise HTTPException(status_code=400, detail="Código do Google ausente.")
+        # The person pressed "cancel" on Google's screen.
+        return _google_failure("cancelado")
 
     try:
         token_response = requests.post(
@@ -423,10 +495,10 @@ def google_auth_callback(
             timeout=20,
         )
         token_response.raise_for_status()
-        tokens = token_response.json()
-        access_token = tokens.get("access_token")
+        access_token = token_response.json().get("access_token")
         if not access_token:
-            raise HTTPException(status_code=400, detail="Google não retornou access_token.")
+            logger.warning("Google sign-in: the token answer carried no access_token")
+            return _google_failure("falhou")
 
         profile_response = requests.get(
             "https://openidconnect.googleapis.com/v1/userinfo",
@@ -435,30 +507,48 @@ def google_auth_callback(
         )
         profile_response.raise_for_status()
         profile = profile_response.json()
-    except HTTPException:
-        raise
-    except requests.RequestException as exc:
-        raise HTTPException(status_code=502, detail=f"Falha no login com Google: {exc}") from exc
+    except (requests.RequestException, ValueError):
+        logger.warning("Google sign-in failed talking to Google", exc_info=True)
+        return _google_failure("falhou")
 
-    if profile.get("email_verified") is False:
-        raise HTTPException(status_code=403, detail="E-mail do Google não verificado.")
+    # Only an explicit yes: the address is about to be trusted to find an account.
+    if profile.get("email_verified") not in (True, "true") or not profile.get("sub"):
+        return _google_failure("email")
+    if demo_account.is_demo_email(profile.get("email")):
+        return _google_failure("falhou")
 
     user = get_or_create_google_user(profile, session)
-    next_path = request.cookies.get(GOOGLE_OAUTH_NEXT_COOKIE_NAME)
-    redirect = RedirectResponse(
-        build_frontend_redirect(oauth_destination(next_path, user))
+    login_code = issue_auth_token(
+        user=user,
+        purpose=AUTH_TOKEN_GOOGLE_LOGIN,
+        ttl=GOOGLE_LOGIN_CODE_TTL,
+        session=session,
+        binding=challenge,
     )
-    create_parent_session(response=redirect, session=session, user_id=user.id)
-    redirect.delete_cookie(
-        key=GOOGLE_OAUTH_STATE_COOKIE_NAME,
-        domain=PARENT_COOKIE_DOMAIN,
-        secure=PARENT_COOKIE_SECURE,
-        samesite=PARENT_COOKIE_SAMESITE,
+    destination = oauth_destination(request.cookies.get(GOOGLE_OAUTH_NEXT_COOKIE_NAME), user)
+    # After the "#", so the code reaches the page and no server log on the way.
+    fragment = urlencode({"code": login_code, "next": destination})
+    return _finish_google_redirect(f"{build_frontend_redirect('/login/google')}#{fragment}")
+
+
+@router.post("/api/auth/google/exchange")
+def google_auth_exchange(
+    payload: GoogleLoginExchangeSchema,
+    response: Response,
+    session: Session = Depends(get_session),
+) -> dict[str, str]:
+    """Trade the one-time code for a session."""
+
+    user = consume_auth_token(
+        raw_token=payload.code,
+        purpose=AUTH_TOKEN_GOOGLE_LOGIN,
+        session=session,
+        binding=google_login_challenge(payload.verifier),
     )
-    redirect.delete_cookie(
-        key=GOOGLE_OAUTH_NEXT_COOKIE_NAME,
-        domain=PARENT_COOKIE_DOMAIN,
-        secure=PARENT_COOKIE_SECURE,
-        samesite=PARENT_COOKIE_SAMESITE,
-    )
-    return redirect
+    token = create_parent_session(response=response, session=session, user_id=user.id)
+    return {
+        "status": "success",
+        "name": user.first_name,
+        "token": token,
+        "account_status": effective_user_status(user),
+    }

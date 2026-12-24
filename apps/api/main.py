@@ -449,6 +449,8 @@ from deps import (  # noqa: E402
     PARENT_SESSION_COOKIE_NAME,
     phrase_generation_service,
     record_usage,
+    daily_ai_credit_limit,
+    raise_ai_credits_to_plan,
     refresh_daily_ai_credits,
     request_session_token,
     require_parent_session,
@@ -521,6 +523,10 @@ GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "").strip()
 FRONTEND_BASE_URL = os.getenv("FRONTEND_BASE_URL", "http://localhost:3000").rstrip("/")
 GOOGLE_OAUTH_STATE_COOKIE_NAME = "google_oauth_state"
 GOOGLE_OAUTH_NEXT_COOKIE_NAME = "google_oauth_next"
+GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME = "google_oauth_challenge"
+# The terms and privacy text in force. Change it when the text changes, so the
+# record says which version each person accepted.
+TERMS_VERSION = os.getenv("TERMS_VERSION", "2026-12").strip()[:20]
 
 AI_PROVIDER_OPTIONS: list[dict[str, str | bool]] = [
     {"id": "gemini", "label": "Gemini", "default_model": AI_PROVIDER_DEFAULT_MODELS["gemini"], "requires_base_url": False, "is_default": True},
@@ -535,7 +541,18 @@ LEGACY_FLASHCARDS_SUBJECT_OWNER_EMAIL = "helberjf@gmail.com"
 LEGACY_FLASHCARDS_SUBJECT_NAME = "flashcards antigos"
 
 
-app = FastAPI(title="Tutor and Professor API", version="1.0.0")
+# The interactive docs list every route, the administrator's included. Useful on
+# a developer's machine, of no use to a customer: a hosted deployment has to ask.
+EXPOSE_API_DOCS = (
+    os.getenv("EXPOSE_API_DOCS", "false" if os.getenv("VERCEL") else "true").strip().lower() == "true"
+)
+app = FastAPI(
+    title="Tutor and Professor API",
+    version="1.0.0",
+    docs_url="/docs" if EXPOSE_API_DOCS else None,
+    redoc_url="/redoc" if EXPOSE_API_DOCS else None,
+    openapi_url="/openapi.json" if EXPOSE_API_DOCS else None,
+)
 
 # ── The account behind a request ──────────────────────────────────────────────
 # The access log, the rate limiter and the module gate below all want to know
@@ -711,6 +728,7 @@ AI_RATE_RULE = RateLimitRule(
 TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "false").lower() == "true"
 RATE_LIMITED_AUTH_PATHS = {
     "/api/auth/demo",
+    "/api/auth/google/exchange",
     "/api/auth/login",
     "/api/auth/register",
     "/api/auth/password/forgot",
@@ -4687,30 +4705,6 @@ def count_metered_generations(session: Session, user_id: int, *, period: str | N
     )
 
 
-def top_up_plan_credits(session: Session, user: User) -> None:
-    """Give the account the credits its plan includes, once per period.
-
-    Idempotent by design: the period the balance was last filled for is stored
-    on the account, so calling this on every generation costs one comparison and
-    fills nothing twice. Credits the administrator granted by hand are never
-    taken away — the top-up raises the balance, it does not overwrite it.
-    """
-
-    if user.id is None or user.ai_unlimited:
-        return
-    entitlement = get_entitlement(session, user)
-    allowance = entitlement.plan.monthly_ai_generations
-    if allowance <= 0 or not entitlement.is_entitled:
-        return
-    current_period = period_key()
-    if user.ai_credits_period == current_period:
-        return
-    user.ai_credits = max(user.ai_credits, allowance)
-    user.ai_credits_period = current_period
-    session.add(user)
-    session.commit()
-
-
 def get_subscription(session: Session, user_id: int) -> Subscription | None:
     return session.exec(select(Subscription).where(Subscription.user_id == user_id)).first()
 
@@ -4736,6 +4730,7 @@ def get_entitlement(session: Session, user: User | None) -> Entitlement:
     status = effective_status(
         stored_status=record.status if record else SUBSCRIPTION_ACTIVE,
         trial_ends_at=record.trial_ends_at if record else None,
+        current_period_end=record.current_period_end if record else None,
     )
     # A trial that ran out drops the account to the free plan rather than to
     # nothing: they keep reading what they already have.
@@ -5444,6 +5439,11 @@ def _prefetch_study_questions_job(
 # here?", which is not a question a stranger gets to ask.
 AUTH_TOKEN_EMAIL_VERIFICATION = "email_verification"
 AUTH_TOKEN_PASSWORD_RESET = "password_reset"
+# Carries a finished Google sign-in from the API's domain to the website's. It
+# goes through the address bar, so it lives for two minutes and only works
+# together with the secret kept in the tab that started the sign-in.
+AUTH_TOKEN_GOOGLE_LOGIN = "google_login"
+GOOGLE_LOGIN_CODE_TTL = timedelta(minutes=2)
 EMAIL_VERIFICATION_TTL_HOURS = int(os.getenv("EMAIL_VERIFICATION_TTL_HOURS", "48"))
 PASSWORD_RESET_TTL_MINUTES = int(os.getenv("PASSWORD_RESET_TTL_MINUTES", "60"))
 GENERIC_EMAIL_SENT_DETAIL = (
@@ -5456,8 +5456,18 @@ def hash_auth_token(token: str) -> str:
     return hashlib.sha256(f"{SESSION_SECRET}:auth:{token}".encode("utf-8")).hexdigest()
 
 
-def issue_auth_token(*, user: User, purpose: str, ttl: timedelta, session: Session) -> str:
-    """Mint a one-time token, spending any earlier one for the same purpose."""
+def google_login_challenge(verifier: str) -> str:
+    return hashlib.sha256(verifier.encode("utf-8")).hexdigest()
+
+
+def issue_auth_token(
+    *, user: User, purpose: str, ttl: timedelta, session: Session, binding: str = ""
+) -> str:
+    """Mint a one-time token, spending any earlier one for the same purpose.
+
+    ``binding`` is mixed into what is stored, so the token alone is not enough:
+    whoever spends it has to present the same binding.
+    """
 
     if user.id is None:
         raise HTTPException(status_code=500, detail="Usuário sem id.")
@@ -5476,7 +5486,7 @@ def issue_auth_token(*, user: User, purpose: str, ttl: timedelta, session: Sessi
         AuthToken(
             user_id=user.id,
             purpose=purpose,
-            token_hash=hash_auth_token(raw_token),
+            token_hash=hash_auth_token(raw_token + binding),
             expires_at=now + ttl,
             created_at=now,
         )
@@ -5485,10 +5495,12 @@ def issue_auth_token(*, user: User, purpose: str, ttl: timedelta, session: Sessi
     return raw_token
 
 
-def consume_auth_token(*, raw_token: str, purpose: str, session: Session) -> User:
+def consume_auth_token(
+    *, raw_token: str, purpose: str, session: Session, binding: str = ""
+) -> User:
     record = session.exec(
         select(AuthToken).where(
-            AuthToken.token_hash == hash_auth_token(raw_token),
+            AuthToken.token_hash == hash_auth_token(raw_token + binding),
             AuthToken.purpose == purpose,
         )
     ).first()
@@ -5550,6 +5562,46 @@ def send_password_reset_email(user: User, session: Session) -> None:
     )
 
 
+def notify_admin_of_signup(user: User) -> None:
+    """Tell the administrator there is somebody waiting at the door."""
+
+    if not ADMIN_EMAIL or user.email == ADMIN_EMAIL or user.status != USER_STATUS_PENDING:
+        return
+    if SIGNUP_MODE == SIGNUP_MODE_OPEN:
+        # The person lets themselves in by confirming the address.
+        return
+    email_service.send(
+        EmailMessageSpec(
+            to=ADMIN_EMAIL,
+            subject="Novo cadastro aguardando aprovação — Tutor and Professor",
+            body=(
+                f"{user.first_name} {user.last_name} ({user.email}) criou uma conta e "
+                "está aguardando a sua aprovação:\n\n"
+                f"{FRONTEND_BASE_URL}/admin"
+            ),
+        )
+    )
+
+
+def send_review_result_email(user: User) -> None:
+    """Tell the person the answer, instead of leaving them to keep trying."""
+
+    if user.status == USER_STATUS_APPROVED:
+        subject = "Sua conta foi liberada — Tutor and Professor"
+        body = (
+            f"Olá, {user.first_name}!\n\n"
+            "Sua conta foi aprovada. Você já pode entrar e começar a estudar:\n\n"
+            f"{FRONTEND_BASE_URL}/login"
+        )
+    else:
+        subject = "Sobre o seu cadastro — Tutor and Professor"
+        body = (
+            f"Olá, {user.first_name}!\n\n"
+            "Seu cadastro não foi aprovado desta vez, então a conta não dá acesso ao aplicativo."
+        )
+    email_service.send(EmailMessageSpec(to=user.email, subject=subject, body=body))
+
+
 def revoke_all_sessions_for_user(user_id: int, session: Session) -> None:
     for record in session.exec(select(UserSession).where(UserSession.user_id == user_id)).all():
         session.delete(record)
@@ -5562,7 +5614,8 @@ def demo_login_available() -> bool:
 
 def normalize_oauth_next(next_path: str | None) -> str:
     value = (next_path or "/parents").strip()
-    if not value.startswith("/") or value.startswith("//"):
+    # A browser reads "/\\host" as "//host", which is another site.
+    if not value.startswith("/") or value.startswith("//") or "\\" in value:
         return "/parents"
     return value
 
@@ -5580,7 +5633,7 @@ def build_frontend_redirect(next_path: str | None) -> str:
 # which language it wants explanations in — so a new account goes through the
 # guided first run, where it is asked. Leaving the question alone there keeps
 # the default the profile already has, Portuguese.
-_DEFAULT_OAUTH_LANDINGS = {"/", "/account", "/parents"}
+_DEFAULT_OAUTH_LANDINGS = {"/", "/account", "/parents", "/study"}
 
 
 def oauth_destination(next_path: str | None, user: User) -> str:
@@ -5602,6 +5655,7 @@ def get_or_create_google_user(profile: dict, session: Session) -> User:
 
     first_name = str(profile.get("given_name") or "").strip() or email.split("@")[0]
     last_name = str(profile.get("family_name") or "").strip() or "Google"
+    is_new = user is None
     if user is None:
         user = User(
             first_name=first_name,
@@ -5621,6 +5675,13 @@ def get_or_create_google_user(profile: dict, session: Session) -> User:
             ai_credits_reset_date=activity_today(),
         )
     else:
+        if user.google_sub is None and user.email_verified_at is None:
+            # Whoever made this account never proved the address was theirs, and
+            # Google just did. The old password goes, or a stranger who signed up
+            # with somebody else's e-mail would keep a way in.
+            user.password_hash = hash_password(secrets.token_urlsafe(32))
+            if user.id is not None:
+                revoke_all_sessions_for_user(user.id, session)
         user.google_sub = google_sub
         user.auth_provider = "google" if user.auth_provider == "password" else user.auth_provider
         if not user.first_name:
@@ -5628,9 +5689,19 @@ def get_or_create_google_user(profile: dict, session: Session) -> User:
         if not user.last_name:
             user.last_name = last_name
 
+    # Google already confirmed the address, which is what open signup asks for.
+    if user.email_verified_at is None:
+        user.email_verified_at = datetime.utcnow()
+    if SIGNUP_MODE == SIGNUP_MODE_OPEN and user.status == USER_STATUS_PENDING:
+        user.status = USER_STATUS_APPROVED
+        user.reviewed_at = datetime.utcnow()
+        user.review_note = "Aprovada automaticamente: e-mail confirmado pelo Google."
+
     session.add(user)
     session.commit()
     session.refresh(user)
+    if is_new:
+        notify_admin_of_signup(user)
 
     if not session.exec(select(ChildProfile).where(ChildProfile.user_id == user.id)).first():
         session.add(ChildProfile(name=user.first_name or "Estudante", age_group=DEFAULT_AGE_GROUP, user_id=user.id))
@@ -5667,11 +5738,10 @@ def _module_settings_response(user: User | None) -> ModuleSettingsSchema:
 
 
 # ── Billing ───────────────────────────────────────────────────────────────────
-# The gateway is deliberately not wired in: an app that only works once someone
-# has a Stripe account is an app nobody can run. What is here is everything that
-# does not depend on one — the catalogue, the account's entitlement, the usage
-# it has run up, and the webhook that a gateway will call. Turning a gateway on
-# means filling in BILLING_PROVIDER and the checkout call, not rewriting limits.
+# Everything here works with no gateway: the catalogue, the account's entitlement
+# and the usage it has run up. Mercado Pago is switched on by environment
+# variables and lives in services/billing_gateway.py. The signed webhook below is
+# the generic one, for a gateway that posts our own event format.
 BILLING_PROVIDER = os.getenv("BILLING_PROVIDER", "none").strip().lower()
 BILLING_WEBHOOK_SECRET = os.getenv("BILLING_WEBHOOK_SECRET", "").strip()
 BILLING_NOT_CONFIGURED_DETAIL = (
@@ -5689,6 +5759,7 @@ def _plan_schema(plan: Plan) -> PlanSchema:
         interval=plan.interval,
         max_children=plan.max_children,
         monthly_ai_generations=plan.monthly_ai_generations,
+        daily_ai_generations=max(plan.daily_ai_generations, DEFAULT_DAILY_AI_CREDITS),
         trial_days=plan.trial_days,
     )
 
@@ -5701,6 +5772,11 @@ def month_cost_cents(session: Session, user_id: int) -> int:
         )
     ).one()
     return int(total_micros or 0) // 10_000
+
+
+def record_terms_acceptance(user: User) -> None:
+    user.terms_accepted_at = datetime.utcnow()
+    user.terms_version = TERMS_VERSION
 
 
 def _webhook_signature_is_valid(raw_body: bytes, signature: str) -> bool:
@@ -5735,7 +5811,8 @@ def _apply_billing_event(*, event: dict, event_type: str, session: Session) -> b
     checkout: the browser can close, and a card can fail an hour later.
     """
 
-    data = event.get("data") or {}
+    data = event.get("data")
+    data = data if isinstance(data, dict) else {}
     email = str(data.get("customer_email") or "").lower().strip()
     user = (
         session.exec(select(User).where(User.email == email)).first() if email else None
@@ -6199,7 +6276,7 @@ def _admit_analysis_job(session: Session, workflow: dict) -> None:
     if metered:
         today = activity_today()
         if user.ai_credits_reset_date != today:
-            user.ai_credits = max(0, user.ai_daily_credit_limit)
+            user.ai_credits = daily_ai_credit_limit(session, user)
             user.ai_credits_used_today = 0
             user.ai_credits_reset_date = today
             session.add(user)
@@ -6683,6 +6760,7 @@ def _review_user_account(
             detail="A conta do administrador não passa pela fila de aprovação.",
         )
 
+    status_changed = user.status != status
     user.status = status
     user.reviewed_at = datetime.utcnow()
     user.reviewed_by_user_id = admin.id
@@ -6699,6 +6777,8 @@ def _review_user_account(
 
     session.commit()
     session.refresh(user)
+    if status_changed:
+        send_review_result_email(user)
 
     ai_settings = session.exec(
         select(UserAISettings).where(UserAISettings.user_id == user_id)

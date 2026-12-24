@@ -27,6 +27,8 @@ from schemas.schemas import AdminUserReviewSchema
 from schemas.schemas import UserAISettingsSchema
 from schemas.schemas import UserAISettingsUpdateSchema
 from services import account_data
+from services import billing_gateway
+from services.mercadopago_service import PaymentGatewayError
 from services.modules import is_module_enabled
 from sqlalchemy import func
 from sqlmodel import Session
@@ -35,6 +37,7 @@ from fastapi import APIRouter
 
 import main
 from main import (
+    SIGNUP_MODE,
     AdminFlashcardCreateSchema,
     AdminStudyStreak,
     AdminUserMetrics,
@@ -49,6 +52,8 @@ from main import (
     build_ai_settings_schema,
     compute_active_study_streak,
     effective_user_status,
+    email_service,
+    google_oauth_configured,
     save_ai_settings_for_user,
 )
 
@@ -84,6 +89,12 @@ def admin_system_health(
         "status": "ok",
         "database": "ok",
         "timestamp": datetime.utcnow().isoformat(),
+        # What still has to be configured before strangers can use the app.
+        "email": "ok" if email_service.is_configured else "off",
+        "google_login": "ok" if google_oauth_configured() else "off",
+        "payments": "ok" if billing_gateway.is_configured() else "off",
+        "payment_notifications": "ok" if billing_gateway.webhook_secret() else "off",
+        "signup_mode": SIGNUP_MODE,
     }
 
 
@@ -263,6 +274,15 @@ def admin_delete_user(
             status_code=409,
             detail="A conta do administrador não pode ser apagada.",
         )
+
+    try:
+        billing_gateway.cancel_account_subscription(session, user_id)
+    except PaymentGatewayError as exc:
+        logger.exception("Could not cancel the subscription of account %s", user_id)
+        raise HTTPException(
+            status_code=502,
+            detail="A assinatura desta conta não pôde ser cancelada no Mercado Pago. Nada foi apagado.",
+        ) from exc
 
     email = user.email
     deleted = account_data.delete_account(session, user)

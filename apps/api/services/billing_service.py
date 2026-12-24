@@ -5,14 +5,15 @@ limits change through a deploy, which is reviewable and revertable; a row edited
 in production at 2am is neither. The gateway keeps its own copy of the prices —
 this side only needs to know what each plan allows.
 
-Nothing here talks to a payment gateway. An account with no subscription row is
-on the free plan, so the whole app works with billing switched off, and turning
-a gateway on later changes which plan an account is on, not how limits work.
+Nothing here talks to a payment gateway (see billing_gateway.py). An account with
+no subscription row is on the free plan, so the whole app works with billing
+switched off, and turning a gateway on changes which plan an account is on, not
+how limits work.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
 PLAN_FREE = "free"
 PLAN_FAMILY = "family"
@@ -29,6 +30,12 @@ SUBSCRIPTION_CANCELED = "canceled"
 ENTITLED_STATUSES = (SUBSCRIPTION_TRIALING, SUBSCRIPTION_ACTIVE, SUBSCRIPTION_PAST_DUE)
 
 UNLIMITED = -1
+# How long a paid period may be overdue with no news from the gateway before the
+# account goes back to the free plan. Covers the gateway's own retries.
+PAYMENT_GRACE = timedelta(days=7)
+# A monthly allowance is handed out by the day, so one afternoon cannot spend
+# the month and leave the student with nothing.
+DAYS_PER_MONTH = 30
 
 
 @dataclass(frozen=True)
@@ -48,15 +55,18 @@ class Plan:
     def is_free(self) -> bool:
         return self.price_cents == 0
 
+    @property
+    def daily_ai_generations(self) -> int:
+        """The plan's AI allowance per day. The free plan has none of its own."""
+
+        return max(0, self.monthly_ai_generations) // DAYS_PER_MONTH
+
 
 PLANS: tuple[Plan, ...] = (
     Plan(
         code=PLAN_FREE,
         name="Gratuito",
-        description=(
-            "Um estudante, lições e revisão. A IA com Gemini usa o limite diário "
-            "definido para a conta."
-        ),
+        description="Um estudante, lições, revisão e um pouco de IA por dia.",
         price_cents=0,
         max_children=1,
         monthly_ai_generations=0,
@@ -64,7 +74,7 @@ PLANS: tuple[Plan, ...] = (
     Plan(
         code=PLAN_FAMILY,
         name="Família",
-        description="Até 3 estudantes, com o mesmo controle diário de IA da conta.",
+        description="Até 3 estudantes na mesma conta e mais IA por dia.",
         price_cents=3490,
         max_children=3,
         monthly_ai_generations=300,
@@ -73,7 +83,7 @@ PLANS: tuple[Plan, ...] = (
     Plan(
         code=PLAN_STUDY,
         name="Estudo",
-        description="Estudantes ilimitados e controle diário de IA pelo administrador.",
+        description="Estudantes ilimitados e o maior limite de IA por dia.",
         price_cents=6900,
         max_children=UNLIMITED,
         monthly_ai_generations=1500,
@@ -156,21 +166,30 @@ def effective_status(
     *,
     stored_status: str | None,
     trial_ends_at: datetime | None,
+    current_period_end: datetime | None = None,
     now: datetime | None = None,
 ) -> str:
     """Read the status as of this moment.
 
     A trial that ran out is over whether or not the gateway has told us yet, so
     the expiry is decided here rather than waiting for a webhook that might be
-    late or never arrive.
+    late or never arrive. The same goes for a paid period: a cancelled plan keeps
+    what was already paid for, and an unpaid one ends after the grace.
     """
 
+    moment = now or datetime.utcnow()
     status = (stored_status or SUBSCRIPTION_ACTIVE).strip().lower()
-    if status != SUBSCRIPTION_TRIALING:
+    if status == SUBSCRIPTION_TRIALING:
+        if trial_ends_at is None or trial_ends_at > moment:
+            return status
+        return SUBSCRIPTION_CANCELED
+    if current_period_end is None:
         return status
-    if trial_ends_at is None:
-        return status
-    return status if trial_ends_at > (now or datetime.utcnow()) else SUBSCRIPTION_CANCELED
+    if status == SUBSCRIPTION_CANCELED:
+        return SUBSCRIPTION_ACTIVE if current_period_end > moment else status
+    if current_period_end + PAYMENT_GRACE < moment:
+        return SUBSCRIPTION_CANCELED
+    return status
 
 
 def upgrade_message(plan: Plan, reason: str) -> str:

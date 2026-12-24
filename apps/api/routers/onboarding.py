@@ -30,6 +30,7 @@ from main import (
     child_needs_supervision,
     get_entitlement,
     get_request_user,
+    record_terms_acceptance,
     validate_birth_date,
 )
 
@@ -59,6 +60,7 @@ def get_onboarding_state(
         target_language=target_language,
         base_language=first.base_language if first else "Portuguese",
         placement_available=bool(build_placement_questions(target_language)),
+        terms_accepted=bool(user and user.terms_accepted_at),
     )
 
 
@@ -93,6 +95,8 @@ def complete_onboarding(
     session_record = main.require_parent_session(request, session)
     user = get_request_user(request=request, session=session)
     user_id = session_record.user_id
+    if payload.accept_terms is False:
+        raise HTTPException(status_code=422, detail="Aceite os termos de uso para continuar.")
 
     children = session.exec(
         select(ChildProfile)
@@ -131,8 +135,13 @@ def complete_onboarding(
     # can hand it back to the automatic ladder whenever it stops being right.
     child.level_override = level if level > MIN_CHILD_LEVEL else None
 
+    if payload.accept_supervision and child_needs_supervision(child):
+        child.supervision_accepted_at = datetime.utcnow()
+
     session.add(child)
     if user is not None:
+        if payload.accept_terms:
+            record_terms_acceptance(user)
         user.onboarding_completed_at = datetime.utcnow()
         session.add(user)
     session.commit()

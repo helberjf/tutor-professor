@@ -33,8 +33,9 @@ class User(SQLModel, table=True):
     ai_daily_credit_limit: int = Field(default=3, sa_column_kwargs={"server_default": "3"})
     ai_credits_reset_date: Optional[date] = Field(default=None)
     ai_unlimited: bool = Field(default=False, sa_column_kwargs={"server_default": "false"})
-    # "YYYY-MM" the plan allowance was last credited for, so a paid plan tops
-    # the balance up once a period instead of on every generation.
+    # No longer read: the plan's allowance now arrives by the day (see
+    # deps.daily_ai_credit_limit). The column stays so an older deployment keeps
+    # working against the same database.
     ai_credits_period: Optional[str] = Field(default=None, max_length=7)
     # Brute-force brake. The lock is short and self-healing on purpose: a
     # permanent one would let anybody lock a real person out just by guessing
@@ -51,6 +52,10 @@ class User(SQLModel, table=True):
     # Set when the guided first-run finished (child, language, placement). Null
     # means the account still gets sent to /onboarding after login.
     onboarding_completed_at: Optional[datetime] = Field(default=None)
+    # When the person accepted the terms and the privacy policy, and which text
+    # it was. Null on accounts older than the record.
+    terms_accepted_at: Optional[datetime] = Field(default=None)
+    terms_version: Optional[str] = Field(default=None, max_length=20)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 
@@ -91,6 +96,9 @@ class Subscription(SQLModel, table=True):
     provider: str = Field(default="none", max_length=40)
     provider_customer_id: Optional[str] = Field(default=None, max_length=120, index=True)
     provider_subscription_id: Optional[str] = Field(default=None, max_length=120, index=True)
+    # A checkout that was opened and not paid yet. It grants nothing until the
+    # gateway confirms it, and only then takes the place of the id above.
+    pending_subscription_id: Optional[str] = Field(default=None, max_length=120)
     trial_ends_at: Optional[datetime] = Field(default=None)
     current_period_start: Optional[datetime] = Field(default=None)
     current_period_end: Optional[datetime] = Field(default=None)
@@ -212,6 +220,8 @@ class ChildProfile(SQLModel, table=True):
     # Asked for at signup and in the account area. It decides whether this is a
     # minor's profile, which is what the supervision clause in the terms hangs on.
     birth_date: Optional[date] = Field(default=None)
+    # When the account holder accepted to supervise this minor's use.
+    supervision_accepted_at: Optional[datetime] = Field(default=None)
     base_language: str = "Portuguese"
     current_level: int = 1
     # When set, the child (or parent) pinned the level by hand and the automatic
