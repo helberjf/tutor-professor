@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C2 - Ironia e nuances",
+  "theme": "Nuances",
+  "objective": "Perceber o que é dito nas entrelinhas.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "That is a bit rich",
+        "phrase_pt": "Olha quem fala",
+        "word_by_word": [
+          {
+            "en": "That is",
+            "pt": "isso é"
+          },
+          {
+            "en": "a bit",
+            "pt": "um pouco"
+          },
+          {
+            "en": "rich",
+            "pt": "rico, exagerado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "not exactly a genius",
+        "phrase_pt": "não é exatamente um gênio",
+        "word_by_word": [
+          {
+            "en": "not exactly",
+            "pt": "não exatamente"
+          },
+          {
+            "en": "a genius",
+            "pt": "um gênio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I could not care less",
+        "phrase_pt": "Eu não poderia me importar menos",
+        "word_by_word": [
+          {
+            "en": "I could not",
+            "pt": "eu não poderia"
+          },
+          {
+            "en": "care",
+            "pt": "me importar"
+          },
+          {
+            "en": "less",
+            "pt": "menos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "for what it is worth",
+        "phrase_pt": "se serve de alguma coisa",
+        "word_by_word": [
+          {
+            "en": "for what",
+            "pt": "pelo que"
+          },
+          {
+            "en": "it is worth",
+            "pt": "isso vale"
+          }
+        ]
+      },
+      {
+        "phrase_en": "or so they say",
+        "phrase_pt": "ou é o que dizem",
+        "word_by_word": [
+          {
+            "en": "or",
+            "pt": "ou"
+          },
+          {
+            "en": "so",
+            "pt": "assim"
+          },
+          {
+            "en": "they say",
+            "pt": "eles dizem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a backhanded compliment",
+        "phrase_pt": "um elogio com veneno",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "backhanded",
+            "pt": "com segundas intenções"
+          },
+          {
+            "en": "compliment",
+            "pt": "elogio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the elephant in the room",
+        "phrase_pt": "o assunto que todos evitam",
+        "word_by_word": [
+          {
+            "en": "the elephant",
+            "pt": "o elefante"
+          },
+          {
+            "en": "in the room",
+            "pt": "na sala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "if anything, it is worse",
+        "phrase_pt": "na verdade, está pior",
+        "word_by_word": [
+          {
+            "en": "if anything",
+            "pt": "na verdade"
+          },
+          {
+            "en": "it is",
+            "pt": "está"
+          },
+          {
+            "en": "worse",
+            "pt": "pior"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "That is a bit rich",
+      "word_pt": "Olha quem fala",
+      "example_sentence_en": "He called me lazy? That is a bit rich.",
+      "example_sentence_pt": "Ele me chamou de preguiçoso? Olha quem fala."
+    },
+    {
+      "word_en": "not exactly a genius",
+      "word_pt": "não é exatamente um gênio",
+      "example_sentence_en": "He is nice, but not exactly a genius.",
+      "example_sentence_pt": "Ele é legal, mas não é exatamente um gênio."
+    },
+    {
+      "word_en": "I could not care less",
+      "word_pt": "Eu não poderia me importar menos",
+      "example_sentence_en": "I could not care less about the gossip.",
+      "example_sentence_pt": "Eu não poderia me importar menos com a fofoca."
+    },
+    {
+      "word_en": "for what it is worth",
+      "word_pt": "se serve de alguma coisa",
+      "example_sentence_en": "For what it is worth, I believed you.",
+      "example_sentence_pt": "Se serve de alguma coisa, eu acreditei em você."
+    },
+    {
+      "word_en": "or so they say",
+      "word_pt": "ou é o que dizem",
+      "example_sentence_en": "Money does not buy happiness, or so they say.",
+      "example_sentence_pt": "Dinheiro não compra felicidade, ou é o que dizem."
+    },
+    {
+      "word_en": "a backhanded compliment",
+      "word_pt": "um elogio com veneno",
+      "example_sentence_en": "What he said was a backhanded compliment.",
+      "example_sentence_pt": "O que ele disse foi um elogio com veneno."
+    },
+    {
+      "word_en": "the elephant in the room",
+      "word_pt": "o assunto que todos evitam",
+      "example_sentence_en": "Let's talk about the elephant in the room.",
+      "example_sentence_pt": "Vamos falar sobre o assunto que todos evitam."
+    },
+    {
+      "word_en": "if anything, it is worse",
+      "word_pt": "na verdade, está pior",
+      "example_sentence_en": "Nothing improved. If anything, it is worse.",
+      "example_sentence_pt": "Nada melhorou. Na verdade, está pior."
+    }
+  ]
+}

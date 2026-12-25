@@ -13,7 +13,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "shirt",
@@ -47,7 +47,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "jacket",
@@ -100,16 +100,12 @@
         "phrase_pt": "Calce os sapatos",
         "word_by_word": [
           {
-            "en": "Put",
+            "en": "Put on",
             "pt": "calce"
           },
           {
-            "en": "on",
-            "pt": "em"
-          },
-          {
             "en": "your",
-            "pt": "seu"
+            "pt": "seus"
           },
           {
             "en": "shoes",
@@ -122,12 +118,8 @@
         "phrase_pt": "Está grande demais",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "too",

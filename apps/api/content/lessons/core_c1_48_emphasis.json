@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C1 - Ênfase e inversão",
+  "theme": "Ênfase",
+  "objective": "Dar força à frase mudando a ordem das palavras.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Never have I seen such a mess",
+        "phrase_pt": "Nunca vi tamanha bagunça",
+        "word_by_word": [
+          {
+            "en": "Never",
+            "pt": "nunca"
+          },
+          {
+            "en": "have I seen",
+            "pt": "eu vi"
+          },
+          {
+            "en": "such a mess",
+            "pt": "tamanha bagunça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Not until later did I realise",
+        "phrase_pt": "Só mais tarde eu percebi",
+        "word_by_word": [
+          {
+            "en": "Not until later",
+            "pt": "só mais tarde"
+          },
+          {
+            "en": "did I realise",
+            "pt": "eu percebi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What I need is time",
+        "phrase_pt": "O que eu preciso é de tempo",
+        "word_by_word": [
+          {
+            "en": "What I need",
+            "pt": "o que eu preciso"
+          },
+          {
+            "en": "is",
+            "pt": "é"
+          },
+          {
+            "en": "time",
+            "pt": "tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It was Ana who solved it",
+        "phrase_pt": "Foi a Ana que resolveu isso",
+        "word_by_word": [
+          {
+            "en": "It was",
+            "pt": "foi"
+          },
+          {
+            "en": "Ana",
+            "pt": "a Ana"
+          },
+          {
+            "en": "who",
+            "pt": "que"
+          },
+          {
+            "en": "solved it",
+            "pt": "resolveu isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Under no circumstances",
+        "phrase_pt": "Sob nenhuma circunstância",
+        "word_by_word": [
+          {
+            "en": "Under",
+            "pt": "sob"
+          },
+          {
+            "en": "no",
+            "pt": "nenhuma"
+          },
+          {
+            "en": "circumstances",
+            "pt": "circunstância"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Little did they know",
+        "phrase_pt": "Mal sabiam eles",
+        "word_by_word": [
+          {
+            "en": "Little",
+            "pt": "pouco, mal"
+          },
+          {
+            "en": "did they know",
+            "pt": "sabiam eles"
+          }
+        ]
+      },
+      {
+        "phrase_en": "No sooner had we left",
+        "phrase_pt": "Mal tínhamos saído",
+        "word_by_word": [
+          {
+            "en": "No sooner",
+            "pt": "mal"
+          },
+          {
+            "en": "had we left",
+            "pt": "tínhamos saído"
+          }
+        ]
+      },
+      {
+        "phrase_en": "by no means easy",
+        "phrase_pt": "nada fácil",
+        "word_by_word": [
+          {
+            "en": "by no means",
+            "pt": "de modo algum"
+          },
+          {
+            "en": "easy",
+            "pt": "fácil"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Never have I seen such a mess",
+      "word_pt": "Nunca vi tamanha bagunça",
+      "example_sentence_en": "Never have I seen such a mess in this office.",
+      "example_sentence_pt": "Nunca vi tamanha bagunça neste escritório."
+    },
+    {
+      "word_en": "Not until later did I realise",
+      "word_pt": "Só mais tarde eu percebi",
+      "example_sentence_en": "Not until later did I realise my mistake.",
+      "example_sentence_pt": "Só mais tarde eu percebi o meu erro."
+    },
+    {
+      "word_en": "What I need is time",
+      "word_pt": "O que eu preciso é de tempo",
+      "example_sentence_en": "What I need is time, not money.",
+      "example_sentence_pt": "O que eu preciso é de tempo, não de dinheiro."
+    },
+    {
+      "word_en": "It was Ana who solved it",
+      "word_pt": "Foi a Ana que resolveu isso",
+      "example_sentence_en": "It was Ana who solved it, not me.",
+      "example_sentence_pt": "Foi a Ana que resolveu isso, não eu."
+    },
+    {
+      "word_en": "Under no circumstances",
+      "word_pt": "Sob nenhuma circunstância",
+      "example_sentence_en": "Under no circumstances should you share your password.",
+      "example_sentence_pt": "Sob nenhuma circunstância você deve compartilhar a sua senha."
+    },
+    {
+      "word_en": "Little did they know",
+      "word_pt": "Mal sabiam eles",
+      "example_sentence_en": "Little did they know that it was a trap.",
+      "example_sentence_pt": "Mal sabiam eles que era uma armadilha."
+    },
+    {
+      "word_en": "No sooner had we left",
+      "word_pt": "Mal tínhamos saído",
+      "example_sentence_en": "No sooner had we left than it started to rain.",
+      "example_sentence_pt": "Mal tínhamos saído e começou a chover."
+    },
+    {
+      "word_en": "by no means easy",
+      "word_pt": "nada fácil",
+      "example_sentence_en": "The climb is by no means easy.",
+      "example_sentence_pt": "A subida não é nada fácil."
+    }
+  ]
+}

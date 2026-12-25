@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Sentimentos",
+  "theme": "Sentimentos",
+  "objective": "Dizer como você se sente com être e avoir.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je suis content",
+        "phrase_pt": "Eu estou feliz",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "content",
+            "pt": "feliz"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est triste",
+        "phrase_pt": "Ela está triste",
+        "word_by_word": [
+          {
+            "en": "Elle est",
+            "pt": "ela está"
+          },
+          {
+            "en": "triste",
+            "pt": "triste"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis fatigué",
+        "phrase_pt": "Eu estou cansado",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "fatigué",
+            "pt": "cansado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai peur",
+        "phrase_pt": "Eu tenho medo",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "peur",
+            "pt": "medo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai froid",
+        "phrase_pt": "Eu estou com frio",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ne t'inquiète pas",
+        "phrase_pt": "Não se preocupe",
+        "word_by_word": [
+          {
+            "en": "Ne",
+            "pt": "não"
+          },
+          {
+            "en": "t'inquiète",
+            "pt": "se preocupe"
+          },
+          {
+            "en": "pas",
+            "pt": "(completa a negação)"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis en colère",
+        "phrase_pt": "Eu estou com raiva",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "en colère",
+            "pt": "com raiva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça va mieux",
+        "phrase_pt": "Já estou melhor",
+        "word_by_word": [
+          {
+            "en": "Ça va",
+            "pt": "isso vai"
+          },
+          {
+            "en": "mieux",
+            "pt": "melhor"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je suis content",
+      "word_pt": "Eu estou feliz",
+      "example_sentence_en": "Je suis content d'être ici.",
+      "example_sentence_pt": "Eu estou feliz por estar aqui."
+    },
+    {
+      "word_en": "Elle est triste",
+      "word_pt": "Ela está triste",
+      "example_sentence_en": "Elle est triste aujourd'hui.",
+      "example_sentence_pt": "Ela está triste hoje."
+    },
+    {
+      "word_en": "Je suis fatigué",
+      "word_pt": "Eu estou cansado",
+      "example_sentence_en": "Je suis fatigué après le travail.",
+      "example_sentence_pt": "Eu estou cansado depois do trabalho."
+    },
+    {
+      "word_en": "J'ai peur",
+      "word_pt": "Eu tenho medo",
+      "example_sentence_en": "J'ai peur du noir.",
+      "example_sentence_pt": "Eu tenho medo do escuro."
+    },
+    {
+      "word_en": "J'ai froid",
+      "word_pt": "Eu estou com frio",
+      "example_sentence_en": "J'ai froid, ferme la fenêtre.",
+      "example_sentence_pt": "Eu estou com frio, feche a janela."
+    },
+    {
+      "word_en": "Ne t'inquiète pas",
+      "word_pt": "Não se preocupe",
+      "example_sentence_en": "Ne t'inquiète pas, tout va bien.",
+      "example_sentence_pt": "Não se preocupe, está tudo bem."
+    },
+    {
+      "word_en": "Je suis en colère",
+      "word_pt": "Eu estou com raiva",
+      "example_sentence_en": "Je suis en colère contre lui.",
+      "example_sentence_pt": "Eu estou com raiva dele."
+    },
+    {
+      "word_en": "Ça va mieux",
+      "word_pt": "Já estou melhor",
+      "example_sentence_en": "Merci, ça va mieux maintenant.",
+      "example_sentence_pt": "Obrigado, já estou melhor agora."
+    }
+  ]
+}

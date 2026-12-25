@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Voz passiva",
+  "theme": "Voz passiva",
+  "objective": "Descrever processos e notícias quando o autor não importa.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "It was built in 1920",
+        "phrase_pt": "Foi construído em 1920",
+        "word_by_word": [
+          {
+            "en": "It",
+            "pt": "ele"
+          },
+          {
+            "en": "was built",
+            "pt": "foi construído"
+          },
+          {
+            "en": "in 1920",
+            "pt": "em 1920"
+          }
+        ]
+      },
+      {
+        "phrase_en": "is made of wood",
+        "phrase_pt": "é feito de madeira",
+        "word_by_word": [
+          {
+            "en": "is made",
+            "pt": "é feito"
+          },
+          {
+            "en": "of",
+            "pt": "de"
+          },
+          {
+            "en": "wood",
+            "pt": "madeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "has been delayed",
+        "phrase_pt": "foi adiado",
+        "word_by_word": [
+          {
+            "en": "has been",
+            "pt": "foi"
+          },
+          {
+            "en": "delayed",
+            "pt": "adiado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "is being repaired",
+        "phrase_pt": "está sendo consertado",
+        "word_by_word": [
+          {
+            "en": "is being",
+            "pt": "está sendo"
+          },
+          {
+            "en": "repaired",
+            "pt": "consertado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "must be signed",
+        "phrase_pt": "deve ser assinado",
+        "word_by_word": [
+          {
+            "en": "must be",
+            "pt": "deve ser"
+          },
+          {
+            "en": "signed",
+            "pt": "assinado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I was told to wait",
+        "phrase_pt": "Me disseram para esperar",
+        "word_by_word": [
+          {
+            "en": "I was told",
+            "pt": "me disseram"
+          },
+          {
+            "en": "to wait",
+            "pt": "para esperar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is said that",
+        "phrase_pt": "Dizem que",
+        "word_by_word": [
+          {
+            "en": "It is said",
+            "pt": "diz-se"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get my hair cut",
+        "phrase_pt": "cortar o cabelo (com alguém)",
+        "word_by_word": [
+          {
+            "en": "get",
+            "pt": "mandar"
+          },
+          {
+            "en": "my hair",
+            "pt": "meu cabelo"
+          },
+          {
+            "en": "cut",
+            "pt": "cortar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "It was built in 1920",
+      "word_pt": "Foi construído em 1920",
+      "example_sentence_en": "The theatre is old. It was built in 1920.",
+      "example_sentence_pt": "O teatro é antigo. Foi construído em 1920."
+    },
+    {
+      "word_en": "is made of wood",
+      "word_pt": "é feito de madeira",
+      "example_sentence_en": "The whole boat is made of wood.",
+      "example_sentence_pt": "O barco inteiro é feito de madeira."
+    },
+    {
+      "word_en": "has been delayed",
+      "word_pt": "foi adiado",
+      "example_sentence_en": "The launch has been delayed until May.",
+      "example_sentence_pt": "O lançamento foi adiado para maio."
+    },
+    {
+      "word_en": "is being repaired",
+      "word_pt": "está sendo consertado",
+      "example_sentence_en": "The lift is being repaired this week.",
+      "example_sentence_pt": "O elevador está sendo consertado esta semana."
+    },
+    {
+      "word_en": "must be signed",
+      "word_pt": "deve ser assinado",
+      "example_sentence_en": "The form must be signed by both parties.",
+      "example_sentence_pt": "O formulário deve ser assinado por ambas as partes."
+    },
+    {
+      "word_en": "I was told to wait",
+      "word_pt": "Me disseram para esperar",
+      "example_sentence_en": "I was told to wait in this room.",
+      "example_sentence_pt": "Me disseram para esperar nesta sala."
+    },
+    {
+      "word_en": "It is said that",
+      "word_pt": "Dizem que",
+      "example_sentence_en": "It is said that the house is haunted.",
+      "example_sentence_pt": "Dizem que a casa é mal-assombrada."
+    },
+    {
+      "word_en": "get my hair cut",
+      "word_pt": "cortar o cabelo (com alguém)",
+      "example_sentence_en": "I need to get my hair cut before the wedding.",
+      "example_sentence_pt": "Preciso cortar o cabelo antes do casamento."
+    }
+  ]
+}

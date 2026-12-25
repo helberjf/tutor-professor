@@ -18,11 +18,11 @@
       },
       {
         "phrase_en": "The proposal was met with mixed reactions from the board.",
-        "phrase_pt": "A proposta foi recebida com reacoes mistas pelo conselho.",
+        "phrase_pt": "A proposta foi recebida com reações mistas pelo conselho.",
         "word_by_word": [
           { "en": "The proposal", "pt": "a proposta" },
           { "en": "was met with", "pt": "foi recebida com" },
-          { "en": "mixed reactions", "pt": "reacoes mistas" },
+          { "en": "mixed reactions", "pt": "reações mistas" },
           { "en": "from the board", "pt": "pelo conselho" }
         ]
       },
@@ -47,7 +47,7 @@
     },
     {
       "word_en": "The proposal was met with mixed reactions from the board.",
-      "word_pt": "A proposta foi recebida com reacoes mistas pelo conselho.",
+      "word_pt": "A proposta foi recebida com reações mistas pelo conselho.",
       "example_sentence_en": "\"Met with\" here means \"received\" — common in reports and formal updates.",
       "example_sentence_pt": "\"Met with\" aqui significa \"recebida\" — comum em relatórios e comunicados formais."
     },

@@ -1,0 +1,198 @@
+{
+  "title": "Inglês C1 - Discordar com tato",
+  "theme": "Diplomacia",
+  "objective": "Criticar, recusar e sugerir sem soar rude.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I take your point, but",
+        "phrase_pt": "Entendo o seu argumento, mas",
+        "word_by_word": [
+          {
+            "en": "I take",
+            "pt": "eu aceito"
+          },
+          {
+            "en": "your point",
+            "pt": "o seu argumento"
+          },
+          {
+            "en": "but",
+            "pt": "mas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It might be worth considering",
+        "phrase_pt": "Talvez valha a pena considerar",
+        "word_by_word": [
+          {
+            "en": "It might be worth",
+            "pt": "talvez valha a pena"
+          },
+          {
+            "en": "considering",
+            "pt": "considerar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "With all due respect",
+        "phrase_pt": "Com todo o respeito",
+        "word_by_word": [
+          {
+            "en": "With",
+            "pt": "com"
+          },
+          {
+            "en": "all due",
+            "pt": "todo o devido"
+          },
+          {
+            "en": "respect",
+            "pt": "respeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am inclined to agree",
+        "phrase_pt": "Estou inclinado a concordar",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu estou"
+          },
+          {
+            "en": "inclined",
+            "pt": "inclinado"
+          },
+          {
+            "en": "to agree",
+            "pt": "a concordar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It leaves a lot to be desired",
+        "phrase_pt": "Deixa muito a desejar",
+        "word_by_word": [
+          {
+            "en": "It leaves",
+            "pt": "deixa"
+          },
+          {
+            "en": "a lot",
+            "pt": "muito"
+          },
+          {
+            "en": "to be desired",
+            "pt": "a desejar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "to put it mildly",
+        "phrase_pt": "para dizer o mínimo",
+        "word_by_word": [
+          {
+            "en": "to put it",
+            "pt": "para dizer isso"
+          },
+          {
+            "en": "mildly",
+            "pt": "com suavidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I could be wrong, but",
+        "phrase_pt": "Posso estar enganado, mas",
+        "word_by_word": [
+          {
+            "en": "I could be",
+            "pt": "eu posso estar"
+          },
+          {
+            "en": "wrong",
+            "pt": "enganado"
+          },
+          {
+            "en": "but",
+            "pt": "mas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Let's agree to disagree",
+        "phrase_pt": "Vamos concordar em discordar",
+        "word_by_word": [
+          {
+            "en": "Let's",
+            "pt": "vamos"
+          },
+          {
+            "en": "agree",
+            "pt": "concordar"
+          },
+          {
+            "en": "to disagree",
+            "pt": "em discordar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I take your point, but",
+      "word_pt": "Entendo o seu argumento, mas",
+      "example_sentence_en": "I take your point, but the data says otherwise.",
+      "example_sentence_pt": "Entendo o seu argumento, mas os dados dizem o contrário."
+    },
+    {
+      "word_en": "It might be worth considering",
+      "word_pt": "Talvez valha a pena considerar",
+      "example_sentence_en": "It might be worth considering a smaller team.",
+      "example_sentence_pt": "Talvez valha a pena considerar uma equipe menor."
+    },
+    {
+      "word_en": "With all due respect",
+      "word_pt": "Com todo o respeito",
+      "example_sentence_en": "With all due respect, I disagree.",
+      "example_sentence_pt": "Com todo o respeito, eu discordo."
+    },
+    {
+      "word_en": "I am inclined to agree",
+      "word_pt": "Estou inclinado a concordar",
+      "example_sentence_en": "On reflection, I am inclined to agree.",
+      "example_sentence_pt": "Pensando bem, estou inclinado a concordar."
+    },
+    {
+      "word_en": "It leaves a lot to be desired",
+      "word_pt": "Deixa muito a desejar",
+      "example_sentence_en": "I expected more. It leaves a lot to be desired.",
+      "example_sentence_pt": "Eu esperava mais. Deixa muito a desejar."
+    },
+    {
+      "word_en": "to put it mildly",
+      "word_pt": "para dizer o mínimo",
+      "example_sentence_en": "The reaction was cold, to put it mildly.",
+      "example_sentence_pt": "A reação foi fria, para dizer o mínimo."
+    },
+    {
+      "word_en": "I could be wrong, but",
+      "word_pt": "Posso estar enganado, mas",
+      "example_sentence_en": "I could be wrong, but I think we have met before.",
+      "example_sentence_pt": "Posso estar enganado, mas acho que já nos conhecemos."
+    },
+    {
+      "word_en": "Let's agree to disagree",
+      "word_pt": "Vamos concordar em discordar",
+      "example_sentence_en": "We will not settle this today. Let's agree to disagree.",
+      "example_sentence_pt": "Não vamos resolver isso hoje. Vamos concordar em discordar."
+    }
+  ]
+}

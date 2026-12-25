@@ -1,0 +1,202 @@
+{
+  "title": "Inglês C2 - Discurso persuasivo",
+  "theme": "Retórica",
+  "objective": "Abrir, construir e encerrar um discurso que convence.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Picture this for a moment",
+        "phrase_pt": "Imaginem isto por um instante",
+        "word_by_word": [
+          {
+            "en": "Picture",
+            "pt": "imaginem"
+          },
+          {
+            "en": "this",
+            "pt": "isto"
+          },
+          {
+            "en": "for a moment",
+            "pt": "por um instante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Make no mistake",
+        "phrase_pt": "Não se enganem",
+        "word_by_word": [
+          {
+            "en": "Make",
+            "pt": "façam"
+          },
+          {
+            "en": "no mistake",
+            "pt": "nenhum engano"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Time and time again",
+        "phrase_pt": "Repetidas vezes",
+        "word_by_word": [
+          {
+            "en": "Time and time",
+            "pt": "vez e mais vez"
+          },
+          {
+            "en": "again",
+            "pt": "de novo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The question is not whether but when",
+        "phrase_pt": "A questão não é se, mas quando",
+        "word_by_word": [
+          {
+            "en": "The question",
+            "pt": "a questão"
+          },
+          {
+            "en": "is not",
+            "pt": "não é"
+          },
+          {
+            "en": "whether",
+            "pt": "se"
+          },
+          {
+            "en": "but when",
+            "pt": "mas quando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It boils down to trust",
+        "phrase_pt": "Tudo se resume à confiança",
+        "word_by_word": [
+          {
+            "en": "It",
+            "pt": "isso"
+          },
+          {
+            "en": "boils down to",
+            "pt": "se resume a"
+          },
+          {
+            "en": "trust",
+            "pt": "confiança"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the writing is on the wall",
+        "phrase_pt": "os sinais são claros",
+        "word_by_word": [
+          {
+            "en": "the writing",
+            "pt": "a escrita"
+          },
+          {
+            "en": "is",
+            "pt": "está"
+          },
+          {
+            "en": "on the wall",
+            "pt": "na parede"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Far be it from me to judge",
+        "phrase_pt": "Longe de mim julgar",
+        "word_by_word": [
+          {
+            "en": "Far",
+            "pt": "longe"
+          },
+          {
+            "en": "be it",
+            "pt": "esteja isso"
+          },
+          {
+            "en": "from me",
+            "pt": "de mim"
+          },
+          {
+            "en": "to judge",
+            "pt": "julgar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rise to the occasion",
+        "phrase_pt": "estar à altura do desafio",
+        "word_by_word": [
+          {
+            "en": "rise",
+            "pt": "erguer-se"
+          },
+          {
+            "en": "to the occasion",
+            "pt": "até a ocasião"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Picture this for a moment",
+      "word_pt": "Imaginem isto por um instante",
+      "example_sentence_en": "Picture this for a moment: a city without cars.",
+      "example_sentence_pt": "Imaginem isto por um instante: uma cidade sem carros."
+    },
+    {
+      "word_en": "Make no mistake",
+      "word_pt": "Não se enganem",
+      "example_sentence_en": "Make no mistake: this choice matters.",
+      "example_sentence_pt": "Não se enganem: esta escolha importa."
+    },
+    {
+      "word_en": "Time and time again",
+      "word_pt": "Repetidas vezes",
+      "example_sentence_en": "Time and time again, we have been told to wait.",
+      "example_sentence_pt": "Repetidas vezes, nos disseram para esperar."
+    },
+    {
+      "word_en": "The question is not whether but when",
+      "word_pt": "A questão não é se, mas quando",
+      "example_sentence_en": "The question is not whether but when we will act.",
+      "example_sentence_pt": "A questão não é se, mas quando vamos agir."
+    },
+    {
+      "word_en": "It boils down to trust",
+      "word_pt": "Tudo se resume à confiança",
+      "example_sentence_en": "In the end, it boils down to trust.",
+      "example_sentence_pt": "No fim, tudo se resume à confiança."
+    },
+    {
+      "word_en": "the writing is on the wall",
+      "word_pt": "os sinais são claros",
+      "example_sentence_en": "Sales keep falling and the writing is on the wall.",
+      "example_sentence_pt": "As vendas continuam caindo e os sinais são claros."
+    },
+    {
+      "word_en": "Far be it from me to judge",
+      "word_pt": "Longe de mim julgar",
+      "example_sentence_en": "Far be it from me to judge, but the plan is weak.",
+      "example_sentence_pt": "Longe de mim julgar, mas o plano é fraco."
+    },
+    {
+      "word_en": "rise to the occasion",
+      "word_pt": "estar à altura do desafio",
+      "example_sentence_en": "I know this team will rise to the occasion.",
+      "example_sentence_pt": "Eu sei que esta equipe vai estar à altura do desafio."
+    }
+  ]
+}

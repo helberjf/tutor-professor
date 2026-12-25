@@ -8,50 +8,50 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "La decision du comitê, bien que controversee, a finalement ete maintenue.",
+        "phrase_en": "La décision du comité, bien que controversée, a finalement été maintenue.",
         "phrase_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
         "word_by_word": [
-          { "en": "La decision du comitê", "pt": "a decisão do comitê" },
-          { "en": "bien que controversee", "pt": "embora controversa" },
-          { "en": "a finalement ete maintenue", "pt": "foi finalmente mantida" }
+          { "en": "La décision du comité", "pt": "a decisão do comitê" },
+          { "en": "bien que controversée", "pt": "embora controversa" },
+          { "en": "a finalement été maintenue", "pt": "foi finalmente mantida" }
         ]
       },
       {
-        "phrase_en": "Elle a une capacite remarquable a lire entre les lignes.",
+        "phrase_en": "Elle a une capacité remarquable à lire entre les lignes.",
         "phrase_pt": "Ela tem uma habilidade notável de ler nas entrelinhas.",
         "word_by_word": [
           { "en": "Elle a", "pt": "ela tem" },
-          { "en": "une capacite remarquable", "pt": "uma habilidade notável" },
-          { "en": "a lire entre les lignes", "pt": "de ler nas entrelinhas" }
+          { "en": "une capacité remarquable", "pt": "uma habilidade notável" },
+          { "en": "à lire entre les lignes", "pt": "de ler nas entrelinhas" }
         ]
       },
       {
-        "phrase_en": "Vu les circonstances, il serait prudent de reconsiderer notre approche.",
-        "phrase_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+        "phrase_en": "Vu les circonstances, il serait prudent de reconsidérer notre approche.",
+        "phrase_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
         "word_by_word": [
-          { "en": "Vu les circonstances", "pt": "dadas as circunstancias" },
+          { "en": "Vu les circonstances", "pt": "dadas as circunstâncias" },
           { "en": "il serait prudent", "pt": "seria prudente" },
-          { "en": "de reconsiderer notre approche", "pt": "reconsiderar nossa abordagem" }
+          { "en": "de reconsidérer notre approche", "pt": "reconsiderar nossa abordagem" }
         ]
       }
     ]
   },
   "items": [
     {
-      "word_en": "La decision du comitê, bien que controversee, a finalement ete maintenue.",
+      "word_en": "La décision du comité, bien que controversée, a finalement été maintenue.",
       "word_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
       "example_sentence_en": "\"Bien que\" requires the subjunctive and opens a mid-sentence concession.",
       "example_sentence_pt": "\"Bien que\" exige o subjuntivo e abre uma concessão no meio da frase."
     },
     {
-      "word_en": "Elle a une capacite remarquable a lire entre les lignes.",
+      "word_en": "Elle a une capacité remarquable à lire entre les lignes.",
       "word_pt": "Ela tem uma habilidade notável de ler nas entrelinhas.",
       "example_sentence_en": "\"Lire entre les lignes\" is an idiom for understanding a hidden meaning.",
       "example_sentence_pt": "\"Lire entre les lignes\" é uma expressão idiomática para entender um sentido oculto."
     },
     {
-      "word_en": "Vu les circonstances, il serait prudent de reconsiderer notre approche.",
-      "word_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+      "word_en": "Vu les circonstances, il serait prudent de reconsidérer notre approche.",
+      "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
       "example_sentence_en": "\"Vu les circonstances\" is a formal way to say \"considering the situation\".",
       "example_sentence_pt": "\"Vu les circonstances\" é uma forma formal de dizer \"considerando a situação\"."
     }

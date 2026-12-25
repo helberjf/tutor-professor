@@ -1,0 +1,190 @@
+{
+  "title": "Francês B2 - Subjuntivo",
+  "theme": "Subjuntivo",
+  "objective": "Exprimir necessidade, desejo e dúvida com o subjonctif.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il faut que tu viennes",
+        "phrase_pt": "É preciso que você venha",
+        "word_by_word": [
+          {
+            "en": "Il faut",
+            "pt": "é preciso"
+          },
+          {
+            "en": "que tu viennes",
+            "pt": "que você venha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je veux qu'il soit là",
+        "phrase_pt": "Eu quero que ele esteja lá",
+        "word_by_word": [
+          {
+            "en": "Je veux",
+            "pt": "eu quero"
+          },
+          {
+            "en": "qu'il soit",
+            "pt": "que ele esteja"
+          },
+          {
+            "en": "là",
+            "pt": "lá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bien que ce soit difficile",
+        "phrase_pt": "embora seja difícil",
+        "word_by_word": [
+          {
+            "en": "bien que",
+            "pt": "embora"
+          },
+          {
+            "en": "ce soit",
+            "pt": "isso seja"
+          },
+          {
+            "en": "difficile",
+            "pt": "difícil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pour que tout le monde comprenne",
+        "phrase_pt": "para que todo mundo entenda",
+        "word_by_word": [
+          {
+            "en": "pour que",
+            "pt": "para que"
+          },
+          {
+            "en": "tout le monde",
+            "pt": "todo mundo"
+          },
+          {
+            "en": "comprenne",
+            "pt": "entenda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avant qu'il ne pleuve",
+        "phrase_pt": "antes que chova",
+        "word_by_word": [
+          {
+            "en": "avant qu'",
+            "pt": "antes que"
+          },
+          {
+            "en": "il ne pleuve",
+            "pt": "chova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je doute qu'il accepte",
+        "phrase_pt": "Duvido que ele aceite",
+        "word_by_word": [
+          {
+            "en": "Je doute",
+            "pt": "eu duvido"
+          },
+          {
+            "en": "qu'il accepte",
+            "pt": "que ele aceite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il vaut mieux que tu partes",
+        "phrase_pt": "É melhor que você vá embora",
+        "word_by_word": [
+          {
+            "en": "Il vaut mieux",
+            "pt": "é melhor"
+          },
+          {
+            "en": "que tu partes",
+            "pt": "que você vá embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à moins que tu ne sois occupé",
+        "phrase_pt": "a menos que você esteja ocupado",
+        "word_by_word": [
+          {
+            "en": "à moins que",
+            "pt": "a menos que"
+          },
+          {
+            "en": "tu ne sois",
+            "pt": "você esteja"
+          },
+          {
+            "en": "occupé",
+            "pt": "ocupado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il faut que tu viennes",
+      "word_pt": "É preciso que você venha",
+      "example_sentence_en": "Il faut que tu viennes ce soir.",
+      "example_sentence_pt": "É preciso que você venha hoje à noite."
+    },
+    {
+      "word_en": "Je veux qu'il soit là",
+      "word_pt": "Eu quero que ele esteja lá",
+      "example_sentence_en": "Je veux qu'il soit là demain.",
+      "example_sentence_pt": "Eu quero que ele esteja lá amanhã."
+    },
+    {
+      "word_en": "bien que ce soit difficile",
+      "word_pt": "embora seja difícil",
+      "example_sentence_en": "Elle continue, bien que ce soit difficile.",
+      "example_sentence_pt": "Ela continua, embora seja difícil."
+    },
+    {
+      "word_en": "pour que tout le monde comprenne",
+      "word_pt": "para que todo mundo entenda",
+      "example_sentence_en": "Il parle lentement pour que tout le monde comprenne.",
+      "example_sentence_pt": "Ele fala devagar para que todo mundo entenda."
+    },
+    {
+      "word_en": "avant qu'il ne pleuve",
+      "word_pt": "antes que chova",
+      "example_sentence_en": "Rentrons avant qu'il ne pleuve.",
+      "example_sentence_pt": "Vamos voltar antes que chova."
+    },
+    {
+      "word_en": "Je doute qu'il accepte",
+      "word_pt": "Duvido que ele aceite",
+      "example_sentence_en": "Je doute qu'il accepte cette offre.",
+      "example_sentence_pt": "Duvido que ele aceite essa proposta."
+    },
+    {
+      "word_en": "Il vaut mieux que tu partes",
+      "word_pt": "É melhor que você vá embora",
+      "example_sentence_en": "Il est tard, il vaut mieux que tu partes.",
+      "example_sentence_pt": "Está tarde, é melhor que você vá embora."
+    },
+    {
+      "word_en": "à moins que tu ne sois occupé",
+      "word_pt": "a menos que você esteja ocupado",
+      "example_sentence_en": "On dîne ensemble, à moins que tu ne sois occupé.",
+      "example_sentence_pt": "A gente janta junto, a menos que você esteja ocupado."
+    }
+  ]
+}

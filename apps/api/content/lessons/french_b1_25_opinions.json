@@ -1,0 +1,194 @@
+{
+  "title": "Francês B1 - Dar opinião",
+  "theme": "Opiniões",
+  "objective": "Dizer o que você pensa, concordar e discordar.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "À mon avis",
+        "phrase_pt": "Na minha opinião",
+        "word_by_word": [
+          {
+            "en": "À",
+            "pt": "em"
+          },
+          {
+            "en": "mon",
+            "pt": "minha"
+          },
+          {
+            "en": "avis",
+            "pt": "opinião"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne suis pas d'accord",
+        "phrase_pt": "Eu não concordo",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "ne suis pas",
+            "pt": "não estou"
+          },
+          {
+            "en": "d'accord",
+            "pt": "de acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai l'impression que",
+        "phrase_pt": "Tenho a impressão de que",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "l'impression",
+            "pt": "a impressão"
+          },
+          {
+            "en": "que",
+            "pt": "de que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça vaut la peine",
+        "phrase_pt": "Vale a pena",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "vaut",
+            "pt": "vale"
+          },
+          {
+            "en": "la peine",
+            "pt": "a pena"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as raison",
+        "phrase_pt": "Você tem razão",
+        "word_by_word": [
+          {
+            "en": "Tu as",
+            "pt": "você tem"
+          },
+          {
+            "en": "raison",
+            "pt": "razão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça dépend de toi",
+        "phrase_pt": "Depende de você",
+        "word_by_word": [
+          {
+            "en": "Ça dépend",
+            "pt": "isso depende"
+          },
+          {
+            "en": "de toi",
+            "pt": "de você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en ce qui me concerne",
+        "phrase_pt": "no que me diz respeito",
+        "word_by_word": [
+          {
+            "en": "en ce qui",
+            "pt": "no que"
+          },
+          {
+            "en": "me concerne",
+            "pt": "me diz respeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça m'est égal",
+        "phrase_pt": "Para mim tanto faz",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "m'est",
+            "pt": "me é"
+          },
+          {
+            "en": "égal",
+            "pt": "igual"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "À mon avis",
+      "word_pt": "Na minha opinião",
+      "example_sentence_en": "À mon avis, il a raison.",
+      "example_sentence_pt": "Na minha opinião, ele tem razão."
+    },
+    {
+      "word_en": "Je ne suis pas d'accord",
+      "word_pt": "Eu não concordo",
+      "example_sentence_en": "Je ne suis pas d'accord avec cette idée.",
+      "example_sentence_pt": "Eu não concordo com essa ideia."
+    },
+    {
+      "word_en": "J'ai l'impression que",
+      "word_pt": "Tenho a impressão de que",
+      "example_sentence_en": "J'ai l'impression que tu es fatigué.",
+      "example_sentence_pt": "Tenho a impressão de que você está cansado."
+    },
+    {
+      "word_en": "Ça vaut la peine",
+      "word_pt": "Vale a pena",
+      "example_sentence_en": "C'est difficile, mais ça vaut la peine.",
+      "example_sentence_pt": "É difícil, mas vale a pena."
+    },
+    {
+      "word_en": "Tu as raison",
+      "word_pt": "Você tem razão",
+      "example_sentence_en": "Tu as raison, il faut partir.",
+      "example_sentence_pt": "Você tem razão, é preciso ir embora."
+    },
+    {
+      "word_en": "Ça dépend de toi",
+      "word_pt": "Depende de você",
+      "example_sentence_en": "Je suis libre. Ça dépend de toi.",
+      "example_sentence_pt": "Estou livre. Depende de você."
+    },
+    {
+      "word_en": "en ce qui me concerne",
+      "word_pt": "no que me diz respeito",
+      "example_sentence_en": "En ce qui me concerne, tout est prêt.",
+      "example_sentence_pt": "No que me diz respeito, está tudo pronto."
+    },
+    {
+      "word_en": "Ça m'est égal",
+      "word_pt": "Para mim tanto faz",
+      "example_sentence_en": "Thé ou café ? Ça m'est égal.",
+      "example_sentence_pt": "Chá ou café? Para mim tanto faz."
+    }
+  ]
+}

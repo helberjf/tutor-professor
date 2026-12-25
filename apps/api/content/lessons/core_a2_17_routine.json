@@ -16,12 +16,8 @@
             "pt": "eu"
           },
           {
-            "en": "wake",
+            "en": "wake up",
             "pt": "acordo"
-          },
-          {
-            "en": "up",
-            "pt": "acima"
           },
           {
             "en": "early",
@@ -43,7 +39,7 @@
           },
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "meus"
           },
           {
             "en": "teeth",
@@ -65,7 +61,7 @@
           },
           {
             "en": "to",
-            "pt": "para"
+            "pt": "para a"
           },
           {
             "en": "school",
@@ -87,7 +83,7 @@
           },
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "homework",
@@ -108,12 +104,8 @@
             "pt": "ajudo"
           },
           {
-            "en": "at",
-            "pt": "em"
-          },
-          {
-            "en": "home",
-            "pt": "casa"
+            "en": "at home",
+            "pt": "em casa"
           }
         ]
       },
@@ -126,20 +118,12 @@
             "pt": "eu"
           },
           {
-            "en": "go",
-            "pt": "vou"
-          },
-          {
-            "en": "to",
-            "pt": "para"
-          },
-          {
-            "en": "bed",
-            "pt": "cama"
+            "en": "go to bed",
+            "pt": "vou dormir"
           },
           {
             "en": "at",
-            "pt": "em"
+            "pt": "às"
           },
           {
             "en": "nine",
@@ -153,7 +137,7 @@
         "word_by_word": [
           {
             "en": "every",
-            "pt": "todo"
+            "pt": "toda"
           },
           {
             "en": "morning",
@@ -167,7 +151,7 @@
         "word_by_word": [
           {
             "en": "after",
-            "pt": "depois"
+            "pt": "depois do"
           },
           {
             "en": "lunch",
@@ -194,7 +178,7 @@
       "word_en": "I go to school",
       "word_pt": "Eu vou para a escola",
       "example_sentence_en": "I go to school at seven.",
-      "example_sentence_pt": "Eu vou para a escola as sete."
+      "example_sentence_pt": "Eu vou para a escola às sete."
     },
     {
       "word_en": "I do my homework",

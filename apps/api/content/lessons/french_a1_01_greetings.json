@@ -1,0 +1,158 @@
+{
+  "title": "Francês A1 - Cumprimentos",
+  "theme": "Cumprimentos",
+  "objective": "Dizer oi, tchau e como você está.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Bonjour !",
+        "phrase_pt": "Bom dia!",
+        "word_by_word": [
+          {
+            "en": "Bonjour",
+            "pt": "bom dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bonsoir",
+        "phrase_pt": "Boa noite (ao chegar)",
+        "word_by_word": [
+          {
+            "en": "Bonsoir",
+            "pt": "boa noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bonne nuit",
+        "phrase_pt": "Boa noite (ao dormir)",
+        "word_by_word": [
+          {
+            "en": "Bonne",
+            "pt": "boa"
+          },
+          {
+            "en": "nuit",
+            "pt": "noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Salut !",
+        "phrase_pt": "Oi!",
+        "word_by_word": [
+          {
+            "en": "Salut",
+            "pt": "oi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça va ?",
+        "phrase_pt": "Tudo bem?",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "va",
+            "pt": "vai"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vais bien",
+        "phrase_pt": "Eu estou bem",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Enchanté",
+        "phrase_pt": "Prazer em conhecer você",
+        "word_by_word": [
+          {
+            "en": "Enchanté",
+            "pt": "encantado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Au revoir",
+        "phrase_pt": "Tchau",
+        "word_by_word": [
+          {
+            "en": "Au",
+            "pt": "até o"
+          },
+          {
+            "en": "revoir",
+            "pt": "rever"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Bonjour !",
+      "word_pt": "Bom dia!",
+      "example_sentence_en": "Bonjour ! Je suis content de te voir.",
+      "example_sentence_pt": "Bom dia! Estou feliz em te ver."
+    },
+    {
+      "word_en": "Bonsoir",
+      "word_pt": "Boa noite (ao chegar)",
+      "example_sentence_en": "Bonsoir, madame Dupont.",
+      "example_sentence_pt": "Boa noite, senhora Dupont."
+    },
+    {
+      "word_en": "Bonne nuit",
+      "word_pt": "Boa noite (ao dormir)",
+      "example_sentence_en": "Bonne nuit, dors bien.",
+      "example_sentence_pt": "Boa noite, durma bem."
+    },
+    {
+      "word_en": "Salut !",
+      "word_pt": "Oi!",
+      "example_sentence_en": "Salut ! Tu es prêt ?",
+      "example_sentence_pt": "Oi! Você está pronto?"
+    },
+    {
+      "word_en": "Ça va ?",
+      "word_pt": "Tudo bem?",
+      "example_sentence_en": "Alors, Paul, ça va ?",
+      "example_sentence_pt": "E então, Paul, tudo bem?"
+    },
+    {
+      "word_en": "Je vais bien",
+      "word_pt": "Eu estou bem",
+      "example_sentence_en": "Je vais bien, merci.",
+      "example_sentence_pt": "Eu estou bem, obrigado."
+    },
+    {
+      "word_en": "Enchanté",
+      "word_pt": "Prazer em conhecer você",
+      "example_sentence_en": "Enchanté, je suis Lucas.",
+      "example_sentence_pt": "Prazer em conhecer você, eu sou o Lucas."
+    },
+    {
+      "word_en": "Au revoir",
+      "word_pt": "Tchau",
+      "example_sentence_en": "Au revoir et à demain !",
+      "example_sentence_pt": "Tchau e até amanhã!"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "title": "Francês B2 - Hipóteses",
+  "theme": "Hipóteses",
+  "objective": "Imaginar situações e aconselhar com o conditionnel.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Si j'avais le temps",
+        "phrase_pt": "Se eu tivesse tempo",
+        "word_by_word": [
+          {
+            "en": "Si",
+            "pt": "se"
+          },
+          {
+            "en": "j'avais",
+            "pt": "eu tivesse"
+          },
+          {
+            "en": "le temps",
+            "pt": "o tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À ta place",
+        "phrase_pt": "No seu lugar",
+        "word_by_word": [
+          {
+            "en": "À",
+            "pt": "em"
+          },
+          {
+            "en": "ta",
+            "pt": "seu"
+          },
+          {
+            "en": "place",
+            "pt": "lugar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu devrais lui parler",
+        "phrase_pt": "Você deveria falar com ele",
+        "word_by_word": [
+          {
+            "en": "Tu devrais",
+            "pt": "você deveria"
+          },
+          {
+            "en": "lui",
+            "pt": "com ele"
+          },
+          {
+            "en": "parler",
+            "pt": "falar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'aurais dû t'écouter",
+        "phrase_pt": "Eu deveria ter escutado você",
+        "word_by_word": [
+          {
+            "en": "J'aurais dû",
+            "pt": "eu deveria ter"
+          },
+          {
+            "en": "t'écouter",
+            "pt": "escutado você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au cas où il pleuvrait",
+        "phrase_pt": "caso chova",
+        "word_by_word": [
+          {
+            "en": "au cas où",
+            "pt": "caso"
+          },
+          {
+            "en": "il pleuvrait",
+            "pt": "chova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Et si on changeait d'avis ?",
+        "phrase_pt": "E se a gente mudasse de ideia?",
+        "word_by_word": [
+          {
+            "en": "Et si",
+            "pt": "e se"
+          },
+          {
+            "en": "on changeait",
+            "pt": "a gente mudasse"
+          },
+          {
+            "en": "d'avis",
+            "pt": "de ideia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sinon, on sera en retard",
+        "phrase_pt": "senão, vamos nos atrasar",
+        "word_by_word": [
+          {
+            "en": "sinon",
+            "pt": "senão"
+          },
+          {
+            "en": "on sera",
+            "pt": "a gente vai estar"
+          },
+          {
+            "en": "en retard",
+            "pt": "atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça aurait pu être pire",
+        "phrase_pt": "Poderia ter sido pior",
+        "word_by_word": [
+          {
+            "en": "Ça aurait pu",
+            "pt": "isso poderia ter"
+          },
+          {
+            "en": "être",
+            "pt": "sido"
+          },
+          {
+            "en": "pire",
+            "pt": "pior"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Si j'avais le temps",
+      "word_pt": "Se eu tivesse tempo",
+      "example_sentence_en": "Si j'avais le temps, j'apprendrais le piano.",
+      "example_sentence_pt": "Se eu tivesse tempo, eu aprenderia piano."
+    },
+    {
+      "word_en": "À ta place",
+      "word_pt": "No seu lugar",
+      "example_sentence_en": "À ta place, je refuserais.",
+      "example_sentence_pt": "No seu lugar, eu recusaria."
+    },
+    {
+      "word_en": "Tu devrais lui parler",
+      "word_pt": "Você deveria falar com ele",
+      "example_sentence_en": "Tu devrais lui parler avant demain.",
+      "example_sentence_pt": "Você deveria falar com ele antes de amanhã."
+    },
+    {
+      "word_en": "J'aurais dû t'écouter",
+      "word_pt": "Eu deveria ter escutado você",
+      "example_sentence_en": "J'aurais dû t'écouter dès le début.",
+      "example_sentence_pt": "Eu deveria ter escutado você desde o começo."
+    },
+    {
+      "word_en": "au cas où il pleuvrait",
+      "word_pt": "caso chova",
+      "example_sentence_en": "Prends un parapluie au cas où il pleuvrait.",
+      "example_sentence_pt": "Leve um guarda-chuva, caso chova."
+    },
+    {
+      "word_en": "Et si on changeait d'avis ?",
+      "word_pt": "E se a gente mudasse de ideia?",
+      "example_sentence_en": "Et si on changeait d'avis au dernier moment ?",
+      "example_sentence_pt": "E se a gente mudasse de ideia na última hora?"
+    },
+    {
+      "word_en": "sinon, on sera en retard",
+      "word_pt": "senão, vamos nos atrasar",
+      "example_sentence_en": "Dépêche-toi, sinon, on sera en retard.",
+      "example_sentence_pt": "Apresse-se, senão, vamos nos atrasar."
+    },
+    {
+      "word_en": "Ça aurait pu être pire",
+      "word_pt": "Poderia ter sido pior",
+      "example_sentence_en": "Rien de cassé ? Ça aurait pu être pire.",
+      "example_sentence_pt": "Nada quebrado? Poderia ter sido pior."
+    }
+  ]
+}

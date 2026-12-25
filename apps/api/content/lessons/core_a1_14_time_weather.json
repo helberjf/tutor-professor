@@ -43,7 +43,7 @@
         "word_by_word": [
           {
             "en": "on",
-            "pt": "em"
+            "pt": "na"
           },
           {
             "en": "Monday",
@@ -56,12 +56,8 @@
         "phrase_pt": "Está ensolarado",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "sunny",
@@ -74,12 +70,8 @@
         "phrase_pt": "Está chovendo",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "raining",
@@ -92,12 +84,8 @@
         "phrase_pt": "Está frio",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "cold",
@@ -110,20 +98,12 @@
         "phrase_pt": "Que horas são?",
         "word_by_word": [
           {
-            "en": "What",
-            "pt": "o que"
+            "en": "What time",
+            "pt": "que horas"
           },
           {
-            "en": "time",
-            "pt": "hora"
-          },
-          {
-            "en": "is",
-            "pt": "e"
-          },
-          {
-            "en": "it",
-            "pt": "isso"
+            "en": "is it",
+            "pt": "são"
           }
         ]
       }

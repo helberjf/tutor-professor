@@ -1,0 +1,186 @@
+{
+  "title": "Francês A1 - Sobre mim",
+  "theme": "Sobre mim",
+  "objective": "Falar seu nome, sua idade e de onde você é.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Comment tu t'appelles ?",
+        "phrase_pt": "Como você se chama?",
+        "word_by_word": [
+          {
+            "en": "Comment",
+            "pt": "como"
+          },
+          {
+            "en": "tu t'appelles",
+            "pt": "você se chama"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis brésilien",
+        "phrase_pt": "Eu sou brasileiro",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu sou"
+          },
+          {
+            "en": "brésilien",
+            "pt": "brasileiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu viens d'où ?",
+        "phrase_pt": "De onde você vem?",
+        "word_by_word": [
+          {
+            "en": "Tu viens",
+            "pt": "você vem"
+          },
+          {
+            "en": "d'où",
+            "pt": "de onde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai vingt ans",
+        "phrase_pt": "Eu tenho vinte anos",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "vingt",
+            "pt": "vinte"
+          },
+          {
+            "en": "ans",
+            "pt": "anos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as quel âge ?",
+        "phrase_pt": "Quantos anos você tem?",
+        "word_by_word": [
+          {
+            "en": "Tu as",
+            "pt": "você tem"
+          },
+          {
+            "en": "quel âge",
+            "pt": "que idade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'habite à São Paulo",
+        "phrase_pt": "Eu moro em São Paulo",
+        "word_by_word": [
+          {
+            "en": "J'habite",
+            "pt": "eu moro"
+          },
+          {
+            "en": "à",
+            "pt": "em"
+          },
+          {
+            "en": "São Paulo",
+            "pt": "São Paulo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je parle portugais",
+        "phrase_pt": "Eu falo português",
+        "word_by_word": [
+          {
+            "en": "Je parle",
+            "pt": "eu falo"
+          },
+          {
+            "en": "portugais",
+            "pt": "português"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est mon ami",
+        "phrase_pt": "Este é o meu amigo",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "este é"
+          },
+          {
+            "en": "mon",
+            "pt": "meu"
+          },
+          {
+            "en": "ami",
+            "pt": "amigo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Comment tu t'appelles ?",
+      "word_pt": "Como você se chama?",
+      "example_sentence_en": "Bonjour, comment tu t'appelles ?",
+      "example_sentence_pt": "Bom dia, como você se chama?"
+    },
+    {
+      "word_en": "Je suis brésilien",
+      "word_pt": "Eu sou brasileiro",
+      "example_sentence_en": "Je suis brésilien, de Salvador.",
+      "example_sentence_pt": "Eu sou brasileiro, de Salvador."
+    },
+    {
+      "word_en": "Tu viens d'où ?",
+      "word_pt": "De onde você vem?",
+      "example_sentence_en": "Et toi, tu viens d'où ?",
+      "example_sentence_pt": "E você, de onde você vem?"
+    },
+    {
+      "word_en": "J'ai vingt ans",
+      "word_pt": "Eu tenho vinte anos",
+      "example_sentence_en": "J'ai vingt ans et j'étudie le français.",
+      "example_sentence_pt": "Eu tenho vinte anos e estudo francês."
+    },
+    {
+      "word_en": "Tu as quel âge ?",
+      "word_pt": "Quantos anos você tem?",
+      "example_sentence_en": "Dis-moi, tu as quel âge ?",
+      "example_sentence_pt": "Me diga, quantos anos você tem?"
+    },
+    {
+      "word_en": "J'habite à São Paulo",
+      "word_pt": "Eu moro em São Paulo",
+      "example_sentence_en": "J'habite à São Paulo avec ma famille.",
+      "example_sentence_pt": "Eu moro em São Paulo com a minha família."
+    },
+    {
+      "word_en": "Je parle portugais",
+      "word_pt": "Eu falo português",
+      "example_sentence_en": "Je parle portugais et un peu français.",
+      "example_sentence_pt": "Eu falo português e um pouco de francês."
+    },
+    {
+      "word_en": "C'est mon ami",
+      "word_pt": "Este é o meu amigo",
+      "example_sentence_en": "C'est mon ami Pierre.",
+      "example_sentence_pt": "Este é o meu amigo Pierre."
+    }
+  ]
+}

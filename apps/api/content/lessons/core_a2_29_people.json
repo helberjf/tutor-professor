@@ -17,7 +17,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "tall",
@@ -35,7 +35,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "kind",
@@ -53,7 +53,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "funny",
@@ -111,11 +111,11 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "best",
@@ -123,7 +123,7 @@
           },
           {
             "en": "friend",
-            "pt": "amigo"
+            "pt": "amiga"
           }
         ]
       },
@@ -132,20 +132,8 @@
         "phrase_pt": "Como ele é?",
         "word_by_word": [
           {
-            "en": "What",
-            "pt": "o que"
-          },
-          {
-            "en": "is",
-            "pt": "e"
-          },
-          {
-            "en": "he",
-            "pt": "ele"
-          },
-          {
-            "en": "like",
-            "pt": "gosto"
+            "en": "What is he like",
+            "pt": "como ele é"
           }
         ]
       },
@@ -158,12 +146,8 @@
             "pt": "eles"
           },
           {
-            "en": "look",
-            "pt": "olhe"
-          },
-          {
-            "en": "alike",
-            "pt": "parecidos"
+            "en": "look alike",
+            "pt": "são parecidos"
           }
         ]
       }

@@ -8,53 +8,53 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "La reunion a ete reportee a la semaine prochaine.",
+        "phrase_en": "La réunion a été reportée à la semaine prochaine.",
         "phrase_pt": "A reunião foi adiada para a próxima semana.",
         "word_by_word": [
-          { "en": "La reunion", "pt": "a reunião" },
-          { "en": "a ete reportee", "pt": "foi adiada" },
-          { "en": "a la semaine prochaine", "pt": "para a próxima semana" }
+          { "en": "La réunion", "pt": "a reunião" },
+          { "en": "a été reportée", "pt": "foi adiada" },
+          { "en": "à la semaine prochaine", "pt": "para a próxima semana" }
         ]
       },
       {
-        "phrase_en": "J'ai croise un vieil ami par hasard au centre commercial.",
+        "phrase_en": "J'ai croisé un vieil ami par hasard au centre commercial.",
         "phrase_pt": "Eu encontrei por acaso um velho amigo no shopping.",
         "word_by_word": [
-          { "en": "J'ai croise", "pt": "eu encontrei" },
+          { "en": "J'ai croisé", "pt": "eu encontrei" },
           { "en": "un vieil ami", "pt": "um velho amigo" },
           { "en": "par hasard", "pt": "por acaso" },
           { "en": "au centre commercial", "pt": "no shopping" }
         ]
       },
       {
-        "phrase_en": "Malgre la pluie, ils ont decide de faire une randonnee.",
+        "phrase_en": "Malgré la pluie, ils ont décidé de faire une randonnée.",
         "phrase_pt": "Apesar da chuva, eles decidiram fazer uma trilha.",
         "word_by_word": [
-          { "en": "Malgre la pluie", "pt": "apesar da chuva" },
-          { "en": "ils ont decide", "pt": "eles decidiram" },
-          { "en": "de faire une randonnee", "pt": "fazer uma trilha" }
+          { "en": "Malgré la pluie", "pt": "apesar da chuva" },
+          { "en": "ils ont décidé", "pt": "eles decidiram" },
+          { "en": "de faire une randonnée", "pt": "fazer uma trilha" }
         ]
       }
     ]
   },
   "items": [
     {
-      "word_en": "La reunion a ete reportee a la semaine prochaine.",
+      "word_en": "La réunion a été reportée à la semaine prochaine.",
       "word_pt": "A reunião foi adiada para a próxima semana.",
-      "example_sentence_en": "Passive voice with \"etre\" + past participle is common in formal French.",
-      "example_sentence_pt": "A voz passiva com \"etre\" + particípio passado é comum no francês formal."
+      "example_sentence_en": "Passive voice with \"être\" + past participle is common in formal French.",
+      "example_sentence_pt": "A voz passiva com \"être\" + particípio passado é comum no francês formal."
     },
     {
-      "word_en": "J'ai croise un vieil ami par hasard au centre commercial.",
+      "word_en": "J'ai croisé un vieil ami par hasard au centre commercial.",
       "word_pt": "Eu encontrei por acaso um velho amigo no shopping.",
       "example_sentence_en": "\"Croiser quelqu'un\" means to run into someone unexpectedly.",
       "example_sentence_pt": "\"Croiser quelqu'un\" significa encontrar alguém inesperadamente."
     },
     {
-      "word_en": "Malgre la pluie, ils ont decide de faire une randonnee.",
+      "word_en": "Malgré la pluie, ils ont décidé de faire une randonnée.",
       "word_pt": "Apesar da chuva, eles decidiram fazer uma trilha.",
-      "example_sentence_en": "\"Malgre\" introduces a contrast, similar to \"despite\".",
-      "example_sentence_pt": "\"Malgre\" introduz um contraste, parecido com \"despite\"."
+      "example_sentence_en": "\"Malgré\" introduces a contrast, similar to \"despite\".",
+      "example_sentence_pt": "\"Malgré\" introduz um contraste, parecido com \"despite\"."
     }
   ]
 }

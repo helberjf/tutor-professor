@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Estudar",
+  "theme": "Estudos",
+  "objective": "Falar do seu lugar de estudo e pedir uma explicação.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "mon école",
+        "phrase_pt": "minha escola",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "minha"
+          },
+          {
+            "en": "école",
+            "pt": "escola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le professeur",
+        "phrase_pt": "o professor",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "professeur",
+            "pt": "professor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un cahier",
+        "phrase_pt": "um caderno",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "cahier",
+            "pt": "caderno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un stylo",
+        "phrase_pt": "uma caneta",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "stylo",
+            "pt": "caneta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'apprends le français",
+        "phrase_pt": "Eu estou aprendendo francês",
+        "word_by_word": [
+          {
+            "en": "J'apprends",
+            "pt": "eu aprendo"
+          },
+          {
+            "en": "le français",
+            "pt": "o francês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai une question",
+        "phrase_pt": "Eu tenho uma pergunta",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "une question",
+            "pt": "uma pergunta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne comprends pas",
+        "phrase_pt": "Eu não entendo",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "ne comprends pas",
+            "pt": "não entendo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qu'est-ce que ça veut dire ?",
+        "phrase_pt": "O que isso quer dizer?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "ça",
+            "pt": "isso"
+          },
+          {
+            "en": "veut dire",
+            "pt": "quer dizer"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "mon école",
+      "word_pt": "minha escola",
+      "example_sentence_en": "Mon école est près de chez moi.",
+      "example_sentence_pt": "Minha escola é perto da minha casa."
+    },
+    {
+      "word_en": "le professeur",
+      "word_pt": "o professor",
+      "example_sentence_en": "Le professeur parle lentement.",
+      "example_sentence_pt": "O professor fala devagar."
+    },
+    {
+      "word_en": "un cahier",
+      "word_pt": "um caderno",
+      "example_sentence_en": "J'écris dans un cahier bleu.",
+      "example_sentence_pt": "Eu escrevo em um caderno azul."
+    },
+    {
+      "word_en": "un stylo",
+      "word_pt": "uma caneta",
+      "example_sentence_en": "Tu as un stylo ?",
+      "example_sentence_pt": "Você tem uma caneta?"
+    },
+    {
+      "word_en": "J'apprends le français",
+      "word_pt": "Eu estou aprendendo francês",
+      "example_sentence_en": "J'apprends le français tous les jours.",
+      "example_sentence_pt": "Eu estou aprendendo francês todos os dias."
+    },
+    {
+      "word_en": "J'ai une question",
+      "word_pt": "Eu tenho uma pergunta",
+      "example_sentence_en": "Excusez-moi, j'ai une question.",
+      "example_sentence_pt": "Com licença, eu tenho uma pergunta."
+    },
+    {
+      "word_en": "Je ne comprends pas",
+      "word_pt": "Eu não entendo",
+      "example_sentence_en": "Je ne comprends pas ce mot.",
+      "example_sentence_pt": "Eu não entendo esta palavra."
+    },
+    {
+      "word_en": "Qu'est-ce que ça veut dire ?",
+      "word_pt": "O que isso quer dizer?",
+      "example_sentence_en": "Ce mot, qu'est-ce que ça veut dire ?",
+      "example_sentence_pt": "Esta palavra, o que isso quer dizer?"
+    }
+  ]
+}

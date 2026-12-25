@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - Antigamente",
+  "theme": "Hábitos do passado",
+  "objective": "Comparar como as coisas eram com como são hoje.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I used to live there",
+        "phrase_pt": "Eu morava lá",
+        "word_by_word": [
+          {
+            "en": "I",
+            "pt": "eu"
+          },
+          {
+            "en": "used to live",
+            "pt": "morava"
+          },
+          {
+            "en": "there",
+            "pt": "lá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We didn't use to travel",
+        "phrase_pt": "Nós não costumávamos viajar",
+        "word_by_word": [
+          {
+            "en": "We",
+            "pt": "nós"
+          },
+          {
+            "en": "didn't use to",
+            "pt": "não costumávamos"
+          },
+          {
+            "en": "travel",
+            "pt": "viajar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "when I was a child",
+        "phrase_pt": "quando eu era criança",
+        "word_by_word": [
+          {
+            "en": "when",
+            "pt": "quando"
+          },
+          {
+            "en": "I was",
+            "pt": "eu era"
+          },
+          {
+            "en": "a child",
+            "pt": "criança"
+          }
+        ]
+      },
+      {
+        "phrase_en": "back in the day",
+        "phrase_pt": "nos velhos tempos",
+        "word_by_word": [
+          {
+            "en": "back in",
+            "pt": "lá em"
+          },
+          {
+            "en": "the day",
+            "pt": "outros tempos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "not anymore",
+        "phrase_pt": "não mais",
+        "word_by_word": [
+          {
+            "en": "not",
+            "pt": "não"
+          },
+          {
+            "en": "anymore",
+            "pt": "mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is not what it was",
+        "phrase_pt": "Não é mais o que era",
+        "word_by_word": [
+          {
+            "en": "It is not",
+            "pt": "não é mais"
+          },
+          {
+            "en": "what",
+            "pt": "o que"
+          },
+          {
+            "en": "it was",
+            "pt": "era"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am used to it",
+        "phrase_pt": "Estou acostumado com isso",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu estou"
+          },
+          {
+            "en": "used to",
+            "pt": "acostumado com"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Things have changed",
+        "phrase_pt": "As coisas mudaram",
+        "word_by_word": [
+          {
+            "en": "Things",
+            "pt": "as coisas"
+          },
+          {
+            "en": "have changed",
+            "pt": "mudaram"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I used to live there",
+      "word_pt": "Eu morava lá",
+      "example_sentence_en": "I used to live there when I was young.",
+      "example_sentence_pt": "Eu morava lá quando era jovem."
+    },
+    {
+      "word_en": "We didn't use to travel",
+      "word_pt": "Nós não costumávamos viajar",
+      "example_sentence_en": "We didn't use to travel by plane.",
+      "example_sentence_pt": "Nós não costumávamos viajar de avião."
+    },
+    {
+      "word_en": "when I was a child",
+      "word_pt": "quando eu era criança",
+      "example_sentence_en": "I was very shy when I was a child.",
+      "example_sentence_pt": "Eu era muito tímido quando eu era criança."
+    },
+    {
+      "word_en": "back in the day",
+      "word_pt": "nos velhos tempos",
+      "example_sentence_en": "Back in the day, we wrote letters.",
+      "example_sentence_pt": "Nos velhos tempos, nós escrevíamos cartas."
+    },
+    {
+      "word_en": "not anymore",
+      "word_pt": "não mais",
+      "example_sentence_en": "I drank a lot of coffee before, but not anymore.",
+      "example_sentence_pt": "Eu tomava muito café antes, mas não mais."
+    },
+    {
+      "word_en": "It is not what it was",
+      "word_pt": "Não é mais o que era",
+      "example_sentence_en": "I like the city, but it is not what it was.",
+      "example_sentence_pt": "Eu gosto da cidade, mas não é mais o que era."
+    },
+    {
+      "word_en": "I am used to it",
+      "word_pt": "Estou acostumado com isso",
+      "example_sentence_en": "The noise does not bother me. I am used to it.",
+      "example_sentence_pt": "O barulho não me incomoda. Estou acostumado com isso."
+    },
+    {
+      "word_en": "Things have changed",
+      "word_pt": "As coisas mudaram",
+      "example_sentence_en": "Things have changed a lot since then.",
+      "example_sentence_pt": "As coisas mudaram muito desde então."
+    }
+  ]
+}

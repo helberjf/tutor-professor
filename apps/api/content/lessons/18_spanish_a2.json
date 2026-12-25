@@ -17,12 +17,12 @@
         ]
       },
       {
-        "phrase_en": "Ella te va a llamar mas tarde.",
+        "phrase_en": "Ella te va a llamar más tarde.",
         "phrase_pt": "Ela vai te ligar mais tarde.",
         "word_by_word": [
           { "en": "Ella", "pt": "ela" },
           { "en": "te va a llamar", "pt": "vai te ligar" },
-          { "en": "mas tarde", "pt": "mais tarde" }
+          { "en": "más tarde", "pt": "mais tarde" }
         ]
       },
       {
@@ -40,11 +40,11 @@
     {
       "word_en": "Fui al mercado ayer.",
       "word_pt": "Eu fui ao mercado ontem.",
-      "example_sentence_en": "Use the \"preterito\" tense for a finished action in the past.",
-      "example_sentence_pt": "Use o \"preterito\" para uma ação já terminada no passado."
+      "example_sentence_en": "Use the \"pretérito\" tense for a finished action in the past.",
+      "example_sentence_pt": "Use o \"pretérito\" para uma ação já terminada no passado."
     },
     {
-      "word_en": "Ella te va a llamar mas tarde.",
+      "word_en": "Ella te va a llamar más tarde.",
       "word_pt": "Ela vai te ligar mais tarde.",
       "example_sentence_en": "\"Ir a\" + infinitive is a common way to talk about the near future.",
       "example_sentence_pt": "\"Ir a\" + infinitivo é uma forma comum de falar sobre o futuro próximo."

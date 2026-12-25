@@ -76,12 +76,8 @@
         "phrase_pt": "Quantos?",
         "word_by_word": [
           {
-            "en": "How",
-            "pt": "como"
-          },
-          {
-            "en": "many",
-            "pt": "muitos"
+            "en": "How many",
+            "pt": "quantos"
           }
         ]
       },
@@ -116,12 +112,8 @@
             "pt": "o"
           },
           {
-            "en": "first",
+            "en": "first one",
             "pt": "primeiro"
-          },
-          {
-            "en": "one",
-            "pt": "um"
           }
         ]
       },
@@ -170,7 +162,7 @@
       "word_en": "How many?",
       "word_pt": "Quantos?",
       "example_sentence_en": "How many apples do you have?",
-      "example_sentence_pt": "Quantas macas você tem?"
+      "example_sentence_pt": "Quantas maçãs você tem?"
     },
     {
       "word_en": "I have two dogs",

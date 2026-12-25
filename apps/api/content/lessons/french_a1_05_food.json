@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Comida",
+  "theme": "Comida",
+  "objective": "Falar de comida e bebida do dia a dia.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "le pain",
+        "phrase_pt": "o pão",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "pain",
+            "pt": "pão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pomme",
+        "phrase_pt": "uma maçã",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "pomme",
+            "pt": "maçã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un verre d'eau",
+        "phrase_pt": "um copo de água",
+        "word_by_word": [
+          {
+            "en": "un verre",
+            "pt": "um copo"
+          },
+          {
+            "en": "d'eau",
+            "pt": "de água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le petit déjeuner",
+        "phrase_pt": "o café da manhã",
+        "word_by_word": [
+          {
+            "en": "le petit",
+            "pt": "o pequeno"
+          },
+          {
+            "en": "déjeuner",
+            "pt": "almoço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai faim",
+        "phrase_pt": "Eu estou com fome",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "faim",
+            "pt": "fome"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai soif",
+        "phrase_pt": "Eu estou com sede",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "soif",
+            "pt": "sede"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est délicieux",
+        "phrase_pt": "Está delicioso",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "isso está"
+          },
+          {
+            "en": "délicieux",
+            "pt": "delicioso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne mange pas de viande",
+        "phrase_pt": "Eu não como carne",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "ne mange pas",
+            "pt": "não como"
+          },
+          {
+            "en": "de viande",
+            "pt": "carne"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "le pain",
+      "word_pt": "o pão",
+      "example_sentence_en": "Le pain est encore chaud.",
+      "example_sentence_pt": "O pão ainda está quente."
+    },
+    {
+      "word_en": "une pomme",
+      "word_pt": "uma maçã",
+      "example_sentence_en": "Je mange une pomme le matin.",
+      "example_sentence_pt": "Eu como uma maçã de manhã."
+    },
+    {
+      "word_en": "un verre d'eau",
+      "word_pt": "um copo de água",
+      "example_sentence_en": "Je voudrais un verre d'eau.",
+      "example_sentence_pt": "Eu queria um copo de água."
+    },
+    {
+      "word_en": "le petit déjeuner",
+      "word_pt": "o café da manhã",
+      "example_sentence_en": "Le petit déjeuner est à huit heures.",
+      "example_sentence_pt": "O café da manhã é às oito horas."
+    },
+    {
+      "word_en": "J'ai faim",
+      "word_pt": "Eu estou com fome",
+      "example_sentence_en": "J'ai faim, on mange ?",
+      "example_sentence_pt": "Eu estou com fome, vamos comer?"
+    },
+    {
+      "word_en": "J'ai soif",
+      "word_pt": "Eu estou com sede",
+      "example_sentence_en": "J'ai soif après le match.",
+      "example_sentence_pt": "Eu estou com sede depois do jogo."
+    },
+    {
+      "word_en": "C'est délicieux",
+      "word_pt": "Está delicioso",
+      "example_sentence_en": "Ce gâteau, c'est délicieux !",
+      "example_sentence_pt": "Este bolo está delicioso!"
+    },
+    {
+      "word_en": "Je ne mange pas de viande",
+      "word_pt": "Eu não como carne",
+      "example_sentence_en": "Merci, je ne mange pas de viande.",
+      "example_sentence_pt": "Obrigado, eu não como carne."
+    }
+  ]
+}

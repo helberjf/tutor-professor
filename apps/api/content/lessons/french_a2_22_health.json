@@ -1,0 +1,174 @@
+{
+  "title": "Francês A2 - Saúde",
+  "theme": "Saúde",
+  "objective": "Dizer o que você sente e procurar ajuda.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je me sens mal",
+        "phrase_pt": "Eu estou me sentindo mal",
+        "word_by_word": [
+          {
+            "en": "Je me sens",
+            "pt": "eu me sinto"
+          },
+          {
+            "en": "mal",
+            "pt": "mal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai mal à la tête",
+        "phrase_pt": "Estou com dor de cabeça",
+        "word_by_word": [
+          {
+            "en": "J'ai mal",
+            "pt": "tenho dor"
+          },
+          {
+            "en": "à la tête",
+            "pt": "na cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai de la fièvre",
+        "phrase_pt": "Estou com febre",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "de la fièvre",
+            "pt": "febre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis allergique",
+        "phrase_pt": "Eu sou alérgico",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu sou"
+          },
+          {
+            "en": "allergique",
+            "pt": "alérgico"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre rendez-vous",
+        "phrase_pt": "marcar uma consulta",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "pegar"
+          },
+          {
+            "en": "rendez-vous",
+            "pt": "hora marcada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la pharmacie",
+        "phrase_pt": "a farmácia",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "pharmacie",
+            "pt": "farmácia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Appelez une ambulance",
+        "phrase_pt": "Chame uma ambulância",
+        "word_by_word": [
+          {
+            "en": "Appelez",
+            "pt": "chame"
+          },
+          {
+            "en": "une ambulance",
+            "pt": "uma ambulância"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Soigne-toi bien",
+        "phrase_pt": "Cuide-se bem",
+        "word_by_word": [
+          {
+            "en": "Soigne-toi",
+            "pt": "cuide-se"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je me sens mal",
+      "word_pt": "Eu estou me sentindo mal",
+      "example_sentence_en": "Je me sens mal depuis hier.",
+      "example_sentence_pt": "Eu estou me sentindo mal desde ontem."
+    },
+    {
+      "word_en": "J'ai mal à la tête",
+      "word_pt": "Estou com dor de cabeça",
+      "example_sentence_en": "J'ai mal à la tête depuis ce matin.",
+      "example_sentence_pt": "Estou com dor de cabeça desde hoje de manhã."
+    },
+    {
+      "word_en": "J'ai de la fièvre",
+      "word_pt": "Estou com febre",
+      "example_sentence_en": "Je reste au lit, j'ai de la fièvre.",
+      "example_sentence_pt": "Vou ficar na cama, estou com febre."
+    },
+    {
+      "word_en": "Je suis allergique",
+      "word_pt": "Eu sou alérgico",
+      "example_sentence_en": "Je suis allergique aux arachides.",
+      "example_sentence_pt": "Eu sou alérgico a amendoim."
+    },
+    {
+      "word_en": "prendre rendez-vous",
+      "word_pt": "marcar uma consulta",
+      "example_sentence_en": "Je voudrais prendre rendez-vous avec le médecin.",
+      "example_sentence_pt": "Eu queria marcar uma consulta com o médico."
+    },
+    {
+      "word_en": "la pharmacie",
+      "word_pt": "a farmácia",
+      "example_sentence_en": "La pharmacie ferme à vingt heures.",
+      "example_sentence_pt": "A farmácia fecha às vinte horas."
+    },
+    {
+      "word_en": "Appelez une ambulance",
+      "word_pt": "Chame uma ambulância",
+      "example_sentence_en": "Vite, appelez une ambulance !",
+      "example_sentence_pt": "Rápido, chame uma ambulância!"
+    },
+    {
+      "word_en": "Soigne-toi bien",
+      "word_pt": "Cuide-se bem",
+      "example_sentence_en": "Soigne-toi bien et repose-toi.",
+      "example_sentence_pt": "Cuide-se bem e descanse."
+    }
+  ]
+}

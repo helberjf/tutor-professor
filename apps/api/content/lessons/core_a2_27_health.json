@@ -16,16 +16,12 @@
             "pt": "eu"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "not",
+            "en": "do not",
             "pt": "não"
           },
           {
             "en": "feel",
-            "pt": "sinto"
+            "pt": "me sinto"
           },
           {
             "en": "well",
@@ -39,7 +35,7 @@
         "word_by_word": [
           {
             "en": "My",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "throat",
@@ -61,14 +57,10 @@
           },
           {
             "en": "have",
-            "pt": "tenho"
+            "pt": "estou com"
           },
           {
-            "en": "a",
-            "pt": "um"
-          },
-          {
-            "en": "fever",
+            "en": "a fever",
             "pt": "febre"
           }
         ]
@@ -114,12 +106,8 @@
         "phrase_pt": "Melhoras",
         "word_by_word": [
           {
-            "en": "Get",
-            "pt": "chego"
-          },
-          {
-            "en": "well",
-            "pt": "bem"
+            "en": "Get well",
+            "pt": "fique bem"
           },
           {
             "en": "soon",
@@ -146,12 +134,8 @@
         "phrase_pt": "É uma emergência",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "é"
           },
           {
             "en": "an",
@@ -175,8 +159,8 @@
     {
       "word_en": "My throat hurts",
       "word_pt": "Minha garganta dói",
-      "example_sentence_en": "My throat hurts since yesterday.",
-      "example_sentence_pt": "Minha garganta dói desde ontem."
+      "example_sentence_en": "My throat hurts when I swallow.",
+      "example_sentence_pt": "Minha garganta dói quando eu engulo."
     },
     {
       "word_en": "I have a fever",

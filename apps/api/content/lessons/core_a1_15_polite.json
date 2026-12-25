@@ -22,12 +22,8 @@
         "phrase_pt": "obrigado",
         "word_by_word": [
           {
-            "en": "thank",
+            "en": "thank you",
             "pt": "obrigado"
-          },
-          {
-            "en": "you",
-            "pt": "você"
           }
         ]
       },
@@ -36,15 +32,7 @@
         "phrase_pt": "De nada",
         "word_by_word": [
           {
-            "en": "You",
-            "pt": "você"
-          },
-          {
-            "en": "are",
-            "pt": "está"
-          },
-          {
-            "en": "welcome",
+            "en": "You are welcome",
             "pt": "de nada"
           }
         ]
@@ -54,16 +42,8 @@
         "phrase_pt": "Me desculpe",
         "word_by_word": [
           {
-            "en": "I",
-            "pt": "eu"
-          },
-          {
-            "en": "am",
-            "pt": "estou"
-          },
-          {
-            "en": "sorry",
-            "pt": "desculpe"
+            "en": "I am sorry",
+            "pt": "me desculpe"
           }
         ]
       },
@@ -72,12 +52,8 @@
         "phrase_pt": "Com licença",
         "word_by_word": [
           {
-            "en": "Excuse",
+            "en": "Excuse me",
             "pt": "com licença"
-          },
-          {
-            "en": "me",
-            "pt": "mim"
           }
         ]
       },
@@ -86,16 +62,12 @@
         "phrase_pt": "Posso ajudar?",
         "word_by_word": [
           {
-            "en": "Can",
+            "en": "Can I",
             "pt": "posso"
           },
           {
-            "en": "I",
-            "pt": "eu"
-          },
-          {
             "en": "help",
-            "pt": "ajudo"
+            "pt": "ajudar"
           },
           {
             "en": "you",
@@ -108,16 +80,12 @@
         "phrase_pt": "Posso pegar água?",
         "word_by_word": [
           {
-            "en": "May",
+            "en": "May I",
             "pt": "posso"
           },
           {
-            "en": "I",
-            "pt": "eu"
-          },
-          {
             "en": "have",
-            "pt": "tenho"
+            "pt": "pegar"
           },
           {
             "en": "water",
@@ -130,11 +98,7 @@
         "phrase_pt": "Claro",
         "word_by_word": [
           {
-            "en": "Of",
-            "pt": "de"
-          },
-          {
-            "en": "course",
+            "en": "Of course",
             "pt": "claro"
           }
         ]

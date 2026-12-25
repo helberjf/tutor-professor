@@ -1,0 +1,170 @@
+{
+  "title": "Francês A1 - Dias e tempo",
+  "theme": "Dias e tempo",
+  "objective": "Dizer quando algo acontece e como está o tempo.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "aujourd'hui",
+        "phrase_pt": "hoje",
+        "word_by_word": [
+          {
+            "en": "aujourd'hui",
+            "pt": "hoje"
+          }
+        ]
+      },
+      {
+        "phrase_en": "demain matin",
+        "phrase_pt": "amanhã de manhã",
+        "word_by_word": [
+          {
+            "en": "demain",
+            "pt": "amanhã"
+          },
+          {
+            "en": "matin",
+            "pt": "manhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hier soir",
+        "phrase_pt": "ontem à noite",
+        "word_by_word": [
+          {
+            "en": "hier",
+            "pt": "ontem"
+          },
+          {
+            "en": "soir",
+            "pt": "noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le week-end",
+        "phrase_pt": "no fim de semana",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "week-end",
+            "pt": "fim de semana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il fait beau",
+        "phrase_pt": "O tempo está bom",
+        "word_by_word": [
+          {
+            "en": "Il fait",
+            "pt": "faz"
+          },
+          {
+            "en": "beau",
+            "pt": "bonito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il pleut",
+        "phrase_pt": "Está chovendo",
+        "word_by_word": [
+          {
+            "en": "Il",
+            "pt": "(sujeito, não se traduz)"
+          },
+          {
+            "en": "pleut",
+            "pt": "chove"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il fait froid",
+        "phrase_pt": "Faz frio",
+        "word_by_word": [
+          {
+            "en": "Il fait",
+            "pt": "faz"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quelle heure est-il ?",
+        "phrase_pt": "Que horas são?",
+        "word_by_word": [
+          {
+            "en": "Quelle heure",
+            "pt": "que hora"
+          },
+          {
+            "en": "est-il",
+            "pt": "é"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "aujourd'hui",
+      "word_pt": "hoje",
+      "example_sentence_en": "Aujourd'hui, c'est lundi.",
+      "example_sentence_pt": "Hoje é segunda-feira."
+    },
+    {
+      "word_en": "demain matin",
+      "word_pt": "amanhã de manhã",
+      "example_sentence_en": "Je pars demain matin.",
+      "example_sentence_pt": "Eu viajo amanhã de manhã."
+    },
+    {
+      "word_en": "hier soir",
+      "word_pt": "ontem à noite",
+      "example_sentence_en": "Il a téléphoné hier soir.",
+      "example_sentence_pt": "Ele ligou ontem à noite."
+    },
+    {
+      "word_en": "le week-end",
+      "word_pt": "no fim de semana",
+      "example_sentence_en": "Le week-end, je me repose.",
+      "example_sentence_pt": "No fim de semana, eu descanso."
+    },
+    {
+      "word_en": "Il fait beau",
+      "word_pt": "O tempo está bom",
+      "example_sentence_en": "Il fait beau aujourd'hui, on sort ?",
+      "example_sentence_pt": "O tempo está bom hoje, vamos sair?"
+    },
+    {
+      "word_en": "Il pleut",
+      "word_pt": "Está chovendo",
+      "example_sentence_en": "Prends un parapluie, il pleut.",
+      "example_sentence_pt": "Leve um guarda-chuva, está chovendo."
+    },
+    {
+      "word_en": "Il fait froid",
+      "word_pt": "Faz frio",
+      "example_sentence_en": "En juillet, il fait froid au sud du Brésil.",
+      "example_sentence_pt": "Em julho, faz frio no sul do Brasil."
+    },
+    {
+      "word_en": "Quelle heure est-il ?",
+      "word_pt": "Que horas são?",
+      "example_sentence_en": "Pardon, quelle heure est-il ?",
+      "example_sentence_pt": "Com licença, que horas são?"
+    }
+  ]
+}

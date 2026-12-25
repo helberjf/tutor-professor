@@ -37,7 +37,7 @@
         "word_by_word": [
           {
             "en": "Good",
-            "pt": "bom"
+            "pt": "boa"
           },
           {
             "en": "afternoon",
@@ -51,7 +51,7 @@
         "word_by_word": [
           {
             "en": "Good",
-            "pt": "bom"
+            "pt": "boa"
           },
           {
             "en": "night",
@@ -104,12 +104,8 @@
             "pt": "prazer"
           },
           {
-            "en": "to",
-            "pt": "para"
-          },
-          {
-            "en": "meet",
-            "pt": "conhecer"
+            "en": "to meet",
+            "pt": "em conhecer"
           },
           {
             "en": "you",

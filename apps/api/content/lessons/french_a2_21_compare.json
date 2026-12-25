@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - Comparar",
+  "theme": "Comparações",
+  "objective": "Comparar pessoas, lugares e preços.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "plus grand que",
+        "phrase_pt": "maior que",
+        "word_by_word": [
+          {
+            "en": "plus",
+            "pt": "mais"
+          },
+          {
+            "en": "grand",
+            "pt": "grande"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "moins cher que",
+        "phrase_pt": "mais barato que",
+        "word_by_word": [
+          {
+            "en": "moins",
+            "pt": "menos"
+          },
+          {
+            "en": "cher",
+            "pt": "caro"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "aussi rapide que",
+        "phrase_pt": "tão rápido quanto",
+        "word_by_word": [
+          {
+            "en": "aussi",
+            "pt": "tão"
+          },
+          {
+            "en": "rapide",
+            "pt": "rápido"
+          },
+          {
+            "en": "que",
+            "pt": "quanto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mieux que",
+        "phrase_pt": "melhor do que",
+        "word_by_word": [
+          {
+            "en": "mieux",
+            "pt": "melhor"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le meilleur",
+        "phrase_pt": "o melhor",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "meilleur",
+            "pt": "melhor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le même",
+        "phrase_pt": "o mesmo",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "même",
+            "pt": "mesmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "de plus en plus",
+        "phrase_pt": "cada vez mais",
+        "word_by_word": [
+          {
+            "en": "de plus",
+            "pt": "de mais"
+          },
+          {
+            "en": "en plus",
+            "pt": "em mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est différent",
+        "phrase_pt": "É diferente",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "différent",
+            "pt": "diferente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "plus grand que",
+      "word_pt": "maior que",
+      "example_sentence_en": "Paris est plus grand que Lyon.",
+      "example_sentence_pt": "Paris é maior que Lyon."
+    },
+    {
+      "word_en": "moins cher que",
+      "word_pt": "mais barato que",
+      "example_sentence_en": "Le bus est moins cher que le train.",
+      "example_sentence_pt": "O ônibus é mais barato que o trem."
+    },
+    {
+      "word_en": "aussi rapide que",
+      "word_pt": "tão rápido quanto",
+      "example_sentence_en": "Ici, le vélo est aussi rapide que le bus.",
+      "example_sentence_pt": "Aqui, a bicicleta é tão rápida quanto o ônibus."
+    },
+    {
+      "word_en": "mieux que",
+      "word_pt": "melhor do que",
+      "example_sentence_en": "Elle chante mieux que moi.",
+      "example_sentence_pt": "Ela canta melhor do que eu."
+    },
+    {
+      "word_en": "le meilleur",
+      "word_pt": "o melhor",
+      "example_sentence_en": "Ce restaurant est le meilleur de la ville.",
+      "example_sentence_pt": "Este restaurante é o melhor da cidade."
+    },
+    {
+      "word_en": "le même",
+      "word_pt": "o mesmo",
+      "example_sentence_en": "Nous avons le même livre.",
+      "example_sentence_pt": "Nós temos o mesmo livro."
+    },
+    {
+      "word_en": "de plus en plus",
+      "word_pt": "cada vez mais",
+      "example_sentence_en": "Il fait de plus en plus chaud.",
+      "example_sentence_pt": "Faz cada vez mais calor."
+    },
+    {
+      "word_en": "C'est différent",
+      "word_pt": "É diferente",
+      "example_sentence_en": "Dans mon pays, c'est différent.",
+      "example_sentence_pt": "No meu país, é diferente."
+    }
+  ]
+}

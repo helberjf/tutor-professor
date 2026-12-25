@@ -1,0 +1,186 @@
+{
+  "title": "Francês A1 - Números",
+  "theme": "Números",
+  "objective": "Contar de um a dez e falar quantidades.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un, deux, trois",
+        "phrase_pt": "um, dois, três",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          },
+          {
+            "en": "trois",
+            "pt": "três"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quatre, cinq, six",
+        "phrase_pt": "quatro, cinco, seis",
+        "word_by_word": [
+          {
+            "en": "quatre",
+            "pt": "quatro"
+          },
+          {
+            "en": "cinq",
+            "pt": "cinco"
+          },
+          {
+            "en": "six",
+            "pt": "seis"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sept, huit, neuf",
+        "phrase_pt": "sete, oito, nove",
+        "word_by_word": [
+          {
+            "en": "sept",
+            "pt": "sete"
+          },
+          {
+            "en": "huit",
+            "pt": "oito"
+          },
+          {
+            "en": "neuf",
+            "pt": "nove"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dix",
+        "phrase_pt": "dez",
+        "word_by_word": [
+          {
+            "en": "dix",
+            "pt": "dez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Combien ?",
+        "phrase_pt": "Quantos?",
+        "word_by_word": [
+          {
+            "en": "Combien",
+            "pt": "quantos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai deux chats",
+        "phrase_pt": "Eu tenho dois gatos",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          },
+          {
+            "en": "chats",
+            "pt": "gatos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la première fois",
+        "phrase_pt": "a primeira vez",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "première",
+            "pt": "primeira"
+          },
+          {
+            "en": "fois",
+            "pt": "vez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "beaucoup de livres",
+        "phrase_pt": "muitos livros",
+        "word_by_word": [
+          {
+            "en": "beaucoup de",
+            "pt": "muitos"
+          },
+          {
+            "en": "livres",
+            "pt": "livros"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un, deux, trois",
+      "word_pt": "um, dois, três",
+      "example_sentence_en": "On y va : un, deux, trois !",
+      "example_sentence_pt": "Vamos lá: um, dois, três!"
+    },
+    {
+      "word_en": "quatre, cinq, six",
+      "word_pt": "quatro, cinco, seis",
+      "example_sentence_en": "Quatre, cinq, six : il y a six chaises.",
+      "example_sentence_pt": "Quatro, cinco, seis: há seis cadeiras."
+    },
+    {
+      "word_en": "sept, huit, neuf",
+      "word_pt": "sete, oito, nove",
+      "example_sentence_en": "Compte avec moi : sept, huit, neuf.",
+      "example_sentence_pt": "Conte comigo: sete, oito, nove."
+    },
+    {
+      "word_en": "dix",
+      "word_pt": "dez",
+      "example_sentence_en": "Il y a dix personnes ici.",
+      "example_sentence_pt": "Há dez pessoas aqui."
+    },
+    {
+      "word_en": "Combien ?",
+      "word_pt": "Quantos?",
+      "example_sentence_en": "Tu en veux combien ?",
+      "example_sentence_pt": "Você quer quantos?"
+    },
+    {
+      "word_en": "J'ai deux chats",
+      "word_pt": "Eu tenho dois gatos",
+      "example_sentence_en": "J'ai deux chats à la maison.",
+      "example_sentence_pt": "Eu tenho dois gatos em casa."
+    },
+    {
+      "word_en": "la première fois",
+      "word_pt": "a primeira vez",
+      "example_sentence_en": "C'est la première fois que je viens ici.",
+      "example_sentence_pt": "É a primeira vez que venho aqui."
+    },
+    {
+      "word_en": "beaucoup de livres",
+      "word_pt": "muitos livros",
+      "example_sentence_en": "Elle a beaucoup de livres.",
+      "example_sentence_pt": "Ela tem muitos livros."
+    }
+  ]
+}

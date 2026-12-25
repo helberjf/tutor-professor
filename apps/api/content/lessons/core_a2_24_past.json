@@ -30,12 +30,8 @@
             "pt": "ela"
           },
           {
-            "en": "went",
+            "en": "went out",
             "pt": "saiu"
-          },
-          {
-            "en": "out",
-            "pt": "sair"
           }
         ]
       },
@@ -45,11 +41,11 @@
         "word_by_word": [
           {
             "en": "We",
-            "pt": "nos"
+            "pt": "nós"
           },
           {
             "en": "watched",
-            "pt": "assistimos"
+            "pt": "assistimos a"
           },
           {
             "en": "a",
@@ -70,16 +66,12 @@
             "pt": "ele"
           },
           {
-            "en": "did",
-            "pt": "fez"
-          },
-          {
-            "en": "not",
+            "en": "did not",
             "pt": "não"
           },
           {
             "en": "come",
-            "pt": "vir"
+            "pt": "veio"
           }
         ]
       },
@@ -88,16 +80,12 @@
         "phrase_pt": "Você viu?",
         "word_by_word": [
           {
-            "en": "Did",
-            "pt": "fez"
-          },
-          {
-            "en": "you",
+            "en": "Did you",
             "pt": "você"
           },
           {
             "en": "see",
-            "pt": "ver"
+            "pt": "viu"
           },
           {
             "en": "it",
@@ -142,11 +130,7 @@
         "phrase_pt": "Foi ótimo",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "was",
+            "en": "It was",
             "pt": "foi"
           },
           {

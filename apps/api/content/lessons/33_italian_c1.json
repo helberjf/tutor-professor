@@ -17,22 +17,22 @@
         ]
       },
       {
-        "phrase_en": "La proposta há suscitato reazioni contrastanti nel consiglio.",
-        "phrase_pt": "A proposta gerou reacoes divididas no conselho.",
+        "phrase_en": "La proposta ha suscitato reazioni contrastanti nel consiglio.",
+        "phrase_pt": "A proposta gerou reações divididas no conselho.",
         "word_by_word": [
           { "en": "La proposta", "pt": "a proposta" },
-          { "en": "há suscitato", "pt": "gerou" },
-          { "en": "reazioni contrastanti", "pt": "reacoes divididas" },
+          { "en": "ha suscitato", "pt": "gerou" },
+          { "en": "reazioni contrastanti", "pt": "reações divididas" },
           { "en": "nel consiglio", "pt": "no conselho" }
         ]
       },
       {
-        "phrase_en": "Non è raro che i prezzi fluttuino durante le festivita.",
+        "phrase_en": "Non è raro che i prezzi fluttuino durante le festività.",
         "phrase_pt": "Não é incomum que os preços oscilem durante os feriados.",
         "word_by_word": [
-          { "en": "Non e raro", "pt": "não é incomum" },
+          { "en": "Non è raro", "pt": "não é incomum" },
           { "en": "che i prezzi fluttuino", "pt": "que os preços oscilem" },
-          { "en": "durante le festivita", "pt": "durante os feriados" }
+          { "en": "durante le festività", "pt": "durante os feriados" }
         ]
       }
     ]
@@ -41,17 +41,17 @@
     {
       "word_en": "Se avessi saputo del traffico, sarei partito prima.",
       "word_pt": "Se eu soubesse do trânsito, eu teria saído mais cedo.",
-      "example_sentence_en": "The third \"período hipotético\" (congiuntivo trapassato + condizionale passato) expresses an unreal past.",
-      "example_sentence_pt": "O terceiro \"período hipotético\" (congiuntivo trapassato + condizionale passato) expressa um passado irreal."
+      "example_sentence_en": "The third \"periodo ipotetico\" (congiuntivo trapassato + condizionale passato) expresses an unreal past.",
+      "example_sentence_pt": "O terceiro período hipotético (congiuntivo trapassato + condizionale passato) expressa um passado irreal."
     },
     {
-      "word_en": "La proposta há suscitato reazioni contrastanti nel consiglio.",
-      "word_pt": "A proposta gerou reacoes divididas no conselho.",
+      "word_en": "La proposta ha suscitato reazioni contrastanti nel consiglio.",
+      "word_pt": "A proposta gerou reações divididas no conselho.",
       "example_sentence_en": "\"Suscitare\" is a formal verb meaning to provoke or bring about a reaction.",
       "example_sentence_pt": "\"Suscitare\" é um verbo formal que significa provocar ou gerar uma reação."
     },
     {
-      "word_en": "Non è raro che i prezzi fluttuino durante le festivita.",
+      "word_en": "Non è raro che i prezzi fluttuino durante le festività.",
       "word_pt": "Não é incomum que os preços oscilem durante os feriados.",
       "example_sentence_en": "\"Non è raro che\" + subjunctive softens a statement in formal Italian.",
       "example_sentence_pt": "\"Non è raro che\" + subjuntivo suaviza uma afirmação no italiano formal."

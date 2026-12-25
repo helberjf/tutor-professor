@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - E se...?",
+  "theme": "Condições",
+  "objective": "Falar de hipóteses e do que aconteceria em cada caso.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "If I have time",
+        "phrase_pt": "Se eu tiver tempo",
+        "word_by_word": [
+          {
+            "en": "If",
+            "pt": "se"
+          },
+          {
+            "en": "I have",
+            "pt": "eu tiver"
+          },
+          {
+            "en": "time",
+            "pt": "tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "If I won the lottery",
+        "phrase_pt": "Se eu ganhasse na loteria",
+        "word_by_word": [
+          {
+            "en": "If",
+            "pt": "se"
+          },
+          {
+            "en": "I won",
+            "pt": "eu ganhasse"
+          },
+          {
+            "en": "the lottery",
+            "pt": "na loteria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What would you do?",
+        "phrase_pt": "O que você faria?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "would you do",
+            "pt": "você faria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "unless it rains",
+        "phrase_pt": "a menos que chova",
+        "word_by_word": [
+          {
+            "en": "unless",
+            "pt": "a menos que"
+          },
+          {
+            "en": "it rains",
+            "pt": "chova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as long as you call me",
+        "phrase_pt": "desde que você me ligue",
+        "word_by_word": [
+          {
+            "en": "as long as",
+            "pt": "desde que"
+          },
+          {
+            "en": "you call me",
+            "pt": "você me ligue"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in case you need it",
+        "phrase_pt": "caso você precise",
+        "word_by_word": [
+          {
+            "en": "in case",
+            "pt": "caso"
+          },
+          {
+            "en": "you need",
+            "pt": "você precise"
+          },
+          {
+            "en": "it",
+            "pt": "disso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Otherwise, we will be late",
+        "phrase_pt": "Senão, vamos nos atrasar",
+        "word_by_word": [
+          {
+            "en": "Otherwise",
+            "pt": "senão"
+          },
+          {
+            "en": "we will be",
+            "pt": "nós vamos estar"
+          },
+          {
+            "en": "late",
+            "pt": "atrasados"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I would if I could",
+        "phrase_pt": "Eu faria isso se pudesse",
+        "word_by_word": [
+          {
+            "en": "I would",
+            "pt": "eu faria"
+          },
+          {
+            "en": "if",
+            "pt": "se"
+          },
+          {
+            "en": "I could",
+            "pt": "eu pudesse"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "If I have time",
+      "word_pt": "Se eu tiver tempo",
+      "example_sentence_en": "If I have time, I will call you.",
+      "example_sentence_pt": "Se eu tiver tempo, eu ligo para você."
+    },
+    {
+      "word_en": "If I won the lottery",
+      "word_pt": "Se eu ganhasse na loteria",
+      "example_sentence_en": "If I won the lottery, I would travel the world.",
+      "example_sentence_pt": "Se eu ganhasse na loteria, eu viajaria pelo mundo."
+    },
+    {
+      "word_en": "What would you do?",
+      "word_pt": "O que você faria?",
+      "example_sentence_en": "What would you do in my place?",
+      "example_sentence_pt": "O que você faria no meu lugar?"
+    },
+    {
+      "word_en": "unless it rains",
+      "word_pt": "a menos que chova",
+      "example_sentence_en": "We will play outside unless it rains.",
+      "example_sentence_pt": "Vamos jogar lá fora, a menos que chova."
+    },
+    {
+      "word_en": "as long as you call me",
+      "word_pt": "desde que você me ligue",
+      "example_sentence_en": "You can go as long as you call me later.",
+      "example_sentence_pt": "Você pode ir, desde que você me ligue depois."
+    },
+    {
+      "word_en": "in case you need it",
+      "word_pt": "caso você precise",
+      "example_sentence_en": "Take my number in case you need it.",
+      "example_sentence_pt": "Anote o meu número, caso você precise."
+    },
+    {
+      "word_en": "Otherwise, we will be late",
+      "word_pt": "Senão, vamos nos atrasar",
+      "example_sentence_en": "Let's go now. Otherwise, we will be late.",
+      "example_sentence_pt": "Vamos agora. Senão, vamos nos atrasar."
+    },
+    {
+      "word_en": "I would if I could",
+      "word_pt": "Eu faria isso se pudesse",
+      "example_sentence_en": "I am sorry, I cannot help. I would if I could.",
+      "example_sentence_pt": "Sinto muito, não posso ajudar. Eu faria isso se pudesse."
+    }
+  ]
+}

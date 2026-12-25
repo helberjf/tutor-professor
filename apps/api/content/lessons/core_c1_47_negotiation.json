@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C1 - Negociar",
+  "theme": "Negociação",
+  "objective": "Propor, ceder e fechar um acordo com elegância.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "meet halfway",
+        "phrase_pt": "chegar a um meio-termo",
+        "word_by_word": [
+          {
+            "en": "meet",
+            "pt": "encontrar-se"
+          },
+          {
+            "en": "halfway",
+            "pt": "no meio do caminho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That is a deal-breaker",
+        "phrase_pt": "Isso inviabiliza o acordo",
+        "word_by_word": [
+          {
+            "en": "That is",
+            "pt": "isso é"
+          },
+          {
+            "en": "a deal-breaker",
+            "pt": "algo que inviabiliza o acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "provided that the terms are clear",
+        "phrase_pt": "desde que os termos sejam claros",
+        "word_by_word": [
+          {
+            "en": "provided that",
+            "pt": "desde que"
+          },
+          {
+            "en": "the terms",
+            "pt": "os termos"
+          },
+          {
+            "en": "are clear",
+            "pt": "sejam claros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is some room for manoeuvre",
+        "phrase_pt": "Há alguma margem de manobra",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "some room",
+            "pt": "alguma margem"
+          },
+          {
+            "en": "for manoeuvre",
+            "pt": "de manobra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What if we were to split the costs?",
+        "phrase_pt": "E se dividíssemos os custos?",
+        "word_by_word": [
+          {
+            "en": "What if",
+            "pt": "e se"
+          },
+          {
+            "en": "we were to split",
+            "pt": "dividíssemos"
+          },
+          {
+            "en": "the costs",
+            "pt": "os custos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "strike a balance",
+        "phrase_pt": "encontrar um equilíbrio",
+        "word_by_word": [
+          {
+            "en": "strike",
+            "pt": "encontrar"
+          },
+          {
+            "en": "a balance",
+            "pt": "um equilíbrio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am afraid that is out of the question",
+        "phrase_pt": "Receio que isso esteja fora de questão",
+        "word_by_word": [
+          {
+            "en": "I am afraid",
+            "pt": "receio que"
+          },
+          {
+            "en": "that is",
+            "pt": "isso esteja"
+          },
+          {
+            "en": "out of the question",
+            "pt": "fora de questão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "put it in writing",
+        "phrase_pt": "colocar isso por escrito",
+        "word_by_word": [
+          {
+            "en": "put",
+            "pt": "colocar"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          },
+          {
+            "en": "in writing",
+            "pt": "por escrito"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "meet halfway",
+      "word_pt": "chegar a um meio-termo",
+      "example_sentence_en": "We are prepared to meet halfway on the price.",
+      "example_sentence_pt": "Estamos dispostos a chegar a um meio-termo no preço."
+    },
+    {
+      "word_en": "That is a deal-breaker",
+      "word_pt": "Isso inviabiliza o acordo",
+      "example_sentence_en": "No warranty? That is a deal-breaker.",
+      "example_sentence_pt": "Sem garantia? Isso inviabiliza o acordo."
+    },
+    {
+      "word_en": "provided that the terms are clear",
+      "word_pt": "desde que os termos sejam claros",
+      "example_sentence_en": "We will sign, provided that the terms are clear.",
+      "example_sentence_pt": "Vamos assinar, desde que os termos sejam claros."
+    },
+    {
+      "word_en": "There is some room for manoeuvre",
+      "word_pt": "Há alguma margem de manobra",
+      "example_sentence_en": "There is some room for manoeuvre on the dates.",
+      "example_sentence_pt": "Há alguma margem de manobra nas datas."
+    },
+    {
+      "word_en": "What if we were to split the costs?",
+      "word_pt": "E se dividíssemos os custos?",
+      "example_sentence_en": "What if we were to split the costs evenly?",
+      "example_sentence_pt": "E se dividíssemos os custos igualmente?"
+    },
+    {
+      "word_en": "strike a balance",
+      "word_pt": "encontrar um equilíbrio",
+      "example_sentence_en": "We must strike a balance between speed and quality.",
+      "example_sentence_pt": "Devemos encontrar um equilíbrio entre velocidade e qualidade."
+    },
+    {
+      "word_en": "I am afraid that is out of the question",
+      "word_pt": "Receio que isso esteja fora de questão",
+      "example_sentence_en": "A further discount? I am afraid that is out of the question.",
+      "example_sentence_pt": "Mais um desconto? Receio que isso esteja fora de questão."
+    },
+    {
+      "word_en": "put it in writing",
+      "word_pt": "colocar isso por escrito",
+      "example_sentence_en": "It sounds fair. Could you put it in writing?",
+      "example_sentence_pt": "Parece justo. Você poderia colocar isso por escrito?"
+    }
+  ]
+}

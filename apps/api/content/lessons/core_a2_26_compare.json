@@ -1,6 +1,6 @@
 {
   "title": "Inglês A2 - Comparar",
-  "theme": "Comparacoes",
+  "theme": "Comparações",
   "objective": "Comparar coisas e pessoas.",
   "level": 4,
   "target_language": "English",
@@ -91,7 +91,7 @@
           },
           {
             "en": "as",
-            "pt": "tão"
+            "pt": "quanto"
           }
         ]
       },
@@ -154,7 +154,7 @@
       "word_en": "the same",
       "word_pt": "o mesmo",
       "example_sentence_en": "We have the same bag.",
-      "example_sentence_pt": "Nos temos a mesma mochila."
+      "example_sentence_pt": "Nós temos a mesma mochila."
     },
     {
       "word_en": "as fast as",

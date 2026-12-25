@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Telefone e mensagens",
+  "theme": "Telefone e mensagens",
+  "objective": "Atender, deixar recado e combinar por mensagem.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Who is calling, please?",
+        "phrase_pt": "Quem está falando, por favor?",
+        "word_by_word": [
+          {
+            "en": "Who",
+            "pt": "quem"
+          },
+          {
+            "en": "is calling",
+            "pt": "está ligando"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I leave a message?",
+        "phrase_pt": "Posso deixar um recado?",
+        "word_by_word": [
+          {
+            "en": "Can I",
+            "pt": "eu posso"
+          },
+          {
+            "en": "leave",
+            "pt": "deixar"
+          },
+          {
+            "en": "a message",
+            "pt": "um recado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Hold on a second",
+        "phrase_pt": "Espere um segundo",
+        "word_by_word": [
+          {
+            "en": "Hold on",
+            "pt": "espere"
+          },
+          {
+            "en": "a second",
+            "pt": "um segundo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I will call you back",
+        "phrase_pt": "Eu ligo de volta para você",
+        "word_by_word": [
+          {
+            "en": "I will call",
+            "pt": "eu vou ligar"
+          },
+          {
+            "en": "you",
+            "pt": "para você"
+          },
+          {
+            "en": "back",
+            "pt": "de volta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The line is busy",
+        "phrase_pt": "A linha está ocupada",
+        "word_by_word": [
+          {
+            "en": "The line",
+            "pt": "a linha"
+          },
+          {
+            "en": "is",
+            "pt": "está"
+          },
+          {
+            "en": "busy",
+            "pt": "ocupada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You are breaking up",
+        "phrase_pt": "A sua ligação está falhando",
+        "word_by_word": [
+          {
+            "en": "You",
+            "pt": "você"
+          },
+          {
+            "en": "are breaking up",
+            "pt": "está cortando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Let me know",
+        "phrase_pt": "Me avise",
+        "word_by_word": [
+          {
+            "en": "Let me",
+            "pt": "me deixe"
+          },
+          {
+            "en": "know",
+            "pt": "saber"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I got your message",
+        "phrase_pt": "Recebi a sua mensagem",
+        "word_by_word": [
+          {
+            "en": "I got",
+            "pt": "eu recebi"
+          },
+          {
+            "en": "your message",
+            "pt": "a sua mensagem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Who is calling, please?",
+      "word_pt": "Quem está falando, por favor?",
+      "example_sentence_en": "Good morning. Who is calling, please?",
+      "example_sentence_pt": "Bom dia. Quem está falando, por favor?"
+    },
+    {
+      "word_en": "Can I leave a message?",
+      "word_pt": "Posso deixar um recado?",
+      "example_sentence_en": "Can I leave a message for Doctor Lima?",
+      "example_sentence_pt": "Posso deixar um recado para a doutora Lima?"
+    },
+    {
+      "word_en": "Hold on a second",
+      "word_pt": "Espere um segundo",
+      "example_sentence_en": "Hold on a second, I will get a pen.",
+      "example_sentence_pt": "Espere um segundo, vou pegar uma caneta."
+    },
+    {
+      "word_en": "I will call you back",
+      "word_pt": "Eu ligo de volta para você",
+      "example_sentence_en": "I am driving. I will call you back.",
+      "example_sentence_pt": "Estou dirigindo. Eu ligo de volta para você."
+    },
+    {
+      "word_en": "The line is busy",
+      "word_pt": "A linha está ocupada",
+      "example_sentence_en": "I tried twice, but the line is busy.",
+      "example_sentence_pt": "Tentei duas vezes, mas a linha está ocupada."
+    },
+    {
+      "word_en": "You are breaking up",
+      "word_pt": "A sua ligação está falhando",
+      "example_sentence_en": "Sorry, you are breaking up. Can you text me?",
+      "example_sentence_pt": "Desculpe, a sua ligação está falhando. Você pode me mandar mensagem?"
+    },
+    {
+      "word_en": "Let me know",
+      "word_pt": "Me avise",
+      "example_sentence_en": "Let me know when you get there.",
+      "example_sentence_pt": "Me avise quando você chegar lá."
+    },
+    {
+      "word_en": "I got your message",
+      "word_pt": "Recebi a sua mensagem",
+      "example_sentence_en": "I got your message this morning.",
+      "example_sentence_pt": "Recebi a sua mensagem hoje de manhã."
+    }
+  ]
+}

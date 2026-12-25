@@ -110,12 +110,8 @@
         "phrase_pt": "Está delicioso",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "delicious",
@@ -142,7 +138,7 @@
       "word_en": "water",
       "word_pt": "água",
       "example_sentence_en": "Please give me water.",
-      "example_sentence_pt": "Por favor me de água."
+      "example_sentence_pt": "Por favor, me dê água."
     },
     {
       "word_en": "an apple",
@@ -154,7 +150,7 @@
       "word_en": "rice and beans",
       "word_pt": "arroz e feijão",
       "example_sentence_en": "We eat rice and beans at lunch.",
-      "example_sentence_pt": "Nos comemos arroz e feijão no almoço."
+      "example_sentence_pt": "Nós comemos arroz e feijão no almoço."
     },
     {
       "word_en": "I am hungry",

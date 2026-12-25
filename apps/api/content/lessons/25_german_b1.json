@@ -8,13 +8,13 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "Ich denke, wir sollten das nachste Mal fruher losfahren.",
+        "phrase_en": "Ich denke, wir sollten das nächste Mal früher losfahren.",
         "phrase_pt": "Eu acho que deveríamos sair mais cedo da próxima vez.",
         "word_by_word": [
           { "en": "Ich denke", "pt": "eu acho" },
           { "en": "wir sollten", "pt": "deveríamos" },
-          { "en": "fruher losfahren", "pt": "sair mais cedo" },
-          { "en": "das nachste Mal", "pt": "da próxima vez" }
+          { "en": "früher losfahren", "pt": "sair mais cedo" },
+          { "en": "das nächste Mal", "pt": "da próxima vez" }
         ]
       },
       {
@@ -40,7 +40,7 @@
   },
   "items": [
     {
-      "word_en": "Ich denke, wir sollten das nachste Mal fruher losfahren.",
+      "word_en": "Ich denke, wir sollten das nächste Mal früher losfahren.",
       "word_pt": "Eu acho que deveríamos sair mais cedo da próxima vez.",
       "example_sentence_en": "\"Sollten\" (subjunctive of \"sollen\") softens a suggestion.",
       "example_sentence_pt": "\"Sollten\" (subjuntivo de \"sollen\") suaviza uma sugestão."

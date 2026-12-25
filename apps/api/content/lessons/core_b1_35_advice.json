@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - Conselhos",
+  "theme": "Conselhos",
+  "objective": "Aconselhar, recomendar e alertar alguém.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "You should get some rest",
+        "phrase_pt": "Você deveria descansar um pouco",
+        "word_by_word": [
+          {
+            "en": "You should",
+            "pt": "você deveria"
+          },
+          {
+            "en": "get some rest",
+            "pt": "descansar um pouco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "If I were you",
+        "phrase_pt": "Se eu fosse você",
+        "word_by_word": [
+          {
+            "en": "If",
+            "pt": "se"
+          },
+          {
+            "en": "I were",
+            "pt": "eu fosse"
+          },
+          {
+            "en": "you",
+            "pt": "você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You had better hurry",
+        "phrase_pt": "É melhor você se apressar",
+        "word_by_word": [
+          {
+            "en": "You had better",
+            "pt": "é melhor você"
+          },
+          {
+            "en": "hurry",
+            "pt": "se apressar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Why don't you ask him?",
+        "phrase_pt": "Por que você não pergunta a ele?",
+        "word_by_word": [
+          {
+            "en": "Why",
+            "pt": "por que"
+          },
+          {
+            "en": "don't you",
+            "pt": "você não"
+          },
+          {
+            "en": "ask",
+            "pt": "pergunta"
+          },
+          {
+            "en": "him",
+            "pt": "a ele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Make sure you lock the door",
+        "phrase_pt": "Certifique-se de trancar a porta",
+        "word_by_word": [
+          {
+            "en": "Make sure",
+            "pt": "certifique-se de"
+          },
+          {
+            "en": "you lock",
+            "pt": "trancar"
+          },
+          {
+            "en": "the door",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is up to you",
+        "phrase_pt": "Você é quem decide",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "isso é"
+          },
+          {
+            "en": "up to you",
+            "pt": "com você, você decide"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You do not have to pay",
+        "phrase_pt": "Você não precisa pagar",
+        "word_by_word": [
+          {
+            "en": "You",
+            "pt": "você"
+          },
+          {
+            "en": "do not have to",
+            "pt": "não precisa"
+          },
+          {
+            "en": "pay",
+            "pt": "pagar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Whatever you do",
+        "phrase_pt": "Faça o que fizer",
+        "word_by_word": [
+          {
+            "en": "Whatever",
+            "pt": "o que quer que"
+          },
+          {
+            "en": "you do",
+            "pt": "você faça"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "You should get some rest",
+      "word_pt": "Você deveria descansar um pouco",
+      "example_sentence_en": "You look tired. You should get some rest.",
+      "example_sentence_pt": "Você parece cansado. Você deveria descansar um pouco."
+    },
+    {
+      "word_en": "If I were you",
+      "word_pt": "Se eu fosse você",
+      "example_sentence_en": "If I were you, I would talk to her.",
+      "example_sentence_pt": "Se eu fosse você, eu falaria com ela."
+    },
+    {
+      "word_en": "You had better hurry",
+      "word_pt": "É melhor você se apressar",
+      "example_sentence_en": "You had better hurry, the bus leaves soon.",
+      "example_sentence_pt": "É melhor você se apressar, o ônibus sai logo."
+    },
+    {
+      "word_en": "Why don't you ask him?",
+      "word_pt": "Por que você não pergunta a ele?",
+      "example_sentence_en": "Why don't you ask him tomorrow?",
+      "example_sentence_pt": "Por que você não pergunta a ele amanhã?"
+    },
+    {
+      "word_en": "Make sure you lock the door",
+      "word_pt": "Certifique-se de trancar a porta",
+      "example_sentence_en": "Make sure you lock the door before you leave.",
+      "example_sentence_pt": "Certifique-se de trancar a porta antes de sair."
+    },
+    {
+      "word_en": "It is up to you",
+      "word_pt": "Você é quem decide",
+      "example_sentence_en": "We can go out or stay in. It is up to you.",
+      "example_sentence_pt": "Podemos sair ou ficar em casa. Você é quem decide."
+    },
+    {
+      "word_en": "You do not have to pay",
+      "word_pt": "Você não precisa pagar",
+      "example_sentence_en": "You do not have to pay to visit the museum.",
+      "example_sentence_pt": "Você não precisa pagar para visitar o museu."
+    },
+    {
+      "word_en": "Whatever you do",
+      "word_pt": "Faça o que fizer",
+      "example_sentence_en": "Whatever you do, do not touch that wire.",
+      "example_sentence_pt": "Faça o que fizer, não encoste nesse fio."
+    }
+  ]
+}

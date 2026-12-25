@@ -97,7 +97,7 @@ muda de prioridade.
      níveis 1 a 4), com tradução, frase de exemplo e decomposição palavra a
      palavra em 100% das frases. Os dados ficam em
      `scripts/english_core_pack_data.py` e viram JSON com
-     `python scripts/build_english_core_pack.py`; `scripts/init_db.py` semeia como
+     `python scripts/build_lesson_packs.py`; `scripts/init_db.py` semeia como
      sempre. Gerar em vez de escrever 30 arquivos à mão é o que mantém o
      glossário consistente — "my" é traduzido igual nas trinta lições.
   2. **Questões sem IA:** `services/offline_question_service.py` deriva da própria

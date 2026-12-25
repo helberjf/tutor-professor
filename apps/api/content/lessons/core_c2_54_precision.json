@@ -1,0 +1,202 @@
+{
+  "title": "Inglês C2 - Palavras na medida",
+  "theme": "Precisão",
+  "objective": "Escolher a palavra exata em vez da palavra genérica.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a foregone conclusion",
+        "phrase_pt": "um resultado já certo",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "foregone",
+            "pt": "já decidida"
+          },
+          {
+            "en": "conclusion",
+            "pt": "conclusão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "painstaking research",
+        "phrase_pt": "uma pesquisa minuciosa",
+        "word_by_word": [
+          {
+            "en": "painstaking",
+            "pt": "minuciosa"
+          },
+          {
+            "en": "research",
+            "pt": "pesquisa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a scathing review",
+        "phrase_pt": "uma crítica arrasadora",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "scathing",
+            "pt": "arrasadora"
+          },
+          {
+            "en": "review",
+            "pt": "crítica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "wreak havoc on the economy",
+        "phrase_pt": "causar estragos na economia",
+        "word_by_word": [
+          {
+            "en": "wreak",
+            "pt": "causar"
+          },
+          {
+            "en": "havoc",
+            "pt": "estragos"
+          },
+          {
+            "en": "on the economy",
+            "pt": "na economia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a glaring omission",
+        "phrase_pt": "uma omissão gritante",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "glaring",
+            "pt": "gritante"
+          },
+          {
+            "en": "omission",
+            "pt": "omissão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "steeped in tradition",
+        "phrase_pt": "impregnado de tradição",
+        "word_by_word": [
+          {
+            "en": "steeped",
+            "pt": "impregnado"
+          },
+          {
+            "en": "in",
+            "pt": "de"
+          },
+          {
+            "en": "tradition",
+            "pt": "tradição"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a tenuous link",
+        "phrase_pt": "uma ligação frágil",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "tenuous",
+            "pt": "frágil"
+          },
+          {
+            "en": "link",
+            "pt": "ligação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bear the brunt of the crisis",
+        "phrase_pt": "sofrer o pior da crise",
+        "word_by_word": [
+          {
+            "en": "bear",
+            "pt": "suportar"
+          },
+          {
+            "en": "the brunt",
+            "pt": "o pior"
+          },
+          {
+            "en": "of the crisis",
+            "pt": "da crise"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a foregone conclusion",
+      "word_pt": "um resultado já certo",
+      "example_sentence_en": "Her victory was a foregone conclusion.",
+      "example_sentence_pt": "A vitória dela era um resultado já certo."
+    },
+    {
+      "word_en": "painstaking research",
+      "word_pt": "uma pesquisa minuciosa",
+      "example_sentence_en": "The book is based on painstaking research.",
+      "example_sentence_pt": "O livro se baseia em uma pesquisa minuciosa."
+    },
+    {
+      "word_en": "a scathing review",
+      "word_pt": "uma crítica arrasadora",
+      "example_sentence_en": "The film received a scathing review.",
+      "example_sentence_pt": "O filme recebeu uma crítica arrasadora."
+    },
+    {
+      "word_en": "wreak havoc on the economy",
+      "word_pt": "causar estragos na economia",
+      "example_sentence_en": "The storm could wreak havoc on the economy.",
+      "example_sentence_pt": "A tempestade poderia causar estragos na economia."
+    },
+    {
+      "word_en": "a glaring omission",
+      "word_pt": "uma omissão gritante",
+      "example_sentence_en": "There is a glaring omission in the contract.",
+      "example_sentence_pt": "Há uma omissão gritante no contrato."
+    },
+    {
+      "word_en": "steeped in tradition",
+      "word_pt": "impregnado de tradição",
+      "example_sentence_en": "It is a festival steeped in tradition.",
+      "example_sentence_pt": "É um festival impregnado de tradição."
+    },
+    {
+      "word_en": "a tenuous link",
+      "word_pt": "uma ligação frágil",
+      "example_sentence_en": "There is only a tenuous link between the two cases.",
+      "example_sentence_pt": "Há apenas uma ligação frágil entre os dois casos."
+    },
+    {
+      "word_en": "bear the brunt of the crisis",
+      "word_pt": "sofrer o pior da crise",
+      "example_sentence_en": "Small shops bear the brunt of the crisis.",
+      "example_sentence_pt": "As lojas pequenas sofrem o pior da crise."
+    }
+  ]
+}

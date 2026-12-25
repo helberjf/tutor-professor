@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C1 - Escrita acadêmica",
+  "theme": "Escrita acadêmica",
+  "objective": "Apresentar dados, fontes e conclusões em textos formais.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "The findings suggest that",
+        "phrase_pt": "Os resultados sugerem que",
+        "word_by_word": [
+          {
+            "en": "The findings",
+            "pt": "os resultados"
+          },
+          {
+            "en": "suggest",
+            "pt": "sugerem"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a growing body of evidence",
+        "phrase_pt": "um conjunto crescente de evidências",
+        "word_by_word": [
+          {
+            "en": "a growing",
+            "pt": "um crescente"
+          },
+          {
+            "en": "body",
+            "pt": "conjunto"
+          },
+          {
+            "en": "of evidence",
+            "pt": "de evidências"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is widely acknowledged that",
+        "phrase_pt": "É amplamente reconhecido que",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "é"
+          },
+          {
+            "en": "widely acknowledged",
+            "pt": "amplamente reconhecido"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "beyond the scope of this paper",
+        "phrase_pt": "além do escopo deste artigo",
+        "word_by_word": [
+          {
+            "en": "beyond",
+            "pt": "além de"
+          },
+          {
+            "en": "the scope",
+            "pt": "o escopo"
+          },
+          {
+            "en": "of this paper",
+            "pt": "deste artigo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "whereas the second group",
+        "phrase_pt": "ao passo que o segundo grupo",
+        "word_by_word": [
+          {
+            "en": "whereas",
+            "pt": "ao passo que"
+          },
+          {
+            "en": "the second group",
+            "pt": "o segundo grupo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "account for the difference",
+        "phrase_pt": "explicar a diferença",
+        "word_by_word": [
+          {
+            "en": "account for",
+            "pt": "explicar"
+          },
+          {
+            "en": "the difference",
+            "pt": "a diferença"
+          }
+        ]
+      },
+      {
+        "phrase_en": "further research is needed",
+        "phrase_pt": "são necessárias mais pesquisas",
+        "word_by_word": [
+          {
+            "en": "further",
+            "pt": "mais"
+          },
+          {
+            "en": "research",
+            "pt": "pesquisas"
+          },
+          {
+            "en": "is needed",
+            "pt": "são necessárias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in light of these results",
+        "phrase_pt": "à luz destes resultados",
+        "word_by_word": [
+          {
+            "en": "in light of",
+            "pt": "à luz de"
+          },
+          {
+            "en": "these results",
+            "pt": "estes resultados"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "The findings suggest that",
+      "word_pt": "Os resultados sugerem que",
+      "example_sentence_en": "The findings suggest that sleep improves memory.",
+      "example_sentence_pt": "Os resultados sugerem que o sono melhora a memória."
+    },
+    {
+      "word_en": "a growing body of evidence",
+      "word_pt": "um conjunto crescente de evidências",
+      "example_sentence_en": "There is a growing body of evidence on this topic.",
+      "example_sentence_pt": "Há um conjunto crescente de evidências sobre este tema."
+    },
+    {
+      "word_en": "It is widely acknowledged that",
+      "word_pt": "É amplamente reconhecido que",
+      "example_sentence_en": "It is widely acknowledged that exercise reduces stress.",
+      "example_sentence_pt": "É amplamente reconhecido que o exercício reduz o estresse."
+    },
+    {
+      "word_en": "beyond the scope of this paper",
+      "word_pt": "além do escopo deste artigo",
+      "example_sentence_en": "A full analysis is beyond the scope of this paper.",
+      "example_sentence_pt": "Uma análise completa está além do escopo deste artigo."
+    },
+    {
+      "word_en": "whereas the second group",
+      "word_pt": "ao passo que o segundo grupo",
+      "example_sentence_en": "The first group improved, whereas the second group did not.",
+      "example_sentence_pt": "O primeiro grupo melhorou, ao passo que o segundo grupo não."
+    },
+    {
+      "word_en": "account for the difference",
+      "word_pt": "explicar a diferença",
+      "example_sentence_en": "Age alone does not account for the difference.",
+      "example_sentence_pt": "A idade sozinha não explica a diferença."
+    },
+    {
+      "word_en": "further research is needed",
+      "word_pt": "são necessárias mais pesquisas",
+      "example_sentence_en": "The sample was small, so further research is needed.",
+      "example_sentence_pt": "A amostra era pequena, portanto são necessárias mais pesquisas."
+    },
+    {
+      "word_en": "in light of these results",
+      "word_pt": "à luz destes resultados",
+      "example_sentence_en": "In light of these results, the theory was revised.",
+      "example_sentence_pt": "À luz destes resultados, a teoria foi revista."
+    }
+  ]
+}

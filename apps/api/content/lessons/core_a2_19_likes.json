@@ -17,7 +17,7 @@
           },
           {
             "en": "like",
-            "pt": "gosto"
+            "pt": "gosto de"
           },
           {
             "en": "music",
@@ -39,7 +39,7 @@
           },
           {
             "en": "reading",
-            "pt": "lendo"
+            "pt": "ler"
           }
         ]
       },
@@ -52,16 +52,12 @@
             "pt": "eu"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "not",
+            "en": "do not",
             "pt": "não"
           },
           {
             "en": "like",
-            "pt": "gosto"
+            "pt": "gosto de"
           },
           {
             "en": "waiting",
@@ -75,7 +71,7 @@
         "word_by_word": [
           {
             "en": "My",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "favourite",
@@ -114,11 +110,7 @@
             "pt": "o que"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "you",
+            "en": "do you",
             "pt": "você"
           },
           {
@@ -154,11 +146,7 @@
         "phrase_pt": "Depende",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "depends",
+            "en": "It depends",
             "pt": "depende"
           }
         ]

@@ -73,19 +73,15 @@
         "word_by_word": [
           {
             "en": "What",
-            "pt": "o que"
+            "pt": "que"
           },
           {
             "en": "colour",
             "pt": "cor"
           },
           {
-            "en": "is",
-            "pt": "e"
-          },
-          {
-            "en": "it",
-            "pt": "isso"
+            "en": "is it",
+            "pt": "é"
           }
         ]
       },
@@ -95,7 +91,7 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "favourite",

@@ -1,0 +1,182 @@
+{
+  "title": "Francês C1 - Escrita formal",
+  "theme": "Escrita formal",
+  "objective": "Escrever cartas e e-mails formais do início ao fim.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Veuillez trouver ci-joint",
+        "phrase_pt": "Segue em anexo",
+        "word_by_word": [
+          {
+            "en": "Veuillez",
+            "pt": "queira"
+          },
+          {
+            "en": "trouver",
+            "pt": "encontrar"
+          },
+          {
+            "en": "ci-joint",
+            "pt": "em anexo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vous saurais gré de",
+        "phrase_pt": "Eu lhe ficaria grato por",
+        "word_by_word": [
+          {
+            "en": "Je vous",
+            "pt": "eu lhe"
+          },
+          {
+            "en": "saurais gré",
+            "pt": "ficaria grato"
+          },
+          {
+            "en": "de",
+            "pt": "por"
+          }
+        ]
+      },
+      {
+        "phrase_en": "suite à notre entretien",
+        "phrase_pt": "em seguimento à nossa conversa",
+        "word_by_word": [
+          {
+            "en": "suite à",
+            "pt": "em seguimento a"
+          },
+          {
+            "en": "notre entretien",
+            "pt": "nossa conversa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans les plus brefs délais",
+        "phrase_pt": "o mais breve possível",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "les plus brefs",
+            "pt": "os mais breves"
+          },
+          {
+            "en": "délais",
+            "pt": "prazos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je reste à votre disposition",
+        "phrase_pt": "Fico à sua disposição",
+        "word_by_word": [
+          {
+            "en": "Je reste",
+            "pt": "eu fico"
+          },
+          {
+            "en": "à votre disposition",
+            "pt": "à sua disposição"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en vertu du contrat",
+        "phrase_pt": "nos termos do contrato",
+        "word_by_word": [
+          {
+            "en": "en vertu",
+            "pt": "em virtude"
+          },
+          {
+            "en": "du contrat",
+            "pt": "do contrato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "il convient de préciser",
+        "phrase_pt": "convém esclarecer",
+        "word_by_word": [
+          {
+            "en": "il convient",
+            "pt": "convém"
+          },
+          {
+            "en": "de préciser",
+            "pt": "esclarecer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cordialement",
+        "phrase_pt": "Atenciosamente",
+        "word_by_word": [
+          {
+            "en": "Cordialement",
+            "pt": "cordialmente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Veuillez trouver ci-joint",
+      "word_pt": "Segue em anexo",
+      "example_sentence_en": "Veuillez trouver ci-joint mon CV.",
+      "example_sentence_pt": "Segue em anexo o meu currículo."
+    },
+    {
+      "word_en": "Je vous saurais gré de",
+      "word_pt": "Eu lhe ficaria grato por",
+      "example_sentence_en": "Je vous saurais gré de me répondre rapidement.",
+      "example_sentence_pt": "Eu lhe ficaria grato por me responder rapidamente."
+    },
+    {
+      "word_en": "suite à notre entretien",
+      "word_pt": "em seguimento à nossa conversa",
+      "example_sentence_en": "Suite à notre entretien, je vous envoie le devis.",
+      "example_sentence_pt": "Em seguimento à nossa conversa, envio o orçamento."
+    },
+    {
+      "word_en": "dans les plus brefs délais",
+      "word_pt": "o mais breve possível",
+      "example_sentence_en": "Nous vous répondrons dans les plus brefs délais.",
+      "example_sentence_pt": "Responderemos o mais breve possível."
+    },
+    {
+      "word_en": "Je reste à votre disposition",
+      "word_pt": "Fico à sua disposição",
+      "example_sentence_en": "Je reste à votre disposition pour toute question.",
+      "example_sentence_pt": "Fico à sua disposição para qualquer dúvida."
+    },
+    {
+      "word_en": "en vertu du contrat",
+      "word_pt": "nos termos do contrato",
+      "example_sentence_en": "En vertu du contrat, le loyer est fixe.",
+      "example_sentence_pt": "Nos termos do contrato, o aluguel é fixo."
+    },
+    {
+      "word_en": "il convient de préciser",
+      "word_pt": "convém esclarecer",
+      "example_sentence_en": "Il convient de préciser que l'offre est limitée.",
+      "example_sentence_pt": "Convém esclarecer que a oferta é limitada."
+    },
+    {
+      "word_en": "Cordialement",
+      "word_pt": "Atenciosamente",
+      "example_sentence_en": "Cordialement, Marie Laurent",
+      "example_sentence_pt": "Atenciosamente, Marie Laurent"
+    }
+  ]
+}

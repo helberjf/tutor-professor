@@ -12,11 +12,7 @@
         "phrase_pt": "Você quer vir?",
         "word_by_word": [
           {
-            "en": "Do",
-            "pt": "faço"
-          },
-          {
-            "en": "you",
+            "en": "Do you",
             "pt": "você"
           },
           {
@@ -24,34 +20,26 @@
             "pt": "quer"
           },
           {
-            "en": "to",
-            "pt": "para"
-          },
-          {
-            "en": "come",
+            "en": "to come",
             "pt": "vir"
           }
         ]
       },
       {
         "phrase_en": "Let us meet at four",
-        "phrase_pt": "Vamos nos encontrar as quatro",
+        "phrase_pt": "Vamos nos encontrar às quatro",
         "word_by_word": [
           {
-            "en": "Let",
+            "en": "Let us",
             "pt": "vamos"
           },
           {
-            "en": "us",
-            "pt": "nos"
-          },
-          {
             "en": "meet",
-            "pt": "conhecer"
+            "pt": "nos encontrar"
           },
           {
             "en": "at",
-            "pt": "em"
+            "pt": "às"
           },
           {
             "en": "four",
@@ -68,16 +56,8 @@
             "pt": "eu"
           },
           {
-            "en": "would",
-            "pt": "queria"
-          },
-          {
-            "en": "love",
-            "pt": "amo"
-          },
-          {
-            "en": "to",
-            "pt": "para"
+            "en": "would love to",
+            "pt": "adoraria"
           }
         ]
       },
@@ -127,7 +107,7 @@
           },
           {
             "en": "your",
-            "pt": "seu"
+            "pt": "o seu"
           },
           {
             "en": "friend",
@@ -137,19 +117,15 @@
       },
       {
         "phrase_en": "It starts at six",
-        "phrase_pt": "Comeca as seis",
+        "phrase_pt": "Começa às seis",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "starts",
-            "pt": "comeca"
+            "en": "It starts",
+            "pt": "começa"
           },
           {
             "en": "at",
-            "pt": "em"
+            "pt": "às"
           },
           {
             "en": "six",
@@ -167,7 +143,7 @@
           },
           {
             "en": "for",
-            "pt": "para"
+            "pt": "por"
           },
           {
             "en": "inviting",
@@ -175,7 +151,7 @@
           },
           {
             "en": "me",
-            "pt": "mim"
+            "pt": "me"
           }
         ]
       }
@@ -190,9 +166,9 @@
     },
     {
       "word_en": "Let us meet at four",
-      "word_pt": "Vamos nos encontrar as quatro",
+      "word_pt": "Vamos nos encontrar às quatro",
       "example_sentence_en": "Let us meet at four at the park.",
-      "example_sentence_pt": "Vamos nos encontrar as quatro no parque."
+      "example_sentence_pt": "Vamos nos encontrar às quatro no parque."
     },
     {
       "word_en": "I would love to",
@@ -220,9 +196,9 @@
     },
     {
       "word_en": "It starts at six",
-      "word_pt": "Comeca as seis",
+      "word_pt": "Começa às seis",
       "example_sentence_en": "The film starts at six.",
-      "example_sentence_pt": "O filme comeca as seis."
+      "example_sentence_pt": "O filme começa às seis."
     },
     {
       "word_en": "Thanks for inviting me",

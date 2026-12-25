@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Família",
+  "theme": "Família",
+  "objective": "Falar das pessoas da sua família.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "ma mère",
+        "phrase_pt": "minha mãe",
+        "word_by_word": [
+          {
+            "en": "ma",
+            "pt": "minha"
+          },
+          {
+            "en": "mère",
+            "pt": "mãe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mon père",
+        "phrase_pt": "meu pai",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "meu"
+          },
+          {
+            "en": "père",
+            "pt": "pai"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ma sœur",
+        "phrase_pt": "minha irmã",
+        "word_by_word": [
+          {
+            "en": "ma",
+            "pt": "minha"
+          },
+          {
+            "en": "sœur",
+            "pt": "irmã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mon frère",
+        "phrase_pt": "meu irmão",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "meu"
+          },
+          {
+            "en": "frère",
+            "pt": "irmão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mes grands-parents",
+        "phrase_pt": "meus avós",
+        "word_by_word": [
+          {
+            "en": "mes",
+            "pt": "meus"
+          },
+          {
+            "en": "grands-parents",
+            "pt": "avós"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les enfants",
+        "phrase_pt": "as crianças",
+        "word_by_word": [
+          {
+            "en": "les",
+            "pt": "as"
+          },
+          {
+            "en": "enfants",
+            "pt": "crianças"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'aime ma famille",
+        "phrase_pt": "Eu amo a minha família",
+        "word_by_word": [
+          {
+            "en": "J'aime",
+            "pt": "eu amo"
+          },
+          {
+            "en": "ma",
+            "pt": "minha"
+          },
+          {
+            "en": "famille",
+            "pt": "família"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as des frères et sœurs ?",
+        "phrase_pt": "Você tem irmãos?",
+        "word_by_word": [
+          {
+            "en": "Tu as",
+            "pt": "você tem"
+          },
+          {
+            "en": "des frères",
+            "pt": "irmãos"
+          },
+          {
+            "en": "et sœurs",
+            "pt": "e irmãs"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "ma mère",
+      "word_pt": "minha mãe",
+      "example_sentence_en": "Ma mère cuisine très bien.",
+      "example_sentence_pt": "Minha mãe cozinha muito bem."
+    },
+    {
+      "word_en": "mon père",
+      "word_pt": "meu pai",
+      "example_sentence_en": "Mon père travaille en ville.",
+      "example_sentence_pt": "Meu pai trabalha na cidade."
+    },
+    {
+      "word_en": "ma sœur",
+      "word_pt": "minha irmã",
+      "example_sentence_en": "Ma sœur a six ans.",
+      "example_sentence_pt": "Minha irmã tem seis anos."
+    },
+    {
+      "word_en": "mon frère",
+      "word_pt": "meu irmão",
+      "example_sentence_en": "Mon frère joue au football.",
+      "example_sentence_pt": "Meu irmão joga futebol."
+    },
+    {
+      "word_en": "mes grands-parents",
+      "word_pt": "meus avós",
+      "example_sentence_en": "Mes grands-parents ont un jardin.",
+      "example_sentence_pt": "Meus avós têm um jardim."
+    },
+    {
+      "word_en": "les enfants",
+      "word_pt": "as crianças",
+      "example_sentence_en": "Les enfants jouent dehors.",
+      "example_sentence_pt": "As crianças brincam lá fora."
+    },
+    {
+      "word_en": "J'aime ma famille",
+      "word_pt": "Eu amo a minha família",
+      "example_sentence_en": "J'aime ma famille de tout mon cœur.",
+      "example_sentence_pt": "Eu amo a minha família de todo o coração."
+    },
+    {
+      "word_en": "Tu as des frères et sœurs ?",
+      "word_pt": "Você tem irmãos?",
+      "example_sentence_en": "Et toi, tu as des frères et sœurs ?",
+      "example_sentence_pt": "E você, tem irmãos?"
+    }
+  ]
+}

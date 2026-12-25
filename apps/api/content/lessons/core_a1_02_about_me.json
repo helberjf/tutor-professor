@@ -21,7 +21,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "Ana",
@@ -35,15 +35,15 @@
         "word_by_word": [
           {
             "en": "What",
-            "pt": "o que"
+            "pt": "qual"
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "your",
-            "pt": "seu"
+            "pt": "o seu"
           },
           {
             "en": "name",
@@ -56,24 +56,16 @@
         "phrase_pt": "Eu tenho vinte anos",
         "word_by_word": [
           {
-            "en": "I",
-            "pt": "eu"
-          },
-          {
-            "en": "am",
-            "pt": "estou"
+            "en": "I am",
+            "pt": "eu tenho"
           },
           {
             "en": "twenty",
             "pt": "vinte"
           },
           {
-            "en": "years",
-            "pt": "anos"
-          },
-          {
-            "en": "old",
-            "pt": "de idade"
+            "en": "years old",
+            "pt": "anos de idade"
           }
         ]
       },
@@ -82,20 +74,12 @@
         "phrase_pt": "Quantos anos você tem?",
         "word_by_word": [
           {
-            "en": "How",
-            "pt": "como"
+            "en": "How old",
+            "pt": "quantos anos"
           },
           {
-            "en": "old",
-            "pt": "de idade"
-          },
-          {
-            "en": "are",
-            "pt": "está"
-          },
-          {
-            "en": "you",
-            "pt": "você"
+            "en": "are you",
+            "pt": "você tem"
           }
         ]
       },
@@ -109,11 +93,11 @@
           },
           {
             "en": "am",
-            "pt": "estou"
+            "pt": "sou"
           },
           {
             "en": "from",
-            "pt": "de"
+            "pt": "do"
           },
           {
             "en": "Brazil",
@@ -131,7 +115,7 @@
           },
           {
             "en": "are",
-            "pt": "está"
+            "pt": "é"
           },
           {
             "en": "you",
@@ -171,7 +155,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "my",

@@ -13,7 +13,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "trip",
@@ -55,7 +55,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "ticket",
@@ -73,11 +73,11 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "fica"
           },
           {
             "en": "the",
-            "pt": "o"
+            "pt": "a"
           },
           {
             "en": "station",
@@ -108,16 +108,12 @@
         "phrase_pt": "Leva duas horas",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "takes",
+            "en": "It takes",
             "pt": "leva"
           },
           {
             "en": "two",
-            "pt": "dois"
+            "pt": "duas"
           },
           {
             "en": "hours",
@@ -131,15 +127,15 @@
         "word_by_word": [
           {
             "en": "Have",
-            "pt": "tenho"
+            "pt": "tenha"
           },
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "good",
-            "pt": "bom"
+            "pt": "boa"
           },
           {
             "en": "trip",

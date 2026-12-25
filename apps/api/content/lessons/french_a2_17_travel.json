@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Viagem",
+  "theme": "Viagem",
+  "objective": "Comprar passagem, reservar quarto e pedir ajuda.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un aller-retour",
+        "phrase_pt": "uma passagem de ida e volta",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "aller",
+            "pt": "ida"
+          },
+          {
+            "en": "retour",
+            "pt": "volta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le train part à midi",
+        "phrase_pt": "O trem sai ao meio-dia",
+        "word_by_word": [
+          {
+            "en": "Le train",
+            "pt": "o trem"
+          },
+          {
+            "en": "part",
+            "pt": "sai"
+          },
+          {
+            "en": "à midi",
+            "pt": "ao meio-dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis perdu",
+        "phrase_pt": "Eu estou perdido",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "perdu",
+            "pt": "perdido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai réservé une chambre",
+        "phrase_pt": "Eu reservei um quarto",
+        "word_by_word": [
+          {
+            "en": "J'ai réservé",
+            "pt": "eu reservei"
+          },
+          {
+            "en": "une chambre",
+            "pt": "um quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À quelle heure ?",
+        "phrase_pt": "A que horas?",
+        "word_by_word": [
+          {
+            "en": "À quelle",
+            "pt": "a que"
+          },
+          {
+            "en": "heure",
+            "pt": "hora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mes bagages",
+        "phrase_pt": "minhas malas",
+        "word_by_word": [
+          {
+            "en": "mes",
+            "pt": "minhas"
+          },
+          {
+            "en": "bagages",
+            "pt": "malas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en avion",
+        "phrase_pt": "de avião",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "de"
+          },
+          {
+            "en": "avion",
+            "pt": "avião"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bon voyage !",
+        "phrase_pt": "Boa viagem!",
+        "word_by_word": [
+          {
+            "en": "Bon",
+            "pt": "boa"
+          },
+          {
+            "en": "voyage",
+            "pt": "viagem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un aller-retour",
+      "word_pt": "uma passagem de ida e volta",
+      "example_sentence_en": "Un aller-retour pour Lyon, s'il vous plaît.",
+      "example_sentence_pt": "Uma passagem de ida e volta para Lyon, por favor."
+    },
+    {
+      "word_en": "Le train part à midi",
+      "word_pt": "O trem sai ao meio-dia",
+      "example_sentence_en": "Le train part à midi du quai trois.",
+      "example_sentence_pt": "O trem sai ao meio-dia da plataforma três."
+    },
+    {
+      "word_en": "Je suis perdu",
+      "word_pt": "Eu estou perdido",
+      "example_sentence_en": "Aidez-moi, je suis perdu.",
+      "example_sentence_pt": "Me ajude, eu estou perdido."
+    },
+    {
+      "word_en": "J'ai réservé une chambre",
+      "word_pt": "Eu reservei um quarto",
+      "example_sentence_en": "J'ai réservé une chambre pour deux nuits.",
+      "example_sentence_pt": "Eu reservei um quarto para duas noites."
+    },
+    {
+      "word_en": "À quelle heure ?",
+      "word_pt": "A que horas?",
+      "example_sentence_en": "Le bus arrive à quelle heure ?",
+      "example_sentence_pt": "O ônibus chega a que horas?"
+    },
+    {
+      "word_en": "mes bagages",
+      "word_pt": "minhas malas",
+      "example_sentence_en": "Mes bagages sont dans la voiture.",
+      "example_sentence_pt": "Minhas malas estão no carro."
+    },
+    {
+      "word_en": "en avion",
+      "word_pt": "de avião",
+      "example_sentence_en": "On voyage en avion ou en train ?",
+      "example_sentence_pt": "Vamos viajar de avião ou de trem?"
+    },
+    {
+      "word_en": "Bon voyage !",
+      "word_pt": "Boa viagem!",
+      "example_sentence_en": "Bon voyage et à la semaine prochaine !",
+      "example_sentence_pt": "Boa viagem e até a semana que vem!"
+    }
+  ]
+}

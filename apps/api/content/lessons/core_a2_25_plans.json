@@ -16,34 +16,26 @@
             "pt": "eu"
           },
           {
-            "en": "am",
-            "pt": "estou"
-          },
-          {
-            "en": "going",
+            "en": "am going to",
             "pt": "vou"
           },
           {
-            "en": "to",
-            "pt": "para"
-          },
-          {
             "en": "study",
-            "pt": "estudo"
+            "pt": "estudar"
           }
         ]
       },
       {
         "phrase_en": "We will travel",
-        "phrase_pt": "Nos vamos viajar",
+        "phrase_pt": "Nós vamos viajar",
         "word_by_word": [
           {
             "en": "We",
-            "pt": "nos"
+            "pt": "nós"
           },
           {
             "en": "will",
-            "pt": "vai"
+            "pt": "vamos"
           },
           {
             "en": "travel",
@@ -71,15 +63,15 @@
         "word_by_word": [
           {
             "en": "What",
-            "pt": "o que"
+            "pt": "quais"
           },
           {
             "en": "are",
-            "pt": "está"
+            "pt": "são"
           },
           {
             "en": "your",
-            "pt": "seu"
+            "pt": "os seus"
           },
           {
             "en": "plans",
@@ -115,7 +107,7 @@
           },
           {
             "en": "so",
-            "pt": "sim"
+            "pt": "que sim"
           }
         ]
       },
@@ -138,12 +130,8 @@
         "phrase_pt": "Até logo",
         "word_by_word": [
           {
-            "en": "See",
-            "pt": "ver"
-          },
-          {
-            "en": "you",
-            "pt": "você"
+            "en": "See you",
+            "pt": "até"
           },
           {
             "en": "soon",
@@ -162,9 +150,9 @@
     },
     {
       "word_en": "We will travel",
-      "word_pt": "Nos vamos viajar",
+      "word_pt": "Nós vamos viajar",
       "example_sentence_en": "We will travel in July.",
-      "example_sentence_pt": "Nos vamos viajar em julho."
+      "example_sentence_pt": "Nós vamos viajar em julho."
     },
     {
       "word_en": "Next weekend",

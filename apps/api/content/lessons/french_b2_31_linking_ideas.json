@@ -1,0 +1,182 @@
+{
+  "title": "Francês B2 - Ligar ideias",
+  "theme": "Conectores",
+  "objective": "Construir um argumento com contraste, causa e consequência.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "en revanche",
+        "phrase_pt": "em contrapartida",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "revanche",
+            "pt": "contrapartida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "par conséquent",
+        "phrase_pt": "por consequência",
+        "word_by_word": [
+          {
+            "en": "par",
+            "pt": "por"
+          },
+          {
+            "en": "conséquent",
+            "pt": "consequência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quand même",
+        "phrase_pt": "mesmo assim",
+        "word_by_word": [
+          {
+            "en": "quand",
+            "pt": "quando"
+          },
+          {
+            "en": "même",
+            "pt": "mesmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "grâce à ton aide",
+        "phrase_pt": "graças à sua ajuda",
+        "word_by_word": [
+          {
+            "en": "grâce à",
+            "pt": "graças a"
+          },
+          {
+            "en": "ton aide",
+            "pt": "sua ajuda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à cause du bruit",
+        "phrase_pt": "por causa do barulho",
+        "word_by_word": [
+          {
+            "en": "à cause du",
+            "pt": "por causa do"
+          },
+          {
+            "en": "bruit",
+            "pt": "barulho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "non seulement utile mais aussi agréable",
+        "phrase_pt": "não só útil, mas também agradável",
+        "word_by_word": [
+          {
+            "en": "non seulement",
+            "pt": "não só"
+          },
+          {
+            "en": "utile",
+            "pt": "útil"
+          },
+          {
+            "en": "mais aussi",
+            "pt": "mas também"
+          },
+          {
+            "en": "agréable",
+            "pt": "agradável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "En fin de compte",
+        "phrase_pt": "No fim das contas",
+        "word_by_word": [
+          {
+            "en": "En fin",
+            "pt": "no fim"
+          },
+          {
+            "en": "de compte",
+            "pt": "das contas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "malgré tout",
+        "phrase_pt": "apesar de tudo",
+        "word_by_word": [
+          {
+            "en": "malgré",
+            "pt": "apesar de"
+          },
+          {
+            "en": "tout",
+            "pt": "tudo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "en revanche",
+      "word_pt": "em contrapartida",
+      "example_sentence_en": "Il fait froid ; en revanche, il ne pleut pas.",
+      "example_sentence_pt": "Faz frio; em contrapartida, não chove."
+    },
+    {
+      "word_en": "par conséquent",
+      "word_pt": "por consequência",
+      "example_sentence_en": "Le magasin est fermé ; par conséquent, on reviendra demain.",
+      "example_sentence_pt": "A loja está fechada; por consequência, voltaremos amanhã."
+    },
+    {
+      "word_en": "quand même",
+      "word_pt": "mesmo assim",
+      "example_sentence_en": "Il pleuvait, mais ils sont sortis quand même.",
+      "example_sentence_pt": "Chovia, mas eles saíram mesmo assim."
+    },
+    {
+      "word_en": "grâce à ton aide",
+      "word_pt": "graças à sua ajuda",
+      "example_sentence_en": "J'ai réussi grâce à ton aide.",
+      "example_sentence_pt": "Eu consegui graças à sua ajuda."
+    },
+    {
+      "word_en": "à cause du bruit",
+      "word_pt": "por causa do barulho",
+      "example_sentence_en": "Je n'ai pas dormi à cause du bruit.",
+      "example_sentence_pt": "Eu não dormi por causa do barulho."
+    },
+    {
+      "word_en": "non seulement utile mais aussi agréable",
+      "word_pt": "não só útil, mas também agradável",
+      "example_sentence_en": "Ce cours est non seulement utile mais aussi agréable.",
+      "example_sentence_pt": "Este curso é não só útil, mas também agradável."
+    },
+    {
+      "word_en": "En fin de compte",
+      "word_pt": "No fim das contas",
+      "example_sentence_en": "En fin de compte, tout s'est bien passé.",
+      "example_sentence_pt": "No fim das contas, deu tudo certo."
+    },
+    {
+      "word_en": "malgré tout",
+      "word_pt": "apesar de tudo",
+      "example_sentence_en": "Malgré tout, nous restons amis.",
+      "example_sentence_pt": "Apesar de tudo, continuamos amigos."
+    }
+  ]
+}

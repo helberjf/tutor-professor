@@ -58,12 +58,8 @@
             "pt": "o"
           },
           {
-            "en": "bus",
-            "pt": "ônibus"
-          },
-          {
-            "en": "stop",
-            "pt": "ponto"
+            "en": "bus stop",
+            "pt": "ponto de ônibus"
           }
         ]
       },
@@ -77,7 +73,7 @@
           },
           {
             "en": "left",
-            "pt": "esquerda"
+            "pt": "à esquerda"
           }
         ]
       },
@@ -87,14 +83,10 @@
         "word_by_word": [
           {
             "en": "Go",
-            "pt": "vou"
+            "pt": "siga"
           },
           {
-            "en": "straight",
-            "pt": "em frente"
-          },
-          {
-            "en": "ahead",
+            "en": "straight ahead",
             "pt": "em frente"
           }
         ]
@@ -104,12 +96,8 @@
         "phrase_pt": "É perto daqui",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "é"
           },
           {
             "en": "near",
@@ -117,7 +105,7 @@
           },
           {
             "en": "here",
-            "pt": "aqui"
+            "pt": "daqui"
           }
         ]
       },
@@ -130,11 +118,7 @@
             "pt": "como"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "I",
+            "en": "do I",
             "pt": "eu"
           },
           {
@@ -160,7 +144,7 @@
       "word_en": "the market",
       "word_pt": "o mercado",
       "example_sentence_en": "We buy fruit at the market.",
-      "example_sentence_pt": "Nos compramos fruta no mercado."
+      "example_sentence_pt": "Nós compramos fruta no mercado."
     },
     {
       "word_en": "the hospital",

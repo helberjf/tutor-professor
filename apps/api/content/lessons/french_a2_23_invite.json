@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Convites",
+  "theme": "Convites",
+  "objective": "Convidar, aceitar e recusar com simpatia.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Tu veux venir ?",
+        "phrase_pt": "Você quer vir?",
+        "word_by_word": [
+          {
+            "en": "Tu veux",
+            "pt": "você quer"
+          },
+          {
+            "en": "venir",
+            "pt": "vir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Avec plaisir",
+        "phrase_pt": "Com prazer",
+        "word_by_word": [
+          {
+            "en": "Avec",
+            "pt": "com"
+          },
+          {
+            "en": "plaisir",
+            "pt": "prazer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne peux pas",
+        "phrase_pt": "Eu não posso",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "ne peux pas",
+            "pt": "não posso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On se retrouve où ?",
+        "phrase_pt": "Onde a gente se encontra?",
+        "word_by_word": [
+          {
+            "en": "On",
+            "pt": "a gente"
+          },
+          {
+            "en": "se retrouve",
+            "pt": "se encontra"
+          },
+          {
+            "en": "où",
+            "pt": "onde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça te dit ?",
+        "phrase_pt": "Você topa?",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "te dit",
+            "pt": "te diz algo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Une autre fois",
+        "phrase_pt": "Uma outra vez",
+        "word_by_word": [
+          {
+            "en": "Une autre",
+            "pt": "uma outra"
+          },
+          {
+            "en": "fois",
+            "pt": "vez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Merci pour l'invitation",
+        "phrase_pt": "Obrigado pelo convite",
+        "word_by_word": [
+          {
+            "en": "Merci",
+            "pt": "obrigado"
+          },
+          {
+            "en": "pour",
+            "pt": "por"
+          },
+          {
+            "en": "l'invitation",
+            "pt": "o convite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est d'accord",
+        "phrase_pt": "Combinado",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "está"
+          },
+          {
+            "en": "d'accord",
+            "pt": "de acordo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Tu veux venir ?",
+      "word_pt": "Você quer vir?",
+      "example_sentence_en": "On va à la plage. Tu veux venir ?",
+      "example_sentence_pt": "A gente vai à praia. Você quer vir?"
+    },
+    {
+      "word_en": "Avec plaisir",
+      "word_pt": "Com prazer",
+      "example_sentence_en": "Un café ? Avec plaisir !",
+      "example_sentence_pt": "Um café? Com prazer!"
+    },
+    {
+      "word_en": "Je ne peux pas",
+      "word_pt": "Eu não posso",
+      "example_sentence_en": "Désolé, je ne peux pas demain.",
+      "example_sentence_pt": "Desculpe, eu não posso amanhã."
+    },
+    {
+      "word_en": "On se retrouve où ?",
+      "word_pt": "Onde a gente se encontra?",
+      "example_sentence_en": "D'accord pour samedi. On se retrouve où ?",
+      "example_sentence_pt": "Tudo certo para sábado. Onde a gente se encontra?"
+    },
+    {
+      "word_en": "Ça te dit ?",
+      "word_pt": "Você topa?",
+      "example_sentence_en": "Un pique-nique dimanche, ça te dit ?",
+      "example_sentence_pt": "Um piquenique no domingo, você topa?"
+    },
+    {
+      "word_en": "Une autre fois",
+      "word_pt": "Uma outra vez",
+      "example_sentence_en": "Pas ce soir. Une autre fois, peut-être.",
+      "example_sentence_pt": "Hoje à noite não. Uma outra vez, talvez."
+    },
+    {
+      "word_en": "Merci pour l'invitation",
+      "word_pt": "Obrigado pelo convite",
+      "example_sentence_en": "Merci pour l'invitation, c'était très gentil.",
+      "example_sentence_pt": "Obrigado pelo convite, foi muito gentil."
+    },
+    {
+      "word_en": "C'est d'accord",
+      "word_pt": "Combinado",
+      "example_sentence_en": "Vendredi à dix-neuf heures ? C'est d'accord.",
+      "example_sentence_pt": "Sexta às dezenove horas? Combinado."
+    }
+  ]
+}

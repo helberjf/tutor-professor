@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B2 - Reuniões",
+  "theme": "Reuniões",
+  "objective": "Conduzir, interromper e encerrar uma reunião.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Let's get started",
+        "phrase_pt": "Vamos começar",
+        "word_by_word": [
+          {
+            "en": "Let's",
+            "pt": "vamos"
+          },
+          {
+            "en": "get started",
+            "pt": "começar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Sorry to interrupt",
+        "phrase_pt": "Desculpe interromper",
+        "word_by_word": [
+          {
+            "en": "Sorry",
+            "pt": "desculpe"
+          },
+          {
+            "en": "to interrupt",
+            "pt": "interromper"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Could you elaborate on that?",
+        "phrase_pt": "Você poderia explicar isso melhor?",
+        "word_by_word": [
+          {
+            "en": "Could you",
+            "pt": "você poderia"
+          },
+          {
+            "en": "elaborate",
+            "pt": "explicar melhor"
+          },
+          {
+            "en": "on that",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Let's move on to the next item",
+        "phrase_pt": "Vamos passar para o próximo item",
+        "word_by_word": [
+          {
+            "en": "Let's",
+            "pt": "vamos"
+          },
+          {
+            "en": "move on to",
+            "pt": "passar para"
+          },
+          {
+            "en": "the next item",
+            "pt": "o próximo item"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We are running behind schedule",
+        "phrase_pt": "Estamos atrasados no cronograma",
+        "word_by_word": [
+          {
+            "en": "We are running",
+            "pt": "estamos andando"
+          },
+          {
+            "en": "behind",
+            "pt": "atrás de"
+          },
+          {
+            "en": "schedule",
+            "pt": "cronograma"
+          }
+        ]
+      },
+      {
+        "phrase_en": "to sum up",
+        "phrase_pt": "para resumir",
+        "word_by_word": [
+          {
+            "en": "to",
+            "pt": "para"
+          },
+          {
+            "en": "sum up",
+            "pt": "resumir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I will follow up by email",
+        "phrase_pt": "Vou dar retorno por e-mail",
+        "word_by_word": [
+          {
+            "en": "I will",
+            "pt": "eu vou"
+          },
+          {
+            "en": "follow up",
+            "pt": "dar retorno"
+          },
+          {
+            "en": "by email",
+            "pt": "por e-mail"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Does that work for you?",
+        "phrase_pt": "Assim fica bom para você?",
+        "word_by_word": [
+          {
+            "en": "Does that work",
+            "pt": "isso funciona"
+          },
+          {
+            "en": "for you",
+            "pt": "para você"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Let's get started",
+      "word_pt": "Vamos começar",
+      "example_sentence_en": "Everyone is here, so let's get started.",
+      "example_sentence_pt": "Todo mundo está aqui, então vamos começar."
+    },
+    {
+      "word_en": "Sorry to interrupt",
+      "word_pt": "Desculpe interromper",
+      "example_sentence_en": "Sorry to interrupt, but we have a question.",
+      "example_sentence_pt": "Desculpe interromper, mas temos uma pergunta."
+    },
+    {
+      "word_en": "Could you elaborate on that?",
+      "word_pt": "Você poderia explicar isso melhor?",
+      "example_sentence_en": "Interesting. Could you elaborate on that?",
+      "example_sentence_pt": "Interessante. Você poderia explicar isso melhor?"
+    },
+    {
+      "word_en": "Let's move on to the next item",
+      "word_pt": "Vamos passar para o próximo item",
+      "example_sentence_en": "If there are no questions, let's move on to the next item.",
+      "example_sentence_pt": "Se não há perguntas, vamos passar para o próximo item."
+    },
+    {
+      "word_en": "We are running behind schedule",
+      "word_pt": "Estamos atrasados no cronograma",
+      "example_sentence_en": "We are running behind schedule, so please be brief.",
+      "example_sentence_pt": "Estamos atrasados no cronograma, então sejam breves, por favor."
+    },
+    {
+      "word_en": "to sum up",
+      "word_pt": "para resumir",
+      "example_sentence_en": "To sum up, we agreed on three actions.",
+      "example_sentence_pt": "Para resumir, concordamos em três ações."
+    },
+    {
+      "word_en": "I will follow up by email",
+      "word_pt": "Vou dar retorno por e-mail",
+      "example_sentence_en": "Thank you all. I will follow up by email.",
+      "example_sentence_pt": "Obrigado a todos. Vou dar retorno por e-mail."
+    },
+    {
+      "word_en": "Does that work for you?",
+      "word_pt": "Assim fica bom para você?",
+      "example_sentence_en": "We could meet on Tuesday. Does that work for you?",
+      "example_sentence_pt": "Podemos nos reunir na terça. Assim fica bom para você?"
+    }
+  ]
+}

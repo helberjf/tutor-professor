@@ -17,11 +17,11 @@
         ]
       },
       {
-        "phrase_en": "Ti chiamera piu tardi.",
+        "phrase_en": "Ti chiamerà più tardi.",
         "phrase_pt": "Ela vai te ligar mais tarde.",
         "word_by_word": [
-          { "en": "Ti chiamera", "pt": "ela vai te ligar" },
-          { "en": "piu tardi", "pt": "mais tarde" }
+          { "en": "Ti chiamerà", "pt": "ela vai te ligar" },
+          { "en": "più tardi", "pt": "mais tarde" }
         ]
       },
       {
@@ -43,7 +43,7 @@
       "example_sentence_pt": "Verbos de movimento como \"andare\" usam \"essere\" no \"passato prossimo\"."
     },
     {
-      "word_en": "Ti chiamera piu tardi.",
+      "word_en": "Ti chiamerà più tardi.",
       "word_pt": "Ela vai te ligar mais tarde.",
       "example_sentence_en": "The simple future in Italian can also express a near-future plan.",
       "example_sentence_pt": "O futuro simples em italiano também pode expressar um plano próximo."

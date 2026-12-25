@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Expressões idiomáticas",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender expressões que não se traduzem ao pé da letra.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a piece of cake",
+        "phrase_pt": "moleza",
+        "word_by_word": [
+          {
+            "en": "a piece",
+            "pt": "um pedaço"
+          },
+          {
+            "en": "of cake",
+            "pt": "de bolo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "once in a blue moon",
+        "phrase_pt": "uma vez na vida, outra na morte",
+        "word_by_word": [
+          {
+            "en": "once",
+            "pt": "uma vez"
+          },
+          {
+            "en": "in a",
+            "pt": "em uma"
+          },
+          {
+            "en": "blue moon",
+            "pt": "lua azul"
+          }
+        ]
+      },
+      {
+        "phrase_en": "break the ice",
+        "phrase_pt": "quebrar o gelo",
+        "word_by_word": [
+          {
+            "en": "break",
+            "pt": "quebrar"
+          },
+          {
+            "en": "the ice",
+            "pt": "o gelo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hit the nail on the head",
+        "phrase_pt": "acertar em cheio",
+        "word_by_word": [
+          {
+            "en": "hit",
+            "pt": "acertar"
+          },
+          {
+            "en": "the nail",
+            "pt": "o prego"
+          },
+          {
+            "en": "on the head",
+            "pt": "na cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "under the weather",
+        "phrase_pt": "meio indisposto",
+        "word_by_word": [
+          {
+            "en": "under",
+            "pt": "debaixo de"
+          },
+          {
+            "en": "the weather",
+            "pt": "o tempo, o clima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cost an arm and a leg",
+        "phrase_pt": "custar os olhos da cara",
+        "word_by_word": [
+          {
+            "en": "cost",
+            "pt": "custar"
+          },
+          {
+            "en": "an arm",
+            "pt": "um braço"
+          },
+          {
+            "en": "and a leg",
+            "pt": "e uma perna"
+          }
+        ]
+      },
+      {
+        "phrase_en": "let the cat out of the bag",
+        "phrase_pt": "dar com a língua nos dentes",
+        "word_by_word": [
+          {
+            "en": "let",
+            "pt": "deixar"
+          },
+          {
+            "en": "the cat",
+            "pt": "o gato"
+          },
+          {
+            "en": "out of",
+            "pt": "sair de"
+          },
+          {
+            "en": "the bag",
+            "pt": "a sacola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get out of hand",
+        "phrase_pt": "sair do controle",
+        "word_by_word": [
+          {
+            "en": "get out",
+            "pt": "sair"
+          },
+          {
+            "en": "of hand",
+            "pt": "da mão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a piece of cake",
+      "word_pt": "moleza",
+      "example_sentence_en": "The exam was a piece of cake.",
+      "example_sentence_pt": "A prova foi moleza."
+    },
+    {
+      "word_en": "once in a blue moon",
+      "word_pt": "uma vez na vida, outra na morte",
+      "example_sentence_en": "He visits us once in a blue moon.",
+      "example_sentence_pt": "Ele nos visita uma vez na vida, outra na morte."
+    },
+    {
+      "word_en": "break the ice",
+      "word_pt": "quebrar o gelo",
+      "example_sentence_en": "He told a joke to break the ice.",
+      "example_sentence_pt": "Ele contou uma piada para quebrar o gelo."
+    },
+    {
+      "word_en": "hit the nail on the head",
+      "word_pt": "acertar em cheio",
+      "example_sentence_en": "Your comment really hit the nail on the head.",
+      "example_sentence_pt": "O seu comentário acertou em cheio."
+    },
+    {
+      "word_en": "under the weather",
+      "word_pt": "meio indisposto",
+      "example_sentence_en": "I am staying home. I feel a bit under the weather.",
+      "example_sentence_pt": "Vou ficar em casa. Estou meio indisposto."
+    },
+    {
+      "word_en": "cost an arm and a leg",
+      "word_pt": "custar os olhos da cara",
+      "example_sentence_en": "Those shoes cost an arm and a leg.",
+      "example_sentence_pt": "Aqueles sapatos custam os olhos da cara."
+    },
+    {
+      "word_en": "let the cat out of the bag",
+      "word_pt": "dar com a língua nos dentes",
+      "example_sentence_en": "It was a surprise until Tom let the cat out of the bag.",
+      "example_sentence_pt": "Era surpresa até o Tom dar com a língua nos dentes."
+    },
+    {
+      "word_en": "get out of hand",
+      "word_pt": "sair do controle",
+      "example_sentence_en": "The party started to get out of hand.",
+      "example_sentence_pt": "A festa começou a sair do controle."
+    }
+  ]
+}

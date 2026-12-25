@@ -13,7 +13,7 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "house",
@@ -27,7 +27,7 @@
         "word_by_word": [
           {
             "en": "the",
-            "pt": "o"
+            "pt": "a"
           },
           {
             "en": "kitchen",
@@ -69,7 +69,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "table",
@@ -83,7 +83,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "bed",
@@ -96,12 +96,8 @@
         "phrase_pt": "Entre, por favor",
         "word_by_word": [
           {
-            "en": "Come",
-            "pt": "vir"
-          },
-          {
-            "en": "in",
-            "pt": "em"
+            "en": "Come in",
+            "pt": "entre"
           },
           {
             "en": "please",
@@ -119,7 +115,7 @@
           },
           {
             "en": "the",
-            "pt": "o"
+            "pt": "a"
           },
           {
             "en": "door",
@@ -140,7 +136,7 @@
       "word_en": "the kitchen",
       "word_pt": "a cozinha",
       "example_sentence_en": "We cook in the kitchen.",
-      "example_sentence_pt": "Nos cozinhamos na cozinha."
+      "example_sentence_pt": "Nós cozinhamos na cozinha."
     },
     {
       "word_en": "my bedroom",
@@ -158,7 +154,7 @@
       "word_en": "a table",
       "word_pt": "uma mesa",
       "example_sentence_en": "We eat at the table.",
-      "example_sentence_pt": "Nos comemos a mesa."
+      "example_sentence_pt": "Nós comemos à mesa."
     },
     {
       "word_en": "a bed",

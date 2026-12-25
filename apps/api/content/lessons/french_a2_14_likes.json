@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Gostos",
+  "theme": "Gostos",
+  "objective": "Dizer do que você gosta e concordar com alguém.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "J'aime bien cuisiner",
+        "phrase_pt": "Eu gosto de cozinhar",
+        "word_by_word": [
+          {
+            "en": "J'aime bien",
+            "pt": "eu gosto de"
+          },
+          {
+            "en": "cuisiner",
+            "pt": "cozinhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'adore la musique",
+        "phrase_pt": "Eu adoro música",
+        "word_by_word": [
+          {
+            "en": "J'adore",
+            "pt": "eu adoro"
+          },
+          {
+            "en": "la musique",
+            "pt": "a música"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je déteste attendre",
+        "phrase_pt": "Eu detesto esperar",
+        "word_by_word": [
+          {
+            "en": "Je déteste",
+            "pt": "eu detesto"
+          },
+          {
+            "en": "attendre",
+            "pt": "esperar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je préfère le thé",
+        "phrase_pt": "Eu prefiro chá",
+        "word_by_word": [
+          {
+            "en": "Je préfère",
+            "pt": "eu prefiro"
+          },
+          {
+            "en": "le thé",
+            "pt": "o chá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça me plaît",
+        "phrase_pt": "Isso me agrada",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "me plaît",
+            "pt": "me agrada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Moi aussi",
+        "phrase_pt": "Eu também",
+        "word_by_word": [
+          {
+            "en": "Moi",
+            "pt": "eu"
+          },
+          {
+            "en": "aussi",
+            "pt": "também"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Moi non plus",
+        "phrase_pt": "Eu também não",
+        "word_by_word": [
+          {
+            "en": "Moi",
+            "pt": "eu"
+          },
+          {
+            "en": "non plus",
+            "pt": "também não"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qu'est-ce que tu en penses ?",
+        "phrase_pt": "O que você acha disso?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "tu",
+            "pt": "você"
+          },
+          {
+            "en": "en",
+            "pt": "disso"
+          },
+          {
+            "en": "penses",
+            "pt": "pensa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "J'aime bien cuisiner",
+      "word_pt": "Eu gosto de cozinhar",
+      "example_sentence_en": "J'aime bien cuisiner le dimanche.",
+      "example_sentence_pt": "Eu gosto de cozinhar aos domingos."
+    },
+    {
+      "word_en": "J'adore la musique",
+      "word_pt": "Eu adoro música",
+      "example_sentence_en": "J'adore la musique brésilienne.",
+      "example_sentence_pt": "Eu adoro música brasileira."
+    },
+    {
+      "word_en": "Je déteste attendre",
+      "word_pt": "Eu detesto esperar",
+      "example_sentence_en": "Je déteste attendre le bus.",
+      "example_sentence_pt": "Eu detesto esperar o ônibus."
+    },
+    {
+      "word_en": "Je préfère le thé",
+      "word_pt": "Eu prefiro chá",
+      "example_sentence_en": "Je préfère le thé au café.",
+      "example_sentence_pt": "Eu prefiro chá a café."
+    },
+    {
+      "word_en": "Ça me plaît",
+      "word_pt": "Isso me agrada",
+      "example_sentence_en": "Un quartier calme, ça me plaît.",
+      "example_sentence_pt": "Um bairro tranquilo, isso me agrada."
+    },
+    {
+      "word_en": "Moi aussi",
+      "word_pt": "Eu também",
+      "example_sentence_en": "Tu aimes lire ? Moi aussi !",
+      "example_sentence_pt": "Você gosta de ler? Eu também!"
+    },
+    {
+      "word_en": "Moi non plus",
+      "word_pt": "Eu também não",
+      "example_sentence_en": "Tu n'aimes pas le froid ? Moi non plus.",
+      "example_sentence_pt": "Você não gosta do frio? Eu também não."
+    },
+    {
+      "word_en": "Qu'est-ce que tu en penses ?",
+      "word_pt": "O que você acha disso?",
+      "example_sentence_en": "Voici mon idée. Qu'est-ce que tu en penses ?",
+      "example_sentence_pt": "Esta é a minha ideia. O que você acha disso?"
+    }
+  ]
+}

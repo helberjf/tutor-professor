@@ -37,7 +37,7 @@
           },
           {
             "en": "that",
-            "pt": "aquele"
+            "pt": "disso"
           }
         ]
       },
@@ -86,12 +86,8 @@
         "phrase_pt": "no fim",
         "word_by_word": [
           {
-            "en": "in",
-            "pt": "em"
-          },
-          {
-            "en": "the",
-            "pt": "o"
+            "en": "in the",
+            "pt": "no"
           },
           {
             "en": "end",
@@ -129,14 +125,14 @@
     {
       "word_en": "because",
       "word_pt": "porque",
-      "example_sentence_en": "I was late because of the rain.",
-      "example_sentence_pt": "Eu me atrasei por causa da chuva."
+      "example_sentence_en": "I was late because it rained.",
+      "example_sentence_pt": "Eu me atrasei porque choveu."
     },
     {
       "word_en": "but",
       "word_pt": "mas",
       "example_sentence_en": "It was cold but sunny.",
-      "example_sentence_pt": "Estava frio mas ensolarado."
+      "example_sentence_pt": "Estava frio, mas ensolarado."
     },
     {
       "word_en": "suddenly",

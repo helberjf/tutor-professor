@@ -54,6 +54,9 @@ CEFR_TO_INTERNAL_LEVEL = {"A1": 1, "A2": 3, "B1": 5, "B2": 7, "C1": 9, "C2": 10}
 # separately rather than through CEFR_TO_INTERNAL_LEVEL.
 FULL_LADDER_LANGUAGES = ["French", "Spanish", "German", "Italian", "Russian"]
 ALL_TARGET_LANGUAGES = ["English", *FULL_LADDER_LANGUAGES]
+# French also has the curated pack (scripts/french_core_pack_data.py), which adds
+# lessons at every level, including the ones between two CEFR anchors.
+LANGUAGES_WITH_A_FULL_PACK = {"French"}
 
 
 def _load_seed_lessons() -> dict[Path, dict]:
@@ -106,8 +109,9 @@ class LessonSeedContentTests(unittest.TestCase):
             self.assertIn(language, languages_present, f"no seed lesson found for target_language={language!r}")
 
     def test_full_ladder_languages_cover_every_cefr_anchor_level(self) -> None:
-        expected_levels = set(CEFR_TO_INTERNAL_LEVEL.values())
+        anchor_levels = set(CEFR_TO_INTERNAL_LEVEL.values())
         for language in FULL_LADDER_LANGUAGES:
+            expected_levels = set(range(1, 11)) if language in LANGUAGES_WITH_A_FULL_PACK else anchor_levels
             levels_for_language = {
                 data.get("level")
                 for data in self.lessons_by_file.values()
@@ -115,7 +119,7 @@ class LessonSeedContentTests(unittest.TestCase):
             }
             self.assertEqual(
                 levels_for_language, expected_levels,
-                f"{language} should have one lesson per CEFR level {sorted(expected_levels)}, "
+                f"{language} should have lessons at levels {sorted(expected_levels)}, "
                 f"found levels {sorted(levels_for_language)}",
             )
 
@@ -130,12 +134,14 @@ class LessonLevelLanguageGatingTests(unittest.TestCase):
         with Session(main.engine) as session:
             init_db.seed_lessons(session, log=lambda _message: None)
             session.commit()
-            # (language, level) -> lesson id, read back from what the real seed
-            # wrote: the files no longer carry ids, the database assigns them.
-            cls.lesson_id_by_language_level: dict[tuple[str, int], int] = {
-                (lesson.target_language, lesson.level): lesson.id
-                for lesson in session.exec(select(Lesson).where(Lesson.level != None)).all()  # noqa: E711
-            }
+            # (language, level) -> id of the first lesson there, read back from
+            # what the real seed wrote: the files no longer carry ids, the
+            # database assigns them, and the student gets the lowest one first.
+            cls.lesson_id_by_language_level: dict[tuple[str, int], int] = {}
+            for lesson in session.exec(
+                select(Lesson).where(Lesson.level != None).order_by(Lesson.id)  # noqa: E711
+            ).all():
+                cls.lesson_id_by_language_level.setdefault((lesson.target_language, lesson.level), lesson.id)
 
     def _make_child(self, *, target_language: str, current_level: int) -> ChildProfile:
         with Session(main.engine) as session:

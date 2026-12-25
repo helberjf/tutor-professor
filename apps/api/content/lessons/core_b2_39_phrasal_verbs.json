@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B2 - Phrasal verbs",
+  "theme": "Phrasal verbs",
+  "objective": "Usar os phrasal verbs que mais aparecem em conversas.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "run out of time",
+        "phrase_pt": "ficar sem tempo",
+        "word_by_word": [
+          {
+            "en": "run out of",
+            "pt": "ficar sem"
+          },
+          {
+            "en": "time",
+            "pt": "tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "look forward to it",
+        "phrase_pt": "esperar por isso com ansiedade",
+        "word_by_word": [
+          {
+            "en": "look forward to",
+            "pt": "esperar com ansiedade por"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "put off the meeting",
+        "phrase_pt": "adiar a reunião",
+        "word_by_word": [
+          {
+            "en": "put off",
+            "pt": "adiar"
+          },
+          {
+            "en": "the meeting",
+            "pt": "a reunião"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give up on the idea",
+        "phrase_pt": "desistir da ideia",
+        "word_by_word": [
+          {
+            "en": "give up on",
+            "pt": "desistir de"
+          },
+          {
+            "en": "the idea",
+            "pt": "a ideia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "figure out the problem",
+        "phrase_pt": "entender o problema",
+        "word_by_word": [
+          {
+            "en": "figure out",
+            "pt": "entender, descobrir"
+          },
+          {
+            "en": "the problem",
+            "pt": "o problema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get along with everyone",
+        "phrase_pt": "se dar bem com todo mundo",
+        "word_by_word": [
+          {
+            "en": "get along",
+            "pt": "se dar bem"
+          },
+          {
+            "en": "with",
+            "pt": "com"
+          },
+          {
+            "en": "everyone",
+            "pt": "todo mundo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "turn down the offer",
+        "phrase_pt": "recusar a proposta",
+        "word_by_word": [
+          {
+            "en": "turn down",
+            "pt": "recusar"
+          },
+          {
+            "en": "the offer",
+            "pt": "a proposta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "come up with a plan",
+        "phrase_pt": "bolar um plano",
+        "word_by_word": [
+          {
+            "en": "come up with",
+            "pt": "bolar, inventar"
+          },
+          {
+            "en": "a plan",
+            "pt": "um plano"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "run out of time",
+      "word_pt": "ficar sem tempo",
+      "example_sentence_en": "If we stop now, we will run out of time.",
+      "example_sentence_pt": "Se pararmos agora, vamos ficar sem tempo."
+    },
+    {
+      "word_en": "look forward to it",
+      "word_pt": "esperar por isso com ansiedade",
+      "example_sentence_en": "The concert is on Friday and I really look forward to it.",
+      "example_sentence_pt": "O show é na sexta e eu espero por isso com muita ansiedade."
+    },
+    {
+      "word_en": "put off the meeting",
+      "word_pt": "adiar a reunião",
+      "example_sentence_en": "They had to put off the meeting.",
+      "example_sentence_pt": "Eles tiveram que adiar a reunião."
+    },
+    {
+      "word_en": "give up on the idea",
+      "word_pt": "desistir da ideia",
+      "example_sentence_en": "Do not give up on the idea so soon.",
+      "example_sentence_pt": "Não desista da ideia tão cedo."
+    },
+    {
+      "word_en": "figure out the problem",
+      "word_pt": "entender o problema",
+      "example_sentence_en": "It took us days to figure out the problem.",
+      "example_sentence_pt": "Levamos dias para entender o problema."
+    },
+    {
+      "word_en": "get along with everyone",
+      "word_pt": "se dar bem com todo mundo",
+      "example_sentence_en": "She seems to get along with everyone.",
+      "example_sentence_pt": "Ela parece se dar bem com todo mundo."
+    },
+    {
+      "word_en": "turn down the offer",
+      "word_pt": "recusar a proposta",
+      "example_sentence_en": "He decided to turn down the offer.",
+      "example_sentence_pt": "Ele decidiu recusar a proposta."
+    },
+    {
+      "word_en": "come up with a plan",
+      "word_pt": "bolar um plano",
+      "example_sentence_en": "We need to come up with a plan today.",
+      "example_sentence_pt": "Precisamos bolar um plano hoje."
+    }
+  ]
+}

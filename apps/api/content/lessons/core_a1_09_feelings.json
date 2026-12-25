@@ -120,16 +120,12 @@
         "phrase_pt": "Não se preocupe",
         "word_by_word": [
           {
-            "en": "Do",
-            "pt": "faço"
-          },
-          {
-            "en": "not",
+            "en": "Do not",
             "pt": "não"
           },
           {
             "en": "worry",
-            "pt": "preocupe"
+            "pt": "se preocupe"
           }
         ]
       },
@@ -143,7 +139,7 @@
           },
           {
             "en": "feel",
-            "pt": "sinto"
+            "pt": "me sinto"
           },
           {
             "en": "better",

@@ -8,51 +8,51 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "Si j'avais su qu'il y avait des embouteillages, je serais parti plus tot.",
+        "phrase_en": "Si j'avais su qu'il y avait des embouteillages, je serais parti plus tôt.",
         "phrase_pt": "Se eu soubesse do trânsito, eu teria saído mais cedo.",
         "word_by_word": [
           { "en": "Si j'avais su", "pt": "se eu soubesse" },
           { "en": "qu'il y avait des embouteillages", "pt": "do trânsito" },
           { "en": "je serais parti", "pt": "eu teria saído" },
-          { "en": "plus tot", "pt": "mais cedo" }
+          { "en": "plus tôt", "pt": "mais cedo" }
         ]
       },
       {
-        "phrase_en": "La proposition a suscite des reactions partagees au sein du conseil.",
-        "phrase_pt": "A proposta gerou reacoes divididas dentro do conselho.",
+        "phrase_en": "La proposition a suscité des réactions partagées au sein du conseil.",
+        "phrase_pt": "A proposta gerou reações divididas dentro do conselho.",
         "word_by_word": [
           { "en": "La proposition", "pt": "a proposta" },
-          { "en": "a suscite", "pt": "gerou" },
-          { "en": "des reactions partagees", "pt": "reacoes divididas" },
+          { "en": "a suscité", "pt": "gerou" },
+          { "en": "des réactions partagées", "pt": "reações divididas" },
           { "en": "au sein du conseil", "pt": "dentro do conselho" }
         ]
       },
       {
-        "phrase_en": "Il n'est pas rare que les prix fluctuent pendant les fetes.",
+        "phrase_en": "Il n'est pas rare que les prix fluctuent pendant les fêtes.",
         "phrase_pt": "Não é incomum que os preços oscilem durante os feriados.",
         "word_by_word": [
           { "en": "Il n'est pas rare", "pt": "não é incomum" },
           { "en": "que les prix fluctuent", "pt": "que os preços oscilem" },
-          { "en": "pendant les fetes", "pt": "durante os feriados" }
+          { "en": "pendant les fêtes", "pt": "durante os feriados" }
         ]
       }
     ]
   },
   "items": [
     {
-      "word_en": "Si j'avais su qu'il y avait des embouteillages, je serais parti plus tot.",
+      "word_en": "Si j'avais su qu'il y avait des embouteillages, je serais parti plus tôt.",
       "word_pt": "Se eu soubesse do trânsito, eu teria saído mais cedo.",
-      "example_sentence_en": "The third conditional (plus-que-parfait + conditionnel passe) expresses an unreal past.",
-      "example_sentence_pt": "O terceiro condicional (plus-que-parfait + conditionnel passe) expressa um passado irreal."
+      "example_sentence_en": "The third conditional (plus-que-parfait + conditionnel passé) expresses an unreal past.",
+      "example_sentence_pt": "O terceiro condicional (plus-que-parfait + conditionnel passé) expressa um passado irreal."
     },
     {
-      "word_en": "La proposition a suscite des reactions partagees au sein du conseil.",
-      "word_pt": "A proposta gerou reacoes divididas dentro do conselho.",
+      "word_en": "La proposition a suscité des réactions partagées au sein du conseil.",
+      "word_pt": "A proposta gerou reações divididas dentro do conselho.",
       "example_sentence_en": "\"Susciter\" is a formal verb meaning to provoke or bring about a reaction.",
       "example_sentence_pt": "\"Susciter\" é um verbo formal que significa provocar ou gerar uma reação."
     },
     {
-      "word_en": "Il n'est pas rare que les prix fluctuent pendant les fetes.",
+      "word_en": "Il n'est pas rare que les prix fluctuent pendant les fêtes.",
       "word_pt": "Não é incomum que os preços oscilem durante os feriados.",
       "example_sentence_en": "\"Il n'est pas rare que\" + subjunctive softens a statement in formal French.",
       "example_sentence_pt": "\"Il n'est pas rare que\" + subjuntivo suaviza uma afirmação no francês formal."

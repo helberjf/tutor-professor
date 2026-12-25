@@ -1,0 +1,174 @@
+{
+  "title": "Francês A2 - Rotina",
+  "theme": "Rotina",
+  "objective": "Contar o seu dia com os verbos reflexivos.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je me réveille tôt",
+        "phrase_pt": "Eu acordo cedo",
+        "word_by_word": [
+          {
+            "en": "Je me réveille",
+            "pt": "eu acordo"
+          },
+          {
+            "en": "tôt",
+            "pt": "cedo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je prends une douche",
+        "phrase_pt": "Eu tomo banho",
+        "word_by_word": [
+          {
+            "en": "Je prends",
+            "pt": "eu tomo"
+          },
+          {
+            "en": "une douche",
+            "pt": "um banho de chuveiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je m'habille",
+        "phrase_pt": "Eu me visto",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "m'habille",
+            "pt": "me visto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vais au travail",
+        "phrase_pt": "Eu vou para o trabalho",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "au travail",
+            "pt": "para o trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je fais la vaisselle",
+        "phrase_pt": "Eu lavo a louça",
+        "word_by_word": [
+          {
+            "en": "Je fais",
+            "pt": "eu faço"
+          },
+          {
+            "en": "la vaisselle",
+            "pt": "a louça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je me couche tard",
+        "phrase_pt": "Eu vou dormir tarde",
+        "word_by_word": [
+          {
+            "en": "Je me couche",
+            "pt": "eu me deito"
+          },
+          {
+            "en": "tard",
+            "pt": "tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tous les jours",
+        "phrase_pt": "todos os dias",
+        "word_by_word": [
+          {
+            "en": "tous",
+            "pt": "todos"
+          },
+          {
+            "en": "les jours",
+            "pt": "os dias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "d'habitude",
+        "phrase_pt": "normalmente",
+        "word_by_word": [
+          {
+            "en": "d'",
+            "pt": "de"
+          },
+          {
+            "en": "habitude",
+            "pt": "hábito"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je me réveille tôt",
+      "word_pt": "Eu acordo cedo",
+      "example_sentence_en": "Je me réveille tôt en semaine.",
+      "example_sentence_pt": "Eu acordo cedo durante a semana."
+    },
+    {
+      "word_en": "Je prends une douche",
+      "word_pt": "Eu tomo banho",
+      "example_sentence_en": "Je prends une douche avant le travail.",
+      "example_sentence_pt": "Eu tomo banho antes do trabalho."
+    },
+    {
+      "word_en": "Je m'habille",
+      "word_pt": "Eu me visto",
+      "example_sentence_en": "Je m'habille en dix minutes.",
+      "example_sentence_pt": "Eu me visto em dez minutos."
+    },
+    {
+      "word_en": "Je vais au travail",
+      "word_pt": "Eu vou para o trabalho",
+      "example_sentence_en": "Je vais au travail à vélo.",
+      "example_sentence_pt": "Eu vou para o trabalho de bicicleta."
+    },
+    {
+      "word_en": "Je fais la vaisselle",
+      "word_pt": "Eu lavo a louça",
+      "example_sentence_en": "Je fais la vaisselle après le dîner.",
+      "example_sentence_pt": "Eu lavo a louça depois do jantar."
+    },
+    {
+      "word_en": "Je me couche tard",
+      "word_pt": "Eu vou dormir tarde",
+      "example_sentence_en": "Je me couche tard le samedi.",
+      "example_sentence_pt": "Eu vou dormir tarde aos sábados."
+    },
+    {
+      "word_en": "tous les jours",
+      "word_pt": "todos os dias",
+      "example_sentence_en": "Elle court tous les jours.",
+      "example_sentence_pt": "Ela corre todos os dias."
+    },
+    {
+      "word_en": "d'habitude",
+      "word_pt": "normalmente",
+      "example_sentence_en": "D'habitude, je déjeune à midi.",
+      "example_sentence_pt": "Normalmente, eu almoço ao meio-dia."
+    }
+  ]
+}

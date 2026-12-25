@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Telefone e mensagens",
+  "theme": "Telefone e mensagens",
+  "objective": "Atender, deixar recado e retornar uma ligação.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "C'est de la part de qui ?",
+        "phrase_pt": "Quem gostaria de falar?",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "de la part",
+            "pt": "da parte"
+          },
+          {
+            "en": "de qui",
+            "pt": "de quem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ne quittez pas",
+        "phrase_pt": "Não desligue",
+        "word_by_word": [
+          {
+            "en": "Ne",
+            "pt": "não"
+          },
+          {
+            "en": "quittez",
+            "pt": "saia"
+          },
+          {
+            "en": "pas",
+            "pt": "(completa a negação)"
+          }
+        ]
+      },
+      {
+        "phrase_en": "laisser un message",
+        "phrase_pt": "deixar um recado",
+        "word_by_word": [
+          {
+            "en": "laisser",
+            "pt": "deixar"
+          },
+          {
+            "en": "un message",
+            "pt": "um recado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je te rappelle",
+        "phrase_pt": "Eu te ligo de volta",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "te",
+            "pt": "te"
+          },
+          {
+            "en": "rappelle",
+            "pt": "ligo de volta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai raté ton appel",
+        "phrase_pt": "Perdi a sua ligação",
+        "word_by_word": [
+          {
+            "en": "J'ai raté",
+            "pt": "eu perdi"
+          },
+          {
+            "en": "ton appel",
+            "pt": "a sua ligação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tiens-moi au courant",
+        "phrase_pt": "Me mantenha informado",
+        "word_by_word": [
+          {
+            "en": "Tiens-moi",
+            "pt": "me mantenha"
+          },
+          {
+            "en": "au courant",
+            "pt": "informado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai plus de batterie",
+        "phrase_pt": "Estou sem bateria",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "n'ai plus",
+            "pt": "não tenho mais"
+          },
+          {
+            "en": "de batterie",
+            "pt": "bateria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai bien reçu votre message",
+        "phrase_pt": "Recebi a sua mensagem",
+        "word_by_word": [
+          {
+            "en": "J'ai bien reçu",
+            "pt": "eu recebi"
+          },
+          {
+            "en": "votre message",
+            "pt": "a sua mensagem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "C'est de la part de qui ?",
+      "word_pt": "Quem gostaria de falar?",
+      "example_sentence_en": "Un instant. C'est de la part de qui ?",
+      "example_sentence_pt": "Um instante. Quem gostaria de falar?"
+    },
+    {
+      "word_en": "Ne quittez pas",
+      "word_pt": "Não desligue",
+      "example_sentence_en": "Ne quittez pas, je vous le passe.",
+      "example_sentence_pt": "Não desligue, vou passar a ligação para ele."
+    },
+    {
+      "word_en": "laisser un message",
+      "word_pt": "deixar um recado",
+      "example_sentence_en": "Vous voulez laisser un message ?",
+      "example_sentence_pt": "Você quer deixar um recado?"
+    },
+    {
+      "word_en": "Je te rappelle",
+      "word_pt": "Eu te ligo de volta",
+      "example_sentence_en": "Je conduis, je te rappelle.",
+      "example_sentence_pt": "Estou dirigindo, eu te ligo de volta."
+    },
+    {
+      "word_en": "J'ai raté ton appel",
+      "word_pt": "Perdi a sua ligação",
+      "example_sentence_en": "Désolé, j'ai raté ton appel.",
+      "example_sentence_pt": "Desculpe, perdi a sua ligação."
+    },
+    {
+      "word_en": "Tiens-moi au courant",
+      "word_pt": "Me mantenha informado",
+      "example_sentence_en": "Tiens-moi au courant s'il y a du nouveau.",
+      "example_sentence_pt": "Me mantenha informado se houver novidade."
+    },
+    {
+      "word_en": "Je n'ai plus de batterie",
+      "word_pt": "Estou sem bateria",
+      "example_sentence_en": "Je raccroche, je n'ai plus de batterie.",
+      "example_sentence_pt": "Vou desligar, estou sem bateria."
+    },
+    {
+      "word_en": "J'ai bien reçu votre message",
+      "word_pt": "Recebi a sua mensagem",
+      "example_sentence_en": "J'ai bien reçu votre message, merci.",
+      "example_sentence_pt": "Recebi a sua mensagem, obrigado."
+    }
+  ]
+}

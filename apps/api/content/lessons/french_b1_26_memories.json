@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Lembranças",
+  "theme": "Lembranças",
+  "objective": "Descrever como as coisas eram com o imparfait.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "quand j'étais petit",
+        "phrase_pt": "quando eu era pequeno",
+        "word_by_word": [
+          {
+            "en": "quand",
+            "pt": "quando"
+          },
+          {
+            "en": "j'étais",
+            "pt": "eu era"
+          },
+          {
+            "en": "petit",
+            "pt": "pequeno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y avait du monde",
+        "phrase_pt": "Havia muita gente",
+        "word_by_word": [
+          {
+            "en": "Il y avait",
+            "pt": "havia"
+          },
+          {
+            "en": "du monde",
+            "pt": "muita gente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On allait à la mer",
+        "phrase_pt": "A gente ia para o mar",
+        "word_by_word": [
+          {
+            "en": "On allait",
+            "pt": "a gente ia"
+          },
+          {
+            "en": "à la mer",
+            "pt": "para o mar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je me souviens de toi",
+        "phrase_pt": "Eu me lembro de você",
+        "word_by_word": [
+          {
+            "en": "Je me souviens",
+            "pt": "eu me lembro"
+          },
+          {
+            "en": "de toi",
+            "pt": "de você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à cette époque-là",
+        "phrase_pt": "naquela época",
+        "word_by_word": [
+          {
+            "en": "à",
+            "pt": "em"
+          },
+          {
+            "en": "cette",
+            "pt": "aquela"
+          },
+          {
+            "en": "époque-là",
+            "pt": "época"
+          }
+        ]
+      },
+      {
+        "phrase_en": "autrefois",
+        "phrase_pt": "antigamente",
+        "word_by_word": [
+          {
+            "en": "autrefois",
+            "pt": "antigamente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça me manque",
+        "phrase_pt": "Eu sinto falta disso",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "me manque",
+            "pt": "me faz falta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'oublierai jamais",
+        "phrase_pt": "Eu nunca vou esquecer",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "n'oublierai jamais",
+            "pt": "nunca vou esquecer"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "quand j'étais petit",
+      "word_pt": "quando eu era pequeno",
+      "example_sentence_en": "Quand j'étais petit, je jouais dans la rue.",
+      "example_sentence_pt": "Quando eu era pequeno, eu brincava na rua."
+    },
+    {
+      "word_en": "Il y avait du monde",
+      "word_pt": "Havia muita gente",
+      "example_sentence_en": "Il y avait du monde sur la place.",
+      "example_sentence_pt": "Havia muita gente na praça."
+    },
+    {
+      "word_en": "On allait à la mer",
+      "word_pt": "A gente ia para o mar",
+      "example_sentence_en": "On allait à la mer chaque été.",
+      "example_sentence_pt": "A gente ia para o mar todo verão."
+    },
+    {
+      "word_en": "Je me souviens de toi",
+      "word_pt": "Eu me lembro de você",
+      "example_sentence_en": "Je me souviens de toi à l'école.",
+      "example_sentence_pt": "Eu me lembro de você na escola."
+    },
+    {
+      "word_en": "à cette époque-là",
+      "word_pt": "naquela época",
+      "example_sentence_en": "À cette époque-là, on n'avait pas de téléphone.",
+      "example_sentence_pt": "Naquela época, a gente não tinha telefone."
+    },
+    {
+      "word_en": "autrefois",
+      "word_pt": "antigamente",
+      "example_sentence_en": "Autrefois, la ville était plus calme.",
+      "example_sentence_pt": "Antigamente, a cidade era mais tranquila."
+    },
+    {
+      "word_en": "Ça me manque",
+      "word_pt": "Eu sinto falta disso",
+      "example_sentence_en": "Les repas en famille, ça me manque.",
+      "example_sentence_pt": "As refeições em família... eu sinto falta disso."
+    },
+    {
+      "word_en": "Je n'oublierai jamais",
+      "word_pt": "Eu nunca vou esquecer",
+      "example_sentence_en": "Je n'oublierai jamais ce voyage.",
+      "example_sentence_pt": "Eu nunca vou esquecer esta viagem."
+    }
+  ]
+}

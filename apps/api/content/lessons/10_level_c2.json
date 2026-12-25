@@ -26,9 +26,9 @@
       },
       {
         "phrase_en": "Given the circumstances, it would be prudent to reconsider our approach.",
-        "phrase_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+        "phrase_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
         "word_by_word": [
-          { "en": "Given the circumstances", "pt": "dadas as circunstancias" },
+          { "en": "Given the circumstances", "pt": "dadas as circunstâncias" },
           { "en": "it would be prudent", "pt": "seria prudente" },
           { "en": "to reconsider", "pt": "reconsiderar" },
           { "en": "our approach", "pt": "nossa abordagem" }
@@ -51,7 +51,7 @@
     },
     {
       "word_en": "Given the circumstances, it would be prudent to reconsider our approach.",
-      "word_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+      "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
       "example_sentence_en": "\"Given the circumstances\" is a formal way to say \"considering the situation\".",
       "example_sentence_pt": "\"Given the circumstances\" é uma forma formal de dizer \"considerando a situação\"."
     }

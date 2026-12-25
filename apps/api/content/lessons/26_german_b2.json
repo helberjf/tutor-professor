@@ -8,20 +8,20 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "Das Treffen wurde auf nachste Woche verschoben.",
+        "phrase_en": "Das Treffen wurde auf nächste Woche verschoben.",
         "phrase_pt": "A reunião foi adiada para a próxima semana.",
         "word_by_word": [
           { "en": "Das Treffen", "pt": "a reunião" },
           { "en": "wurde verschoben", "pt": "foi adiada" },
-          { "en": "auf nachste Woche", "pt": "para a próxima semana" }
+          { "en": "auf nächste Woche", "pt": "para a próxima semana" }
         ]
       },
       {
-        "phrase_en": "Ich bin zufallig einem alten Freund im Einkaufszentrum begegnet.",
+        "phrase_en": "Ich bin zufällig einem alten Freund im Einkaufszentrum begegnet.",
         "phrase_pt": "Eu encontrei por acaso um velho amigo no shopping.",
         "word_by_word": [
           { "en": "Ich bin begegnet", "pt": "eu encontrei" },
-          { "en": "zufallig", "pt": "por acaso" },
+          { "en": "zufällig", "pt": "por acaso" },
           { "en": "einem alten Freund", "pt": "um velho amigo" },
           { "en": "im Einkaufszentrum", "pt": "no shopping" }
         ]
@@ -39,13 +39,13 @@
   },
   "items": [
     {
-      "word_en": "Das Treffen wurde auf nachste Woche verschoben.",
+      "word_en": "Das Treffen wurde auf nächste Woche verschoben.",
       "word_pt": "A reunião foi adiada para a próxima semana.",
       "example_sentence_en": "Passive voice with \"werden\" + past participle is common in formal German.",
       "example_sentence_pt": "A voz passiva com \"werden\" + particípio é comum no alemão formal."
     },
     {
-      "word_en": "Ich bin zufallig einem alten Freund im Einkaufszentrum begegnet.",
+      "word_en": "Ich bin zufällig einem alten Freund im Einkaufszentrum begegnet.",
       "word_pt": "Eu encontrei por acaso um velho amigo no shopping.",
       "example_sentence_en": "\"Begegnen\" takes the dative case: \"einem alten Freund\".",
       "example_sentence_pt": "\"Begegnen\" exige o caso dativo: \"einem alten Freund\"."

@@ -1,0 +1,206 @@
+{
+  "title": "Inglês B2 - Entrevista de emprego",
+  "theme": "Entrevista",
+  "objective": "Falar da sua experiência e dos seus pontos fortes.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Tell me about yourself",
+        "phrase_pt": "Fale sobre você",
+        "word_by_word": [
+          {
+            "en": "Tell me",
+            "pt": "me fale"
+          },
+          {
+            "en": "about",
+            "pt": "sobre"
+          },
+          {
+            "en": "yourself",
+            "pt": "você mesmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have five years of experience",
+        "phrase_pt": "Tenho cinco anos de experiência",
+        "word_by_word": [
+          {
+            "en": "I have",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "five years",
+            "pt": "cinco anos"
+          },
+          {
+            "en": "of experience",
+            "pt": "de experiência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "one of my strengths",
+        "phrase_pt": "um dos meus pontos fortes",
+        "word_by_word": [
+          {
+            "en": "one of",
+            "pt": "um dos"
+          },
+          {
+            "en": "my",
+            "pt": "meus"
+          },
+          {
+            "en": "strengths",
+            "pt": "pontos fortes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I work well under pressure",
+        "phrase_pt": "Eu trabalho bem sob pressão",
+        "word_by_word": [
+          {
+            "en": "I work",
+            "pt": "eu trabalho"
+          },
+          {
+            "en": "well",
+            "pt": "bem"
+          },
+          {
+            "en": "under pressure",
+            "pt": "sob pressão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am willing to learn",
+        "phrase_pt": "Estou disposto a aprender",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu estou"
+          },
+          {
+            "en": "willing",
+            "pt": "disposto"
+          },
+          {
+            "en": "to learn",
+            "pt": "a aprender"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a challenging project",
+        "phrase_pt": "um projeto desafiador",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "challenging",
+            "pt": "desafiador"
+          },
+          {
+            "en": "project",
+            "pt": "projeto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What does the role involve?",
+        "phrase_pt": "O que o cargo envolve?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "does the role",
+            "pt": "o cargo"
+          },
+          {
+            "en": "involve",
+            "pt": "envolve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "When can I expect to hear back?",
+        "phrase_pt": "Quando posso esperar uma resposta?",
+        "word_by_word": [
+          {
+            "en": "When",
+            "pt": "quando"
+          },
+          {
+            "en": "can I expect",
+            "pt": "posso esperar"
+          },
+          {
+            "en": "to hear back",
+            "pt": "ter uma resposta"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Tell me about yourself",
+      "word_pt": "Fale sobre você",
+      "example_sentence_en": "So, tell me about yourself and your career.",
+      "example_sentence_pt": "Então, fale sobre você e a sua carreira."
+    },
+    {
+      "word_en": "I have five years of experience",
+      "word_pt": "Tenho cinco anos de experiência",
+      "example_sentence_en": "I have five years of experience in customer service.",
+      "example_sentence_pt": "Tenho cinco anos de experiência em atendimento ao cliente."
+    },
+    {
+      "word_en": "one of my strengths",
+      "word_pt": "um dos meus pontos fortes",
+      "example_sentence_en": "Planning is one of my strengths.",
+      "example_sentence_pt": "Planejamento é um dos meus pontos fortes."
+    },
+    {
+      "word_en": "I work well under pressure",
+      "word_pt": "Eu trabalho bem sob pressão",
+      "example_sentence_en": "I work well under pressure and in teams.",
+      "example_sentence_pt": "Eu trabalho bem sob pressão e em equipe."
+    },
+    {
+      "word_en": "I am willing to learn",
+      "word_pt": "Estou disposto a aprender",
+      "example_sentence_en": "I have not used that tool, but I am willing to learn.",
+      "example_sentence_pt": "Não usei essa ferramenta, mas estou disposto a aprender."
+    },
+    {
+      "word_en": "a challenging project",
+      "word_pt": "um projeto desafiador",
+      "example_sentence_en": "Last year I led a challenging project.",
+      "example_sentence_pt": "No ano passado eu liderei um projeto desafiador."
+    },
+    {
+      "word_en": "What does the role involve?",
+      "word_pt": "O que o cargo envolve?",
+      "example_sentence_en": "What does the role involve on a typical day?",
+      "example_sentence_pt": "O que o cargo envolve em um dia típico?"
+    },
+    {
+      "word_en": "When can I expect to hear back?",
+      "word_pt": "Quando posso esperar uma resposta?",
+      "example_sentence_en": "Thank you. When can I expect to hear back?",
+      "example_sentence_pt": "Obrigado. Quando posso esperar uma resposta?"
+    }
+  ]
+}

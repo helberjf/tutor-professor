@@ -1,0 +1,194 @@
+{
+  "title": "Francês B2 - Expressões idiomáticas",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender expressões que não se traduzem ao pé da letra.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "C'est du gâteau",
+        "phrase_pt": "É moleza",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "isso é"
+          },
+          {
+            "en": "du gâteau",
+            "pt": "bolo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "poser un lapin",
+        "phrase_pt": "dar um bolo em alguém",
+        "word_by_word": [
+          {
+            "en": "poser",
+            "pt": "colocar"
+          },
+          {
+            "en": "un lapin",
+            "pt": "um coelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoir le cafard",
+        "phrase_pt": "estar na fossa",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "le cafard",
+            "pt": "a barata"
+          }
+        ]
+      },
+      {
+        "phrase_en": "coûter les yeux de la tête",
+        "phrase_pt": "custar os olhos da cara",
+        "word_by_word": [
+          {
+            "en": "coûter",
+            "pt": "custar"
+          },
+          {
+            "en": "les yeux",
+            "pt": "os olhos"
+          },
+          {
+            "en": "de la tête",
+            "pt": "da cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tomber dans les pommes",
+        "phrase_pt": "desmaiar",
+        "word_by_word": [
+          {
+            "en": "tomber",
+            "pt": "cair"
+          },
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "les pommes",
+            "pt": "as maçãs"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoir un coup de barre",
+        "phrase_pt": "ter um cansaço repentino",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "un coup",
+            "pt": "um golpe"
+          },
+          {
+            "en": "de barre",
+            "pt": "de barra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire la grasse matinée",
+        "phrase_pt": "dormir até tarde",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la grasse",
+            "pt": "a gorda"
+          },
+          {
+            "en": "matinée",
+            "pt": "manhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mettre son grain de sel",
+        "phrase_pt": "dar palpite",
+        "word_by_word": [
+          {
+            "en": "mettre",
+            "pt": "colocar"
+          },
+          {
+            "en": "son grain",
+            "pt": "seu grão"
+          },
+          {
+            "en": "de sel",
+            "pt": "de sal"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "C'est du gâteau",
+      "word_pt": "É moleza",
+      "example_sentence_en": "Cet exercice, c'est du gâteau.",
+      "example_sentence_pt": "Este exercício é moleza."
+    },
+    {
+      "word_en": "poser un lapin",
+      "word_pt": "dar um bolo em alguém",
+      "example_sentence_en": "Elle ne va pas te poser un lapin.",
+      "example_sentence_pt": "Ela não vai dar um bolo em você."
+    },
+    {
+      "word_en": "avoir le cafard",
+      "word_pt": "estar na fossa",
+      "example_sentence_en": "Le dimanche soir, il m'arrive d'avoir le cafard.",
+      "example_sentence_pt": "No domingo à noite, às vezes eu fico na fossa."
+    },
+    {
+      "word_en": "coûter les yeux de la tête",
+      "word_pt": "custar os olhos da cara",
+      "example_sentence_en": "Ce voyage va coûter les yeux de la tête.",
+      "example_sentence_pt": "Esta viagem vai custar os olhos da cara."
+    },
+    {
+      "word_en": "tomber dans les pommes",
+      "word_pt": "desmaiar",
+      "example_sentence_en": "Avec cette chaleur, j'ai failli tomber dans les pommes.",
+      "example_sentence_pt": "Com este calor, eu quase desmaiei."
+    },
+    {
+      "word_en": "avoir un coup de barre",
+      "word_pt": "ter um cansaço repentino",
+      "example_sentence_en": "Après le repas, il est normal d'avoir un coup de barre.",
+      "example_sentence_pt": "Depois da refeição, é normal ter um cansaço repentino."
+    },
+    {
+      "word_en": "faire la grasse matinée",
+      "word_pt": "dormir até tarde",
+      "example_sentence_en": "Demain, je veux faire la grasse matinée.",
+      "example_sentence_pt": "Amanhã, eu quero dormir até tarde."
+    },
+    {
+      "word_en": "mettre son grain de sel",
+      "word_pt": "dar palpite",
+      "example_sentence_en": "Il faut toujours qu'il vienne mettre son grain de sel.",
+      "example_sentence_pt": "Ele sempre tem que vir dar palpite."
+    }
+  ]
+}

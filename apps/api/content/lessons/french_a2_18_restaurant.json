@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - No restaurante",
+  "theme": "Restaurante",
+  "objective": "Pedir uma mesa, um prato e a conta.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une table pour deux",
+        "phrase_pt": "uma mesa para dois",
+        "word_by_word": [
+          {
+            "en": "une table",
+            "pt": "uma mesa"
+          },
+          {
+            "en": "pour",
+            "pt": "para"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la carte",
+        "phrase_pt": "o cardápio",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "o"
+          },
+          {
+            "en": "carte",
+            "pt": "cardápio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le plat du jour",
+        "phrase_pt": "o prato do dia",
+        "word_by_word": [
+          {
+            "en": "le plat",
+            "pt": "o prato"
+          },
+          {
+            "en": "du jour",
+            "pt": "do dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vais prendre la soupe",
+        "phrase_pt": "Eu vou querer a sopa",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "prendre",
+            "pt": "pegar"
+          },
+          {
+            "en": "la soupe",
+            "pt": "a sopa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Et comme boisson ?",
+        "phrase_pt": "E para beber?",
+        "word_by_word": [
+          {
+            "en": "Et",
+            "pt": "e"
+          },
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "boisson",
+            "pt": "bebida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sans sucre",
+        "phrase_pt": "sem açúcar",
+        "word_by_word": [
+          {
+            "en": "sans",
+            "pt": "sem"
+          },
+          {
+            "en": "sucre",
+            "pt": "açúcar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "L'addition, s'il vous plaît",
+        "phrase_pt": "A conta, por favor",
+        "word_by_word": [
+          {
+            "en": "L'addition",
+            "pt": "a conta"
+          },
+          {
+            "en": "s'il vous plaît",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bon appétit !",
+        "phrase_pt": "Bom apetite!",
+        "word_by_word": [
+          {
+            "en": "Bon",
+            "pt": "bom"
+          },
+          {
+            "en": "appétit",
+            "pt": "apetite"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une table pour deux",
+      "word_pt": "uma mesa para dois",
+      "example_sentence_en": "Bonsoir, une table pour deux, s'il vous plaît.",
+      "example_sentence_pt": "Boa noite, uma mesa para dois, por favor."
+    },
+    {
+      "word_en": "la carte",
+      "word_pt": "o cardápio",
+      "example_sentence_en": "On peut voir la carte ?",
+      "example_sentence_pt": "Podemos ver o cardápio?"
+    },
+    {
+      "word_en": "le plat du jour",
+      "word_pt": "o prato do dia",
+      "example_sentence_en": "Le plat du jour, c'est du poisson.",
+      "example_sentence_pt": "O prato do dia é peixe."
+    },
+    {
+      "word_en": "Je vais prendre la soupe",
+      "word_pt": "Eu vou querer a sopa",
+      "example_sentence_en": "Je vais prendre la soupe et une salade.",
+      "example_sentence_pt": "Eu vou querer a sopa e uma salada."
+    },
+    {
+      "word_en": "Et comme boisson ?",
+      "word_pt": "E para beber?",
+      "example_sentence_en": "Très bien. Et comme boisson ?",
+      "example_sentence_pt": "Muito bem. E para beber?"
+    },
+    {
+      "word_en": "sans sucre",
+      "word_pt": "sem açúcar",
+      "example_sentence_en": "Un jus d'orange sans sucre.",
+      "example_sentence_pt": "Um suco de laranja sem açúcar."
+    },
+    {
+      "word_en": "L'addition, s'il vous plaît",
+      "word_pt": "A conta, por favor",
+      "example_sentence_en": "Monsieur ? L'addition, s'il vous plaît.",
+      "example_sentence_pt": "Senhor? A conta, por favor."
+    },
+    {
+      "word_en": "Bon appétit !",
+      "word_pt": "Bom apetite!",
+      "example_sentence_en": "Voilà votre plat. Bon appétit !",
+      "example_sentence_pt": "Aqui está o seu prato. Bom apetite!"
+    }
+  ]
+}

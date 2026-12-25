@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Planos",
+  "theme": "Planos",
+  "objective": "Falar do futuro com aller mais o infinitivo.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je vais voyager",
+        "phrase_pt": "Eu vou viajar",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "voyager",
+            "pt": "viajar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On va déménager",
+        "phrase_pt": "A gente vai se mudar",
+        "word_by_word": [
+          {
+            "en": "On va",
+            "pt": "a gente vai"
+          },
+          {
+            "en": "déménager",
+            "pt": "se mudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la semaine prochaine",
+        "phrase_pt": "na semana que vem",
+        "word_by_word": [
+          {
+            "en": "la semaine",
+            "pt": "a semana"
+          },
+          {
+            "en": "prochaine",
+            "pt": "próxima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qu'est-ce que tu vas faire ?",
+        "phrase_pt": "O que você vai fazer?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "tu vas",
+            "pt": "você vai"
+          },
+          {
+            "en": "faire",
+            "pt": "fazer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai envie de dormir",
+        "phrase_pt": "Estou com vontade de dormir",
+        "word_by_word": [
+          {
+            "en": "J'ai envie de",
+            "pt": "tenho vontade de"
+          },
+          {
+            "en": "dormir",
+            "pt": "dormir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Peut-être plus tard",
+        "phrase_pt": "Talvez mais tarde",
+        "word_by_word": [
+          {
+            "en": "Peut-être",
+            "pt": "talvez"
+          },
+          {
+            "en": "plus tard",
+            "pt": "mais tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'espère que oui",
+        "phrase_pt": "Espero que sim",
+        "word_by_word": [
+          {
+            "en": "J'espère",
+            "pt": "eu espero"
+          },
+          {
+            "en": "que oui",
+            "pt": "que sim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À bientôt",
+        "phrase_pt": "Até logo",
+        "word_by_word": [
+          {
+            "en": "À",
+            "pt": "até"
+          },
+          {
+            "en": "bientôt",
+            "pt": "logo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je vais voyager",
+      "word_pt": "Eu vou viajar",
+      "example_sentence_en": "Je vais voyager en janvier.",
+      "example_sentence_pt": "Eu vou viajar em janeiro."
+    },
+    {
+      "word_en": "On va déménager",
+      "word_pt": "A gente vai se mudar",
+      "example_sentence_en": "On va déménager l'année prochaine.",
+      "example_sentence_pt": "A gente vai se mudar no ano que vem."
+    },
+    {
+      "word_en": "la semaine prochaine",
+      "word_pt": "na semana que vem",
+      "example_sentence_en": "On se voit la semaine prochaine.",
+      "example_sentence_pt": "A gente se vê na semana que vem."
+    },
+    {
+      "word_en": "Qu'est-ce que tu vas faire ?",
+      "word_pt": "O que você vai fazer?",
+      "example_sentence_en": "Qu'est-ce que tu vas faire ce soir ?",
+      "example_sentence_pt": "O que você vai fazer hoje à noite?"
+    },
+    {
+      "word_en": "J'ai envie de dormir",
+      "word_pt": "Estou com vontade de dormir",
+      "example_sentence_en": "Quelle journée ! J'ai envie de dormir.",
+      "example_sentence_pt": "Que dia! Estou com vontade de dormir."
+    },
+    {
+      "word_en": "Peut-être plus tard",
+      "word_pt": "Talvez mais tarde",
+      "example_sentence_en": "Pas maintenant. Peut-être plus tard.",
+      "example_sentence_pt": "Agora não. Talvez mais tarde."
+    },
+    {
+      "word_en": "J'espère que oui",
+      "word_pt": "Espero que sim",
+      "example_sentence_en": "Il va venir ? J'espère que oui.",
+      "example_sentence_pt": "Ele vai vir? Espero que sim."
+    },
+    {
+      "word_en": "À bientôt",
+      "word_pt": "Até logo",
+      "example_sentence_en": "Merci pour tout. À bientôt !",
+      "example_sentence_pt": "Obrigado por tudo. Até logo!"
+    }
+  ]
+}

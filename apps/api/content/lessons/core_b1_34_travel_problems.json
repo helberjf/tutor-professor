@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B1 - Imprevistos de viagem",
+  "theme": "Viagem",
+  "objective": "Resolver problemas no aeroporto, no hotel e na estação.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "My flight was cancelled",
+        "phrase_pt": "Meu voo foi cancelado",
+        "word_by_word": [
+          {
+            "en": "My flight",
+            "pt": "meu voo"
+          },
+          {
+            "en": "was cancelled",
+            "pt": "foi cancelado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "My luggage is missing",
+        "phrase_pt": "Minha bagagem sumiu",
+        "word_by_word": [
+          {
+            "en": "My luggage",
+            "pt": "minha bagagem"
+          },
+          {
+            "en": "is missing",
+            "pt": "sumiu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have a reservation",
+        "phrase_pt": "Eu tenho uma reserva",
+        "word_by_word": [
+          {
+            "en": "I have",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "a reservation",
+            "pt": "uma reserva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The air conditioning does not work",
+        "phrase_pt": "O ar-condicionado não funciona",
+        "word_by_word": [
+          {
+            "en": "The air conditioning",
+            "pt": "o ar-condicionado"
+          },
+          {
+            "en": "does not",
+            "pt": "não"
+          },
+          {
+            "en": "work",
+            "pt": "funciona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I change my seat?",
+        "phrase_pt": "Posso trocar de assento?",
+        "word_by_word": [
+          {
+            "en": "Can I",
+            "pt": "eu posso"
+          },
+          {
+            "en": "change",
+            "pt": "trocar"
+          },
+          {
+            "en": "my seat",
+            "pt": "meu assento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We missed the train",
+        "phrase_pt": "Nós perdemos o trem",
+        "word_by_word": [
+          {
+            "en": "We missed",
+            "pt": "nós perdemos"
+          },
+          {
+            "en": "the train",
+            "pt": "o trem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "How long is the delay?",
+        "phrase_pt": "De quanto tempo é o atraso?",
+        "word_by_word": [
+          {
+            "en": "How long",
+            "pt": "quanto tempo"
+          },
+          {
+            "en": "is",
+            "pt": "é"
+          },
+          {
+            "en": "the delay",
+            "pt": "o atraso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I would like a refund",
+        "phrase_pt": "Eu gostaria de um reembolso",
+        "word_by_word": [
+          {
+            "en": "I would like",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "a refund",
+            "pt": "um reembolso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "My flight was cancelled",
+      "word_pt": "Meu voo foi cancelado",
+      "example_sentence_en": "My flight was cancelled because of the storm.",
+      "example_sentence_pt": "Meu voo foi cancelado por causa da tempestade."
+    },
+    {
+      "word_en": "My luggage is missing",
+      "word_pt": "Minha bagagem sumiu",
+      "example_sentence_en": "Excuse me, my luggage is missing.",
+      "example_sentence_pt": "Com licença, minha bagagem sumiu."
+    },
+    {
+      "word_en": "I have a reservation",
+      "word_pt": "Eu tenho uma reserva",
+      "example_sentence_en": "I have a reservation under the name Souza.",
+      "example_sentence_pt": "Eu tenho uma reserva em nome de Souza."
+    },
+    {
+      "word_en": "The air conditioning does not work",
+      "word_pt": "O ar-condicionado não funciona",
+      "example_sentence_en": "The air conditioning does not work in my room.",
+      "example_sentence_pt": "O ar-condicionado não funciona no meu quarto."
+    },
+    {
+      "word_en": "Can I change my seat?",
+      "word_pt": "Posso trocar de assento?",
+      "example_sentence_en": "Can I change my seat to one by the window?",
+      "example_sentence_pt": "Posso trocar de assento para um na janela?"
+    },
+    {
+      "word_en": "We missed the train",
+      "word_pt": "Nós perdemos o trem",
+      "example_sentence_en": "We missed the train by two minutes.",
+      "example_sentence_pt": "Nós perdemos o trem por dois minutos."
+    },
+    {
+      "word_en": "How long is the delay?",
+      "word_pt": "De quanto tempo é o atraso?",
+      "example_sentence_en": "How long is the delay, and do we get a meal?",
+      "example_sentence_pt": "De quanto tempo é o atraso, e nós recebemos uma refeição?"
+    },
+    {
+      "word_en": "I would like a refund",
+      "word_pt": "Eu gostaria de um reembolso",
+      "example_sentence_en": "I would like a refund for this ticket.",
+      "example_sentence_pt": "Eu gostaria de um reembolso desta passagem."
+    }
+  ]
+}

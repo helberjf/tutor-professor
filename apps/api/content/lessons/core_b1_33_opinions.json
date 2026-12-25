@@ -1,0 +1,198 @@
+{
+  "title": "Inglês B1 - Dar opinião",
+  "theme": "Opiniões",
+  "objective": "Dizer o que você pensa e reagir ao que os outros pensam.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "In my opinion",
+        "phrase_pt": "Na minha opinião",
+        "word_by_word": [
+          {
+            "en": "In",
+            "pt": "em"
+          },
+          {
+            "en": "my",
+            "pt": "minha"
+          },
+          {
+            "en": "opinion",
+            "pt": "opinião"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I see what you mean",
+        "phrase_pt": "Entendo o que você quer dizer",
+        "word_by_word": [
+          {
+            "en": "I see",
+            "pt": "eu entendo"
+          },
+          {
+            "en": "what",
+            "pt": "o que"
+          },
+          {
+            "en": "you mean",
+            "pt": "você quer dizer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am not so sure about that",
+        "phrase_pt": "Não tenho tanta certeza disso",
+        "word_by_word": [
+          {
+            "en": "I am not",
+            "pt": "não estou"
+          },
+          {
+            "en": "so sure",
+            "pt": "tão certo"
+          },
+          {
+            "en": "about that",
+            "pt": "disso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That is a good point",
+        "phrase_pt": "É um bom argumento",
+        "word_by_word": [
+          {
+            "en": "That is",
+            "pt": "isso é"
+          },
+          {
+            "en": "a good",
+            "pt": "um bom"
+          },
+          {
+            "en": "point",
+            "pt": "argumento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is worth it",
+        "phrase_pt": "Vale a pena",
+        "word_by_word": [
+          {
+            "en": "It",
+            "pt": "isso"
+          },
+          {
+            "en": "is worth it",
+            "pt": "vale a pena"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I would rather stay",
+        "phrase_pt": "Eu prefiro ficar",
+        "word_by_word": [
+          {
+            "en": "I",
+            "pt": "eu"
+          },
+          {
+            "en": "would rather",
+            "pt": "prefiro"
+          },
+          {
+            "en": "stay",
+            "pt": "ficar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as far as I know",
+        "phrase_pt": "até onde eu sei",
+        "word_by_word": [
+          {
+            "en": "as far as",
+            "pt": "até onde"
+          },
+          {
+            "en": "I know",
+            "pt": "eu sei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It does not matter",
+        "phrase_pt": "Não importa",
+        "word_by_word": [
+          {
+            "en": "It",
+            "pt": "isso"
+          },
+          {
+            "en": "does not",
+            "pt": "não"
+          },
+          {
+            "en": "matter",
+            "pt": "importa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "In my opinion",
+      "word_pt": "Na minha opinião",
+      "example_sentence_en": "In my opinion, the book is better than the film.",
+      "example_sentence_pt": "Na minha opinião, o livro é melhor que o filme."
+    },
+    {
+      "word_en": "I see what you mean",
+      "word_pt": "Entendo o que você quer dizer",
+      "example_sentence_en": "I see what you mean, but I am not sure.",
+      "example_sentence_pt": "Entendo o que você quer dizer, mas não tenho certeza."
+    },
+    {
+      "word_en": "I am not so sure about that",
+      "word_pt": "Não tenho tanta certeza disso",
+      "example_sentence_en": "I am not so sure about that. Let me check.",
+      "example_sentence_pt": "Não tenho tanta certeza disso. Deixe-me conferir."
+    },
+    {
+      "word_en": "That is a good point",
+      "word_pt": "É um bom argumento",
+      "example_sentence_en": "That is a good point. I had not thought of it.",
+      "example_sentence_pt": "É um bom argumento. Eu não tinha pensado nisso."
+    },
+    {
+      "word_en": "It is worth it",
+      "word_pt": "Vale a pena",
+      "example_sentence_en": "The course is hard, but it is worth it.",
+      "example_sentence_pt": "O curso é difícil, mas vale a pena."
+    },
+    {
+      "word_en": "I would rather stay",
+      "word_pt": "Eu prefiro ficar",
+      "example_sentence_en": "I would rather stay home tonight.",
+      "example_sentence_pt": "Eu prefiro ficar em casa hoje à noite."
+    },
+    {
+      "word_en": "as far as I know",
+      "word_pt": "até onde eu sei",
+      "example_sentence_en": "As far as I know, the shop opens at nine.",
+      "example_sentence_pt": "Até onde eu sei, a loja abre às nove."
+    },
+    {
+      "word_en": "It does not matter",
+      "word_pt": "Não importa",
+      "example_sentence_en": "It does not matter who started it.",
+      "example_sentence_pt": "Não importa quem começou."
+    }
+  ]
+}

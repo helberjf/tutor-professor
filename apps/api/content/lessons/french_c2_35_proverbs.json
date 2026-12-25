@@ -1,0 +1,214 @@
+{
+  "title": "Francês C2 - Provérbios",
+  "theme": "Provérbios",
+  "objective": "Reconhecer provérbios franceses e seus pares em português.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Petit à petit, l'oiseau fait son nid",
+        "phrase_pt": "De grão em grão, a galinha enche o papo",
+        "word_by_word": [
+          {
+            "en": "Petit à petit",
+            "pt": "pouco a pouco"
+          },
+          {
+            "en": "l'oiseau",
+            "pt": "o pássaro"
+          },
+          {
+            "en": "fait",
+            "pt": "faz"
+          },
+          {
+            "en": "son nid",
+            "pt": "o seu ninho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qui vivra verra",
+        "phrase_pt": "Quem viver verá",
+        "word_by_word": [
+          {
+            "en": "Qui",
+            "pt": "quem"
+          },
+          {
+            "en": "vivra",
+            "pt": "viver"
+          },
+          {
+            "en": "verra",
+            "pt": "verá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "L'habit ne fait pas le moine",
+        "phrase_pt": "O hábito não faz o monge",
+        "word_by_word": [
+          {
+            "en": "L'habit",
+            "pt": "o hábito"
+          },
+          {
+            "en": "ne fait pas",
+            "pt": "não faz"
+          },
+          {
+            "en": "le moine",
+            "pt": "o monge"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Après la pluie, le beau temps",
+        "phrase_pt": "Depois da tempestade vem a bonança",
+        "word_by_word": [
+          {
+            "en": "Après",
+            "pt": "depois de"
+          },
+          {
+            "en": "la pluie",
+            "pt": "a chuva"
+          },
+          {
+            "en": "le beau temps",
+            "pt": "o tempo bom"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Mieux vaut tard que jamais",
+        "phrase_pt": "Antes tarde do que nunca",
+        "word_by_word": [
+          {
+            "en": "Mieux vaut",
+            "pt": "mais vale"
+          },
+          {
+            "en": "tard",
+            "pt": "tarde"
+          },
+          {
+            "en": "que jamais",
+            "pt": "que nunca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'y a pas de fumée sans feu",
+        "phrase_pt": "Onde há fumaça, há fogo",
+        "word_by_word": [
+          {
+            "en": "Il n'y a pas",
+            "pt": "não há"
+          },
+          {
+            "en": "de fumée",
+            "pt": "fumaça"
+          },
+          {
+            "en": "sans feu",
+            "pt": "sem fogo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est en forgeant qu'on devient forgeron",
+        "phrase_pt": "É praticando que se aprende",
+        "word_by_word": [
+          {
+            "en": "C'est en forgeant",
+            "pt": "é forjando"
+          },
+          {
+            "en": "qu'on devient",
+            "pt": "que a gente se torna"
+          },
+          {
+            "en": "forgeron",
+            "pt": "ferreiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tout vient à point à qui sait attendre",
+        "phrase_pt": "Quem espera sempre alcança",
+        "word_by_word": [
+          {
+            "en": "Tout vient",
+            "pt": "tudo vem"
+          },
+          {
+            "en": "à point",
+            "pt": "na hora certa"
+          },
+          {
+            "en": "à qui",
+            "pt": "para quem"
+          },
+          {
+            "en": "sait attendre",
+            "pt": "sabe esperar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Petit à petit, l'oiseau fait son nid",
+      "word_pt": "De grão em grão, a galinha enche o papo",
+      "example_sentence_en": "Courage ! Petit à petit, l'oiseau fait son nid.",
+      "example_sentence_pt": "Coragem! De grão em grão, a galinha enche o papo."
+    },
+    {
+      "word_en": "Qui vivra verra",
+      "word_pt": "Quem viver verá",
+      "example_sentence_en": "Va-t-il réussir ? Qui vivra verra.",
+      "example_sentence_pt": "Ele vai conseguir? Quem viver verá."
+    },
+    {
+      "word_en": "L'habit ne fait pas le moine",
+      "word_pt": "O hábito não faz o monge",
+      "example_sentence_en": "Méfie-toi : l'habit ne fait pas le moine.",
+      "example_sentence_pt": "Desconfie: o hábito não faz o monge."
+    },
+    {
+      "word_en": "Après la pluie, le beau temps",
+      "word_pt": "Depois da tempestade vem a bonança",
+      "example_sentence_en": "Ne perds pas espoir : après la pluie, le beau temps.",
+      "example_sentence_pt": "Não perca a esperança: depois da tempestade vem a bonança."
+    },
+    {
+      "word_en": "Mieux vaut tard que jamais",
+      "word_pt": "Antes tarde do que nunca",
+      "example_sentence_en": "Te voilà enfin ! Mieux vaut tard que jamais.",
+      "example_sentence_pt": "Até que enfim você chegou! Antes tarde do que nunca."
+    },
+    {
+      "word_en": "Il n'y a pas de fumée sans feu",
+      "word_pt": "Onde há fumaça, há fogo",
+      "example_sentence_en": "Méfiance : il n'y a pas de fumée sans feu.",
+      "example_sentence_pt": "Cuidado: onde há fumaça, há fogo."
+    },
+    {
+      "word_en": "C'est en forgeant qu'on devient forgeron",
+      "word_pt": "É praticando que se aprende",
+      "example_sentence_en": "Continue : c'est en forgeant qu'on devient forgeron.",
+      "example_sentence_pt": "Continue: é praticando que se aprende."
+    },
+    {
+      "word_en": "Tout vient à point à qui sait attendre",
+      "word_pt": "Quem espera sempre alcança",
+      "example_sentence_en": "Patience ! Tout vient à point à qui sait attendre.",
+      "example_sentence_pt": "Paciência! Quem espera sempre alcança."
+    }
+  ]
+}

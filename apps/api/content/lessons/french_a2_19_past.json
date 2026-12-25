@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Ontem",
+  "theme": "Passado",
+  "objective": "Contar o que aconteceu com o passé composé.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "J'ai travaillé",
+        "phrase_pt": "Eu trabalhei",
+        "word_by_word": [
+          {
+            "en": "J'",
+            "pt": "eu"
+          },
+          {
+            "en": "ai travaillé",
+            "pt": "trabalhei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est sortie",
+        "phrase_pt": "Ela saiu",
+        "word_by_word": [
+          {
+            "en": "Elle",
+            "pt": "ela"
+          },
+          {
+            "en": "est sortie",
+            "pt": "saiu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous avons vu un film",
+        "phrase_pt": "Nós vimos um filme",
+        "word_by_word": [
+          {
+            "en": "Nous",
+            "pt": "nós"
+          },
+          {
+            "en": "avons vu",
+            "pt": "vimos"
+          },
+          {
+            "en": "un film",
+            "pt": "um filme"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'est pas venu",
+        "phrase_pt": "Ele não veio",
+        "word_by_word": [
+          {
+            "en": "Il",
+            "pt": "ele"
+          },
+          {
+            "en": "n'est pas venu",
+            "pt": "não veio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as compris ?",
+        "phrase_pt": "Você entendeu?",
+        "word_by_word": [
+          {
+            "en": "Tu",
+            "pt": "você"
+          },
+          {
+            "en": "as compris",
+            "pt": "entendeu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la semaine dernière",
+        "phrase_pt": "na semana passada",
+        "word_by_word": [
+          {
+            "en": "la semaine",
+            "pt": "a semana"
+          },
+          {
+            "en": "dernière",
+            "pt": "passada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "il y a deux jours",
+        "phrase_pt": "há dois dias",
+        "word_by_word": [
+          {
+            "en": "il y a",
+            "pt": "há"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          },
+          {
+            "en": "jours",
+            "pt": "dias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'était super",
+        "phrase_pt": "Foi ótimo",
+        "word_by_word": [
+          {
+            "en": "C'était",
+            "pt": "foi"
+          },
+          {
+            "en": "super",
+            "pt": "ótimo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "J'ai travaillé",
+      "word_pt": "Eu trabalhei",
+      "example_sentence_en": "J'ai travaillé tout le week-end.",
+      "example_sentence_pt": "Eu trabalhei o fim de semana inteiro."
+    },
+    {
+      "word_en": "Elle est sortie",
+      "word_pt": "Ela saiu",
+      "example_sentence_en": "Elle est sortie avec ses amies.",
+      "example_sentence_pt": "Ela saiu com as amigas."
+    },
+    {
+      "word_en": "Nous avons vu un film",
+      "word_pt": "Nós vimos um filme",
+      "example_sentence_en": "Nous avons vu un film hier soir.",
+      "example_sentence_pt": "Nós vimos um filme ontem à noite."
+    },
+    {
+      "word_en": "Il n'est pas venu",
+      "word_pt": "Ele não veio",
+      "example_sentence_en": "Il n'est pas venu à la fête.",
+      "example_sentence_pt": "Ele não veio à festa."
+    },
+    {
+      "word_en": "Tu as compris ?",
+      "word_pt": "Você entendeu?",
+      "example_sentence_en": "C'est clair ? Tu as compris ?",
+      "example_sentence_pt": "Está claro? Você entendeu?"
+    },
+    {
+      "word_en": "la semaine dernière",
+      "word_pt": "na semana passada",
+      "example_sentence_en": "J'étais malade la semaine dernière.",
+      "example_sentence_pt": "Eu estava doente na semana passada."
+    },
+    {
+      "word_en": "il y a deux jours",
+      "word_pt": "há dois dias",
+      "example_sentence_en": "Elle m'a appelé il y a deux jours.",
+      "example_sentence_pt": "Ela me ligou há dois dias."
+    },
+    {
+      "word_en": "C'était super",
+      "word_pt": "Foi ótimo",
+      "example_sentence_en": "Le concert ? C'était super !",
+      "example_sentence_pt": "O show? Foi ótimo!"
+    }
+  ]
+}

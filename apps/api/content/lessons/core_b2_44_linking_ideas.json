@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Ligar ideias",
+  "theme": "Conectores",
+  "objective": "Construir um argumento com contraste, causa e consequência.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "on the other hand",
+        "phrase_pt": "por outro lado",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em"
+          },
+          {
+            "en": "the other",
+            "pt": "a outra"
+          },
+          {
+            "en": "hand",
+            "pt": "mão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "even though it was late",
+        "phrase_pt": "embora fosse tarde",
+        "word_by_word": [
+          {
+            "en": "even though",
+            "pt": "embora"
+          },
+          {
+            "en": "it was",
+            "pt": "fosse"
+          },
+          {
+            "en": "late",
+            "pt": "tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as a result",
+        "phrase_pt": "como resultado",
+        "word_by_word": [
+          {
+            "en": "as",
+            "pt": "como"
+          },
+          {
+            "en": "a result",
+            "pt": "um resultado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in addition to that",
+        "phrase_pt": "além disso",
+        "word_by_word": [
+          {
+            "en": "in addition to",
+            "pt": "além de"
+          },
+          {
+            "en": "that",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "regardless of the price",
+        "phrase_pt": "independentemente do preço",
+        "word_by_word": [
+          {
+            "en": "regardless of",
+            "pt": "independentemente de"
+          },
+          {
+            "en": "the price",
+            "pt": "o preço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "not only fast but also cheap",
+        "phrase_pt": "não só rápido, mas também barato",
+        "word_by_word": [
+          {
+            "en": "not only",
+            "pt": "não só"
+          },
+          {
+            "en": "fast",
+            "pt": "rápido"
+          },
+          {
+            "en": "but also",
+            "pt": "mas também"
+          },
+          {
+            "en": "cheap",
+            "pt": "barato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "due to the strike",
+        "phrase_pt": "devido à greve",
+        "word_by_word": [
+          {
+            "en": "due to",
+            "pt": "devido a"
+          },
+          {
+            "en": "the strike",
+            "pt": "a greve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That said, I still have doubts",
+        "phrase_pt": "Dito isso, ainda tenho dúvidas",
+        "word_by_word": [
+          {
+            "en": "That said",
+            "pt": "dito isso"
+          },
+          {
+            "en": "I still have",
+            "pt": "eu ainda tenho"
+          },
+          {
+            "en": "doubts",
+            "pt": "dúvidas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "on the other hand",
+      "word_pt": "por outro lado",
+      "example_sentence_en": "It is expensive. On the other hand, it will last for years.",
+      "example_sentence_pt": "É caro. Por outro lado, vai durar anos."
+    },
+    {
+      "word_en": "even though it was late",
+      "word_pt": "embora fosse tarde",
+      "example_sentence_en": "Even though it was late, nobody left.",
+      "example_sentence_pt": "Embora fosse tarde, ninguém foi embora."
+    },
+    {
+      "word_en": "as a result",
+      "word_pt": "como resultado",
+      "example_sentence_en": "The road was closed. As a result, we arrived late.",
+      "example_sentence_pt": "A estrada estava fechada. Como resultado, chegamos tarde."
+    },
+    {
+      "word_en": "in addition to that",
+      "word_pt": "além disso",
+      "example_sentence_en": "The flat is small. In addition to that, it is noisy.",
+      "example_sentence_pt": "O apartamento é pequeno. Além disso, é barulhento."
+    },
+    {
+      "word_en": "regardless of the price",
+      "word_pt": "independentemente do preço",
+      "example_sentence_en": "People buy it regardless of the price.",
+      "example_sentence_pt": "As pessoas compram independentemente do preço."
+    },
+    {
+      "word_en": "not only fast but also cheap",
+      "word_pt": "não só rápido, mas também barato",
+      "example_sentence_en": "The new train is not only fast but also cheap.",
+      "example_sentence_pt": "O trem novo é não só rápido, mas também barato."
+    },
+    {
+      "word_en": "due to the strike",
+      "word_pt": "devido à greve",
+      "example_sentence_en": "Flights were cancelled due to the strike.",
+      "example_sentence_pt": "Os voos foram cancelados devido à greve."
+    },
+    {
+      "word_en": "That said, I still have doubts",
+      "word_pt": "Dito isso, ainda tenho dúvidas",
+      "example_sentence_en": "It is a good plan. That said, I still have doubts.",
+      "example_sentence_pt": "É um bom plano. Dito isso, ainda tenho dúvidas."
+    }
+  ]
+}

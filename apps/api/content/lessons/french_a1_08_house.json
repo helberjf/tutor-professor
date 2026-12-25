@@ -1,0 +1,170 @@
+{
+  "title": "Francês A1 - Em casa",
+  "theme": "Casa",
+  "objective": "Falar dos cômodos e receber alguém em casa.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "ma maison",
+        "phrase_pt": "minha casa",
+        "word_by_word": [
+          {
+            "en": "ma",
+            "pt": "minha"
+          },
+          {
+            "en": "maison",
+            "pt": "casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la cuisine",
+        "phrase_pt": "a cozinha",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "cuisine",
+            "pt": "cozinha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ma chambre",
+        "phrase_pt": "meu quarto",
+        "word_by_word": [
+          {
+            "en": "ma",
+            "pt": "meu"
+          },
+          {
+            "en": "chambre",
+            "pt": "quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la salle de bains",
+        "phrase_pt": "o banheiro",
+        "word_by_word": [
+          {
+            "en": "la salle",
+            "pt": "a sala"
+          },
+          {
+            "en": "de bains",
+            "pt": "de banho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la clé",
+        "phrase_pt": "a chave",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "clé",
+            "pt": "chave"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ferme la porte",
+        "phrase_pt": "Feche a porta",
+        "word_by_word": [
+          {
+            "en": "Ferme",
+            "pt": "feche"
+          },
+          {
+            "en": "la porte",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Entrez !",
+        "phrase_pt": "Entrem!",
+        "word_by_word": [
+          {
+            "en": "Entrez",
+            "pt": "entrem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis à la maison",
+        "phrase_pt": "Eu estou em casa",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "à la maison",
+            "pt": "em casa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "ma maison",
+      "word_pt": "minha casa",
+      "example_sentence_en": "Ma maison est petite mais jolie.",
+      "example_sentence_pt": "Minha casa é pequena, mas bonita."
+    },
+    {
+      "word_en": "la cuisine",
+      "word_pt": "a cozinha",
+      "example_sentence_en": "La cuisine est à gauche.",
+      "example_sentence_pt": "A cozinha fica à esquerda."
+    },
+    {
+      "word_en": "ma chambre",
+      "word_pt": "meu quarto",
+      "example_sentence_en": "Ma chambre a deux fenêtres.",
+      "example_sentence_pt": "Meu quarto tem duas janelas."
+    },
+    {
+      "word_en": "la salle de bains",
+      "word_pt": "o banheiro",
+      "example_sentence_en": "Où est la salle de bains ?",
+      "example_sentence_pt": "Onde fica o banheiro?"
+    },
+    {
+      "word_en": "la clé",
+      "word_pt": "a chave",
+      "example_sentence_en": "Je cherche la clé de la porte.",
+      "example_sentence_pt": "Estou procurando a chave da porta."
+    },
+    {
+      "word_en": "Ferme la porte",
+      "word_pt": "Feche a porta",
+      "example_sentence_en": "Ferme la porte, s'il te plaît.",
+      "example_sentence_pt": "Feche a porta, por favor."
+    },
+    {
+      "word_en": "Entrez !",
+      "word_pt": "Entrem!",
+      "example_sentence_en": "Entrez ! La porte est ouverte.",
+      "example_sentence_pt": "Entrem! A porta está aberta."
+    },
+    {
+      "word_en": "Je suis à la maison",
+      "word_pt": "Eu estou em casa",
+      "example_sentence_en": "Je suis à la maison ce soir.",
+      "example_sentence_pt": "Eu estou em casa hoje à noite."
+    }
+  ]
+}

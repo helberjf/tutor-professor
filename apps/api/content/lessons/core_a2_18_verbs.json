@@ -51,11 +51,11 @@
       },
       {
         "phrase_en": "We live here",
-        "phrase_pt": "Nos moramos aqui",
+        "phrase_pt": "Nós moramos aqui",
         "word_by_word": [
           {
             "en": "We",
-            "pt": "nos"
+            "pt": "nós"
           },
           {
             "en": "live",
@@ -90,11 +90,7 @@
             "pt": "eu"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "not",
+            "en": "do not",
             "pt": "não"
           },
           {
@@ -103,7 +99,7 @@
           },
           {
             "en": "it",
-            "pt": "isso"
+            "pt": "disso"
           }
         ]
       },
@@ -112,16 +108,12 @@
         "phrase_pt": "Ela sabe?",
         "word_by_word": [
           {
-            "en": "Does",
-            "pt": "faz"
-          },
-          {
-            "en": "she",
+            "en": "Does she",
             "pt": "ela"
           },
           {
             "en": "know",
-            "pt": "sei"
+            "pt": "sabe"
           }
         ]
       },
@@ -166,9 +158,9 @@
     },
     {
       "word_en": "We live here",
-      "word_pt": "Nos moramos aqui",
+      "word_pt": "Nós moramos aqui",
       "example_sentence_en": "We live here with our dog.",
-      "example_sentence_pt": "Nos moramos aqui com o nosso cachorro."
+      "example_sentence_pt": "Nós moramos aqui com o nosso cachorro."
     },
     {
       "word_en": "They play",
@@ -192,7 +184,7 @@
       "word_en": "He never forgets",
       "word_pt": "Ele nunca esquece",
       "example_sentence_en": "He never forgets my birthday.",
-      "example_sentence_pt": "Ele nunca esquece o meu aniversario."
+      "example_sentence_pt": "Ele nunca esquece o meu aniversário."
     }
   ]
 }

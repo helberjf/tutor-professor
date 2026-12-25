@@ -10,8 +10,7 @@
         "phrase_en": "Do you like this game?",
         "phrase_pt": "Você gosta desse jogo?",
         "word_by_word": [
-          { "en": "Do", "pt": "você" },
-          { "en": "you", "pt": "você" },
+          { "en": "Do you", "pt": "você" },
           { "en": "like", "pt": "gosta" },
           { "en": "this", "pt": "desse" },
           { "en": "game", "pt": "jogo" }
@@ -33,8 +32,7 @@
         "word_by_word": [
           { "en": "No", "pt": "não" },
           { "en": "I", "pt": "eu" },
-          { "en": "do", "pt": "não" },
-          { "en": "not", "pt": "não" },
+          { "en": "do not", "pt": "não" },
           { "en": "like", "pt": "gosto" },
           { "en": "it", "pt": "disso" }
         ]

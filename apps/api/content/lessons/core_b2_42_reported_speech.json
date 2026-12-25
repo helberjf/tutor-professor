@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Contar o que disseram",
+  "theme": "Discurso indireto",
+  "objective": "Repassar o que alguém disse, pediu ou perguntou.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "She said she was busy",
+        "phrase_pt": "Ela disse que estava ocupada",
+        "word_by_word": [
+          {
+            "en": "She said",
+            "pt": "ela disse que"
+          },
+          {
+            "en": "she was",
+            "pt": "ela estava"
+          },
+          {
+            "en": "busy",
+            "pt": "ocupada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He told me not to worry",
+        "phrase_pt": "Ele me disse para não me preocupar",
+        "word_by_word": [
+          {
+            "en": "He told me",
+            "pt": "ele me disse"
+          },
+          {
+            "en": "not to worry",
+            "pt": "para não me preocupar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "They asked if I could help",
+        "phrase_pt": "Eles perguntaram se eu podia ajudar",
+        "word_by_word": [
+          {
+            "en": "They asked",
+            "pt": "eles perguntaram"
+          },
+          {
+            "en": "if",
+            "pt": "se"
+          },
+          {
+            "en": "I could",
+            "pt": "eu podia"
+          },
+          {
+            "en": "help",
+            "pt": "ajudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I was wondering whether",
+        "phrase_pt": "Eu queria saber se",
+        "word_by_word": [
+          {
+            "en": "I was wondering",
+            "pt": "eu estava me perguntando"
+          },
+          {
+            "en": "whether",
+            "pt": "se"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She promised to call",
+        "phrase_pt": "Ela prometeu ligar",
+        "word_by_word": [
+          {
+            "en": "She promised",
+            "pt": "ela prometeu"
+          },
+          {
+            "en": "to call",
+            "pt": "ligar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He denied breaking it",
+        "phrase_pt": "Ele negou ter quebrado aquilo",
+        "word_by_word": [
+          {
+            "en": "He denied",
+            "pt": "ele negou"
+          },
+          {
+            "en": "breaking",
+            "pt": "ter quebrado"
+          },
+          {
+            "en": "it",
+            "pt": "aquilo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "according to the report",
+        "phrase_pt": "de acordo com o relatório",
+        "word_by_word": [
+          {
+            "en": "according to",
+            "pt": "de acordo com"
+          },
+          {
+            "en": "the report",
+            "pt": "o relatório"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She suggested taking a taxi",
+        "phrase_pt": "Ela sugeriu pegar um táxi",
+        "word_by_word": [
+          {
+            "en": "She suggested",
+            "pt": "ela sugeriu"
+          },
+          {
+            "en": "taking",
+            "pt": "pegar"
+          },
+          {
+            "en": "a taxi",
+            "pt": "um táxi"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "She said she was busy",
+      "word_pt": "Ela disse que estava ocupada",
+      "example_sentence_en": "She said she was busy that afternoon.",
+      "example_sentence_pt": "Ela disse que estava ocupada naquela tarde."
+    },
+    {
+      "word_en": "He told me not to worry",
+      "word_pt": "Ele me disse para não me preocupar",
+      "example_sentence_en": "He told me not to worry about the money.",
+      "example_sentence_pt": "Ele me disse para não me preocupar com o dinheiro."
+    },
+    {
+      "word_en": "They asked if I could help",
+      "word_pt": "Eles perguntaram se eu podia ajudar",
+      "example_sentence_en": "They asked if I could help on Saturday.",
+      "example_sentence_pt": "Eles perguntaram se eu podia ajudar no sábado."
+    },
+    {
+      "word_en": "I was wondering whether",
+      "word_pt": "Eu queria saber se",
+      "example_sentence_en": "I was wondering whether you had a minute.",
+      "example_sentence_pt": "Eu queria saber se você tinha um minuto."
+    },
+    {
+      "word_en": "She promised to call",
+      "word_pt": "Ela prometeu ligar",
+      "example_sentence_en": "She promised to call as soon as she landed.",
+      "example_sentence_pt": "Ela prometeu ligar assim que pousasse."
+    },
+    {
+      "word_en": "He denied breaking it",
+      "word_pt": "Ele negou ter quebrado aquilo",
+      "example_sentence_en": "The vase was in pieces, but he denied breaking it.",
+      "example_sentence_pt": "O vaso estava em pedaços, mas ele negou ter quebrado aquilo."
+    },
+    {
+      "word_en": "according to the report",
+      "word_pt": "de acordo com o relatório",
+      "example_sentence_en": "According to the report, sales went up.",
+      "example_sentence_pt": "De acordo com o relatório, as vendas subiram."
+    },
+    {
+      "word_en": "She suggested taking a taxi",
+      "word_pt": "Ela sugeriu pegar um táxi",
+      "example_sentence_en": "It was late, so she suggested taking a taxi.",
+      "example_sentence_pt": "Estava tarde, então ela sugeriu pegar um táxi."
+    }
+  ]
+}

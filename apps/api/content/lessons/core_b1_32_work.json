@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - No trabalho",
+  "theme": "Trabalho",
+  "objective": "Falar do seu trabalho, de prazos e de tarefas.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I work for a small company",
+        "phrase_pt": "Eu trabalho em uma empresa pequena",
+        "word_by_word": [
+          {
+            "en": "I work",
+            "pt": "eu trabalho"
+          },
+          {
+            "en": "for",
+            "pt": "para, em"
+          },
+          {
+            "en": "a small company",
+            "pt": "uma empresa pequena"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am in charge of sales",
+        "phrase_pt": "Eu sou responsável pelas vendas",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          },
+          {
+            "en": "in charge of",
+            "pt": "responsável por"
+          },
+          {
+            "en": "sales",
+            "pt": "vendas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "meet the deadline",
+        "phrase_pt": "cumprir o prazo",
+        "word_by_word": [
+          {
+            "en": "meet",
+            "pt": "cumprir"
+          },
+          {
+            "en": "the deadline",
+            "pt": "o prazo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a day off",
+        "phrase_pt": "um dia de folga",
+        "word_by_word": [
+          {
+            "en": "a day",
+            "pt": "um dia"
+          },
+          {
+            "en": "off",
+            "pt": "de folga"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Could you send me the file?",
+        "phrase_pt": "Você poderia me enviar o arquivo?",
+        "word_by_word": [
+          {
+            "en": "Could you",
+            "pt": "você poderia"
+          },
+          {
+            "en": "send me",
+            "pt": "me enviar"
+          },
+          {
+            "en": "the file",
+            "pt": "o arquivo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am working on it",
+        "phrase_pt": "Estou trabalhando nisso",
+        "word_by_word": [
+          {
+            "en": "I am working",
+            "pt": "estou trabalhando"
+          },
+          {
+            "en": "on it",
+            "pt": "nisso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "apply for a job",
+        "phrase_pt": "candidatar-se a um emprego",
+        "word_by_word": [
+          {
+            "en": "apply for",
+            "pt": "candidatar-se a"
+          },
+          {
+            "en": "a job",
+            "pt": "um emprego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "work from home",
+        "phrase_pt": "trabalhar de casa",
+        "word_by_word": [
+          {
+            "en": "work",
+            "pt": "trabalhar"
+          },
+          {
+            "en": "from",
+            "pt": "de"
+          },
+          {
+            "en": "home",
+            "pt": "casa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I work for a small company",
+      "word_pt": "Eu trabalho em uma empresa pequena",
+      "example_sentence_en": "I work for a small company in Curitiba.",
+      "example_sentence_pt": "Eu trabalho em uma empresa pequena em Curitiba."
+    },
+    {
+      "word_en": "I am in charge of sales",
+      "word_pt": "Eu sou responsável pelas vendas",
+      "example_sentence_en": "I am in charge of sales in the south.",
+      "example_sentence_pt": "Eu sou responsável pelas vendas no sul."
+    },
+    {
+      "word_en": "meet the deadline",
+      "word_pt": "cumprir o prazo",
+      "example_sentence_en": "We worked late to meet the deadline.",
+      "example_sentence_pt": "Nós trabalhamos até tarde para cumprir o prazo."
+    },
+    {
+      "word_en": "a day off",
+      "word_pt": "um dia de folga",
+      "example_sentence_en": "I need a day off next week.",
+      "example_sentence_pt": "Eu preciso de um dia de folga na semana que vem."
+    },
+    {
+      "word_en": "Could you send me the file?",
+      "word_pt": "Você poderia me enviar o arquivo?",
+      "example_sentence_en": "Could you send me the file before lunch?",
+      "example_sentence_pt": "Você poderia me enviar o arquivo antes do almoço?"
+    },
+    {
+      "word_en": "I am working on it",
+      "word_pt": "Estou trabalhando nisso",
+      "example_sentence_en": "The report is not ready, but I am working on it.",
+      "example_sentence_pt": "O relatório não está pronto, mas estou trabalhando nisso."
+    },
+    {
+      "word_en": "apply for a job",
+      "word_pt": "candidatar-se a um emprego",
+      "example_sentence_en": "She wants to apply for a job at the bank.",
+      "example_sentence_pt": "Ela quer se candidatar a um emprego no banco."
+    },
+    {
+      "word_en": "work from home",
+      "word_pt": "trabalhar de casa",
+      "example_sentence_en": "On Fridays I work from home.",
+      "example_sentence_pt": "Às sextas eu trabalho de casa."
+    }
+  ]
+}

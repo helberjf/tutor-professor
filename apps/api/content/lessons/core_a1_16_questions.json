@@ -17,11 +17,11 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "this",
-            "pt": "este"
+            "pt": "isto"
           }
         ]
       },
@@ -34,12 +34,8 @@
             "pt": "onde"
           },
           {
-            "en": "is",
-            "pt": "e"
-          },
-          {
-            "en": "it",
-            "pt": "isso"
+            "en": "is it",
+            "pt": "está"
           }
         ]
       },
@@ -53,7 +49,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "that",
@@ -85,11 +81,11 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "the",
-            "pt": "o"
+            "pt": "a"
           },
           {
             "en": "class",
@@ -106,16 +102,8 @@
             "pt": "como"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "you",
-            "pt": "você"
-          },
-          {
-            "en": "say",
-            "pt": "diz"
+            "en": "do you say",
+            "pt": "se diz"
           },
           {
             "en": "it",
@@ -129,7 +117,7 @@
         "word_by_word": [
           {
             "en": "Can",
-            "pt": "posso"
+            "pt": "pode"
           },
           {
             "en": "you",
@@ -150,11 +138,7 @@
             "pt": "eu"
           },
           {
-            "en": "do",
-            "pt": "faço"
-          },
-          {
-            "en": "not",
+            "en": "do not",
             "pt": "não"
           },
           {

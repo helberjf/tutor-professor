@@ -1,0 +1,206 @@
+{
+  "title": "Francês A1 - Roupas e cores",
+  "theme": "Roupas e cores",
+  "objective": "Descrever roupas pela cor, que concorda com a peça.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une chemise blanche",
+        "phrase_pt": "uma camisa branca",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "chemise",
+            "pt": "camisa"
+          },
+          {
+            "en": "blanche",
+            "pt": "branca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un pantalon noir",
+        "phrase_pt": "uma calça preta",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "pantalon",
+            "pt": "calça"
+          },
+          {
+            "en": "noir",
+            "pt": "preta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "des chaussures rouges",
+        "phrase_pt": "sapatos vermelhos",
+        "word_by_word": [
+          {
+            "en": "des",
+            "pt": "uns"
+          },
+          {
+            "en": "chaussures",
+            "pt": "sapatos"
+          },
+          {
+            "en": "rouges",
+            "pt": "vermelhos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une robe bleue",
+        "phrase_pt": "um vestido azul",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "um"
+          },
+          {
+            "en": "robe",
+            "pt": "vestido"
+          },
+          {
+            "en": "bleue",
+            "pt": "azul"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un manteau vert",
+        "phrase_pt": "um casaco verde",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "manteau",
+            "pt": "casaco"
+          },
+          {
+            "en": "vert",
+            "pt": "verde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est trop grand",
+        "phrase_pt": "Está grande demais",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "está"
+          },
+          {
+            "en": "trop",
+            "pt": "demais"
+          },
+          {
+            "en": "grand",
+            "pt": "grande"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est de quelle couleur ?",
+        "phrase_pt": "De que cor é?",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "de quelle",
+            "pt": "de que"
+          },
+          {
+            "en": "couleur",
+            "pt": "cor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ma couleur préférée",
+        "phrase_pt": "minha cor preferida",
+        "word_by_word": [
+          {
+            "en": "ma",
+            "pt": "minha"
+          },
+          {
+            "en": "couleur",
+            "pt": "cor"
+          },
+          {
+            "en": "préférée",
+            "pt": "preferida"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une chemise blanche",
+      "word_pt": "uma camisa branca",
+      "example_sentence_en": "Il porte une chemise blanche.",
+      "example_sentence_pt": "Ele usa uma camisa branca."
+    },
+    {
+      "word_en": "un pantalon noir",
+      "word_pt": "uma calça preta",
+      "example_sentence_en": "Je cherche un pantalon noir.",
+      "example_sentence_pt": "Estou procurando uma calça preta."
+    },
+    {
+      "word_en": "des chaussures rouges",
+      "word_pt": "sapatos vermelhos",
+      "example_sentence_en": "Elle a des chaussures rouges.",
+      "example_sentence_pt": "Ela tem sapatos vermelhos."
+    },
+    {
+      "word_en": "une robe bleue",
+      "word_pt": "um vestido azul",
+      "example_sentence_en": "Tu as une robe bleue ?",
+      "example_sentence_pt": "Você tem um vestido azul?"
+    },
+    {
+      "word_en": "un manteau vert",
+      "word_pt": "um casaco verde",
+      "example_sentence_en": "Mon frère a un manteau vert.",
+      "example_sentence_pt": "Meu irmão tem um casaco verde."
+    },
+    {
+      "word_en": "C'est trop grand",
+      "word_pt": "Está grande demais",
+      "example_sentence_en": "Ce pull ne va pas, c'est trop grand.",
+      "example_sentence_pt": "Este suéter não serve, está grande demais."
+    },
+    {
+      "word_en": "C'est de quelle couleur ?",
+      "word_pt": "De que cor é?",
+      "example_sentence_en": "Ta voiture, c'est de quelle couleur ?",
+      "example_sentence_pt": "O seu carro, de que cor é?"
+    },
+    {
+      "word_en": "ma couleur préférée",
+      "word_pt": "minha cor preferida",
+      "example_sentence_en": "Le vert est ma couleur préférée.",
+      "example_sentence_pt": "Verde é a minha cor preferida."
+    }
+  ]
+}

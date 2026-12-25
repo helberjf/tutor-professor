@@ -13,7 +13,7 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "mother",
@@ -41,7 +41,7 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "sister",
@@ -69,7 +69,7 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "grandmother",
@@ -87,7 +87,7 @@
           },
           {
             "en": "grandfather",
-            "pt": "avó"
+            "pt": "avô"
           }
         ]
       },
@@ -105,7 +105,7 @@
           },
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "family",
@@ -119,19 +119,15 @@
         "word_by_word": [
           {
             "en": "We",
-            "pt": "nos"
+            "pt": "nós"
           },
           {
             "en": "are",
-            "pt": "está"
+            "pt": "estamos"
           },
           {
-            "en": "at",
-            "pt": "em"
-          },
-          {
-            "en": "home",
-            "pt": "casa"
+            "en": "at home",
+            "pt": "em casa"
           }
         ]
       }

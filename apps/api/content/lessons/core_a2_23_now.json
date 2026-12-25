@@ -35,7 +35,7 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "está"
           },
           {
             "en": "cooking",
@@ -53,7 +53,7 @@
           },
           {
             "en": "are",
-            "pt": "está"
+            "pt": "estão"
           },
           {
             "en": "playing",
@@ -67,11 +67,11 @@
         "word_by_word": [
           {
             "en": "We",
-            "pt": "nos"
+            "pt": "nós"
           },
           {
             "en": "are",
-            "pt": "está"
+            "pt": "estamos"
           },
           {
             "en": "studying",
@@ -128,12 +128,8 @@
         "phrase_pt": "agora mesmo",
         "word_by_word": [
           {
-            "en": "right",
-            "pt": "agora"
-          },
-          {
-            "en": "now",
-            "pt": "agora"
+            "en": "right now",
+            "pt": "agora mesmo"
           }
         ]
       },
@@ -142,12 +138,8 @@
         "phrase_pt": "no momento",
         "word_by_word": [
           {
-            "en": "at",
-            "pt": "em"
-          },
-          {
-            "en": "the",
-            "pt": "o"
+            "en": "at the",
+            "pt": "no"
           },
           {
             "en": "moment",

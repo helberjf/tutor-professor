@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Arrependimentos",
+  "theme": "Arrependimentos",
+  "objective": "Imaginar um passado diferente com wish e o third conditional.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I wish I had studied more",
+        "phrase_pt": "Queria ter estudado mais",
+        "word_by_word": [
+          {
+            "en": "I wish",
+            "pt": "eu queria"
+          },
+          {
+            "en": "I had studied",
+            "pt": "ter estudado"
+          },
+          {
+            "en": "more",
+            "pt": "mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "If I had known",
+        "phrase_pt": "Se eu soubesse",
+        "word_by_word": [
+          {
+            "en": "If",
+            "pt": "se"
+          },
+          {
+            "en": "I had known",
+            "pt": "eu soubesse"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I should have listened",
+        "phrase_pt": "Eu deveria ter escutado",
+        "word_by_word": [
+          {
+            "en": "I should have",
+            "pt": "eu deveria ter"
+          },
+          {
+            "en": "listened",
+            "pt": "escutado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You could have told me",
+        "phrase_pt": "Você poderia ter me contado",
+        "word_by_word": [
+          {
+            "en": "You could have",
+            "pt": "você poderia ter"
+          },
+          {
+            "en": "told me",
+            "pt": "me contado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is too late now",
+        "phrase_pt": "Agora é tarde demais",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "é"
+          },
+          {
+            "en": "too late",
+            "pt": "tarde demais"
+          },
+          {
+            "en": "now",
+            "pt": "agora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I regret saying that",
+        "phrase_pt": "Eu me arrependo de ter dito aquilo",
+        "word_by_word": [
+          {
+            "en": "I regret",
+            "pt": "eu me arrependo de"
+          },
+          {
+            "en": "saying",
+            "pt": "ter dito"
+          },
+          {
+            "en": "that",
+            "pt": "aquilo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is no point in worrying",
+        "phrase_pt": "Não adianta se preocupar",
+        "word_by_word": [
+          {
+            "en": "There is no point",
+            "pt": "não adianta"
+          },
+          {
+            "en": "in worrying",
+            "pt": "se preocupar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lesson learned",
+        "phrase_pt": "lição aprendida",
+        "word_by_word": [
+          {
+            "en": "lesson",
+            "pt": "lição"
+          },
+          {
+            "en": "learned",
+            "pt": "aprendida"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I wish I had studied more",
+      "word_pt": "Queria ter estudado mais",
+      "example_sentence_en": "I wish I had studied more for the test.",
+      "example_sentence_pt": "Queria ter estudado mais para a prova."
+    },
+    {
+      "word_en": "If I had known",
+      "word_pt": "Se eu soubesse",
+      "example_sentence_en": "If I had known, I would have waited.",
+      "example_sentence_pt": "Se eu soubesse, eu teria esperado."
+    },
+    {
+      "word_en": "I should have listened",
+      "word_pt": "Eu deveria ter escutado",
+      "example_sentence_en": "You were right. I should have listened.",
+      "example_sentence_pt": "Você tinha razão. Eu deveria ter escutado."
+    },
+    {
+      "word_en": "You could have told me",
+      "word_pt": "Você poderia ter me contado",
+      "example_sentence_en": "You could have told me before the meeting.",
+      "example_sentence_pt": "Você poderia ter me contado antes da reunião."
+    },
+    {
+      "word_en": "It is too late now",
+      "word_pt": "Agora é tarde demais",
+      "example_sentence_en": "We wanted to buy it, but it is too late now.",
+      "example_sentence_pt": "Nós queríamos comprar, mas agora é tarde demais."
+    },
+    {
+      "word_en": "I regret saying that",
+      "word_pt": "Eu me arrependo de ter dito aquilo",
+      "example_sentence_en": "I regret saying that to my brother.",
+      "example_sentence_pt": "Eu me arrependo de ter dito aquilo ao meu irmão."
+    },
+    {
+      "word_en": "There is no point in worrying",
+      "word_pt": "Não adianta se preocupar",
+      "example_sentence_en": "There is no point in worrying about it now.",
+      "example_sentence_pt": "Não adianta se preocupar com isso agora."
+    },
+    {
+      "word_en": "lesson learned",
+      "word_pt": "lição aprendida",
+      "example_sentence_en": "I lost the file once. Lesson learned.",
+      "example_sentence_pt": "Eu perdi o arquivo uma vez. Lição aprendida."
+    }
+  ]
+}

@@ -8,11 +8,11 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "Je suis alle au marche hier.",
+        "phrase_en": "Je suis allé au marché hier.",
         "phrase_pt": "Eu fui ao mercado ontem.",
         "word_by_word": [
-          { "en": "Je suis alle", "pt": "eu fui" },
-          { "en": "au marche", "pt": "ao mercado" },
+          { "en": "Je suis allé", "pt": "eu fui" },
+          { "en": "au marché", "pt": "ao mercado" },
           { "en": "hier", "pt": "ontem" }
         ]
       },
@@ -26,23 +26,23 @@
         ]
       },
       {
-        "phrase_en": "Peux-tu m'aider avec ca, s'il te plait ?",
+        "phrase_en": "Peux-tu m'aider avec ça, s'il te plaît ?",
         "phrase_pt": "Você pode me ajudar com isso, por favor?",
         "word_by_word": [
           { "en": "Peux-tu", "pt": "você pode" },
           { "en": "m'aider", "pt": "me ajudar" },
-          { "en": "avec ca", "pt": "com isso" },
-          { "en": "s'il te plait", "pt": "por favor" }
+          { "en": "avec ça", "pt": "com isso" },
+          { "en": "s'il te plaît", "pt": "por favor" }
         ]
       }
     ]
   },
   "items": [
     {
-      "word_en": "Je suis alle au marche hier.",
+      "word_en": "Je suis allé au marché hier.",
       "word_pt": "Eu fui ao mercado ontem.",
-      "example_sentence_en": "Use \"passe compose\" with \"etre\" for verbs of movement like \"aller\".",
-      "example_sentence_pt": "Use o \"passe compose\" com \"etre\" para verbos de movimento como \"aller\"."
+      "example_sentence_en": "Use \"passé composé\" with \"être\" for verbs of movement like \"aller\".",
+      "example_sentence_pt": "Use o \"passé composé\" com \"être\" para verbos de movimento como \"aller\"."
     },
     {
       "word_en": "Elle va t'appeler plus tard.",
@@ -51,7 +51,7 @@
       "example_sentence_pt": "\"Aller\" + infinitivo expressa o futuro próximo."
     },
     {
-      "word_en": "Peux-tu m'aider avec ca, s'il te plait ?",
+      "word_en": "Peux-tu m'aider avec ça, s'il te plaît ?",
       "word_pt": "Você pode me ajudar com isso, por favor?",
       "example_sentence_en": "A polite way to ask someone for help.",
       "example_sentence_pt": "Uma forma educada de pedir ajuda a alguém."

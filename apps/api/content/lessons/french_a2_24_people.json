@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Descrever pessoas",
+  "theme": "Descrições",
+  "objective": "Descrever a aparência e o jeito de alguém.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il est grand",
+        "phrase_pt": "Ele é alto",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "grand",
+            "pt": "alto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est gentille",
+        "phrase_pt": "Ela é gentil",
+        "word_by_word": [
+          {
+            "en": "Elle est",
+            "pt": "ela é"
+          },
+          {
+            "en": "gentille",
+            "pt": "gentil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est drôle",
+        "phrase_pt": "Ele é engraçado",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "drôle",
+            "pt": "engraçado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les cheveux courts",
+        "phrase_pt": "o cabelo curto",
+        "word_by_word": [
+          {
+            "en": "les cheveux",
+            "pt": "o cabelo"
+          },
+          {
+            "en": "courts",
+            "pt": "curto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il porte des lunettes",
+        "phrase_pt": "Ele usa óculos",
+        "word_by_word": [
+          {
+            "en": "Il porte",
+            "pt": "ele usa"
+          },
+          {
+            "en": "des lunettes",
+            "pt": "óculos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les yeux marron",
+        "phrase_pt": "os olhos castanhos",
+        "word_by_word": [
+          {
+            "en": "les yeux",
+            "pt": "os olhos"
+          },
+          {
+            "en": "marron",
+            "pt": "castanhos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est comment ?",
+        "phrase_pt": "Como ele é?",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "comment",
+            "pt": "como"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle ressemble à sa mère",
+        "phrase_pt": "Ela se parece com a mãe",
+        "word_by_word": [
+          {
+            "en": "Elle ressemble",
+            "pt": "ela se parece"
+          },
+          {
+            "en": "à",
+            "pt": "com"
+          },
+          {
+            "en": "sa mère",
+            "pt": "a mãe dela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il est grand",
+      "word_pt": "Ele é alto",
+      "example_sentence_en": "Il est grand et très sportif.",
+      "example_sentence_pt": "Ele é alto e muito esportivo."
+    },
+    {
+      "word_en": "Elle est gentille",
+      "word_pt": "Ela é gentil",
+      "example_sentence_en": "Elle est gentille avec tout le monde.",
+      "example_sentence_pt": "Ela é gentil com todo mundo."
+    },
+    {
+      "word_en": "Il est drôle",
+      "word_pt": "Ele é engraçado",
+      "example_sentence_en": "Il est drôle, il raconte des blagues.",
+      "example_sentence_pt": "Ele é engraçado, ele conta piadas."
+    },
+    {
+      "word_en": "les cheveux courts",
+      "word_pt": "o cabelo curto",
+      "example_sentence_en": "Elle a les cheveux courts.",
+      "example_sentence_pt": "Ela tem o cabelo curto."
+    },
+    {
+      "word_en": "Il porte des lunettes",
+      "word_pt": "Ele usa óculos",
+      "example_sentence_en": "Il porte des lunettes pour lire.",
+      "example_sentence_pt": "Ele usa óculos para ler."
+    },
+    {
+      "word_en": "les yeux marron",
+      "word_pt": "os olhos castanhos",
+      "example_sentence_en": "Mon fils a les yeux marron.",
+      "example_sentence_pt": "Meu filho tem os olhos castanhos."
+    },
+    {
+      "word_en": "Il est comment ?",
+      "word_pt": "Como ele é?",
+      "example_sentence_en": "Ton nouveau voisin, il est comment ?",
+      "example_sentence_pt": "O seu novo vizinho, como ele é?"
+    },
+    {
+      "word_en": "Elle ressemble à sa mère",
+      "word_pt": "Ela se parece com a mãe",
+      "example_sentence_en": "Elle ressemble à sa mère, tu ne trouves pas ?",
+      "example_sentence_pt": "Ela se parece com a mãe, você não acha?"
+    }
+  ]
+}

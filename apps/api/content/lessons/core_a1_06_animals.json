@@ -37,7 +37,7 @@
       },
       {
         "phrase_en": "a bird",
-        "phrase_pt": "um passaro",
+        "phrase_pt": "um pássaro",
         "word_by_word": [
           {
             "en": "a",
@@ -45,7 +45,7 @@
           },
           {
             "en": "bird",
-            "pt": "passaro"
+            "pt": "pássaro"
           }
         ]
       },
@@ -101,7 +101,7 @@
           },
           {
             "en": "like",
-            "pt": "gosto"
+            "pt": "gosto de"
           },
           {
             "en": "animals",
@@ -115,7 +115,7 @@
         "word_by_word": [
           {
             "en": "the",
-            "pt": "o"
+            "pt": "os"
           },
           {
             "en": "animals",
@@ -123,7 +123,7 @@
           },
           {
             "en": "eat",
-            "pt": "como"
+            "pt": "comem"
           }
         ]
       }
@@ -140,13 +140,13 @@
       "word_en": "a cat",
       "word_pt": "um gato",
       "example_sentence_en": "A cat sleeps on the sofa.",
-      "example_sentence_pt": "Um gato dorme no sofa."
+      "example_sentence_pt": "Um gato dorme no sofá."
     },
     {
       "word_en": "a bird",
-      "word_pt": "um passaro",
+      "word_pt": "um pássaro",
       "example_sentence_en": "A bird sings in the tree.",
-      "example_sentence_pt": "Um passaro canta na arvore."
+      "example_sentence_pt": "Um pássaro canta na árvore."
     },
     {
       "word_en": "a fish",

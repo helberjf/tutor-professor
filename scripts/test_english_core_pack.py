@@ -47,13 +47,13 @@ def require(condition: bool, message: str) -> None:
 
 def load(slug: str) -> dict:
     path = LESSONS_DIR / f"{slug}.json"
-    require(path.exists(), f"{path.name} is missing — run python scripts/build_english_core_pack.py")
+    require(path.exists(), f"{path.name} is missing — run python scripts/build_lesson_packs.py")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def test_committed_files_match_the_generator() -> None:
     result = subprocess.run(
-        [sys.executable, str(REPO_ROOT / "scripts" / "build_english_core_pack.py"), "--check"],
+        [sys.executable, str(REPO_ROOT / "scripts" / "build_lesson_packs.py"), "--check"],
         capture_output=True,
         text=True,
     )

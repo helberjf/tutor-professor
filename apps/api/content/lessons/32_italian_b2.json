@@ -8,11 +8,11 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "La riunione e stata rinviata alla prossima settimana.",
+        "phrase_en": "La riunione è stata rinviata alla prossima settimana.",
         "phrase_pt": "A reunião foi adiada para a próxima semana.",
         "word_by_word": [
           { "en": "La riunione", "pt": "a reunião" },
-          { "en": "e stata rinviata", "pt": "foi adiada" },
+          { "en": "è stata rinviata", "pt": "foi adiada" },
           { "en": "alla prossima settimana", "pt": "para a próxima semana" }
         ]
       },
@@ -38,7 +38,7 @@
   },
   "items": [
     {
-      "word_en": "La riunione e stata rinviata alla prossima settimana.",
+      "word_en": "La riunione è stata rinviata alla prossima settimana.",
       "word_pt": "A reunião foi adiada para a próxima semana.",
       "example_sentence_en": "Passive voice with \"essere\" + past participle is common in formal Italian.",
       "example_sentence_pt": "A voz passiva com \"essere\" + particípio é comum no italiano formal."

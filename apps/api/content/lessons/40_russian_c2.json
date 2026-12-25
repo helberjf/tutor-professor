@@ -27,9 +27,9 @@
       },
       {
         "phrase_en": "Учитывая обстоятельства, было бы разумно пересмотреть наш подход.",
-        "phrase_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+        "phrase_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
         "word_by_word": [
-          { "en": "Учитывая обстоятельства", "pt": "dadas as circunstancias" },
+          { "en": "Учитывая обстоятельства", "pt": "dadas as circunstâncias" },
           { "en": "было бы разумно", "pt": "seria prudente" },
           { "en": "пересмотреть наш подход", "pt": "reconsiderar nossa abordagem" }
         ]
@@ -51,7 +51,7 @@
     },
     {
       "word_en": "Учитывая обстоятельства, было бы разумно пересмотреть наш подход.",
-      "word_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+      "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
       "example_sentence_en": "\"Учитывая\" is a formal way to say \"considering\" or \"given\".",
       "example_sentence_pt": "\"Учитывая\" é uma forma formal de dizer \"considerando\" ou \"dado\"."
     }

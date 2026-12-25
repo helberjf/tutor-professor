@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - Compras",
+  "theme": "Compras",
+  "objective": "Perguntar o preço, experimentar e pagar.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Combien ça coûte ?",
+        "phrase_pt": "Quanto custa?",
+        "word_by_word": [
+          {
+            "en": "Combien",
+            "pt": "quanto"
+          },
+          {
+            "en": "ça",
+            "pt": "isso"
+          },
+          {
+            "en": "coûte",
+            "pt": "custa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est trop cher",
+        "phrase_pt": "É caro demais",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "trop",
+            "pt": "demais"
+          },
+          {
+            "en": "cher",
+            "pt": "caro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est bon marché",
+        "phrase_pt": "É barato",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "bon marché",
+            "pt": "barato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je voudrais essayer",
+        "phrase_pt": "Eu queria experimentar",
+        "word_by_word": [
+          {
+            "en": "Je voudrais",
+            "pt": "eu queria"
+          },
+          {
+            "en": "essayer",
+            "pt": "experimentar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quelle est votre taille ?",
+        "phrase_pt": "Qual é o seu tamanho?",
+        "word_by_word": [
+          {
+            "en": "Quelle est",
+            "pt": "qual é"
+          },
+          {
+            "en": "votre",
+            "pt": "o seu"
+          },
+          {
+            "en": "taille",
+            "pt": "tamanho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je regarde seulement",
+        "phrase_pt": "Estou só olhando",
+        "word_by_word": [
+          {
+            "en": "Je regarde",
+            "pt": "eu olho"
+          },
+          {
+            "en": "seulement",
+            "pt": "somente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "payer par carte",
+        "phrase_pt": "pagar com cartão",
+        "word_by_word": [
+          {
+            "en": "payer",
+            "pt": "pagar"
+          },
+          {
+            "en": "par carte",
+            "pt": "com cartão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Gardez la monnaie",
+        "phrase_pt": "Fique com o troco",
+        "word_by_word": [
+          {
+            "en": "Gardez",
+            "pt": "guarde"
+          },
+          {
+            "en": "la monnaie",
+            "pt": "o troco"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Combien ça coûte ?",
+      "word_pt": "Quanto custa?",
+      "example_sentence_en": "Ce sac, combien ça coûte ?",
+      "example_sentence_pt": "Esta bolsa, quanto custa?"
+    },
+    {
+      "word_en": "C'est trop cher",
+      "word_pt": "É caro demais",
+      "example_sentence_en": "Deux cents euros ? C'est trop cher !",
+      "example_sentence_pt": "Duzentos euros? É caro demais!"
+    },
+    {
+      "word_en": "C'est bon marché",
+      "word_pt": "É barato",
+      "example_sentence_en": "Cinq euros le menu ? C'est bon marché !",
+      "example_sentence_pt": "Cinco euros o menu? É barato!"
+    },
+    {
+      "word_en": "Je voudrais essayer",
+      "word_pt": "Eu queria experimentar",
+      "example_sentence_en": "Je voudrais essayer cette veste.",
+      "example_sentence_pt": "Eu queria experimentar esta jaqueta."
+    },
+    {
+      "word_en": "Quelle est votre taille ?",
+      "word_pt": "Qual é o seu tamanho?",
+      "example_sentence_en": "Bonjour, quelle est votre taille ?",
+      "example_sentence_pt": "Bom dia, qual é o seu tamanho?"
+    },
+    {
+      "word_en": "Je regarde seulement",
+      "word_pt": "Estou só olhando",
+      "example_sentence_en": "Merci, je regarde seulement.",
+      "example_sentence_pt": "Obrigado, estou só olhando."
+    },
+    {
+      "word_en": "payer par carte",
+      "word_pt": "pagar com cartão",
+      "example_sentence_en": "Est-ce que je peux payer par carte ?",
+      "example_sentence_pt": "Posso pagar com cartão?"
+    },
+    {
+      "word_en": "Gardez la monnaie",
+      "word_pt": "Fique com o troco",
+      "example_sentence_en": "Merci beaucoup, gardez la monnaie.",
+      "example_sentence_pt": "Muito obrigado, fique com o troco."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Francês B1 - No trabalho",
+  "theme": "Trabalho",
+  "objective": "Procurar emprego e falar de prazos e reuniões.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je cherche du travail",
+        "phrase_pt": "Estou procurando trabalho",
+        "word_by_word": [
+          {
+            "en": "Je cherche",
+            "pt": "eu procuro"
+          },
+          {
+            "en": "du travail",
+            "pt": "trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un entretien d'embauche",
+        "phrase_pt": "uma entrevista de emprego",
+        "word_by_word": [
+          {
+            "en": "un entretien",
+            "pt": "uma entrevista"
+          },
+          {
+            "en": "d'embauche",
+            "pt": "de contratação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mon collègue",
+        "phrase_pt": "meu colega de trabalho",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "meu"
+          },
+          {
+            "en": "collègue",
+            "pt": "colega de trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "respecter les délais",
+        "phrase_pt": "cumprir os prazos",
+        "word_by_word": [
+          {
+            "en": "respecter",
+            "pt": "respeitar"
+          },
+          {
+            "en": "les délais",
+            "pt": "os prazos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je m'en occupe",
+        "phrase_pt": "Eu cuido disso",
+        "word_by_word": [
+          {
+            "en": "Je m'",
+            "pt": "eu me"
+          },
+          {
+            "en": "en",
+            "pt": "disso"
+          },
+          {
+            "en": "occupe",
+            "pt": "ocupo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire une pause",
+        "phrase_pt": "fazer uma pausa",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "une pause",
+            "pt": "uma pausa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une réunion importante",
+        "phrase_pt": "uma reunião importante",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "réunion",
+            "pt": "reunião"
+          },
+          {
+            "en": "importante",
+            "pt": "importante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis débordé",
+        "phrase_pt": "Estou atolado de trabalho",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "débordé",
+            "pt": "sobrecarregado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je cherche du travail",
+      "word_pt": "Estou procurando trabalho",
+      "example_sentence_en": "Je cherche du travail dans l'hôtellerie.",
+      "example_sentence_pt": "Estou procurando trabalho em hotelaria."
+    },
+    {
+      "word_en": "un entretien d'embauche",
+      "word_pt": "uma entrevista de emprego",
+      "example_sentence_en": "J'ai un entretien d'embauche lundi.",
+      "example_sentence_pt": "Tenho uma entrevista de emprego na segunda."
+    },
+    {
+      "word_en": "mon collègue",
+      "word_pt": "meu colega de trabalho",
+      "example_sentence_en": "Mon collègue est en vacances.",
+      "example_sentence_pt": "Meu colega de trabalho está de férias."
+    },
+    {
+      "word_en": "respecter les délais",
+      "word_pt": "cumprir os prazos",
+      "example_sentence_en": "Il faut respecter les délais.",
+      "example_sentence_pt": "É preciso cumprir os prazos."
+    },
+    {
+      "word_en": "Je m'en occupe",
+      "word_pt": "Eu cuido disso",
+      "example_sentence_en": "Pas de problème, je m'en occupe.",
+      "example_sentence_pt": "Sem problema, eu cuido disso."
+    },
+    {
+      "word_en": "faire une pause",
+      "word_pt": "fazer uma pausa",
+      "example_sentence_en": "On peut faire une pause de dix minutes ?",
+      "example_sentence_pt": "Podemos fazer uma pausa de dez minutos?"
+    },
+    {
+      "word_en": "une réunion importante",
+      "word_pt": "uma reunião importante",
+      "example_sentence_en": "Elle a une réunion importante à dix heures.",
+      "example_sentence_pt": "Ela tem uma reunião importante às dez horas."
+    },
+    {
+      "word_en": "Je suis débordé",
+      "word_pt": "Estou atolado de trabalho",
+      "example_sentence_en": "Je suis débordé cette semaine.",
+      "example_sentence_pt": "Estou atolado de trabalho esta semana."
+    }
+  ]
+}

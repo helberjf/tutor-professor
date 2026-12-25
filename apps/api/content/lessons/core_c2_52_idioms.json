@@ -1,0 +1,182 @@
+{
+  "title": "Inglês C2 - Expressões avançadas",
+  "theme": "Expressões idiomáticas",
+  "objective": "Usar imagens e expressões que falantes nativos usam.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "burn the midnight oil",
+        "phrase_pt": "virar a noite trabalhando",
+        "word_by_word": [
+          {
+            "en": "burn",
+            "pt": "queimar"
+          },
+          {
+            "en": "the midnight oil",
+            "pt": "o óleo da meia-noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the tip of the iceberg",
+        "phrase_pt": "a ponta do iceberg",
+        "word_by_word": [
+          {
+            "en": "the tip",
+            "pt": "a ponta"
+          },
+          {
+            "en": "of the iceberg",
+            "pt": "do iceberg"
+          }
+        ]
+      },
+      {
+        "phrase_en": "throw caution to the wind",
+        "phrase_pt": "mandar a cautela às favas",
+        "word_by_word": [
+          {
+            "en": "throw",
+            "pt": "jogar"
+          },
+          {
+            "en": "caution",
+            "pt": "cautela"
+          },
+          {
+            "en": "to the wind",
+            "pt": "ao vento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bite the bullet",
+        "phrase_pt": "encarar algo desagradável",
+        "word_by_word": [
+          {
+            "en": "bite",
+            "pt": "morder"
+          },
+          {
+            "en": "the bullet",
+            "pt": "a bala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a blessing in disguise",
+        "phrase_pt": "um mal que veio para o bem",
+        "word_by_word": [
+          {
+            "en": "a blessing",
+            "pt": "uma bênção"
+          },
+          {
+            "en": "in disguise",
+            "pt": "disfarçada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "leave no stone unturned",
+        "phrase_pt": "não medir esforços na busca",
+        "word_by_word": [
+          {
+            "en": "leave",
+            "pt": "deixar"
+          },
+          {
+            "en": "no stone",
+            "pt": "nenhuma pedra"
+          },
+          {
+            "en": "unturned",
+            "pt": "sem virar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "read the room",
+        "phrase_pt": "sentir o clima do ambiente",
+        "word_by_word": [
+          {
+            "en": "read",
+            "pt": "ler"
+          },
+          {
+            "en": "the room",
+            "pt": "a sala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go down a rabbit hole",
+        "phrase_pt": "se perder em um assunto sem fim",
+        "word_by_word": [
+          {
+            "en": "go down",
+            "pt": "descer"
+          },
+          {
+            "en": "a rabbit hole",
+            "pt": "uma toca de coelho"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "burn the midnight oil",
+      "word_pt": "virar a noite trabalhando",
+      "example_sentence_en": "We had to burn the midnight oil before the launch.",
+      "example_sentence_pt": "Tivemos que virar a noite trabalhando antes do lançamento."
+    },
+    {
+      "word_en": "the tip of the iceberg",
+      "word_pt": "a ponta do iceberg",
+      "example_sentence_en": "These complaints are just the tip of the iceberg.",
+      "example_sentence_pt": "Essas reclamações são só a ponta do iceberg."
+    },
+    {
+      "word_en": "throw caution to the wind",
+      "word_pt": "mandar a cautela às favas",
+      "example_sentence_en": "They decided to throw caution to the wind and sail.",
+      "example_sentence_pt": "Eles decidiram mandar a cautela às favas e velejar."
+    },
+    {
+      "word_en": "bite the bullet",
+      "word_pt": "encarar algo desagradável",
+      "example_sentence_en": "It is time to bite the bullet and call the dentist.",
+      "example_sentence_pt": "É hora de encarar algo desagradável e ligar para o dentista."
+    },
+    {
+      "word_en": "a blessing in disguise",
+      "word_pt": "um mal que veio para o bem",
+      "example_sentence_en": "Losing that job was a blessing in disguise.",
+      "example_sentence_pt": "Perder aquele emprego foi um mal que veio para o bem."
+    },
+    {
+      "word_en": "leave no stone unturned",
+      "word_pt": "não medir esforços na busca",
+      "example_sentence_en": "The police will leave no stone unturned.",
+      "example_sentence_pt": "A polícia não vai medir esforços na busca."
+    },
+    {
+      "word_en": "read the room",
+      "word_pt": "sentir o clima do ambiente",
+      "example_sentence_en": "A good speaker knows how to read the room.",
+      "example_sentence_pt": "Um bom orador sabe sentir o clima do ambiente."
+    },
+    {
+      "word_en": "go down a rabbit hole",
+      "word_pt": "se perder em um assunto sem fim",
+      "example_sentence_en": "It is easy to go down a rabbit hole online.",
+      "example_sentence_pt": "É fácil se perder em um assunto sem fim na internet."
+    }
+  ]
+}

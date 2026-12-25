@@ -12,20 +12,12 @@
         "phrase_pt": "Quanto custa?",
         "word_by_word": [
           {
-            "en": "How",
-            "pt": "como"
-          },
-          {
-            "en": "much",
+            "en": "How much",
             "pt": "quanto"
           },
           {
-            "en": "is",
-            "pt": "e"
-          },
-          {
-            "en": "it",
-            "pt": "isso"
+            "en": "is it",
+            "pt": "custa"
           }
         ]
       },
@@ -34,12 +26,8 @@
         "phrase_pt": "Está caro",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "expensive",
@@ -52,12 +40,8 @@
         "phrase_pt": "Está barato",
         "word_by_word": [
           {
-            "en": "It",
-            "pt": "isso"
-          },
-          {
-            "en": "is",
-            "pt": "e"
+            "en": "It is",
+            "pt": "está"
           },
           {
             "en": "cheap",
@@ -74,20 +58,12 @@
             "pt": "eu"
           },
           {
-            "en": "would",
+            "en": "would like",
             "pt": "queria"
           },
           {
-            "en": "like",
-            "pt": "gosto"
-          },
-          {
-            "en": "this",
+            "en": "this one",
             "pt": "este"
-          },
-          {
-            "en": "one",
-            "pt": "um"
           }
         ]
       },
@@ -96,16 +72,12 @@
         "phrase_pt": "Você tem um tamanho maior?",
         "word_by_word": [
           {
-            "en": "Do",
-            "pt": "faço"
-          },
-          {
-            "en": "you",
+            "en": "Do you",
             "pt": "você"
           },
           {
             "en": "have",
-            "pt": "tenho"
+            "pt": "tem"
           },
           {
             "en": "a",
@@ -148,12 +120,8 @@
         "phrase_pt": "Posso pagar com cartão?",
         "word_by_word": [
           {
-            "en": "Can",
+            "en": "Can I",
             "pt": "posso"
-          },
-          {
-            "en": "I",
-            "pt": "eu"
           },
           {
             "en": "pay",
@@ -161,7 +129,7 @@
           },
           {
             "en": "by",
-            "pt": "de"
+            "pt": "com"
           },
           {
             "en": "card",
@@ -179,11 +147,11 @@
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "está"
           },
           {
             "en": "your",
-            "pt": "seu"
+            "pt": "o seu"
           },
           {
             "en": "change",

@@ -30,10 +30,8 @@
         "phrase_en": "Thank you very much.",
         "phrase_pt": "Muito obrigado.",
         "word_by_word": [
-          { "en": "Thank", "pt": "obrigado" },
-          { "en": "you", "pt": "você" },
-          { "en": "very", "pt": "muito" },
-          { "en": "much", "pt": "muito" }
+          { "en": "Thank you", "pt": "obrigado" },
+          { "en": "very much", "pt": "muito" }
         ]
       }
     ]

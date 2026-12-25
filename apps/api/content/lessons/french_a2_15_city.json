@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Na cidade",
+  "theme": "Lugares",
+  "objective": "Pedir e entender um caminho na rua.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "la gare",
+        "phrase_pt": "a estação de trem",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "gare",
+            "pt": "estação de trem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la boulangerie",
+        "phrase_pt": "a padaria",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "boulangerie",
+            "pt": "padaria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Où se trouve le musée ?",
+        "phrase_pt": "Onde fica o museu?",
+        "word_by_word": [
+          {
+            "en": "Où",
+            "pt": "onde"
+          },
+          {
+            "en": "se trouve",
+            "pt": "fica"
+          },
+          {
+            "en": "le musée",
+            "pt": "o museu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tournez à gauche",
+        "phrase_pt": "Vire à esquerda",
+        "word_by_word": [
+          {
+            "en": "Tournez",
+            "pt": "vire"
+          },
+          {
+            "en": "à gauche",
+            "pt": "à esquerda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Allez tout droit",
+        "phrase_pt": "Siga em frente",
+        "word_by_word": [
+          {
+            "en": "Allez",
+            "pt": "vá"
+          },
+          {
+            "en": "tout droit",
+            "pt": "em frente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est loin d'ici ?",
+        "phrase_pt": "É longe daqui?",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "loin",
+            "pt": "longe"
+          },
+          {
+            "en": "d'ici",
+            "pt": "daqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au coin de la rue",
+        "phrase_pt": "na esquina",
+        "word_by_word": [
+          {
+            "en": "au coin",
+            "pt": "no canto"
+          },
+          {
+            "en": "de la rue",
+            "pt": "da rua"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à côté de la banque",
+        "phrase_pt": "ao lado do banco",
+        "word_by_word": [
+          {
+            "en": "à côté de",
+            "pt": "ao lado de"
+          },
+          {
+            "en": "la banque",
+            "pt": "o banco"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "la gare",
+      "word_pt": "a estação de trem",
+      "example_sentence_en": "La gare est près du centre.",
+      "example_sentence_pt": "A estação de trem fica perto do centro."
+    },
+    {
+      "word_en": "la boulangerie",
+      "word_pt": "a padaria",
+      "example_sentence_en": "La boulangerie ouvre à sept heures.",
+      "example_sentence_pt": "A padaria abre às sete horas."
+    },
+    {
+      "word_en": "Où se trouve le musée ?",
+      "word_pt": "Onde fica o museu?",
+      "example_sentence_en": "Pardon, où se trouve le musée ?",
+      "example_sentence_pt": "Com licença, onde fica o museu?"
+    },
+    {
+      "word_en": "Tournez à gauche",
+      "word_pt": "Vire à esquerda",
+      "example_sentence_en": "Tournez à gauche après le pont.",
+      "example_sentence_pt": "Vire à esquerda depois da ponte."
+    },
+    {
+      "word_en": "Allez tout droit",
+      "word_pt": "Siga em frente",
+      "example_sentence_en": "Allez tout droit jusqu'au feu.",
+      "example_sentence_pt": "Siga em frente até o semáforo."
+    },
+    {
+      "word_en": "C'est loin d'ici ?",
+      "word_pt": "É longe daqui?",
+      "example_sentence_en": "La plage, c'est loin d'ici ?",
+      "example_sentence_pt": "A praia, é longe daqui?"
+    },
+    {
+      "word_en": "au coin de la rue",
+      "word_pt": "na esquina",
+      "example_sentence_en": "Il y a une pharmacie au coin de la rue.",
+      "example_sentence_pt": "Há uma farmácia na esquina."
+    },
+    {
+      "word_en": "à côté de la banque",
+      "word_pt": "ao lado do banco",
+      "example_sentence_en": "Le café est à côté de la banque.",
+      "example_sentence_pt": "O café fica ao lado do banco."
+    }
+  ]
+}

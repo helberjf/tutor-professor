@@ -8,29 +8,29 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "La decision del comitê, aunque controvertida, finalmente se mantuvo.",
+        "phrase_en": "La decisión del comité, aunque controvertida, finalmente se mantuvo.",
         "phrase_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
         "word_by_word": [
-          { "en": "La decision del comitê", "pt": "a decisão do comitê" },
+          { "en": "La decisión del comité", "pt": "a decisão do comitê" },
           { "en": "aunque controvertida", "pt": "embora controversa" },
           { "en": "finalmente se mantuvo", "pt": "foi finalmente mantida" }
         ]
       },
       {
-        "phrase_en": "Tiene una habilidad asombrosa para leer entre lineas.",
+        "phrase_en": "Tiene una habilidad asombrosa para leer entre líneas.",
         "phrase_pt": "Ela tem uma habilidade impressionante de ler nas entrelinhas.",
         "word_by_word": [
           { "en": "Tiene", "pt": "ela tem" },
           { "en": "una habilidad asombrosa", "pt": "uma habilidade impressionante" },
-          { "en": "para leer entre lineas", "pt": "de ler nas entrelinhas" }
+          { "en": "para leer entre líneas", "pt": "de ler nas entrelinhas" }
         ]
       },
       {
-        "phrase_en": "Dadas las circunstancias, seria prudente reconsiderar nuestro enfoque.",
-        "phrase_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+        "phrase_en": "Dadas las circunstancias, sería prudente reconsiderar nuestro enfoque.",
+        "phrase_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
         "word_by_word": [
-          { "en": "Dadas las circunstancias", "pt": "dadas as circunstancias" },
-          { "en": "seria prudente", "pt": "seria prudente" },
+          { "en": "Dadas las circunstancias", "pt": "dadas as circunstâncias" },
+          { "en": "sería prudente", "pt": "seria prudente" },
           { "en": "reconsiderar nuestro enfoque", "pt": "reconsiderar nossa abordagem" }
         ]
       }
@@ -38,20 +38,20 @@
   },
   "items": [
     {
-      "word_en": "La decision del comitê, aunque controvertida, finalmente se mantuvo.",
+      "word_en": "La decisión del comité, aunque controvertida, finalmente se mantuvo.",
       "word_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
       "example_sentence_en": "\"Aunque\" opens a mid-sentence concession, similar to \"though\".",
       "example_sentence_pt": "\"Aunque\" abre uma concessão no meio da frase, parecido com \"though\"."
     },
     {
-      "word_en": "Tiene una habilidad asombrosa para leer entre lineas.",
+      "word_en": "Tiene una habilidad asombrosa para leer entre líneas.",
       "word_pt": "Ela tem uma habilidade impressionante de ler nas entrelinhas.",
-      "example_sentence_en": "\"Leer entre lineas\" is an idiom for understanding a hidden meaning.",
-      "example_sentence_pt": "\"Leer entre lineas\" é uma expressão idiomática para entender um sentido oculto."
+      "example_sentence_en": "\"Leer entre líneas\" is an idiom for understanding a hidden meaning.",
+      "example_sentence_pt": "\"Leer entre líneas\" é uma expressão idiomática para entender um sentido oculto."
     },
     {
-      "word_en": "Dadas las circunstancias, seria prudente reconsiderar nuestro enfoque.",
-      "word_pt": "Dadas as circunstancias, seria prudente reconsiderar nossa abordagem.",
+      "word_en": "Dadas las circunstancias, sería prudente reconsiderar nuestro enfoque.",
+      "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
       "example_sentence_en": "\"Dadas las circunstancias\" is a formal way to say \"considering the situation\".",
       "example_sentence_pt": "\"Dadas las circunstancias\" é uma forma formal de dizer \"considerando a situação\"."
     }

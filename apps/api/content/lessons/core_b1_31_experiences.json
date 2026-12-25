@@ -1,0 +1,206 @@
+{
+  "title": "Inglês B1 - Experiências",
+  "theme": "Experiências",
+  "objective": "Contar o que você já fez na vida com o present perfect.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I have been to Canada",
+        "phrase_pt": "Eu já fui ao Canadá",
+        "word_by_word": [
+          {
+            "en": "I have been",
+            "pt": "eu já fui"
+          },
+          {
+            "en": "to",
+            "pt": "ao"
+          },
+          {
+            "en": "Canada",
+            "pt": "Canadá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Have you ever tried it?",
+        "phrase_pt": "Você já experimentou?",
+        "word_by_word": [
+          {
+            "en": "Have you",
+            "pt": "você"
+          },
+          {
+            "en": "ever",
+            "pt": "já, alguma vez"
+          },
+          {
+            "en": "tried",
+            "pt": "experimentou"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have never seen snow",
+        "phrase_pt": "Eu nunca vi neve",
+        "word_by_word": [
+          {
+            "en": "I have never seen",
+            "pt": "eu nunca vi"
+          },
+          {
+            "en": "snow",
+            "pt": "neve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She has just arrived",
+        "phrase_pt": "Ela acabou de chegar",
+        "word_by_word": [
+          {
+            "en": "She",
+            "pt": "ela"
+          },
+          {
+            "en": "has just",
+            "pt": "acabou de"
+          },
+          {
+            "en": "arrived",
+            "pt": "chegar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We have not finished yet",
+        "phrase_pt": "Nós ainda não terminamos",
+        "word_by_word": [
+          {
+            "en": "We",
+            "pt": "nós"
+          },
+          {
+            "en": "have not finished",
+            "pt": "não terminamos"
+          },
+          {
+            "en": "yet",
+            "pt": "ainda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have already eaten",
+        "phrase_pt": "Eu já comi",
+        "word_by_word": [
+          {
+            "en": "I",
+            "pt": "eu"
+          },
+          {
+            "en": "have already",
+            "pt": "já"
+          },
+          {
+            "en": "eaten",
+            "pt": "comi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "for three years",
+        "phrase_pt": "há três anos",
+        "word_by_word": [
+          {
+            "en": "for",
+            "pt": "há"
+          },
+          {
+            "en": "three",
+            "pt": "três"
+          },
+          {
+            "en": "years",
+            "pt": "anos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "since last summer",
+        "phrase_pt": "desde o verão passado",
+        "word_by_word": [
+          {
+            "en": "since",
+            "pt": "desde"
+          },
+          {
+            "en": "last",
+            "pt": "passado"
+          },
+          {
+            "en": "summer",
+            "pt": "verão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I have been to Canada",
+      "word_pt": "Eu já fui ao Canadá",
+      "example_sentence_en": "I have been to Canada twice.",
+      "example_sentence_pt": "Eu já fui ao Canadá duas vezes."
+    },
+    {
+      "word_en": "Have you ever tried it?",
+      "word_pt": "Você já experimentou?",
+      "example_sentence_en": "This soup is great. Have you ever tried it?",
+      "example_sentence_pt": "Esta sopa é ótima. Você já experimentou?"
+    },
+    {
+      "word_en": "I have never seen snow",
+      "word_pt": "Eu nunca vi neve",
+      "example_sentence_en": "I have never seen snow in my life.",
+      "example_sentence_pt": "Eu nunca vi neve na minha vida."
+    },
+    {
+      "word_en": "She has just arrived",
+      "word_pt": "Ela acabou de chegar",
+      "example_sentence_en": "She has just arrived from work.",
+      "example_sentence_pt": "Ela acabou de chegar do trabalho."
+    },
+    {
+      "word_en": "We have not finished yet",
+      "word_pt": "Nós ainda não terminamos",
+      "example_sentence_en": "We have not finished yet, so please wait.",
+      "example_sentence_pt": "Nós ainda não terminamos, então espere, por favor."
+    },
+    {
+      "word_en": "I have already eaten",
+      "word_pt": "Eu já comi",
+      "example_sentence_en": "No, thanks. I have already eaten.",
+      "example_sentence_pt": "Não, obrigado. Eu já comi."
+    },
+    {
+      "word_en": "for three years",
+      "word_pt": "há três anos",
+      "example_sentence_en": "I have lived here for three years.",
+      "example_sentence_pt": "Eu moro aqui há três anos."
+    },
+    {
+      "word_en": "since last summer",
+      "word_pt": "desde o verão passado",
+      "example_sentence_en": "They have worked together since last summer.",
+      "example_sentence_pt": "Eles trabalham juntos desde o verão passado."
+    }
+  ]
+}

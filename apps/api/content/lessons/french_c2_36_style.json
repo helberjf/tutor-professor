@@ -1,0 +1,182 @@
+{
+  "title": "Francês C2 - Nuances de estilo",
+  "theme": "Nuances",
+  "objective": "Dar precisão e elegância à escrita e à fala.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "ne serait-ce que",
+        "phrase_pt": "nem que seja por",
+        "word_by_word": [
+          {
+            "en": "ne serait-ce",
+            "pt": "não fosse isso"
+          },
+          {
+            "en": "que",
+            "pt": "senão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pour ainsi dire",
+        "phrase_pt": "por assim dizer",
+        "word_by_word": [
+          {
+            "en": "pour",
+            "pt": "por"
+          },
+          {
+            "en": "ainsi",
+            "pt": "assim"
+          },
+          {
+            "en": "dire",
+            "pt": "dizer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à l'insu de ses parents",
+        "phrase_pt": "sem o conhecimento dos pais",
+        "word_by_word": [
+          {
+            "en": "à l'insu de",
+            "pt": "sem o conhecimento de"
+          },
+          {
+            "en": "ses parents",
+            "pt": "seus pais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un tant soit peu",
+        "phrase_pt": "um pouco que seja",
+        "word_by_word": [
+          {
+            "en": "un tant",
+            "pt": "um tanto"
+          },
+          {
+            "en": "soit",
+            "pt": "seja"
+          },
+          {
+            "en": "peu",
+            "pt": "pouco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tomber à pic",
+        "phrase_pt": "vir a calhar",
+        "word_by_word": [
+          {
+            "en": "tomber",
+            "pt": "cair"
+          },
+          {
+            "en": "à pic",
+            "pt": "na hora exata"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en filigrane",
+        "phrase_pt": "nas entrelinhas",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "filigrane",
+            "pt": "marca-d'água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un secret de Polichinelle",
+        "phrase_pt": "um segredo que todo mundo sabe",
+        "word_by_word": [
+          {
+            "en": "un secret",
+            "pt": "um segredo"
+          },
+          {
+            "en": "de Polichinelle",
+            "pt": "de Polichinelo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "battre la chamade",
+        "phrase_pt": "bater descompassado",
+        "word_by_word": [
+          {
+            "en": "battre",
+            "pt": "bater"
+          },
+          {
+            "en": "la chamade",
+            "pt": "o toque de tambor"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "ne serait-ce que",
+      "word_pt": "nem que seja por",
+      "example_sentence_en": "Viens, ne serait-ce que cinq minutes.",
+      "example_sentence_pt": "Venha, nem que seja por cinco minutos."
+    },
+    {
+      "word_en": "pour ainsi dire",
+      "word_pt": "por assim dizer",
+      "example_sentence_en": "C'est, pour ainsi dire, un génie.",
+      "example_sentence_pt": "Ele é, por assim dizer, um gênio."
+    },
+    {
+      "word_en": "à l'insu de ses parents",
+      "word_pt": "sem o conhecimento dos pais",
+      "example_sentence_en": "Il est parti à l'insu de ses parents.",
+      "example_sentence_pt": "Ele partiu sem o conhecimento dos pais."
+    },
+    {
+      "word_en": "un tant soit peu",
+      "word_pt": "um pouco que seja",
+      "example_sentence_en": "S'il était un tant soit peu honnête, il avouerait.",
+      "example_sentence_pt": "Se ele fosse honesto, um pouco que seja, confessaria."
+    },
+    {
+      "word_en": "tomber à pic",
+      "word_pt": "vir a calhar",
+      "example_sentence_en": "Cette pluie va tomber à pic pour le jardin.",
+      "example_sentence_pt": "Esta chuva vai vir a calhar para o jardim."
+    },
+    {
+      "word_en": "en filigrane",
+      "word_pt": "nas entrelinhas",
+      "example_sentence_en": "On lit la critique en filigrane.",
+      "example_sentence_pt": "Lê-se a crítica nas entrelinhas."
+    },
+    {
+      "word_en": "un secret de Polichinelle",
+      "word_pt": "um segredo que todo mundo sabe",
+      "example_sentence_en": "Leur mariage est un secret de Polichinelle.",
+      "example_sentence_pt": "O casamento deles é um segredo que todo mundo sabe."
+    },
+    {
+      "word_en": "battre la chamade",
+      "word_pt": "bater descompassado",
+      "example_sentence_en": "Mon cœur s'est mis à battre la chamade.",
+      "example_sentence_pt": "Meu coração começou a bater descompassado."
+    }
+  ]
+}

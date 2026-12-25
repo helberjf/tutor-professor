@@ -1,0 +1,194 @@
+{
+  "title": "Francês C1 - Debater com nuance",
+  "theme": "Debate",
+  "objective": "Conceder, insistir e concluir em um debate formal.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il n'en reste pas moins que",
+        "phrase_pt": "Ainda assim, o fato é que",
+        "word_by_word": [
+          {
+            "en": "Il n'en reste",
+            "pt": "disso não resta"
+          },
+          {
+            "en": "pas moins",
+            "pt": "menos"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "force est de constater que",
+        "phrase_pt": "é forçoso constatar que",
+        "word_by_word": [
+          {
+            "en": "force est",
+            "pt": "é forçoso"
+          },
+          {
+            "en": "de constater",
+            "pt": "constatar"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je me permets d'insister",
+        "phrase_pt": "Permita-me insistir",
+        "word_by_word": [
+          {
+            "en": "Je me permets",
+            "pt": "eu me permito"
+          },
+          {
+            "en": "d'insister",
+            "pt": "insistir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "remettre en question",
+        "phrase_pt": "pôr em dúvida",
+        "word_by_word": [
+          {
+            "en": "remettre",
+            "pt": "recolocar"
+          },
+          {
+            "en": "en question",
+            "pt": "em questão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans une certaine mesure",
+        "phrase_pt": "em certa medida",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "une certaine",
+            "pt": "uma certa"
+          },
+          {
+            "en": "mesure",
+            "pt": "medida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tirer des conclusions hâtives",
+        "phrase_pt": "tirar conclusões precipitadas",
+        "word_by_word": [
+          {
+            "en": "tirer",
+            "pt": "tirar"
+          },
+          {
+            "en": "des conclusions",
+            "pt": "conclusões"
+          },
+          {
+            "en": "hâtives",
+            "pt": "precipitadas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "peser le pour et le contre",
+        "phrase_pt": "pesar os prós e os contras",
+        "word_by_word": [
+          {
+            "en": "peser",
+            "pt": "pesar"
+          },
+          {
+            "en": "le pour",
+            "pt": "o pró"
+          },
+          {
+            "en": "et le contre",
+            "pt": "e o contra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quoi qu'il en soit",
+        "phrase_pt": "seja como for",
+        "word_by_word": [
+          {
+            "en": "quoi qu'il",
+            "pt": "o que quer que"
+          },
+          {
+            "en": "en soit",
+            "pt": "seja disso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il n'en reste pas moins que",
+      "word_pt": "Ainda assim, o fato é que",
+      "example_sentence_en": "Il n'en reste pas moins que le risque existe.",
+      "example_sentence_pt": "Ainda assim, o fato é que o risco existe."
+    },
+    {
+      "word_en": "force est de constater que",
+      "word_pt": "é forçoso constatar que",
+      "example_sentence_en": "Force est de constater que rien n'a changé.",
+      "example_sentence_pt": "É forçoso constatar que nada mudou."
+    },
+    {
+      "word_en": "Je me permets d'insister",
+      "word_pt": "Permita-me insistir",
+      "example_sentence_en": "Je me permets d'insister sur ce point.",
+      "example_sentence_pt": "Permita-me insistir neste ponto."
+    },
+    {
+      "word_en": "remettre en question",
+      "word_pt": "pôr em dúvida",
+      "example_sentence_en": "Cette étude va remettre en question nos certitudes.",
+      "example_sentence_pt": "Este estudo vai pôr em dúvida as nossas certezas."
+    },
+    {
+      "word_en": "dans une certaine mesure",
+      "word_pt": "em certa medida",
+      "example_sentence_en": "Dans une certaine mesure, vous avez raison.",
+      "example_sentence_pt": "Em certa medida, você tem razão."
+    },
+    {
+      "word_en": "tirer des conclusions hâtives",
+      "word_pt": "tirar conclusões precipitadas",
+      "example_sentence_en": "Évitons de tirer des conclusions hâtives.",
+      "example_sentence_pt": "Evitemos tirar conclusões precipitadas."
+    },
+    {
+      "word_en": "peser le pour et le contre",
+      "word_pt": "pesar os prós e os contras",
+      "example_sentence_en": "Il faut peser le pour et le contre avant de signer.",
+      "example_sentence_pt": "É preciso pesar os prós e os contras antes de assinar."
+    },
+    {
+      "word_en": "quoi qu'il en soit",
+      "word_pt": "seja como for",
+      "example_sentence_en": "Quoi qu'il en soit, la décision est prise.",
+      "example_sentence_pt": "Seja como for, a decisão está tomada."
+    }
+  ]
+}

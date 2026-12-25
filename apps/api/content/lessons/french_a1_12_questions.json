@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Perguntas simples",
+  "theme": "Perguntas",
+  "objective": "Perguntar o que, quem, onde, quando e por quê.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Qu'est-ce que c'est ?",
+        "phrase_pt": "O que é isso?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "c'est",
+            "pt": "isso é"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Où sont les toilettes ?",
+        "phrase_pt": "Onde fica o banheiro?",
+        "word_by_word": [
+          {
+            "en": "Où",
+            "pt": "onde"
+          },
+          {
+            "en": "sont",
+            "pt": "ficam"
+          },
+          {
+            "en": "les toilettes",
+            "pt": "o banheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qui est-ce ?",
+        "phrase_pt": "Quem é?",
+        "word_by_word": [
+          {
+            "en": "Qui",
+            "pt": "quem"
+          },
+          {
+            "en": "est-ce",
+            "pt": "é"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pourquoi pas ?",
+        "phrase_pt": "Por que não?",
+        "word_by_word": [
+          {
+            "en": "Pourquoi",
+            "pt": "por que"
+          },
+          {
+            "en": "pas",
+            "pt": "não"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est quand ?",
+        "phrase_pt": "Quando é?",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "quand",
+            "pt": "quando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Comment on dit ça ?",
+        "phrase_pt": "Como se diz isso?",
+        "word_by_word": [
+          {
+            "en": "Comment",
+            "pt": "como"
+          },
+          {
+            "en": "on dit",
+            "pt": "se diz"
+          },
+          {
+            "en": "ça",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous pouvez répéter ?",
+        "phrase_pt": "Você pode repetir?",
+        "word_by_word": [
+          {
+            "en": "Vous pouvez",
+            "pt": "você pode"
+          },
+          {
+            "en": "répéter",
+            "pt": "repetir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne sais pas",
+        "phrase_pt": "Eu não sei",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "ne sais pas",
+            "pt": "não sei"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Qu'est-ce que c'est ?",
+      "word_pt": "O que é isso?",
+      "example_sentence_en": "Et là, qu'est-ce que c'est ?",
+      "example_sentence_pt": "E ali, o que é isso?"
+    },
+    {
+      "word_en": "Où sont les toilettes ?",
+      "word_pt": "Onde fica o banheiro?",
+      "example_sentence_en": "Excusez-moi, où sont les toilettes ?",
+      "example_sentence_pt": "Com licença, onde fica o banheiro?"
+    },
+    {
+      "word_en": "Qui est-ce ?",
+      "word_pt": "Quem é?",
+      "example_sentence_en": "La dame en rouge, qui est-ce ?",
+      "example_sentence_pt": "A senhora de vermelho, quem é?"
+    },
+    {
+      "word_en": "Pourquoi pas ?",
+      "word_pt": "Por que não?",
+      "example_sentence_en": "Un cinéma ce soir ? Pourquoi pas ?",
+      "example_sentence_pt": "Um cinema hoje à noite? Por que não?"
+    },
+    {
+      "word_en": "C'est quand ?",
+      "word_pt": "Quando é?",
+      "example_sentence_en": "Ton anniversaire, c'est quand ?",
+      "example_sentence_pt": "O seu aniversário, quando é?"
+    },
+    {
+      "word_en": "Comment on dit ça ?",
+      "word_pt": "Como se diz isso?",
+      "example_sentence_en": "Comment on dit ça en français ?",
+      "example_sentence_pt": "Como se diz isso em francês?"
+    },
+    {
+      "word_en": "Vous pouvez répéter ?",
+      "word_pt": "Você pode repetir?",
+      "example_sentence_en": "Pardon, vous pouvez répéter ?",
+      "example_sentence_pt": "Desculpe, você pode repetir?"
+    },
+    {
+      "word_en": "Je ne sais pas",
+      "word_pt": "Eu não sei",
+      "example_sentence_en": "Je ne sais pas où il habite.",
+      "example_sentence_pt": "Eu não sei onde ele mora."
+    }
+  ]
+}

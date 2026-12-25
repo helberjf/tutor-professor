@@ -18,11 +18,11 @@
       },
       {
         "phrase_en": "Предложение вызвало неоднозначную реакцию совета.",
-        "phrase_pt": "A proposta gerou reacoes divididas no conselho.",
+        "phrase_pt": "A proposta gerou reações divididas no conselho.",
         "word_by_word": [
           { "en": "Предложение", "pt": "a proposta" },
           { "en": "вызвало", "pt": "gerou" },
-          { "en": "неоднозначную реакцию", "pt": "reacoes divididas" },
+          { "en": "неоднозначную реакцию", "pt": "reações divididas" },
           { "en": "совета", "pt": "no conselho" }
         ]
       },
@@ -46,7 +46,7 @@
     },
     {
       "word_en": "Предложение вызвало неоднозначную реакцию совета.",
-      "word_pt": "A proposta gerou reacoes divididas no conselho.",
+      "word_pt": "A proposta gerou reações divididas no conselho.",
       "example_sentence_en": "\"Вызвать реакцию\" is a formal collocation meaning \"to provoke a reaction\".",
       "example_sentence_pt": "\"Вызвать реакцию\" é uma colocação formal que significa \"provocar uma reação\"."
     },

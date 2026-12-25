@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Pedir com educação",
+  "theme": "Pedidos",
+  "objective": "Pedir, agradecer e se desculpar em qualquer lugar.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "s'il vous plaît",
+        "phrase_pt": "por favor",
+        "word_by_word": [
+          {
+            "en": "s'il",
+            "pt": "se isso"
+          },
+          {
+            "en": "vous plaît",
+            "pt": "lhe agrada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "De rien",
+        "phrase_pt": "De nada",
+        "word_by_word": [
+          {
+            "en": "De",
+            "pt": "de"
+          },
+          {
+            "en": "rien",
+            "pt": "nada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Excusez-moi",
+        "phrase_pt": "Com licença",
+        "word_by_word": [
+          {
+            "en": "Excusez",
+            "pt": "desculpe"
+          },
+          {
+            "en": "moi",
+            "pt": "me"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis désolé",
+        "phrase_pt": "Sinto muito",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "désolé",
+            "pt": "desolado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je voudrais un café",
+        "phrase_pt": "Eu queria um café",
+        "word_by_word": [
+          {
+            "en": "Je voudrais",
+            "pt": "eu queria"
+          },
+          {
+            "en": "un café",
+            "pt": "um café"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Est-ce que je peux entrer ?",
+        "phrase_pt": "Posso entrar?",
+        "word_by_word": [
+          {
+            "en": "Est-ce que",
+            "pt": "(abre a pergunta)"
+          },
+          {
+            "en": "je peux",
+            "pt": "eu posso"
+          },
+          {
+            "en": "entrer",
+            "pt": "entrar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous pouvez m'aider ?",
+        "phrase_pt": "Você pode me ajudar?",
+        "word_by_word": [
+          {
+            "en": "Vous pouvez",
+            "pt": "você pode"
+          },
+          {
+            "en": "m'aider",
+            "pt": "me ajudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bien sûr",
+        "phrase_pt": "Claro",
+        "word_by_word": [
+          {
+            "en": "Bien",
+            "pt": "bem"
+          },
+          {
+            "en": "sûr",
+            "pt": "certo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "s'il vous plaît",
+      "word_pt": "por favor",
+      "example_sentence_en": "Un café, s'il vous plaît.",
+      "example_sentence_pt": "Um café, por favor."
+    },
+    {
+      "word_en": "De rien",
+      "word_pt": "De nada",
+      "example_sentence_en": "De rien, à demain !",
+      "example_sentence_pt": "De nada, até amanhã!"
+    },
+    {
+      "word_en": "Excusez-moi",
+      "word_pt": "Com licença",
+      "example_sentence_en": "Excusez-moi, vous avez une minute ?",
+      "example_sentence_pt": "Com licença, você tem um minuto?"
+    },
+    {
+      "word_en": "Je suis désolé",
+      "word_pt": "Sinto muito",
+      "example_sentence_en": "Je suis désolé, je suis en retard.",
+      "example_sentence_pt": "Sinto muito, estou atrasado."
+    },
+    {
+      "word_en": "Je voudrais un café",
+      "word_pt": "Eu queria um café",
+      "example_sentence_en": "Bonjour, je voudrais un café au lait.",
+      "example_sentence_pt": "Bom dia, eu queria um café com leite."
+    },
+    {
+      "word_en": "Est-ce que je peux entrer ?",
+      "word_pt": "Posso entrar?",
+      "example_sentence_en": "Bonjour, est-ce que je peux entrer ?",
+      "example_sentence_pt": "Bom dia, posso entrar?"
+    },
+    {
+      "word_en": "Vous pouvez m'aider ?",
+      "word_pt": "Você pode me ajudar?",
+      "example_sentence_en": "Pardon, vous pouvez m'aider ?",
+      "example_sentence_pt": "Com licença, você pode me ajudar?"
+    },
+    {
+      "word_en": "Bien sûr",
+      "word_pt": "Claro",
+      "example_sentence_en": "Bien sûr, asseyez-vous.",
+      "example_sentence_pt": "Claro, sente-se."
+    }
+  ]
+}

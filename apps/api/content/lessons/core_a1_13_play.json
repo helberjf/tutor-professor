@@ -12,16 +12,12 @@
         "phrase_pt": "Vamos jogar",
         "word_by_word": [
           {
-            "en": "Let",
+            "en": "Let us",
             "pt": "vamos"
           },
           {
-            "en": "us",
-            "pt": "nos"
-          },
-          {
             "en": "play",
-            "pt": "jogam"
+            "pt": "jogar"
           }
         ]
       },
@@ -31,7 +27,7 @@
         "word_by_word": [
           {
             "en": "a",
-            "pt": "um"
+            "pt": "uma"
           },
           {
             "en": "ball",
@@ -59,11 +55,11 @@
         "word_by_word": [
           {
             "en": "my",
-            "pt": "meu"
+            "pt": "minha"
           },
           {
             "en": "turn",
-            "pt": "vire"
+            "pt": "vez"
           }
         ]
       },
@@ -73,11 +69,11 @@
         "word_by_word": [
           {
             "en": "your",
-            "pt": "seu"
+            "pt": "sua"
           },
           {
             "en": "turn",
-            "pt": "vire"
+            "pt": "vez"
           }
         ]
       },
@@ -100,12 +96,8 @@
         "phrase_pt": "Vamos tentar de novo",
         "word_by_word": [
           {
-            "en": "Let",
+            "en": "Let us",
             "pt": "vamos"
-          },
-          {
-            "en": "us",
-            "pt": "nos"
           },
           {
             "en": "try",
@@ -123,11 +115,11 @@
         "word_by_word": [
           {
             "en": "That",
-            "pt": "aquele"
+            "pt": "isso"
           },
           {
             "en": "is",
-            "pt": "e"
+            "pt": "é"
           },
           {
             "en": "fun",

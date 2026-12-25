@@ -8,11 +8,11 @@
     "daily_goal": "3 frases para hoje",
     "phrase_breakdowns": [
       {
-        "phrase_en": "¡Hola! ¿Como estas?",
+        "phrase_en": "¡Hola! ¿Cómo estás?",
         "phrase_pt": "Olá! Como você está?",
         "word_by_word": [
           { "en": "Hola", "pt": "olá" },
-          { "en": "Como estas", "pt": "como você está" }
+          { "en": "Cómo estás", "pt": "como você está" }
         ]
       },
       {
@@ -35,7 +35,7 @@
   },
   "items": [
     {
-      "word_en": "¡Hola! ¿Como estas?",
+      "word_en": "¡Hola! ¿Cómo estás?",
       "word_pt": "Olá! Como você está?",
       "example_sentence_en": "A friendly, informal greeting used with friends or peers.",
       "example_sentence_pt": "Uma saudação amigável e informal usada com amigos ou colegas."
