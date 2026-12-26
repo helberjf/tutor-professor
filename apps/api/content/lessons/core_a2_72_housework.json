@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A2 - Tarefas de casa",
+  "theme": "Tarefas de casa",
+  "objective": "Falar das tarefas da casa.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "do the dishes",
+        "phrase_pt": "lavar a louça",
+        "word_by_word": [
+          {
+            "en": "do",
+            "pt": "fazer"
+          },
+          {
+            "en": "the dishes",
+            "pt": "a louça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "do the laundry",
+        "phrase_pt": "lavar a roupa",
+        "word_by_word": [
+          {
+            "en": "do",
+            "pt": "fazer"
+          },
+          {
+            "en": "the laundry",
+            "pt": "a roupa para lavar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make the bed",
+        "phrase_pt": "arrumar a cama",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "arrumar"
+          },
+          {
+            "en": "the bed",
+            "pt": "a cama"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take out the rubbish",
+        "phrase_pt": "levar o lixo para fora",
+        "word_by_word": [
+          {
+            "en": "take out",
+            "pt": "levar para fora"
+          },
+          {
+            "en": "the rubbish",
+            "pt": "o lixo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sweep the floor",
+        "phrase_pt": "varrer o chão",
+        "word_by_word": [
+          {
+            "en": "sweep",
+            "pt": "varrer"
+          },
+          {
+            "en": "the floor",
+            "pt": "o chão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cook dinner",
+        "phrase_pt": "fazer o jantar",
+        "word_by_word": [
+          {
+            "en": "cook",
+            "pt": "cozinhar"
+          },
+          {
+            "en": "dinner",
+            "pt": "jantar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "water the plants",
+        "phrase_pt": "regar as plantas",
+        "word_by_word": [
+          {
+            "en": "water",
+            "pt": "regar"
+          },
+          {
+            "en": "the plants",
+            "pt": "as plantas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tidy my room",
+        "phrase_pt": "arrumar meu quarto",
+        "word_by_word": [
+          {
+            "en": "tidy",
+            "pt": "arrumar"
+          },
+          {
+            "en": "my room",
+            "pt": "meu quarto"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "do the dishes",
+      "word_pt": "lavar a louça",
+      "example_sentence_en": "I do the dishes after dinner.",
+      "example_sentence_pt": "Eu lavo a louça depois do jantar."
+    },
+    {
+      "word_en": "do the laundry",
+      "word_pt": "lavar a roupa",
+      "example_sentence_en": "We do the laundry on Sundays.",
+      "example_sentence_pt": "Nós lavamos a roupa aos domingos."
+    },
+    {
+      "word_en": "make the bed",
+      "word_pt": "arrumar a cama",
+      "example_sentence_en": "I always make the bed.",
+      "example_sentence_pt": "Eu sempre arrumo a cama."
+    },
+    {
+      "word_en": "take out the rubbish",
+      "word_pt": "levar o lixo para fora",
+      "example_sentence_en": "Can you take out the rubbish, please?",
+      "example_sentence_pt": "Você pode levar o lixo para fora, por favor?"
+    },
+    {
+      "word_en": "sweep the floor",
+      "word_pt": "varrer o chão",
+      "example_sentence_en": "I need to sweep the floor.",
+      "example_sentence_pt": "Eu preciso varrer o chão."
+    },
+    {
+      "word_en": "cook dinner",
+      "word_pt": "fazer o jantar",
+      "example_sentence_en": "They cook dinner together.",
+      "example_sentence_pt": "Eles fazem o jantar juntos."
+    },
+    {
+      "word_en": "water the plants",
+      "word_pt": "regar as plantas",
+      "example_sentence_en": "Do not forget to water the plants.",
+      "example_sentence_pt": "Não se esqueça de regar as plantas."
+    },
+    {
+      "word_en": "tidy my room",
+      "word_pt": "arrumar meu quarto",
+      "example_sentence_en": "I have to tidy my room today.",
+      "example_sentence_pt": "Eu tenho que arrumar meu quarto hoje."
+    }
+  ]
+}

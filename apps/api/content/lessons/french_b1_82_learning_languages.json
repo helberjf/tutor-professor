@@ -1,0 +1,182 @@
+{
+  "title": "Francês B1 - Aprender um idioma",
+  "theme": "Aprender idiomas",
+  "objective": "Falar de como você estuda.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "améliorer mon accent",
+        "phrase_pt": "melhorar meu sotaque",
+        "word_by_word": [
+          {
+            "en": "améliorer",
+            "pt": "melhorar"
+          },
+          {
+            "en": "mon accent",
+            "pt": "meu sotaque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "apprendre par cœur",
+        "phrase_pt": "decorar o texto",
+        "word_by_word": [
+          {
+            "en": "apprendre",
+            "pt": "aprender"
+          },
+          {
+            "en": "par cœur",
+            "pt": "de cor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "chercher un mot dans le dictionnaire",
+        "phrase_pt": "procurar uma palavra no dicionário",
+        "word_by_word": [
+          {
+            "en": "chercher",
+            "pt": "procurar"
+          },
+          {
+            "en": "un mot",
+            "pt": "uma palavra"
+          },
+          {
+            "en": "dans le dictionnaire",
+            "pt": "no dicionário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire des fautes",
+        "phrase_pt": "cometer erros",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "des fautes",
+            "pt": "erros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre des notes",
+        "phrase_pt": "fazer anotações",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "des notes",
+            "pt": "notas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "traduire mot à mot",
+        "phrase_pt": "traduzir palavra por palavra",
+        "word_by_word": [
+          {
+            "en": "traduire",
+            "pt": "traduzir"
+          },
+          {
+            "en": "mot à mot",
+            "pt": "palavra por palavra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Comment ça s'écrit ?",
+        "phrase_pt": "Como se escreve?",
+        "word_by_word": [
+          {
+            "en": "Comment",
+            "pt": "como"
+          },
+          {
+            "en": "ça",
+            "pt": "isso"
+          },
+          {
+            "en": "s'écrit",
+            "pt": "se escreve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai fait des progrès",
+        "phrase_pt": "Eu progredi",
+        "word_by_word": [
+          {
+            "en": "J'ai fait",
+            "pt": "eu fiz"
+          },
+          {
+            "en": "des progrès",
+            "pt": "progressos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "améliorer mon accent",
+      "word_pt": "melhorar meu sotaque",
+      "example_sentence_en": "J'écoute la radio pour améliorer mon accent.",
+      "example_sentence_pt": "Eu ouço rádio para melhorar meu sotaque."
+    },
+    {
+      "word_en": "apprendre par cœur",
+      "word_pt": "decorar o texto",
+      "example_sentence_en": "Il faut apprendre par cœur ce poème.",
+      "example_sentence_pt": "É preciso decorar este poema."
+    },
+    {
+      "word_en": "chercher un mot dans le dictionnaire",
+      "word_pt": "procurar uma palavra no dicionário",
+      "example_sentence_en": "Je vais chercher un mot dans le dictionnaire.",
+      "example_sentence_pt": "Vou procurar uma palavra no dicionário."
+    },
+    {
+      "word_en": "faire des fautes",
+      "word_pt": "cometer erros",
+      "example_sentence_en": "N'aie pas peur de faire des fautes.",
+      "example_sentence_pt": "Não tenha medo de cometer erros."
+    },
+    {
+      "word_en": "prendre des notes",
+      "word_pt": "fazer anotações",
+      "example_sentence_en": "Elle a l'habitude de prendre des notes.",
+      "example_sentence_pt": "Ela tem o hábito de fazer anotações."
+    },
+    {
+      "word_en": "traduire mot à mot",
+      "word_pt": "traduzir palavra por palavra",
+      "example_sentence_en": "Il ne faut pas toujours traduire mot à mot.",
+      "example_sentence_pt": "Nem sempre se deve traduzir palavra por palavra."
+    },
+    {
+      "word_en": "Comment ça s'écrit ?",
+      "word_pt": "Como se escreve?",
+      "example_sentence_en": "« Œil » ? Comment ça s'écrit ?",
+      "example_sentence_pt": "\"Œil\"? Como se escreve?"
+    },
+    {
+      "word_en": "J'ai fait des progrès",
+      "word_pt": "Eu progredi",
+      "example_sentence_en": "J'ai fait des progrès en français cette année.",
+      "example_sentence_pt": "Eu progredi em francês este ano."
+    }
+  ]
+}

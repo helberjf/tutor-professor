@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A2 - Algum, muito, pouco, demais",
+  "theme": "Quantidade",
+  "objective": "Falar de quantidade sem usar números.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "some bread",
+        "phrase_pt": "um pouco de pão",
+        "word_by_word": [
+          {
+            "en": "some",
+            "pt": "um pouco de"
+          },
+          {
+            "en": "bread",
+            "pt": "pão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "too much salt",
+        "phrase_pt": "sal demais",
+        "word_by_word": [
+          {
+            "en": "too much",
+            "pt": "demais"
+          },
+          {
+            "en": "salt",
+            "pt": "sal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "too many people",
+        "phrase_pt": "gente demais",
+        "word_by_word": [
+          {
+            "en": "too many",
+            "pt": "demais"
+          },
+          {
+            "en": "people",
+            "pt": "pessoas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a little sugar",
+        "phrase_pt": "um pouco de açúcar",
+        "word_by_word": [
+          {
+            "en": "a little",
+            "pt": "um pouco de"
+          },
+          {
+            "en": "sugar",
+            "pt": "açúcar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a few friends",
+        "phrase_pt": "alguns amigos",
+        "word_by_word": [
+          {
+            "en": "a few",
+            "pt": "alguns"
+          },
+          {
+            "en": "friends",
+            "pt": "amigos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "not enough time",
+        "phrase_pt": "tempo insuficiente",
+        "word_by_word": [
+          {
+            "en": "not enough",
+            "pt": "não suficiente"
+          },
+          {
+            "en": "time",
+            "pt": "tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "plenty of space",
+        "phrase_pt": "espaço de sobra",
+        "word_by_word": [
+          {
+            "en": "plenty of",
+            "pt": "de sobra"
+          },
+          {
+            "en": "space",
+            "pt": "espaço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "nothing to eat",
+        "phrase_pt": "nada para comer",
+        "word_by_word": [
+          {
+            "en": "nothing",
+            "pt": "nada"
+          },
+          {
+            "en": "to eat",
+            "pt": "para comer"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "some bread",
+      "word_pt": "um pouco de pão",
+      "example_sentence_en": "I have some bread, but no butter.",
+      "example_sentence_pt": "Eu tenho um pouco de pão, mas não tenho manteiga."
+    },
+    {
+      "word_en": "too much salt",
+      "word_pt": "sal demais",
+      "example_sentence_en": "There is too much salt in the soup.",
+      "example_sentence_pt": "Há sal demais na sopa."
+    },
+    {
+      "word_en": "too many people",
+      "word_pt": "gente demais",
+      "example_sentence_en": "There are too many people here.",
+      "example_sentence_pt": "Há gente demais aqui."
+    },
+    {
+      "word_en": "a little sugar",
+      "word_pt": "um pouco de açúcar",
+      "example_sentence_en": "I want a little sugar, please.",
+      "example_sentence_pt": "Eu quero um pouco de açúcar, por favor."
+    },
+    {
+      "word_en": "a few friends",
+      "word_pt": "alguns amigos",
+      "example_sentence_en": "I invited a few friends.",
+      "example_sentence_pt": "Eu convidei alguns amigos."
+    },
+    {
+      "word_en": "not enough time",
+      "word_pt": "tempo insuficiente",
+      "example_sentence_en": "There is not enough time to finish.",
+      "example_sentence_pt": "Não há tempo suficiente para terminar."
+    },
+    {
+      "word_en": "plenty of space",
+      "word_pt": "espaço de sobra",
+      "example_sentence_en": "We have plenty of space in the car.",
+      "example_sentence_pt": "Nós temos espaço de sobra no carro."
+    },
+    {
+      "word_en": "nothing to eat",
+      "word_pt": "nada para comer",
+      "example_sentence_en": "There is nothing to eat at home.",
+      "example_sentence_pt": "Não há nada para comer em casa."
+    }
+  ]
+}

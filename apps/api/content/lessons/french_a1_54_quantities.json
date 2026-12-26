@@ -1,0 +1,174 @@
+{
+  "title": "Francês A1 - Números maiores e quantidades",
+  "theme": "Quantidades",
+  "objective": "Contar além de dez e falar de quantidade.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "onze, douze",
+        "phrase_pt": "onze, doze",
+        "word_by_word": [
+          {
+            "en": "onze",
+            "pt": "onze"
+          },
+          {
+            "en": "douze",
+            "pt": "doze"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vingt, trente",
+        "phrase_pt": "vinte, trinta",
+        "word_by_word": [
+          {
+            "en": "vingt",
+            "pt": "vinte"
+          },
+          {
+            "en": "trente",
+            "pt": "trinta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "soixante-dix",
+        "phrase_pt": "setenta",
+        "word_by_word": [
+          {
+            "en": "soixante",
+            "pt": "sessenta"
+          },
+          {
+            "en": "dix",
+            "pt": "dez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quatre-vingts",
+        "phrase_pt": "oitenta",
+        "word_by_word": [
+          {
+            "en": "quatre",
+            "pt": "quatro"
+          },
+          {
+            "en": "vingts",
+            "pt": "vintes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quatre-vingt-dix",
+        "phrase_pt": "noventa",
+        "word_by_word": [
+          {
+            "en": "quatre-vingt",
+            "pt": "oitenta"
+          },
+          {
+            "en": "dix",
+            "pt": "dez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cent personnes",
+        "phrase_pt": "cem pessoas",
+        "word_by_word": [
+          {
+            "en": "cent",
+            "pt": "cem"
+          },
+          {
+            "en": "personnes",
+            "pt": "pessoas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la moitié",
+        "phrase_pt": "a metade",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "moitié",
+            "pt": "metade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un peu de pain",
+        "phrase_pt": "um pouco de pão",
+        "word_by_word": [
+          {
+            "en": "un peu de",
+            "pt": "um pouco de"
+          },
+          {
+            "en": "pain",
+            "pt": "pão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "onze, douze",
+      "word_pt": "onze, doze",
+      "example_sentence_en": "Je compte : dix, onze, douze.",
+      "example_sentence_pt": "Eu conto: dez, onze, doze."
+    },
+    {
+      "word_en": "vingt, trente",
+      "word_pt": "vinte, trinta",
+      "example_sentence_en": "Dix, vingt, trente, quarante.",
+      "example_sentence_pt": "Dez, vinte, trinta, quarenta."
+    },
+    {
+      "word_en": "soixante-dix",
+      "word_pt": "setenta",
+      "example_sentence_en": "Ma grand-mère a soixante-dix ans.",
+      "example_sentence_pt": "Minha avó tem setenta anos."
+    },
+    {
+      "word_en": "quatre-vingts",
+      "word_pt": "oitenta",
+      "example_sentence_en": "Il y a quatre-vingts places.",
+      "example_sentence_pt": "Há oitenta lugares."
+    },
+    {
+      "word_en": "quatre-vingt-dix",
+      "word_pt": "noventa",
+      "example_sentence_en": "Le billet coûte quatre-vingt-dix euros.",
+      "example_sentence_pt": "A passagem custa noventa euros."
+    },
+    {
+      "word_en": "cent personnes",
+      "word_pt": "cem pessoas",
+      "example_sentence_en": "Il y a cent personnes dans la salle.",
+      "example_sentence_pt": "Há cem pessoas na sala."
+    },
+    {
+      "word_en": "la moitié",
+      "word_pt": "a metade",
+      "example_sentence_en": "J'ai mangé la moitié du gâteau.",
+      "example_sentence_pt": "Eu comi a metade do bolo."
+    },
+    {
+      "word_en": "un peu de pain",
+      "word_pt": "um pouco de pão",
+      "example_sentence_en": "Je veux un peu de pain.",
+      "example_sentence_pt": "Eu quero um pouco de pão."
+    }
+  ]
+}

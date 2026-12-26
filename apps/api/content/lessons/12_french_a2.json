@@ -41,20 +41,20 @@
     {
       "word_en": "Je suis allé au marché hier.",
       "word_pt": "Eu fui ao mercado ontem.",
-      "example_sentence_en": "Use \"passé composé\" with \"être\" for verbs of movement like \"aller\".",
-      "example_sentence_pt": "Use o \"passé composé\" com \"être\" para verbos de movimento como \"aller\"."
+      "example_sentence_en": "Je suis allé au marché hier. J'ai acheté des fruits.",
+      "example_sentence_pt": "Eu fui ao mercado ontem. Comprei frutas."
     },
     {
       "word_en": "Elle va t'appeler plus tard.",
       "word_pt": "Ela vai te ligar mais tarde.",
-      "example_sentence_en": "\"Aller\" + infinitive expresses the near future.",
-      "example_sentence_pt": "\"Aller\" + infinitivo expressa o futuro próximo."
+      "example_sentence_en": "Ne t'inquiète pas, elle va t'appeler plus tard.",
+      "example_sentence_pt": "Não se preocupe, ela vai te ligar mais tarde."
     },
     {
       "word_en": "Peux-tu m'aider avec ça, s'il te plaît ?",
       "word_pt": "Você pode me ajudar com isso, por favor?",
-      "example_sentence_en": "A polite way to ask someone for help.",
-      "example_sentence_pt": "Uma forma educada de pedir ajuda a alguém."
+      "example_sentence_en": "Ce sac est lourd. Peux-tu m'aider avec ça, s'il te plaît ?",
+      "example_sentence_pt": "Esta sacola está pesada. Você pode me ajudar com isso, por favor?"
     }
   ]
 }

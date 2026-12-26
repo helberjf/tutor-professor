@@ -1,0 +1,178 @@
+{
+  "title": "Francês C2 - Crítica literária",
+  "theme": "Literatura",
+  "objective": "Comentar narradores, personagens e estilo.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un narrateur omniscient",
+        "phrase_pt": "um narrador onisciente",
+        "word_by_word": [
+          {
+            "en": "un narrateur",
+            "pt": "um narrador"
+          },
+          {
+            "en": "omniscient",
+            "pt": "onisciente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une écriture épurée",
+        "phrase_pt": "uma escrita enxuta",
+        "word_by_word": [
+          {
+            "en": "une écriture",
+            "pt": "uma escrita"
+          },
+          {
+            "en": "épurée",
+            "pt": "depurada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le fil conducteur",
+        "phrase_pt": "o fio condutor",
+        "word_by_word": [
+          {
+            "en": "le fil",
+            "pt": "o fio"
+          },
+          {
+            "en": "conducteur",
+            "pt": "condutor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un dénouement inattendu",
+        "phrase_pt": "um desfecho inesperado",
+        "word_by_word": [
+          {
+            "en": "un dénouement",
+            "pt": "um desfecho"
+          },
+          {
+            "en": "inattendu",
+            "pt": "inesperado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lire entre les lignes",
+        "phrase_pt": "ler nas entrelinhas",
+        "word_by_word": [
+          {
+            "en": "lire",
+            "pt": "ler"
+          },
+          {
+            "en": "entre",
+            "pt": "entre"
+          },
+          {
+            "en": "les lignes",
+            "pt": "as linhas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une mise en abyme",
+        "phrase_pt": "uma história dentro da história",
+        "word_by_word": [
+          {
+            "en": "une mise",
+            "pt": "uma colocação"
+          },
+          {
+            "en": "en abyme",
+            "pt": "em abismo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "truffé de clichés",
+        "phrase_pt": "recheado de clichês",
+        "word_by_word": [
+          {
+            "en": "truffé",
+            "pt": "recheado"
+          },
+          {
+            "en": "de clichés",
+            "pt": "de clichês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une métaphore filée",
+        "phrase_pt": "uma metáfora prolongada",
+        "word_by_word": [
+          {
+            "en": "une métaphore",
+            "pt": "uma metáfora"
+          },
+          {
+            "en": "filée",
+            "pt": "estendida"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un narrateur omniscient",
+      "word_pt": "um narrador onisciente",
+      "example_sentence_en": "Le récit est mené par un narrateur omniscient.",
+      "example_sentence_pt": "A narrativa é conduzida por um narrador onisciente."
+    },
+    {
+      "word_en": "une écriture épurée",
+      "word_pt": "uma escrita enxuta",
+      "example_sentence_en": "On reconnaît l'autrice à une écriture épurée.",
+      "example_sentence_pt": "Reconhece-se a autora por uma escrita enxuta."
+    },
+    {
+      "word_en": "le fil conducteur",
+      "word_pt": "o fio condutor",
+      "example_sentence_en": "L'exil est le fil conducteur du recueil.",
+      "example_sentence_pt": "O exílio é o fio condutor da coletânea."
+    },
+    {
+      "word_en": "un dénouement inattendu",
+      "word_pt": "um desfecho inesperado",
+      "example_sentence_en": "Le roman s'achève sur un dénouement inattendu.",
+      "example_sentence_pt": "O romance termina com um desfecho inesperado."
+    },
+    {
+      "word_en": "lire entre les lignes",
+      "word_pt": "ler nas entrelinhas",
+      "example_sentence_en": "Il faut savoir lire entre les lignes.",
+      "example_sentence_pt": "É preciso saber ler nas entrelinhas."
+    },
+    {
+      "word_en": "une mise en abyme",
+      "word_pt": "uma história dentro da história",
+      "example_sentence_en": "La pièce contient une mise en abyme.",
+      "example_sentence_pt": "A peça contém uma história dentro da história."
+    },
+    {
+      "word_en": "truffé de clichés",
+      "word_pt": "recheado de clichês",
+      "example_sentence_en": "Le scénario est truffé de clichés.",
+      "example_sentence_pt": "O roteiro é recheado de clichês."
+    },
+    {
+      "word_en": "une métaphore filée",
+      "word_pt": "uma metáfora prolongada",
+      "example_sentence_en": "Le poème repose sur une métaphore filée.",
+      "example_sentence_pt": "O poema se apoia em uma metáfora prolongada."
+    }
+  ]
+}

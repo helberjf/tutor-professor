@@ -1,0 +1,178 @@
+{
+  "title": "Inglês C1 - Frases reduzidas",
+  "theme": "Orações reduzidas",
+  "objective": "Resumir uma ideia com particípio e gerúndio.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Having finished the report",
+        "phrase_pt": "Tendo terminado o relatório",
+        "word_by_word": [
+          {
+            "en": "Having finished",
+            "pt": "tendo terminado"
+          },
+          {
+            "en": "the report",
+            "pt": "o relatório"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Not wanting to disturb them",
+        "phrase_pt": "Não querendo incomodá-los",
+        "word_by_word": [
+          {
+            "en": "Not wanting",
+            "pt": "não querendo"
+          },
+          {
+            "en": "to disturb",
+            "pt": "incomodar"
+          },
+          {
+            "en": "them",
+            "pt": "eles"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Given the chance",
+        "phrase_pt": "Se tivesse a oportunidade",
+        "word_by_word": [
+          {
+            "en": "Given",
+            "pt": "dada"
+          },
+          {
+            "en": "the chance",
+            "pt": "a oportunidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Seen from above",
+        "phrase_pt": "Vista de cima",
+        "word_by_word": [
+          {
+            "en": "Seen",
+            "pt": "vista"
+          },
+          {
+            "en": "from above",
+            "pt": "de cima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "weather permitting",
+        "phrase_pt": "se o tempo permitir",
+        "word_by_word": [
+          {
+            "en": "weather",
+            "pt": "o tempo"
+          },
+          {
+            "en": "permitting",
+            "pt": "permitindo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "all things considered",
+        "phrase_pt": "pensando bem em tudo",
+        "word_by_word": [
+          {
+            "en": "all things",
+            "pt": "todas as coisas"
+          },
+          {
+            "en": "considered",
+            "pt": "consideradas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Judging by his tone",
+        "phrase_pt": "A julgar pelo tom dele",
+        "word_by_word": [
+          {
+            "en": "Judging",
+            "pt": "julgando"
+          },
+          {
+            "en": "by his tone",
+            "pt": "pelo tom dele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There being no objections",
+        "phrase_pt": "Não havendo objeções",
+        "word_by_word": [
+          {
+            "en": "There being no",
+            "pt": "não havendo"
+          },
+          {
+            "en": "objections",
+            "pt": "objeções"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Having finished the report",
+      "word_pt": "Tendo terminado o relatório",
+      "example_sentence_en": "Having finished the report, she went home.",
+      "example_sentence_pt": "Tendo terminado o relatório, ela foi para casa."
+    },
+    {
+      "word_en": "Not wanting to disturb them",
+      "word_pt": "Não querendo incomodá-los",
+      "example_sentence_en": "Not wanting to disturb them, he left quietly.",
+      "example_sentence_pt": "Não querendo incomodá-los, ele saiu em silêncio."
+    },
+    {
+      "word_en": "Given the chance",
+      "word_pt": "Se tivesse a oportunidade",
+      "example_sentence_en": "Given the chance, I would do it again.",
+      "example_sentence_pt": "Se tivesse a oportunidade, eu faria de novo."
+    },
+    {
+      "word_en": "Seen from above",
+      "word_pt": "Vista de cima",
+      "example_sentence_en": "Seen from above, the city looks tiny.",
+      "example_sentence_pt": "Vista de cima, a cidade parece minúscula."
+    },
+    {
+      "word_en": "weather permitting",
+      "word_pt": "se o tempo permitir",
+      "example_sentence_en": "We will eat outside, weather permitting.",
+      "example_sentence_pt": "Vamos comer lá fora, se o tempo permitir."
+    },
+    {
+      "word_en": "all things considered",
+      "word_pt": "pensando bem em tudo",
+      "example_sentence_en": "All things considered, it was a good year.",
+      "example_sentence_pt": "Pensando bem em tudo, foi um ano bom."
+    },
+    {
+      "word_en": "Judging by his tone",
+      "word_pt": "A julgar pelo tom dele",
+      "example_sentence_en": "Judging by his tone, he was not amused.",
+      "example_sentence_pt": "A julgar pelo tom dele, ele não achou graça."
+    },
+    {
+      "word_en": "There being no objections",
+      "word_pt": "Não havendo objeções",
+      "example_sentence_en": "There being no objections, the motion was carried.",
+      "example_sentence_pt": "Não havendo objeções, a proposta foi aprovada."
+    }
+  ]
+}

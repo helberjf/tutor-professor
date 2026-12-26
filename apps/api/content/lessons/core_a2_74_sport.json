@@ -1,0 +1,186 @@
+{
+  "title": "Inglês A2 - Esportes",
+  "theme": "Esportes",
+  "objective": "Falar de esportes e de resultados.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I go to the gym",
+        "phrase_pt": "Eu vou à academia",
+        "word_by_word": [
+          {
+            "en": "I go",
+            "pt": "eu vou"
+          },
+          {
+            "en": "to the gym",
+            "pt": "à academia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go swimming",
+        "phrase_pt": "ir nadar",
+        "word_by_word": [
+          {
+            "en": "go",
+            "pt": "ir"
+          },
+          {
+            "en": "swimming",
+            "pt": "nadar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Our team won",
+        "phrase_pt": "Nosso time ganhou",
+        "word_by_word": [
+          {
+            "en": "Our",
+            "pt": "nosso"
+          },
+          {
+            "en": "team",
+            "pt": "time"
+          },
+          {
+            "en": "won",
+            "pt": "ganhou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "They lost the match",
+        "phrase_pt": "Eles perderam a partida",
+        "word_by_word": [
+          {
+            "en": "They lost",
+            "pt": "eles perderam"
+          },
+          {
+            "en": "the match",
+            "pt": "a partida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What is the score?",
+        "phrase_pt": "Quanto está o jogo?",
+        "word_by_word": [
+          {
+            "en": "What is",
+            "pt": "qual é"
+          },
+          {
+            "en": "the score",
+            "pt": "o placar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a football player",
+        "phrase_pt": "um jogador de futebol",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "football",
+            "pt": "futebol"
+          },
+          {
+            "en": "player",
+            "pt": "jogador"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am good at tennis",
+        "phrase_pt": "Eu sou bom em tênis",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          },
+          {
+            "en": "good at",
+            "pt": "bom em"
+          },
+          {
+            "en": "tennis",
+            "pt": "tênis"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It was a draw",
+        "phrase_pt": "Foi empate",
+        "word_by_word": [
+          {
+            "en": "It was",
+            "pt": "foi"
+          },
+          {
+            "en": "a draw",
+            "pt": "um empate"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I go to the gym",
+      "word_pt": "Eu vou à academia",
+      "example_sentence_en": "I go to the gym three times a week.",
+      "example_sentence_pt": "Eu vou à academia três vezes por semana."
+    },
+    {
+      "word_en": "go swimming",
+      "word_pt": "ir nadar",
+      "example_sentence_en": "We go swimming on Fridays.",
+      "example_sentence_pt": "Nós vamos nadar às sextas-feiras."
+    },
+    {
+      "word_en": "Our team won",
+      "word_pt": "Nosso time ganhou",
+      "example_sentence_en": "Our team won the match!",
+      "example_sentence_pt": "Nosso time ganhou a partida!"
+    },
+    {
+      "word_en": "They lost the match",
+      "word_pt": "Eles perderam a partida",
+      "example_sentence_en": "They lost the match by one goal.",
+      "example_sentence_pt": "Eles perderam a partida por um gol."
+    },
+    {
+      "word_en": "What is the score?",
+      "word_pt": "Quanto está o jogo?",
+      "example_sentence_en": "I just arrived. What is the score?",
+      "example_sentence_pt": "Acabei de chegar. Quanto está o jogo?"
+    },
+    {
+      "word_en": "a football player",
+      "word_pt": "um jogador de futebol",
+      "example_sentence_en": "He wants to be a football player.",
+      "example_sentence_pt": "Ele quer ser jogador de futebol."
+    },
+    {
+      "word_en": "I am good at tennis",
+      "word_pt": "Eu sou bom em tênis",
+      "example_sentence_en": "I am good at tennis, but not at football.",
+      "example_sentence_pt": "Eu sou bom em tênis, mas não em futebol."
+    },
+    {
+      "word_en": "It was a draw",
+      "word_pt": "Foi empate",
+      "example_sentence_en": "Nobody won. It was a draw.",
+      "example_sentence_pt": "Ninguém ganhou. Foi empate."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B1 - Aprender um idioma",
+  "theme": "Aprender idiomas",
+  "objective": "Falar de como você estuda.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "improve my pronunciation",
+        "phrase_pt": "melhorar minha pronúncia",
+        "word_by_word": [
+          {
+            "en": "improve",
+            "pt": "melhorar"
+          },
+          {
+            "en": "my pronunciation",
+            "pt": "minha pronúncia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "learn it by heart",
+        "phrase_pt": "aprender de cor",
+        "word_by_word": [
+          {
+            "en": "learn",
+            "pt": "aprender"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          },
+          {
+            "en": "by heart",
+            "pt": "de cor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "look up a word",
+        "phrase_pt": "procurar uma palavra",
+        "word_by_word": [
+          {
+            "en": "look up",
+            "pt": "procurar"
+          },
+          {
+            "en": "a word",
+            "pt": "uma palavra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make mistakes",
+        "phrase_pt": "cometer erros",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "cometer"
+          },
+          {
+            "en": "mistakes",
+            "pt": "erros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take notes",
+        "phrase_pt": "fazer anotações",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "fazer"
+          },
+          {
+            "en": "notes",
+            "pt": "anotações"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What does this word mean?",
+        "phrase_pt": "O que esta palavra significa?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "does this word",
+            "pt": "esta palavra"
+          },
+          {
+            "en": "mean",
+            "pt": "significa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Could you speak more slowly?",
+        "phrase_pt": "Você poderia falar mais devagar?",
+        "word_by_word": [
+          {
+            "en": "Could you",
+            "pt": "você poderia"
+          },
+          {
+            "en": "speak",
+            "pt": "falar"
+          },
+          {
+            "en": "more slowly",
+            "pt": "mais devagar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "keep practising",
+        "phrase_pt": "continuar praticando",
+        "word_by_word": [
+          {
+            "en": "keep",
+            "pt": "continuar"
+          },
+          {
+            "en": "practising",
+            "pt": "praticando"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "improve my pronunciation",
+      "word_pt": "melhorar minha pronúncia",
+      "example_sentence_en": "I listen to songs to improve my pronunciation.",
+      "example_sentence_pt": "Eu ouço músicas para melhorar minha pronúncia."
+    },
+    {
+      "word_en": "learn it by heart",
+      "word_pt": "aprender de cor",
+      "example_sentence_en": "It is a short poem. Learn it by heart.",
+      "example_sentence_pt": "É um poema curto. Aprenda de cor."
+    },
+    {
+      "word_en": "look up a word",
+      "word_pt": "procurar uma palavra",
+      "example_sentence_en": "I look up a word when I do not know it.",
+      "example_sentence_pt": "Eu procuro uma palavra quando não a conheço."
+    },
+    {
+      "word_en": "make mistakes",
+      "word_pt": "cometer erros",
+      "example_sentence_en": "Do not be afraid to make mistakes.",
+      "example_sentence_pt": "Não tenha medo de cometer erros."
+    },
+    {
+      "word_en": "take notes",
+      "word_pt": "fazer anotações",
+      "example_sentence_en": "I always take notes in class.",
+      "example_sentence_pt": "Eu sempre faço anotações na aula."
+    },
+    {
+      "word_en": "What does this word mean?",
+      "word_pt": "O que esta palavra significa?",
+      "example_sentence_en": "Sorry, what does this word mean?",
+      "example_sentence_pt": "Desculpe, o que esta palavra significa?"
+    },
+    {
+      "word_en": "Could you speak more slowly?",
+      "word_pt": "Você poderia falar mais devagar?",
+      "example_sentence_en": "I am still learning. Could you speak more slowly?",
+      "example_sentence_pt": "Ainda estou aprendendo. Você poderia falar mais devagar?"
+    },
+    {
+      "word_en": "keep practising",
+      "word_pt": "continuar praticando",
+      "example_sentence_en": "You will get there if you keep practising.",
+      "example_sentence_pt": "Você chega lá se continuar praticando."
+    }
+  ]
+}

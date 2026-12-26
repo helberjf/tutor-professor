@@ -1,0 +1,186 @@
+{
+  "title": "Francês B2 - Descrever gráficos",
+  "theme": "Gráficos",
+  "objective": "Explicar altas, quedas e proporções.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Les ventes ont augmenté",
+        "phrase_pt": "As vendas aumentaram",
+        "word_by_word": [
+          {
+            "en": "Les ventes",
+            "pt": "as vendas"
+          },
+          {
+            "en": "ont augmenté",
+            "pt": "aumentaram"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une forte baisse",
+        "phrase_pt": "uma forte queda",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "forte",
+            "pt": "forte"
+          },
+          {
+            "en": "baisse",
+            "pt": "queda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rester stable",
+        "phrase_pt": "permanecer estável",
+        "word_by_word": [
+          {
+            "en": "rester",
+            "pt": "ficar"
+          },
+          {
+            "en": "stable",
+            "pt": "estável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "atteindre un sommet",
+        "phrase_pt": "atingir um pico",
+        "word_by_word": [
+          {
+            "en": "atteindre",
+            "pt": "atingir"
+          },
+          {
+            "en": "un sommet",
+            "pt": "um cume"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la majorité des Français",
+        "phrase_pt": "a maioria dos franceses",
+        "word_by_word": [
+          {
+            "en": "la majorité",
+            "pt": "a maioria"
+          },
+          {
+            "en": "des Français",
+            "pt": "dos franceses"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un tiers des étudiants",
+        "phrase_pt": "um terço dos estudantes",
+        "word_by_word": [
+          {
+            "en": "un tiers",
+            "pt": "um terço"
+          },
+          {
+            "en": "des étudiants",
+            "pt": "dos estudantes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "par rapport à l'année dernière",
+        "phrase_pt": "em relação ao ano passado",
+        "word_by_word": [
+          {
+            "en": "par rapport",
+            "pt": "em relação"
+          },
+          {
+            "en": "à l'année",
+            "pt": "ao ano"
+          },
+          {
+            "en": "dernière",
+            "pt": "passado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "deux fois plus élevé",
+        "phrase_pt": "duas vezes mais alto",
+        "word_by_word": [
+          {
+            "en": "deux fois",
+            "pt": "duas vezes"
+          },
+          {
+            "en": "plus",
+            "pt": "mais"
+          },
+          {
+            "en": "élevé",
+            "pt": "alto"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Les ventes ont augmenté",
+      "word_pt": "As vendas aumentaram",
+      "example_sentence_en": "Les ventes ont augmenté de dix pour cent.",
+      "example_sentence_pt": "As vendas aumentaram dez por cento."
+    },
+    {
+      "word_en": "une forte baisse",
+      "word_pt": "uma forte queda",
+      "example_sentence_en": "On observe une forte baisse en mars.",
+      "example_sentence_pt": "Observa-se uma forte queda em março."
+    },
+    {
+      "word_en": "rester stable",
+      "word_pt": "permanecer estável",
+      "example_sentence_en": "Le chômage devrait rester stable.",
+      "example_sentence_pt": "O desemprego deve permanecer estável."
+    },
+    {
+      "word_en": "atteindre un sommet",
+      "word_pt": "atingir um pico",
+      "example_sentence_en": "Les prix vont atteindre un sommet cet été.",
+      "example_sentence_pt": "Os preços vão atingir um pico neste verão."
+    },
+    {
+      "word_en": "la majorité des Français",
+      "word_pt": "a maioria dos franceses",
+      "example_sentence_en": "La majorité des Français part en août.",
+      "example_sentence_pt": "A maioria dos franceses viaja em agosto."
+    },
+    {
+      "word_en": "un tiers des étudiants",
+      "word_pt": "um terço dos estudantes",
+      "example_sentence_en": "Un tiers des étudiants travaille le soir.",
+      "example_sentence_pt": "Um terço dos estudantes trabalha à noite."
+    },
+    {
+      "word_en": "par rapport à l'année dernière",
+      "word_pt": "em relação ao ano passado",
+      "example_sentence_en": "C'est mieux par rapport à l'année dernière.",
+      "example_sentence_pt": "Está melhor em relação ao ano passado."
+    },
+    {
+      "word_en": "deux fois plus élevé",
+      "word_pt": "duas vezes mais alto",
+      "example_sentence_en": "Le taux est deux fois plus élevé qu'en 2010.",
+      "example_sentence_pt": "A taxa é duas vezes mais alta do que em 2010."
+    }
+  ]
+}

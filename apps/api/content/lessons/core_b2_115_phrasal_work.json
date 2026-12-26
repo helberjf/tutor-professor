@@ -1,0 +1,174 @@
+{
+  "title": "Inglês B2 - Phrasal verbs no trabalho",
+  "theme": "Phrasal verbs",
+  "objective": "Usar os phrasal verbs mais comuns do escritório.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "take over the project",
+        "phrase_pt": "assumir o projeto",
+        "word_by_word": [
+          {
+            "en": "take over",
+            "pt": "assumir"
+          },
+          {
+            "en": "the project",
+            "pt": "o projeto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "carry out a survey",
+        "phrase_pt": "realizar uma pesquisa",
+        "word_by_word": [
+          {
+            "en": "carry out",
+            "pt": "realizar"
+          },
+          {
+            "en": "a survey",
+            "pt": "uma pesquisa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "set up a company",
+        "phrase_pt": "abrir uma empresa",
+        "word_by_word": [
+          {
+            "en": "set up",
+            "pt": "abrir"
+          },
+          {
+            "en": "a company",
+            "pt": "uma empresa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lay off staff",
+        "phrase_pt": "demitir funcionários",
+        "word_by_word": [
+          {
+            "en": "lay off",
+            "pt": "demitir"
+          },
+          {
+            "en": "staff",
+            "pt": "funcionários"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bring up the subject",
+        "phrase_pt": "tocar no assunto",
+        "word_by_word": [
+          {
+            "en": "bring up",
+            "pt": "trazer à tona"
+          },
+          {
+            "en": "the subject",
+            "pt": "o assunto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "call off the event",
+        "phrase_pt": "cancelar o evento",
+        "word_by_word": [
+          {
+            "en": "call off",
+            "pt": "cancelar"
+          },
+          {
+            "en": "the event",
+            "pt": "o evento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fill in the form",
+        "phrase_pt": "preencher o formulário",
+        "word_by_word": [
+          {
+            "en": "fill in",
+            "pt": "preencher"
+          },
+          {
+            "en": "the form",
+            "pt": "o formulário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hand in the report",
+        "phrase_pt": "entregar o relatório",
+        "word_by_word": [
+          {
+            "en": "hand in",
+            "pt": "entregar"
+          },
+          {
+            "en": "the report",
+            "pt": "o relatório"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "take over the project",
+      "word_pt": "assumir o projeto",
+      "example_sentence_en": "Marta will take over the project next month.",
+      "example_sentence_pt": "A Marta vai assumir o projeto no mês que vem."
+    },
+    {
+      "word_en": "carry out a survey",
+      "word_pt": "realizar uma pesquisa",
+      "example_sentence_en": "They want to carry out a survey among customers.",
+      "example_sentence_pt": "Eles querem realizar uma pesquisa entre os clientes."
+    },
+    {
+      "word_en": "set up a company",
+      "word_pt": "abrir uma empresa",
+      "example_sentence_en": "It took her a year to set up a company.",
+      "example_sentence_pt": "Ela levou um ano para abrir uma empresa."
+    },
+    {
+      "word_en": "lay off staff",
+      "word_pt": "demitir funcionários",
+      "example_sentence_en": "The factory had to lay off staff.",
+      "example_sentence_pt": "A fábrica teve que demitir funcionários."
+    },
+    {
+      "word_en": "bring up the subject",
+      "word_pt": "tocar no assunto",
+      "example_sentence_en": "Nobody wanted to bring up the subject.",
+      "example_sentence_pt": "Ninguém queria tocar no assunto."
+    },
+    {
+      "word_en": "call off the event",
+      "word_pt": "cancelar o evento",
+      "example_sentence_en": "They had to call off the event because of the storm.",
+      "example_sentence_pt": "Eles tiveram que cancelar o evento por causa da tempestade."
+    },
+    {
+      "word_en": "fill in the form",
+      "word_pt": "preencher o formulário",
+      "example_sentence_en": "Please fill in the form in capital letters.",
+      "example_sentence_pt": "Por favor, preencha o formulário em letras maiúsculas."
+    },
+    {
+      "word_en": "hand in the report",
+      "word_pt": "entregar o relatório",
+      "example_sentence_en": "You must hand in the report by Monday.",
+      "example_sentence_pt": "Você deve entregar o relatório até segunda-feira."
+    }
+  ]
+}

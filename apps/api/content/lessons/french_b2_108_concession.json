@@ -1,0 +1,198 @@
+{
+  "title": "Francês B2 - Apesar de, embora, mesmo assim",
+  "theme": "Concessão",
+  "objective": "Reconhecer um ponto e manter o seu.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "malgré la pluie",
+        "phrase_pt": "apesar da chuva",
+        "word_by_word": [
+          {
+            "en": "malgré",
+            "pt": "apesar de"
+          },
+          {
+            "en": "la pluie",
+            "pt": "a chuva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bien qu'il soit tard",
+        "phrase_pt": "embora seja tarde",
+        "word_by_word": [
+          {
+            "en": "bien",
+            "pt": "embora"
+          },
+          {
+            "en": "qu'il soit",
+            "pt": "que seja"
+          },
+          {
+            "en": "tard",
+            "pt": "tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "même si c'est cher",
+        "phrase_pt": "mesmo que seja caro",
+        "word_by_word": [
+          {
+            "en": "même si",
+            "pt": "mesmo se"
+          },
+          {
+            "en": "c'est",
+            "pt": "é"
+          },
+          {
+            "en": "cher",
+            "pt": "caro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tout de même",
+        "phrase_pt": "mesmo assim",
+        "word_by_word": [
+          {
+            "en": "tout",
+            "pt": "tudo"
+          },
+          {
+            "en": "de même",
+            "pt": "do mesmo jeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il a beau essayer",
+        "phrase_pt": "Por mais que ele tente",
+        "word_by_word": [
+          {
+            "en": "Il a beau",
+            "pt": "ele em vão"
+          },
+          {
+            "en": "essayer",
+            "pt": "tentar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sans pour autant abandonner",
+        "phrase_pt": "sem por isso desistir",
+        "word_by_word": [
+          {
+            "en": "sans",
+            "pt": "sem"
+          },
+          {
+            "en": "pour autant",
+            "pt": "por isso"
+          },
+          {
+            "en": "abandonner",
+            "pt": "desistir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "alors que tout allait bien",
+        "phrase_pt": "enquanto tudo ia bem",
+        "word_by_word": [
+          {
+            "en": "alors que",
+            "pt": "enquanto"
+          },
+          {
+            "en": "tout",
+            "pt": "tudo"
+          },
+          {
+            "en": "allait bien",
+            "pt": "ia bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Certes, mais ce n'est pas suffisant",
+        "phrase_pt": "É verdade, mas não basta",
+        "word_by_word": [
+          {
+            "en": "Certes",
+            "pt": "certamente"
+          },
+          {
+            "en": "mais",
+            "pt": "mas"
+          },
+          {
+            "en": "ce n'est pas",
+            "pt": "não é"
+          },
+          {
+            "en": "suffisant",
+            "pt": "suficiente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "malgré la pluie",
+      "word_pt": "apesar da chuva",
+      "example_sentence_en": "Nous sommes sortis malgré la pluie.",
+      "example_sentence_pt": "Nós saímos apesar da chuva."
+    },
+    {
+      "word_en": "bien qu'il soit tard",
+      "word_pt": "embora seja tarde",
+      "example_sentence_en": "Bien qu'il soit tard, je vais continuer.",
+      "example_sentence_pt": "Embora seja tarde, vou continuar."
+    },
+    {
+      "word_en": "même si c'est cher",
+      "word_pt": "mesmo que seja caro",
+      "example_sentence_en": "Je l'achèterai même si c'est cher.",
+      "example_sentence_pt": "Eu vou comprar mesmo que seja caro."
+    },
+    {
+      "word_en": "tout de même",
+      "word_pt": "mesmo assim",
+      "example_sentence_en": "Il était malade, mais il est venu tout de même.",
+      "example_sentence_pt": "Ele estava doente, mas veio mesmo assim."
+    },
+    {
+      "word_en": "Il a beau essayer",
+      "word_pt": "Por mais que ele tente",
+      "example_sentence_en": "Il a beau essayer, il n'y arrive pas.",
+      "example_sentence_pt": "Por mais que ele tente, não consegue."
+    },
+    {
+      "word_en": "sans pour autant abandonner",
+      "word_pt": "sem por isso desistir",
+      "example_sentence_en": "Elle ralentit sans pour autant abandonner.",
+      "example_sentence_pt": "Ela diminui o ritmo sem por isso desistir."
+    },
+    {
+      "word_en": "alors que tout allait bien",
+      "word_pt": "enquanto tudo ia bem",
+      "example_sentence_en": "Elle est partie alors que tout allait bien.",
+      "example_sentence_pt": "Ela foi embora enquanto tudo ia bem."
+    },
+    {
+      "word_en": "Certes, mais ce n'est pas suffisant",
+      "word_pt": "É verdade, mas não basta",
+      "example_sentence_en": "Il a fait des efforts. Certes, mais ce n'est pas suffisant.",
+      "example_sentence_pt": "Ele se esforçou. É verdade, mas não basta."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Ter que e precisar",
+  "theme": "Obrigação",
+  "objective": "Dizer o que é preciso fazer.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il faut partir",
+        "phrase_pt": "É preciso ir embora",
+        "word_by_word": [
+          {
+            "en": "Il faut",
+            "pt": "é preciso"
+          },
+          {
+            "en": "partir",
+            "pt": "ir embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je dois travailler",
+        "phrase_pt": "Eu tenho que trabalhar",
+        "word_by_word": [
+          {
+            "en": "Je dois",
+            "pt": "eu devo"
+          },
+          {
+            "en": "travailler",
+            "pt": "trabalhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu dois te reposer",
+        "phrase_pt": "Você tem que descansar",
+        "word_by_word": [
+          {
+            "en": "Tu dois",
+            "pt": "você deve"
+          },
+          {
+            "en": "te reposer",
+            "pt": "descansar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai besoin de toi",
+        "phrase_pt": "Eu preciso de você",
+        "word_by_word": [
+          {
+            "en": "J'ai besoin",
+            "pt": "eu preciso"
+          },
+          {
+            "en": "de toi",
+            "pt": "de você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il ne faut pas oublier",
+        "phrase_pt": "Não se pode esquecer",
+        "word_by_word": [
+          {
+            "en": "Il ne faut pas",
+            "pt": "não se deve"
+          },
+          {
+            "en": "oublier",
+            "pt": "esquecer"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous devez attendre ici",
+        "phrase_pt": "Vocês têm que esperar aqui",
+        "word_by_word": [
+          {
+            "en": "Vous devez",
+            "pt": "vocês devem"
+          },
+          {
+            "en": "attendre",
+            "pt": "esperar"
+          },
+          {
+            "en": "ici",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est obligatoire",
+        "phrase_pt": "É obrigatório",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "obligatoire",
+            "pt": "obrigatório"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est interdit",
+        "phrase_pt": "É proibido",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "interdit",
+            "pt": "proibido"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il faut partir",
+      "word_pt": "É preciso ir embora",
+      "example_sentence_en": "Il faut partir maintenant.",
+      "example_sentence_pt": "É preciso ir embora agora."
+    },
+    {
+      "word_en": "Je dois travailler",
+      "word_pt": "Eu tenho que trabalhar",
+      "example_sentence_en": "Je dois travailler demain matin.",
+      "example_sentence_pt": "Eu tenho que trabalhar amanhã de manhã."
+    },
+    {
+      "word_en": "Tu dois te reposer",
+      "word_pt": "Você tem que descansar",
+      "example_sentence_en": "Tu es malade, tu dois te reposer.",
+      "example_sentence_pt": "Você está doente, tem que descansar."
+    },
+    {
+      "word_en": "J'ai besoin de toi",
+      "word_pt": "Eu preciso de você",
+      "example_sentence_en": "J'ai besoin de toi pour porter la table.",
+      "example_sentence_pt": "Eu preciso de você para carregar a mesa."
+    },
+    {
+      "word_en": "Il ne faut pas oublier",
+      "word_pt": "Não se pode esquecer",
+      "example_sentence_en": "Il ne faut pas oublier les passeports.",
+      "example_sentence_pt": "Não se pode esquecer os passaportes."
+    },
+    {
+      "word_en": "Vous devez attendre ici",
+      "word_pt": "Vocês têm que esperar aqui",
+      "example_sentence_en": "Vous devez attendre ici cinq minutes.",
+      "example_sentence_pt": "Vocês têm que esperar aqui cinco minutos."
+    },
+    {
+      "word_en": "C'est obligatoire",
+      "word_pt": "É obrigatório",
+      "example_sentence_en": "Le casque ? Oui, c'est obligatoire.",
+      "example_sentence_pt": "O capacete? Sim, é obrigatório."
+    },
+    {
+      "word_en": "C'est interdit",
+      "word_pt": "É proibido",
+      "example_sentence_en": "Ne fumez pas ici, c'est interdit.",
+      "example_sentence_pt": "Não fumem aqui, é proibido."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B1 - Dinheiro",
+  "theme": "Dinheiro",
+  "objective": "Falar de gastos, empréstimos e economia.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "save money",
+        "phrase_pt": "economizar dinheiro",
+        "word_by_word": [
+          {
+            "en": "save",
+            "pt": "economizar"
+          },
+          {
+            "en": "money",
+            "pt": "dinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I cannot afford it",
+        "phrase_pt": "Eu não tenho dinheiro para isso",
+        "word_by_word": [
+          {
+            "en": "I cannot",
+            "pt": "eu não posso"
+          },
+          {
+            "en": "afford",
+            "pt": "pagar"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can you lend me ten dollars?",
+        "phrase_pt": "Você pode me emprestar dez dólares?",
+        "word_by_word": [
+          {
+            "en": "Can you",
+            "pt": "você pode"
+          },
+          {
+            "en": "lend me",
+            "pt": "me emprestar"
+          },
+          {
+            "en": "ten dollars",
+            "pt": "dez dólares"
+          }
+        ]
+      },
+      {
+        "phrase_en": "borrow some money",
+        "phrase_pt": "pegar dinheiro emprestado",
+        "word_by_word": [
+          {
+            "en": "borrow",
+            "pt": "pegar emprestado"
+          },
+          {
+            "en": "some money",
+            "pt": "algum dinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pay in instalments",
+        "phrase_pt": "pagar em parcelas",
+        "word_by_word": [
+          {
+            "en": "pay",
+            "pt": "pagar"
+          },
+          {
+            "en": "in instalments",
+            "pt": "em parcelas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "open a bank account",
+        "phrase_pt": "abrir uma conta no banco",
+        "word_by_word": [
+          {
+            "en": "open",
+            "pt": "abrir"
+          },
+          {
+            "en": "a bank account",
+            "pt": "uma conta no banco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "withdraw some cash",
+        "phrase_pt": "sacar dinheiro",
+        "word_by_word": [
+          {
+            "en": "withdraw",
+            "pt": "sacar"
+          },
+          {
+            "en": "some cash",
+            "pt": "dinheiro vivo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is a waste of money",
+        "phrase_pt": "É um desperdício de dinheiro",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "é"
+          },
+          {
+            "en": "a waste",
+            "pt": "um desperdício"
+          },
+          {
+            "en": "of money",
+            "pt": "de dinheiro"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "save money",
+      "word_pt": "economizar dinheiro",
+      "example_sentence_en": "We are trying to save money for a trip.",
+      "example_sentence_pt": "Estamos tentando economizar dinheiro para uma viagem."
+    },
+    {
+      "word_en": "I cannot afford it",
+      "word_pt": "Eu não tenho dinheiro para isso",
+      "example_sentence_en": "It is a lovely car, but i cannot afford it.",
+      "example_sentence_pt": "É um carro lindo, mas eu não tenho dinheiro para isso."
+    },
+    {
+      "word_en": "Can you lend me ten dollars?",
+      "word_pt": "Você pode me emprestar dez dólares?",
+      "example_sentence_en": "Can you lend me ten dollars until Friday?",
+      "example_sentence_pt": "Você pode me emprestar dez dólares até sexta-feira?"
+    },
+    {
+      "word_en": "borrow some money",
+      "word_pt": "pegar dinheiro emprestado",
+      "example_sentence_en": "I had to borrow some money from my sister.",
+      "example_sentence_pt": "Eu tive que pegar dinheiro emprestado da minha irmã."
+    },
+    {
+      "word_en": "pay in instalments",
+      "word_pt": "pagar em parcelas",
+      "example_sentence_en": "Is it possible to pay in instalments?",
+      "example_sentence_pt": "É possível pagar em parcelas?"
+    },
+    {
+      "word_en": "open a bank account",
+      "word_pt": "abrir uma conta no banco",
+      "example_sentence_en": "You need an ID to open a bank account.",
+      "example_sentence_pt": "Você precisa de um documento para abrir uma conta no banco."
+    },
+    {
+      "word_en": "withdraw some cash",
+      "word_pt": "sacar dinheiro",
+      "example_sentence_en": "I need to withdraw some cash before the market.",
+      "example_sentence_pt": "Eu preciso sacar dinheiro antes da feira."
+    },
+    {
+      "word_en": "It is a waste of money",
+      "word_pt": "É um desperdício de dinheiro",
+      "example_sentence_en": "Do not buy that. It is a waste of money.",
+      "example_sentence_pt": "Não compre isso. É um desperdício de dinheiro."
+    }
+  ]
+}

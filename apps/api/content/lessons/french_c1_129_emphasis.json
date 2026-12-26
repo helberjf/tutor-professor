@@ -1,0 +1,206 @@
+{
+  "title": "Francês C1 - Dar ênfase",
+  "theme": "Ênfase",
+  "objective": "Destacar a parte mais importante da frase.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Ce qui compte, c'est l'effort",
+        "phrase_pt": "O que importa é o esforço",
+        "word_by_word": [
+          {
+            "en": "Ce qui compte",
+            "pt": "o que conta"
+          },
+          {
+            "en": "c'est",
+            "pt": "é"
+          },
+          {
+            "en": "l'effort",
+            "pt": "o esforço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est toi qui décides",
+        "phrase_pt": "É você quem decide",
+        "word_by_word": [
+          {
+            "en": "C'est toi",
+            "pt": "é você"
+          },
+          {
+            "en": "qui décides",
+            "pt": "quem decide"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est là que tout commence",
+        "phrase_pt": "É aí que tudo começa",
+        "word_by_word": [
+          {
+            "en": "C'est là",
+            "pt": "é aí"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          },
+          {
+            "en": "tout commence",
+            "pt": "tudo começa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ce dont on manque, c'est de temps",
+        "phrase_pt": "O que nos falta é tempo",
+        "word_by_word": [
+          {
+            "en": "Ce dont",
+            "pt": "aquilo de que"
+          },
+          {
+            "en": "on manque",
+            "pt": "a gente carece"
+          },
+          {
+            "en": "c'est de temps",
+            "pt": "é tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "non seulement drôle, mais aussi utile",
+        "phrase_pt": "não só engraçado, mas também útil",
+        "word_by_word": [
+          {
+            "en": "non seulement",
+            "pt": "não só"
+          },
+          {
+            "en": "drôle",
+            "pt": "engraçado"
+          },
+          {
+            "en": "mais aussi",
+            "pt": "mas também"
+          },
+          {
+            "en": "utile",
+            "pt": "útil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à peine était-il parti",
+        "phrase_pt": "mal ele tinha saído",
+        "word_by_word": [
+          {
+            "en": "à peine",
+            "pt": "mal"
+          },
+          {
+            "en": "était-il",
+            "pt": "ele tinha"
+          },
+          {
+            "en": "parti",
+            "pt": "saído"
+          }
+        ]
+      },
+      {
+        "phrase_en": "d'autant plus que",
+        "phrase_pt": "ainda mais porque",
+        "word_by_word": [
+          {
+            "en": "d'autant",
+            "pt": "tanto"
+          },
+          {
+            "en": "plus",
+            "pt": "mais"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bel et bien",
+        "phrase_pt": "de fato",
+        "word_by_word": [
+          {
+            "en": "bel",
+            "pt": "belo"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Ce qui compte, c'est l'effort",
+      "word_pt": "O que importa é o esforço",
+      "example_sentence_en": "Peu importe la note : ce qui compte, c'est l'effort.",
+      "example_sentence_pt": "Não importa a nota: o que importa é o esforço."
+    },
+    {
+      "word_en": "C'est toi qui décides",
+      "word_pt": "É você quem decide",
+      "example_sentence_en": "Fais comme tu veux, c'est toi qui décides.",
+      "example_sentence_pt": "Faça como quiser, é você quem decide."
+    },
+    {
+      "word_en": "C'est là que tout commence",
+      "word_pt": "É aí que tudo começa",
+      "example_sentence_en": "Regardez cette porte : c'est là que tout commence.",
+      "example_sentence_pt": "Olhem esta porta: é aí que tudo começa."
+    },
+    {
+      "word_en": "Ce dont on manque, c'est de temps",
+      "word_pt": "O que nos falta é tempo",
+      "example_sentence_en": "L'argent existe ; ce dont on manque, c'est de temps.",
+      "example_sentence_pt": "Dinheiro existe; o que nos falta é tempo."
+    },
+    {
+      "word_en": "non seulement drôle, mais aussi utile",
+      "word_pt": "não só engraçado, mas também útil",
+      "example_sentence_en": "Ce livre est non seulement drôle, mais aussi utile.",
+      "example_sentence_pt": "Este livro é não só engraçado, mas também útil."
+    },
+    {
+      "word_en": "à peine était-il parti",
+      "word_pt": "mal ele tinha saído",
+      "example_sentence_en": "À peine était-il parti que le téléphone sonna.",
+      "example_sentence_pt": "Mal ele tinha saído, o telefone tocou."
+    },
+    {
+      "word_en": "d'autant plus que",
+      "word_pt": "ainda mais porque",
+      "example_sentence_en": "Je suis surprise, d'autant plus que tu détestes voyager.",
+      "example_sentence_pt": "Estou surpresa, ainda mais porque você detesta viajar."
+    },
+    {
+      "word_en": "bel et bien",
+      "word_pt": "de fato",
+      "example_sentence_en": "Il a bel et bien disparu.",
+      "example_sentence_pt": "Ele de fato desapareceu."
+    }
+  ]
+}

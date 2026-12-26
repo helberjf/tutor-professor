@@ -1,0 +1,166 @@
+{
+  "title": "Inglês A1 - Números maiores e quantidades",
+  "theme": "Quantidades",
+  "objective": "Contar além de dez e falar de quantidade.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "eleven, twelve",
+        "phrase_pt": "onze, doze",
+        "word_by_word": [
+          {
+            "en": "eleven",
+            "pt": "onze"
+          },
+          {
+            "en": "twelve",
+            "pt": "doze"
+          }
+        ]
+      },
+      {
+        "phrase_en": "twenty, thirty",
+        "phrase_pt": "vinte, trinta",
+        "word_by_word": [
+          {
+            "en": "twenty",
+            "pt": "vinte"
+          },
+          {
+            "en": "thirty",
+            "pt": "trinta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "one hundred",
+        "phrase_pt": "cem",
+        "word_by_word": [
+          {
+            "en": "one hundred",
+            "pt": "cem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a thousand",
+        "phrase_pt": "mil",
+        "word_by_word": [
+          {
+            "en": "a thousand",
+            "pt": "mil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "half of it",
+        "phrase_pt": "a metade",
+        "word_by_word": [
+          {
+            "en": "half",
+            "pt": "metade"
+          },
+          {
+            "en": "of it",
+            "pt": "disso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a pair of gloves",
+        "phrase_pt": "um par de luvas",
+        "word_by_word": [
+          {
+            "en": "a pair of",
+            "pt": "um par de"
+          },
+          {
+            "en": "gloves",
+            "pt": "luvas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a lot of work",
+        "phrase_pt": "muito trabalho",
+        "word_by_word": [
+          {
+            "en": "a lot of",
+            "pt": "muito"
+          },
+          {
+            "en": "work",
+            "pt": "trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "only one",
+        "phrase_pt": "só um",
+        "word_by_word": [
+          {
+            "en": "only",
+            "pt": "só"
+          },
+          {
+            "en": "one",
+            "pt": "um"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "eleven, twelve",
+      "word_pt": "onze, doze",
+      "example_sentence_en": "I count: ten, eleven, twelve.",
+      "example_sentence_pt": "Eu conto: dez, onze, doze."
+    },
+    {
+      "word_en": "twenty, thirty",
+      "word_pt": "vinte, trinta",
+      "example_sentence_en": "The prices are ten, twenty, thirty and forty.",
+      "example_sentence_pt": "Os preços são dez, vinte, trinta e quarenta."
+    },
+    {
+      "word_en": "one hundred",
+      "word_pt": "cem",
+      "example_sentence_en": "It costs one hundred dollars.",
+      "example_sentence_pt": "Custa cem dólares."
+    },
+    {
+      "word_en": "a thousand",
+      "word_pt": "mil",
+      "example_sentence_en": "There are a thousand people here.",
+      "example_sentence_pt": "Há mil pessoas aqui."
+    },
+    {
+      "word_en": "half of it",
+      "word_pt": "a metade",
+      "example_sentence_en": "I ate only half of it.",
+      "example_sentence_pt": "Eu comi só a metade."
+    },
+    {
+      "word_en": "a pair of gloves",
+      "word_pt": "um par de luvas",
+      "example_sentence_en": "I need a pair of gloves.",
+      "example_sentence_pt": "Eu preciso de um par de luvas."
+    },
+    {
+      "word_en": "a lot of work",
+      "word_pt": "muito trabalho",
+      "example_sentence_en": "I have a lot of work today.",
+      "example_sentence_pt": "Eu tenho muito trabalho hoje."
+    },
+    {
+      "word_en": "only one",
+      "word_pt": "só um",
+      "example_sentence_en": "I have only one brother.",
+      "example_sentence_pt": "Eu tenho só um irmão."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Este, aquele, meu e seu",
+  "theme": "Este e aquele",
+  "objective": "Mostrar coisas e dizer de quem são.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "ce livre",
+        "phrase_pt": "este livro",
+        "word_by_word": [
+          {
+            "en": "ce",
+            "pt": "este"
+          },
+          {
+            "en": "livre",
+            "pt": "livro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cette voiture",
+        "phrase_pt": "este carro",
+        "word_by_word": [
+          {
+            "en": "cette",
+            "pt": "este"
+          },
+          {
+            "en": "voiture",
+            "pt": "carro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ces chaussures",
+        "phrase_pt": "estes sapatos",
+        "word_by_word": [
+          {
+            "en": "ces",
+            "pt": "estes"
+          },
+          {
+            "en": "chaussures",
+            "pt": "sapatos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est à toi ?",
+        "phrase_pt": "É seu?",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "à toi",
+            "pt": "seu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est à moi",
+        "phrase_pt": "É meu",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "à moi",
+            "pt": "meu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À qui est ce manteau ?",
+        "phrase_pt": "De quem é este casaco?",
+        "word_by_word": [
+          {
+            "en": "À qui",
+            "pt": "de quem"
+          },
+          {
+            "en": "est",
+            "pt": "é"
+          },
+          {
+            "en": "ce manteau",
+            "pt": "este casaco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "notre maison",
+        "phrase_pt": "nossa casa",
+        "word_by_word": [
+          {
+            "en": "notre",
+            "pt": "nossa"
+          },
+          {
+            "en": "maison",
+            "pt": "casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "leurs enfants",
+        "phrase_pt": "os filhos deles",
+        "word_by_word": [
+          {
+            "en": "leurs",
+            "pt": "deles"
+          },
+          {
+            "en": "enfants",
+            "pt": "filhos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "ce livre",
+      "word_pt": "este livro",
+      "example_sentence_en": "J'aime ce livre.",
+      "example_sentence_pt": "Eu gosto deste livro."
+    },
+    {
+      "word_en": "cette voiture",
+      "word_pt": "este carro",
+      "example_sentence_en": "Cette voiture est très rapide.",
+      "example_sentence_pt": "Este carro é muito rápido."
+    },
+    {
+      "word_en": "ces chaussures",
+      "word_pt": "estes sapatos",
+      "example_sentence_en": "Ces chaussures sont neuves.",
+      "example_sentence_pt": "Estes sapatos são novos."
+    },
+    {
+      "word_en": "C'est à toi ?",
+      "word_pt": "É seu?",
+      "example_sentence_en": "J'ai trouvé un stylo. C'est à toi ?",
+      "example_sentence_pt": "Achei uma caneta. É sua?"
+    },
+    {
+      "word_en": "C'est à moi",
+      "word_pt": "É meu",
+      "example_sentence_en": "Ne touche pas, c'est à moi.",
+      "example_sentence_pt": "Não mexa, é meu."
+    },
+    {
+      "word_en": "À qui est ce manteau ?",
+      "word_pt": "De quem é este casaco?",
+      "example_sentence_en": "Il est joli. À qui est ce manteau ?",
+      "example_sentence_pt": "É bonito. De quem é este casaco?"
+    },
+    {
+      "word_en": "notre maison",
+      "word_pt": "nossa casa",
+      "example_sentence_en": "Notre maison est au bord de la mer.",
+      "example_sentence_pt": "Nossa casa fica à beira-mar."
+    },
+    {
+      "word_en": "leurs enfants",
+      "word_pt": "os filhos deles",
+      "example_sentence_en": "Leurs enfants parlent anglais.",
+      "example_sentence_pt": "Os filhos deles falam inglês."
+    }
+  ]
+}

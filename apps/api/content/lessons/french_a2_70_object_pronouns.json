@@ -1,0 +1,194 @@
+{
+  "title": "Francês A2 - Pronomes: le, la, lui, en, y",
+  "theme": "Pronomes",
+  "objective": "Não repetir o que já foi dito.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je le connais",
+        "phrase_pt": "Eu o conheço",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "connais",
+            "pt": "conheço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je l'ai vue hier",
+        "phrase_pt": "Eu a vi ontem",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "l'ai vue",
+            "pt": "a vi"
+          },
+          {
+            "en": "hier",
+            "pt": "ontem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu peux lui téléphoner ?",
+        "phrase_pt": "Você pode ligar para ele?",
+        "word_by_word": [
+          {
+            "en": "Tu peux",
+            "pt": "você pode"
+          },
+          {
+            "en": "lui",
+            "pt": "para ele"
+          },
+          {
+            "en": "téléphoner",
+            "pt": "ligar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je leur ai écrit",
+        "phrase_pt": "Eu escrevi para eles",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "leur",
+            "pt": "para eles"
+          },
+          {
+            "en": "ai écrit",
+            "pt": "escrevi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'en veux deux",
+        "phrase_pt": "Eu quero dois",
+        "word_by_word": [
+          {
+            "en": "J'en",
+            "pt": "eu disso"
+          },
+          {
+            "en": "veux",
+            "pt": "quero"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'y vais demain",
+        "phrase_pt": "Eu vou lá amanhã",
+        "word_by_word": [
+          {
+            "en": "J'y",
+            "pt": "eu lá"
+          },
+          {
+            "en": "vais",
+            "pt": "vou"
+          },
+          {
+            "en": "demain",
+            "pt": "amanhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Donne-le-moi",
+        "phrase_pt": "Me dê isso",
+        "word_by_word": [
+          {
+            "en": "Donne-le-moi",
+            "pt": "dê isso para mim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'y en a plus",
+        "phrase_pt": "Não tem mais",
+        "word_by_word": [
+          {
+            "en": "Il n'y en a",
+            "pt": "não há disso"
+          },
+          {
+            "en": "plus",
+            "pt": "mais"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je le connais",
+      "word_pt": "Eu o conheço",
+      "example_sentence_en": "Paul ? Oui, je le connais bien.",
+      "example_sentence_pt": "O Paul? Sim, eu o conheço bem."
+    },
+    {
+      "word_en": "Je l'ai vue hier",
+      "word_pt": "Eu a vi ontem",
+      "example_sentence_en": "Marie ? Je l'ai vue hier.",
+      "example_sentence_pt": "A Marie? Eu a vi ontem."
+    },
+    {
+      "word_en": "Tu peux lui téléphoner ?",
+      "word_pt": "Você pode ligar para ele?",
+      "example_sentence_en": "Il est inquiet. Tu peux lui téléphoner ?",
+      "example_sentence_pt": "Ele está preocupado. Você pode ligar para ele?"
+    },
+    {
+      "word_en": "Je leur ai écrit",
+      "word_pt": "Eu escrevi para eles",
+      "example_sentence_en": "Je leur ai écrit la semaine dernière.",
+      "example_sentence_pt": "Eu escrevi para eles na semana passada."
+    },
+    {
+      "word_en": "J'en veux deux",
+      "word_pt": "Eu quero dois",
+      "example_sentence_en": "Des croissants ? Oui, j'en veux deux.",
+      "example_sentence_pt": "Croissants? Sim, eu quero dois."
+    },
+    {
+      "word_en": "J'y vais demain",
+      "word_pt": "Eu vou lá amanhã",
+      "example_sentence_en": "À la banque ? J'y vais demain.",
+      "example_sentence_pt": "Ao banco? Eu vou lá amanhã."
+    },
+    {
+      "word_en": "Donne-le-moi",
+      "word_pt": "Me dê isso",
+      "example_sentence_en": "C'est mon stylo, donne-le-moi !",
+      "example_sentence_pt": "É a minha caneta, me dê!"
+    },
+    {
+      "word_en": "Il n'y en a plus",
+      "word_pt": "Não tem mais",
+      "example_sentence_en": "Du pain ? Désolé, il n'y en a plus.",
+      "example_sentence_pt": "Pão? Desculpe, não tem mais."
+    }
+  ]
+}

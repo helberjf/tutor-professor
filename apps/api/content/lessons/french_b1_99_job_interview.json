@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Entrevista de emprego",
+  "theme": "Entrevista",
+  "objective": "Apresentar-se e responder ao recrutador.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "postuler à un emploi",
+        "phrase_pt": "candidatar-se a uma vaga",
+        "word_by_word": [
+          {
+            "en": "postuler",
+            "pt": "candidatar-se"
+          },
+          {
+            "en": "à un emploi",
+            "pt": "a um emprego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "passer un entretien",
+        "phrase_pt": "fazer uma entrevista",
+        "word_by_word": [
+          {
+            "en": "passer",
+            "pt": "fazer"
+          },
+          {
+            "en": "un entretien",
+            "pt": "uma entrevista"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Parlez-moi de vous",
+        "phrase_pt": "Fale-me sobre você",
+        "word_by_word": [
+          {
+            "en": "Parlez-moi",
+            "pt": "fale-me"
+          },
+          {
+            "en": "de vous",
+            "pt": "de você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quels sont vos points forts ?",
+        "phrase_pt": "Quais são os seus pontos fortes?",
+        "word_by_word": [
+          {
+            "en": "Quels sont",
+            "pt": "quais são"
+          },
+          {
+            "en": "vos",
+            "pt": "os seus"
+          },
+          {
+            "en": "points forts",
+            "pt": "pontos fortes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai trois ans d'expérience",
+        "phrase_pt": "Tenho três anos de experiência",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "trois ans",
+            "pt": "três anos"
+          },
+          {
+            "en": "d'expérience",
+            "pt": "de experiência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "travailler en équipe",
+        "phrase_pt": "trabalhar em equipe",
+        "word_by_word": [
+          {
+            "en": "travailler",
+            "pt": "trabalhar"
+          },
+          {
+            "en": "en équipe",
+            "pt": "em equipe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un contrat à durée déterminée",
+        "phrase_pt": "um contrato por tempo determinado",
+        "word_by_word": [
+          {
+            "en": "un contrat",
+            "pt": "um contrato"
+          },
+          {
+            "en": "à durée",
+            "pt": "com duração"
+          },
+          {
+            "en": "déterminée",
+            "pt": "determinada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quand pourriez-vous commencer ?",
+        "phrase_pt": "Quando você poderia começar?",
+        "word_by_word": [
+          {
+            "en": "Quand",
+            "pt": "quando"
+          },
+          {
+            "en": "pourriez-vous",
+            "pt": "você poderia"
+          },
+          {
+            "en": "commencer",
+            "pt": "começar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "postuler à un emploi",
+      "word_pt": "candidatar-se a uma vaga",
+      "example_sentence_en": "J'aimerais postuler à un emploi dans votre entreprise.",
+      "example_sentence_pt": "Eu gostaria de me candidatar a uma vaga na sua empresa."
+    },
+    {
+      "word_en": "passer un entretien",
+      "word_pt": "fazer uma entrevista",
+      "example_sentence_en": "Je vais passer un entretien lundi.",
+      "example_sentence_pt": "Eu vou fazer uma entrevista na segunda."
+    },
+    {
+      "word_en": "Parlez-moi de vous",
+      "word_pt": "Fale-me sobre você",
+      "example_sentence_en": "Asseyez-vous. Parlez-moi de vous.",
+      "example_sentence_pt": "Sente-se. Fale-me sobre você."
+    },
+    {
+      "word_en": "Quels sont vos points forts ?",
+      "word_pt": "Quais são os seus pontos fortes?",
+      "example_sentence_en": "À votre avis, quels sont vos points forts ?",
+      "example_sentence_pt": "Na sua opinião, quais são os seus pontos fortes?"
+    },
+    {
+      "word_en": "J'ai trois ans d'expérience",
+      "word_pt": "Tenho três anos de experiência",
+      "example_sentence_en": "J'ai trois ans d'expérience dans la vente.",
+      "example_sentence_pt": "Tenho três anos de experiência em vendas."
+    },
+    {
+      "word_en": "travailler en équipe",
+      "word_pt": "trabalhar em equipe",
+      "example_sentence_en": "J'aime beaucoup travailler en équipe.",
+      "example_sentence_pt": "Eu gosto muito de trabalhar em equipe."
+    },
+    {
+      "word_en": "un contrat à durée déterminée",
+      "word_pt": "um contrato por tempo determinado",
+      "example_sentence_en": "Ils proposent un contrat à durée déterminée.",
+      "example_sentence_pt": "Eles oferecem um contrato por tempo determinado."
+    },
+    {
+      "word_en": "Quand pourriez-vous commencer ?",
+      "word_pt": "Quando você poderia começar?",
+      "example_sentence_en": "Dernière question : quand pourriez-vous commencer ?",
+      "example_sentence_pt": "Última pergunta: quando você poderia começar?"
+    }
+  ]
+}

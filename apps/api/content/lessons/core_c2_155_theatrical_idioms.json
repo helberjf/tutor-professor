@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C2 - Expressões que vêm dos livros",
+  "theme": "Expressões literárias",
+  "objective": "Usar expressões que o teatro e a literatura espalharam.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "in my mind's eye",
+        "phrase_pt": "na minha imaginação",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "my mind's",
+            "pt": "da minha mente"
+          },
+          {
+            "en": "eye",
+            "pt": "olho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "wear your heart on your sleeve",
+        "phrase_pt": "demonstrar tudo o que sente",
+        "word_by_word": [
+          {
+            "en": "wear",
+            "pt": "vestir"
+          },
+          {
+            "en": "your heart",
+            "pt": "o seu coração"
+          },
+          {
+            "en": "on your sleeve",
+            "pt": "na sua manga"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in one fell swoop",
+        "phrase_pt": "de uma só vez",
+        "word_by_word": [
+          {
+            "en": "in one",
+            "pt": "em um único"
+          },
+          {
+            "en": "fell swoop",
+            "pt": "golpe certeiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vanish into thin air",
+        "phrase_pt": "sumir sem deixar rastro",
+        "word_by_word": [
+          {
+            "en": "vanish",
+            "pt": "desaparecer"
+          },
+          {
+            "en": "into",
+            "pt": "em"
+          },
+          {
+            "en": "thin air",
+            "pt": "ar rarefeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "neither here nor there",
+        "phrase_pt": "irrelevante",
+        "word_by_word": [
+          {
+            "en": "neither here",
+            "pt": "nem aqui"
+          },
+          {
+            "en": "nor there",
+            "pt": "nem ali"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the be-all and end-all",
+        "phrase_pt": "a coisa mais importante do mundo",
+        "word_by_word": [
+          {
+            "en": "the be-all",
+            "pt": "o tudo"
+          },
+          {
+            "en": "and end-all",
+            "pt": "e o fim de tudo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is method in his madness",
+        "phrase_pt": "A loucura dele tem método",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "method",
+            "pt": "método"
+          },
+          {
+            "en": "in his madness",
+            "pt": "na loucura dele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the plot thickens",
+        "phrase_pt": "a trama se complica",
+        "word_by_word": [
+          {
+            "en": "the plot",
+            "pt": "a trama"
+          },
+          {
+            "en": "thickens",
+            "pt": "fica mais densa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "in my mind's eye",
+      "word_pt": "na minha imaginação",
+      "example_sentence_en": "I can still see the house in my mind's eye.",
+      "example_sentence_pt": "Ainda consigo ver a casa na minha imaginação."
+    },
+    {
+      "word_en": "wear your heart on your sleeve",
+      "word_pt": "demonstrar tudo o que sente",
+      "example_sentence_en": "It is brave to wear your heart on your sleeve.",
+      "example_sentence_pt": "É corajoso demonstrar tudo o que sente."
+    },
+    {
+      "word_en": "in one fell swoop",
+      "word_pt": "de uma só vez",
+      "example_sentence_en": "They closed ten shops in one fell swoop.",
+      "example_sentence_pt": "Eles fecharam dez lojas de uma só vez."
+    },
+    {
+      "word_en": "vanish into thin air",
+      "word_pt": "sumir sem deixar rastro",
+      "example_sentence_en": "Keys do not just vanish into thin air.",
+      "example_sentence_pt": "Chaves não somem simplesmente sem deixar rastro."
+    },
+    {
+      "word_en": "neither here nor there",
+      "word_pt": "irrelevante",
+      "example_sentence_en": "What he earns is neither here nor there.",
+      "example_sentence_pt": "Quanto ele ganha é irrelevante."
+    },
+    {
+      "word_en": "the be-all and end-all",
+      "word_pt": "a coisa mais importante do mundo",
+      "example_sentence_en": "Winning is not the be-all and end-all.",
+      "example_sentence_pt": "Ganhar não é a coisa mais importante do mundo."
+    },
+    {
+      "word_en": "There is method in his madness",
+      "word_pt": "A loucura dele tem método",
+      "example_sentence_en": "It looks chaotic, but there is method in his madness.",
+      "example_sentence_pt": "Parece caótico, mas a loucura dele tem método."
+    },
+    {
+      "word_en": "the plot thickens",
+      "word_pt": "a trama se complica",
+      "example_sentence_en": "A second letter? Ah, the plot thickens!",
+      "example_sentence_pt": "Uma segunda carta? Ah, a trama se complica!"
+    }
+  ]
+}

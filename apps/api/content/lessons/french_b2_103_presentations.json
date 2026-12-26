@@ -1,0 +1,194 @@
+{
+  "title": "Francês B2 - Fazer uma apresentação",
+  "theme": "Apresentações",
+  "objective": "Conduzir uma apresentação do início ao fim.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je vais vous présenter",
+        "phrase_pt": "Vou lhes apresentar",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "vous",
+            "pt": "a vocês"
+          },
+          {
+            "en": "présenter",
+            "pt": "apresentar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans un premier temps",
+        "phrase_pt": "em um primeiro momento",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "un premier",
+            "pt": "um primeiro"
+          },
+          {
+            "en": "temps",
+            "pt": "momento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Passons au point suivant",
+        "phrase_pt": "Passemos ao próximo ponto",
+        "word_by_word": [
+          {
+            "en": "Passons",
+            "pt": "passemos"
+          },
+          {
+            "en": "au point",
+            "pt": "ao ponto"
+          },
+          {
+            "en": "suivant",
+            "pt": "seguinte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Prenons un exemple",
+        "phrase_pt": "Vamos pegar um exemplo",
+        "word_by_word": [
+          {
+            "en": "Prenons",
+            "pt": "peguemos"
+          },
+          {
+            "en": "un exemple",
+            "pt": "um exemplo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "comme le montre ce schéma",
+        "phrase_pt": "como mostra este esquema",
+        "word_by_word": [
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "le montre",
+            "pt": "mostra isso"
+          },
+          {
+            "en": "ce schéma",
+            "pt": "este esquema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Avez-vous des questions ?",
+        "phrase_pt": "Vocês têm perguntas?",
+        "word_by_word": [
+          {
+            "en": "Avez-vous",
+            "pt": "vocês têm"
+          },
+          {
+            "en": "des questions",
+            "pt": "perguntas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pour conclure",
+        "phrase_pt": "para concluir",
+        "word_by_word": [
+          {
+            "en": "pour",
+            "pt": "para"
+          },
+          {
+            "en": "conclure",
+            "pt": "concluir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vous remercie de votre attention",
+        "phrase_pt": "Agradeço a atenção de vocês",
+        "word_by_word": [
+          {
+            "en": "Je vous remercie",
+            "pt": "eu lhes agradeço"
+          },
+          {
+            "en": "de votre",
+            "pt": "pela sua"
+          },
+          {
+            "en": "attention",
+            "pt": "atenção"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je vais vous présenter",
+      "word_pt": "Vou lhes apresentar",
+      "example_sentence_en": "Aujourd'hui, je vais vous présenter notre projet.",
+      "example_sentence_pt": "Hoje, vou lhes apresentar o nosso projeto."
+    },
+    {
+      "word_en": "dans un premier temps",
+      "word_pt": "em um primeiro momento",
+      "example_sentence_en": "Dans un premier temps, nous verrons les chiffres.",
+      "example_sentence_pt": "Em um primeiro momento, veremos os números."
+    },
+    {
+      "word_en": "Passons au point suivant",
+      "word_pt": "Passemos ao próximo ponto",
+      "example_sentence_en": "S'il n'y a pas de questions, passons au point suivant.",
+      "example_sentence_pt": "Se não há perguntas, passemos ao próximo ponto."
+    },
+    {
+      "word_en": "Prenons un exemple",
+      "word_pt": "Vamos pegar um exemplo",
+      "example_sentence_en": "Prenons un exemple, celui de Lyon.",
+      "example_sentence_pt": "Vamos pegar um exemplo, o de Lyon."
+    },
+    {
+      "word_en": "comme le montre ce schéma",
+      "word_pt": "como mostra este esquema",
+      "example_sentence_en": "Comme le montre ce schéma, tout est lié.",
+      "example_sentence_pt": "Como mostra este esquema, tudo está ligado."
+    },
+    {
+      "word_en": "Avez-vous des questions ?",
+      "word_pt": "Vocês têm perguntas?",
+      "example_sentence_en": "Voilà pour la première partie. Avez-vous des questions ?",
+      "example_sentence_pt": "Isso conclui a primeira parte. Vocês têm perguntas?"
+    },
+    {
+      "word_en": "pour conclure",
+      "word_pt": "para concluir",
+      "example_sentence_en": "Pour conclure, je dirais que le bilan est positif.",
+      "example_sentence_pt": "Para concluir, eu diria que o balanço é positivo."
+    },
+    {
+      "word_en": "Je vous remercie de votre attention",
+      "word_pt": "Agradeço a atenção de vocês",
+      "example_sentence_en": "C'est terminé. Je vous remercie de votre attention.",
+      "example_sentence_pt": "Terminei. Agradeço a atenção de vocês."
+    }
+  ]
+}

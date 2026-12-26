@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Meses e estações",
+  "theme": "Meses e estações",
+  "objective": "Falar dos meses e das estações do ano.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "en janvier",
+        "phrase_pt": "em janeiro",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "janvier",
+            "pt": "janeiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en juillet",
+        "phrase_pt": "em julho",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "juillet",
+            "pt": "julho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en décembre",
+        "phrase_pt": "em dezembro",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "décembre",
+            "pt": "dezembro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au printemps",
+        "phrase_pt": "na primavera",
+        "word_by_word": [
+          {
+            "en": "au",
+            "pt": "na"
+          },
+          {
+            "en": "printemps",
+            "pt": "primavera"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en été",
+        "phrase_pt": "no verão",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "été",
+            "pt": "verão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en automne",
+        "phrase_pt": "no outono",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "automne",
+            "pt": "outono"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en hiver",
+        "phrase_pt": "no inverno",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "hiver",
+            "pt": "inverno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Mon anniversaire est en mai",
+        "phrase_pt": "Meu aniversário é em maio",
+        "word_by_word": [
+          {
+            "en": "Mon anniversaire",
+            "pt": "meu aniversário"
+          },
+          {
+            "en": "est",
+            "pt": "é"
+          },
+          {
+            "en": "en mai",
+            "pt": "em maio"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "en janvier",
+      "word_pt": "em janeiro",
+      "example_sentence_en": "Il fait chaud au Brésil en janvier.",
+      "example_sentence_pt": "Faz calor no Brasil em janeiro."
+    },
+    {
+      "word_en": "en juillet",
+      "word_pt": "em julho",
+      "example_sentence_en": "Nous partons en vacances en juillet.",
+      "example_sentence_pt": "Nós saímos de férias em julho."
+    },
+    {
+      "word_en": "en décembre",
+      "word_pt": "em dezembro",
+      "example_sentence_en": "L'année finit en décembre.",
+      "example_sentence_pt": "O ano termina em dezembro."
+    },
+    {
+      "word_en": "au printemps",
+      "word_pt": "na primavera",
+      "example_sentence_en": "Il y a des fleurs au printemps.",
+      "example_sentence_pt": "Há flores na primavera."
+    },
+    {
+      "word_en": "en été",
+      "word_pt": "no verão",
+      "example_sentence_en": "Je vais à la plage en été.",
+      "example_sentence_pt": "Eu vou à praia no verão."
+    },
+    {
+      "word_en": "en automne",
+      "word_pt": "no outono",
+      "example_sentence_en": "Les arbres sont orange en automne.",
+      "example_sentence_pt": "As árvores ficam alaranjadas no outono."
+    },
+    {
+      "word_en": "en hiver",
+      "word_pt": "no inverno",
+      "example_sentence_en": "Il neige ici en hiver.",
+      "example_sentence_pt": "Aqui neva no inverno."
+    },
+    {
+      "word_en": "Mon anniversaire est en mai",
+      "word_pt": "Meu aniversário é em maio",
+      "example_sentence_en": "Mon anniversaire est en mai. Et le tien ?",
+      "example_sentence_pt": "Meu aniversário é em maio. E o seu?"
+    }
+  ]
+}

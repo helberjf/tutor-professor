@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A2 - No fim de semana passado",
+  "theme": "Fim de semana",
+  "objective": "Contar como foi o seu fim de semana.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "What did you do?",
+        "phrase_pt": "O que você fez?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "did you do",
+            "pt": "você fez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I stayed at home",
+        "phrase_pt": "Eu fiquei em casa",
+        "word_by_word": [
+          {
+            "en": "I stayed",
+            "pt": "eu fiquei"
+          },
+          {
+            "en": "at home",
+            "pt": "em casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I visited my parents",
+        "phrase_pt": "Eu visitei meus pais",
+        "word_by_word": [
+          {
+            "en": "I visited",
+            "pt": "eu visitei"
+          },
+          {
+            "en": "my parents",
+            "pt": "meus pais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We had lunch together",
+        "phrase_pt": "Nós almoçamos juntos",
+        "word_by_word": [
+          {
+            "en": "We had lunch",
+            "pt": "nós almoçamos"
+          },
+          {
+            "en": "together",
+            "pt": "juntos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She bought a new dress",
+        "phrase_pt": "Ela comprou um vestido novo",
+        "word_by_word": [
+          {
+            "en": "She bought",
+            "pt": "ela comprou"
+          },
+          {
+            "en": "a new dress",
+            "pt": "um vestido novo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I slept until ten",
+        "phrase_pt": "Eu dormi até as dez",
+        "word_by_word": [
+          {
+            "en": "I slept",
+            "pt": "eu dormi"
+          },
+          {
+            "en": "until ten",
+            "pt": "até as dez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I did not do much",
+        "phrase_pt": "Eu não fiz muita coisa",
+        "word_by_word": [
+          {
+            "en": "I did not do",
+            "pt": "eu não fiz"
+          },
+          {
+            "en": "much",
+            "pt": "muito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We had a good time",
+        "phrase_pt": "Nós nos divertimos",
+        "word_by_word": [
+          {
+            "en": "We had",
+            "pt": "nós tivemos"
+          },
+          {
+            "en": "a good time",
+            "pt": "um bom momento"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "What did you do?",
+      "word_pt": "O que você fez?",
+      "example_sentence_en": "What did you do on Saturday?",
+      "example_sentence_pt": "O que você fez no sábado?"
+    },
+    {
+      "word_en": "I stayed at home",
+      "word_pt": "Eu fiquei em casa",
+      "example_sentence_en": "I stayed at home because it rained.",
+      "example_sentence_pt": "Eu fiquei em casa porque choveu."
+    },
+    {
+      "word_en": "I visited my parents",
+      "word_pt": "Eu visitei meus pais",
+      "example_sentence_en": "I visited my parents on Sunday.",
+      "example_sentence_pt": "Eu visitei meus pais no domingo."
+    },
+    {
+      "word_en": "We had lunch together",
+      "word_pt": "Nós almoçamos juntos",
+      "example_sentence_en": "We had lunch together at a new place.",
+      "example_sentence_pt": "Nós almoçamos juntos em um lugar novo."
+    },
+    {
+      "word_en": "She bought a new dress",
+      "word_pt": "Ela comprou um vestido novo",
+      "example_sentence_en": "She bought a new dress for the party.",
+      "example_sentence_pt": "Ela comprou um vestido novo para a festa."
+    },
+    {
+      "word_en": "I slept until ten",
+      "word_pt": "Eu dormi até as dez",
+      "example_sentence_en": "I slept until ten and missed breakfast.",
+      "example_sentence_pt": "Eu dormi até as dez e perdi o café da manhã."
+    },
+    {
+      "word_en": "I did not do much",
+      "word_pt": "Eu não fiz muita coisa",
+      "example_sentence_en": "I did not do much, just cleaned the house.",
+      "example_sentence_pt": "Eu não fiz muita coisa, só limpei a casa."
+    },
+    {
+      "word_en": "We had a good time",
+      "word_pt": "Nós nos divertimos",
+      "example_sentence_en": "We had a good time at the beach.",
+      "example_sentence_pt": "Nós nos divertimos na praia."
+    }
+  ]
+}

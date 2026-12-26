@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Fazer uma apresentação",
+  "theme": "Apresentações",
+  "objective": "Conduzir uma apresentação do início ao fim.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I would like to begin by",
+        "phrase_pt": "Eu gostaria de começar por",
+        "word_by_word": [
+          {
+            "en": "I would like",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "to begin",
+            "pt": "começar"
+          },
+          {
+            "en": "by",
+            "pt": "por"
+          }
+        ]
+      },
+      {
+        "phrase_en": "As you can see from the chart",
+        "phrase_pt": "Como vocês podem ver no gráfico",
+        "word_by_word": [
+          {
+            "en": "As",
+            "pt": "como"
+          },
+          {
+            "en": "you can see",
+            "pt": "vocês podem ver"
+          },
+          {
+            "en": "from the chart",
+            "pt": "no gráfico"
+          }
+        ]
+      },
+      {
+        "phrase_en": "This brings me to my next point",
+        "phrase_pt": "Isso me leva ao próximo ponto",
+        "word_by_word": [
+          {
+            "en": "This brings me",
+            "pt": "isso me leva"
+          },
+          {
+            "en": "to my next point",
+            "pt": "ao meu próximo ponto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Let me give you an example",
+        "phrase_pt": "Deixe-me dar um exemplo",
+        "word_by_word": [
+          {
+            "en": "Let me",
+            "pt": "deixe-me"
+          },
+          {
+            "en": "give you",
+            "pt": "dar a você"
+          },
+          {
+            "en": "an example",
+            "pt": "um exemplo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Any questions so far?",
+        "phrase_pt": "Alguma pergunta até aqui?",
+        "word_by_word": [
+          {
+            "en": "Any questions",
+            "pt": "alguma pergunta"
+          },
+          {
+            "en": "so far",
+            "pt": "até aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "To put it another way",
+        "phrase_pt": "Em outras palavras",
+        "word_by_word": [
+          {
+            "en": "To put it",
+            "pt": "para dizer isso"
+          },
+          {
+            "en": "another way",
+            "pt": "de outro jeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "In conclusion",
+        "phrase_pt": "Para concluir",
+        "word_by_word": [
+          {
+            "en": "In",
+            "pt": "em"
+          },
+          {
+            "en": "conclusion",
+            "pt": "conclusão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Thank you for your attention",
+        "phrase_pt": "Obrigado pela atenção",
+        "word_by_word": [
+          {
+            "en": "Thank you",
+            "pt": "obrigado"
+          },
+          {
+            "en": "for your attention",
+            "pt": "pela sua atenção"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I would like to begin by",
+      "word_pt": "Eu gostaria de começar por",
+      "example_sentence_en": "I would like to begin by thanking the team.",
+      "example_sentence_pt": "Eu gostaria de começar por agradecer à equipe."
+    },
+    {
+      "word_en": "As you can see from the chart",
+      "word_pt": "Como vocês podem ver no gráfico",
+      "example_sentence_en": "As you can see from the chart, sales doubled.",
+      "example_sentence_pt": "Como vocês podem ver no gráfico, as vendas dobraram."
+    },
+    {
+      "word_en": "This brings me to my next point",
+      "word_pt": "Isso me leva ao próximo ponto",
+      "example_sentence_en": "This brings me to my next point, which is cost.",
+      "example_sentence_pt": "Isso me leva ao próximo ponto, que é o custo."
+    },
+    {
+      "word_en": "Let me give you an example",
+      "word_pt": "Deixe-me dar um exemplo",
+      "example_sentence_en": "It sounds complicated. Let me give you an example.",
+      "example_sentence_pt": "Parece complicado. Deixe-me dar um exemplo."
+    },
+    {
+      "word_en": "Any questions so far?",
+      "word_pt": "Alguma pergunta até aqui?",
+      "example_sentence_en": "That was part one. Any questions so far?",
+      "example_sentence_pt": "Essa foi a primeira parte. Alguma pergunta até aqui?"
+    },
+    {
+      "word_en": "To put it another way",
+      "word_pt": "Em outras palavras",
+      "example_sentence_en": "To put it another way, we need more time.",
+      "example_sentence_pt": "Em outras palavras, precisamos de mais tempo."
+    },
+    {
+      "word_en": "In conclusion",
+      "word_pt": "Para concluir",
+      "example_sentence_en": "In conclusion, the plan is working.",
+      "example_sentence_pt": "Para concluir, o plano está funcionando."
+    },
+    {
+      "word_en": "Thank you for your attention",
+      "word_pt": "Obrigado pela atenção",
+      "example_sentence_en": "That is all from me. Thank you for your attention.",
+      "example_sentence_pt": "Era isso que eu tinha a dizer. Obrigado pela atenção."
+    }
+  ]
+}

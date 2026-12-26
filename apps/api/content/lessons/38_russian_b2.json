@@ -39,20 +39,20 @@
     {
       "word_en": "Встречу перенесли на следующую неделю.",
       "word_pt": "A reunião foi adiada para a próxima semana.",
-      "example_sentence_en": "Russian often uses an impersonal active construction (\"they postponed\") instead of a true passive.",
-      "example_sentence_pt": "O russo costuma usar uma construção ativa impessoal (\"adiaram\") em vez de uma passiva verdadeira."
+      "example_sentence_en": "Директор заболел. Встречу перенесли на следующую неделю.",
+      "example_sentence_pt": "O diretor ficou doente. A reunião foi adiada para a próxima semana."
     },
     {
       "word_en": "Я случайно встретил старого друга в торговом центре.",
       "word_pt": "Eu encontrei por acaso um velho amigo no shopping.",
-      "example_sentence_en": "\"Случайно\" means \"by chance\" or \"accidentally\".",
-      "example_sentence_pt": "\"Случайно\" significa \"por acaso\" ou \"acidentalmente\"."
+      "example_sentence_en": "Я случайно встретил старого друга в торговом центре, и мы выпили кофе.",
+      "example_sentence_pt": "Eu encontrei por acaso um velho amigo no shopping, e tomamos um café."
     },
     {
       "word_en": "Несмотря на дождь, они решили пойти в поход.",
       "word_pt": "Apesar da chuva, eles decidiram fazer uma trilha.",
-      "example_sentence_en": "\"Несмотря на\" (+ accusative) introduces a contrast, similar to \"despite\".",
-      "example_sentence_pt": "\"Несмотря на\" (+ acusativo) introduz um contraste, parecido com \"despite\"."
+      "example_sentence_en": "Несмотря на дождь, они решили пойти в поход в лес.",
+      "example_sentence_pt": "Apesar da chuva, eles decidiram fazer uma trilha na floresta."
     }
   ]
 }

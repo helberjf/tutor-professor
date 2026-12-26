@@ -1,0 +1,178 @@
+{
+  "title": "Francês B2 - Negócios e vendas",
+  "theme": "Negócios",
+  "objective": "Falar de produtos, clientes e resultados.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "lancer un produit",
+        "phrase_pt": "lançar um produto",
+        "word_by_word": [
+          {
+            "en": "lancer",
+            "pt": "lançar"
+          },
+          {
+            "en": "un produit",
+            "pt": "um produto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le chiffre d'affaires",
+        "phrase_pt": "o faturamento",
+        "word_by_word": [
+          {
+            "en": "le chiffre",
+            "pt": "o número"
+          },
+          {
+            "en": "d'affaires",
+            "pt": "de negócios"
+          }
+        ]
+      },
+      {
+        "phrase_en": "réduire les coûts",
+        "phrase_pt": "reduzir os custos",
+        "word_by_word": [
+          {
+            "en": "réduire",
+            "pt": "reduzir"
+          },
+          {
+            "en": "les coûts",
+            "pt": "os custos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire faillite",
+        "phrase_pt": "ir à falência",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "faillite",
+            "pt": "falência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fidéliser la clientèle",
+        "phrase_pt": "fidelizar a clientela",
+        "word_by_word": [
+          {
+            "en": "fidéliser",
+            "pt": "fidelizar"
+          },
+          {
+            "en": "la clientèle",
+            "pt": "a clientela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "conclure un accord",
+        "phrase_pt": "fechar um acordo",
+        "word_by_word": [
+          {
+            "en": "conclure",
+            "pt": "concluir"
+          },
+          {
+            "en": "un accord",
+            "pt": "um acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "répondre à la demande",
+        "phrase_pt": "atender à demanda",
+        "word_by_word": [
+          {
+            "en": "répondre",
+            "pt": "responder"
+          },
+          {
+            "en": "à la demande",
+            "pt": "à demanda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "monter sa propre entreprise",
+        "phrase_pt": "abrir a própria empresa",
+        "word_by_word": [
+          {
+            "en": "monter",
+            "pt": "montar"
+          },
+          {
+            "en": "sa propre",
+            "pt": "a sua própria"
+          },
+          {
+            "en": "entreprise",
+            "pt": "empresa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "lancer un produit",
+      "word_pt": "lançar um produto",
+      "example_sentence_en": "Ils vont lancer un produit au printemps.",
+      "example_sentence_pt": "Eles vão lançar um produto na primavera."
+    },
+    {
+      "word_en": "le chiffre d'affaires",
+      "word_pt": "o faturamento",
+      "example_sentence_en": "Le chiffre d'affaires a doublé en un an.",
+      "example_sentence_pt": "O faturamento dobrou em um ano."
+    },
+    {
+      "word_en": "réduire les coûts",
+      "word_pt": "reduzir os custos",
+      "example_sentence_en": "L'objectif est de réduire les coûts.",
+      "example_sentence_pt": "O objetivo é reduzir os custos."
+    },
+    {
+      "word_en": "faire faillite",
+      "word_pt": "ir à falência",
+      "example_sentence_en": "L'usine risque de faire faillite.",
+      "example_sentence_pt": "A fábrica corre o risco de ir à falência."
+    },
+    {
+      "word_en": "fidéliser la clientèle",
+      "word_pt": "fidelizar a clientela",
+      "example_sentence_en": "Un bon service aide à fidéliser la clientèle.",
+      "example_sentence_pt": "Um bom atendimento ajuda a fidelizar a clientela."
+    },
+    {
+      "word_en": "conclure un accord",
+      "word_pt": "fechar um acordo",
+      "example_sentence_en": "Nous espérons conclure un accord avant l'été.",
+      "example_sentence_pt": "Esperamos fechar um acordo antes do verão."
+    },
+    {
+      "word_en": "répondre à la demande",
+      "word_pt": "atender à demanda",
+      "example_sentence_en": "L'atelier n'arrive plus à répondre à la demande.",
+      "example_sentence_pt": "A oficina não consegue mais atender à demanda."
+    },
+    {
+      "word_en": "monter sa propre entreprise",
+      "word_pt": "abrir a própria empresa",
+      "example_sentence_en": "Elle rêve de monter sa propre entreprise.",
+      "example_sentence_pt": "Ela sonha em abrir a própria empresa."
+    }
+  ]
+}

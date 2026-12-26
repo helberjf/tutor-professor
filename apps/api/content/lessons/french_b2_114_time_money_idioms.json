@@ -1,0 +1,194 @@
+{
+  "title": "Francês B2 - Expressões de tempo e dinheiro",
+  "theme": "Expressões idiomáticas",
+  "objective": "Falar de tempo e dinheiro como um nativo.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Le temps passe vite",
+        "phrase_pt": "O tempo passa rápido",
+        "word_by_word": [
+          {
+            "en": "Le temps",
+            "pt": "o tempo"
+          },
+          {
+            "en": "passe",
+            "pt": "passa"
+          },
+          {
+            "en": "vite",
+            "pt": "rápido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "arriver à point nommé",
+        "phrase_pt": "chegar na hora certa",
+        "word_by_word": [
+          {
+            "en": "arriver",
+            "pt": "chegar"
+          },
+          {
+            "en": "à point",
+            "pt": "no ponto"
+          },
+          {
+            "en": "nommé",
+            "pt": "marcado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "remettre à plus tard",
+        "phrase_pt": "deixar para depois",
+        "word_by_word": [
+          {
+            "en": "remettre",
+            "pt": "adiar"
+          },
+          {
+            "en": "à plus tard",
+            "pt": "para mais tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "joindre les deux bouts",
+        "phrase_pt": "fechar as contas do mês",
+        "word_by_word": [
+          {
+            "en": "joindre",
+            "pt": "juntar"
+          },
+          {
+            "en": "les deux",
+            "pt": "as duas"
+          },
+          {
+            "en": "bouts",
+            "pt": "pontas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mettre de l'argent de côté",
+        "phrase_pt": "guardar dinheiro",
+        "word_by_word": [
+          {
+            "en": "mettre",
+            "pt": "colocar"
+          },
+          {
+            "en": "de l'argent",
+            "pt": "dinheiro"
+          },
+          {
+            "en": "de côté",
+            "pt": "de lado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tuer le temps",
+        "phrase_pt": "matar o tempo",
+        "word_by_word": [
+          {
+            "en": "tuer",
+            "pt": "matar"
+          },
+          {
+            "en": "le temps",
+            "pt": "o tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "du jour au lendemain",
+        "phrase_pt": "de uma hora para outra",
+        "word_by_word": [
+          {
+            "en": "du jour",
+            "pt": "do dia"
+          },
+          {
+            "en": "au lendemain",
+            "pt": "para o seguinte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être fauché comme les blés",
+        "phrase_pt": "estar sem um tostão",
+        "word_by_word": [
+          {
+            "en": "être fauché",
+            "pt": "estar ceifado"
+          },
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "les blés",
+            "pt": "os trigos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Le temps passe vite",
+      "word_pt": "O tempo passa rápido",
+      "example_sentence_en": "Le temps passe vite quand on s'amuse.",
+      "example_sentence_pt": "O tempo passa rápido quando a gente se diverte."
+    },
+    {
+      "word_en": "arriver à point nommé",
+      "word_pt": "chegar na hora certa",
+      "example_sentence_en": "Ton message vient d'arriver à point nommé.",
+      "example_sentence_pt": "Sua mensagem acabou de chegar na hora certa."
+    },
+    {
+      "word_en": "remettre à plus tard",
+      "word_pt": "deixar para depois",
+      "example_sentence_en": "J'ai tendance à tout remettre à plus tard.",
+      "example_sentence_pt": "Eu tenho a tendência de deixar tudo para depois."
+    },
+    {
+      "word_en": "joindre les deux bouts",
+      "word_pt": "fechar as contas do mês",
+      "example_sentence_en": "Avec ce salaire, il est dur de joindre les deux bouts.",
+      "example_sentence_pt": "Com este salário, é difícil fechar as contas do mês."
+    },
+    {
+      "word_en": "mettre de l'argent de côté",
+      "word_pt": "guardar dinheiro",
+      "example_sentence_en": "Elle essaie de mettre de l'argent de côté.",
+      "example_sentence_pt": "Ela tenta guardar dinheiro."
+    },
+    {
+      "word_en": "tuer le temps",
+      "word_pt": "matar o tempo",
+      "example_sentence_en": "On joue aux cartes pour tuer le temps.",
+      "example_sentence_pt": "A gente joga cartas para matar o tempo."
+    },
+    {
+      "word_en": "du jour au lendemain",
+      "word_pt": "de uma hora para outra",
+      "example_sentence_en": "Il a tout quitté du jour au lendemain.",
+      "example_sentence_pt": "Ele largou tudo de uma hora para outra."
+    },
+    {
+      "word_en": "être fauché comme les blés",
+      "word_pt": "estar sem um tostão",
+      "example_sentence_en": "En fin de mois, je finis toujours par être fauché comme les blés.",
+      "example_sentence_pt": "No fim do mês, eu sempre acabo ficando sem um tostão."
+    }
+  ]
+}

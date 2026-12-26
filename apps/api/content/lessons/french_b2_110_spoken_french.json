@@ -1,0 +1,174 @@
+{
+  "title": "Francês B2 - Francês do dia a dia",
+  "theme": "Francês informal",
+  "objective": "Entender o que se ouve na rua e entre amigos.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Laisse tomber !",
+        "phrase_pt": "Deixa pra lá!",
+        "word_by_word": [
+          {
+            "en": "Laisse",
+            "pt": "deixe"
+          },
+          {
+            "en": "tomber",
+            "pt": "cair"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça marche !",
+        "phrase_pt": "Combinado!",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "marche",
+            "pt": "funciona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'en ai marre",
+        "phrase_pt": "Estou de saco cheio",
+        "word_by_word": [
+          {
+            "en": "J'en ai",
+            "pt": "eu tenho disso"
+          },
+          {
+            "en": "marre",
+            "pt": "o bastante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu te moques de moi ?",
+        "phrase_pt": "Você está zombando de mim?",
+        "word_by_word": [
+          {
+            "en": "Tu te moques",
+            "pt": "você zomba"
+          },
+          {
+            "en": "de moi",
+            "pt": "de mim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un truc bizarre",
+        "phrase_pt": "um negócio estranho",
+        "word_by_word": [
+          {
+            "en": "un truc",
+            "pt": "um negócio"
+          },
+          {
+            "en": "bizarre",
+            "pt": "estranho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça te branche ?",
+        "phrase_pt": "Você topa?",
+        "word_by_word": [
+          {
+            "en": "Ça te",
+            "pt": "isso te"
+          },
+          {
+            "en": "branche",
+            "pt": "conecta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est nul !",
+        "phrase_pt": "Que porcaria!",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "nul",
+            "pt": "nulo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis crevé",
+        "phrase_pt": "Estou morto de cansaço",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "estou"
+          },
+          {
+            "en": "crevé",
+            "pt": "arrebentado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Laisse tomber !",
+      "word_pt": "Deixa pra lá!",
+      "example_sentence_en": "C'est trop compliqué. Laisse tomber !",
+      "example_sentence_pt": "É complicado demais. Deixa pra lá!"
+    },
+    {
+      "word_en": "Ça marche !",
+      "word_pt": "Combinado!",
+      "example_sentence_en": "À huit heures ? Ça marche !",
+      "example_sentence_pt": "Às oito? Combinado!"
+    },
+    {
+      "word_en": "J'en ai marre",
+      "word_pt": "Estou de saco cheio",
+      "example_sentence_en": "J'en ai marre de ce travail.",
+      "example_sentence_pt": "Estou de saco cheio deste trabalho."
+    },
+    {
+      "word_en": "Tu te moques de moi ?",
+      "word_pt": "Você está zombando de mim?",
+      "example_sentence_en": "Cent euros ? Tu te moques de moi ?",
+      "example_sentence_pt": "Cem euros? Você está zombando de mim?"
+    },
+    {
+      "word_en": "un truc bizarre",
+      "word_pt": "um negócio estranho",
+      "example_sentence_en": "J'ai vu un truc bizarre hier.",
+      "example_sentence_pt": "Eu vi um negócio estranho ontem."
+    },
+    {
+      "word_en": "Ça te branche ?",
+      "word_pt": "Você topa?",
+      "example_sentence_en": "Un ciné ce soir, ça te branche ?",
+      "example_sentence_pt": "Um cineminha hoje à noite, você topa?"
+    },
+    {
+      "word_en": "C'est nul !",
+      "word_pt": "Que porcaria!",
+      "example_sentence_en": "Encore annulé ? C'est nul !",
+      "example_sentence_pt": "Cancelado de novo? Que porcaria!"
+    },
+    {
+      "word_en": "Je suis crevé",
+      "word_pt": "Estou morto de cansaço",
+      "example_sentence_en": "Pas ce soir, je suis crevé.",
+      "example_sentence_pt": "Hoje à noite não, estou morto de cansaço."
+    }
+  ]
+}

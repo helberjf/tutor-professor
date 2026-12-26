@@ -1,0 +1,170 @@
+{
+  "title": "Inglês A1 - Instruções na aula",
+  "theme": "Instruções",
+  "objective": "Entender o que o professor pede.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Open your book",
+        "phrase_pt": "Abra o seu livro",
+        "word_by_word": [
+          {
+            "en": "Open",
+            "pt": "abra"
+          },
+          {
+            "en": "your book",
+            "pt": "o seu livro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Listen carefully",
+        "phrase_pt": "Escute com atenção",
+        "word_by_word": [
+          {
+            "en": "Listen",
+            "pt": "escute"
+          },
+          {
+            "en": "carefully",
+            "pt": "com atenção"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Write your name",
+        "phrase_pt": "Escreva o seu nome",
+        "word_by_word": [
+          {
+            "en": "Write",
+            "pt": "escreva"
+          },
+          {
+            "en": "your name",
+            "pt": "o seu nome"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Sit down, please",
+        "phrase_pt": "Sente-se, por favor",
+        "word_by_word": [
+          {
+            "en": "Sit down",
+            "pt": "sente-se"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Stand up",
+        "phrase_pt": "Levante-se",
+        "word_by_word": [
+          {
+            "en": "Stand up",
+            "pt": "levante-se"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Read the text",
+        "phrase_pt": "Leia o texto",
+        "word_by_word": [
+          {
+            "en": "Read",
+            "pt": "leia"
+          },
+          {
+            "en": "the text",
+            "pt": "o texto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Work in pairs",
+        "phrase_pt": "Trabalhem em duplas",
+        "word_by_word": [
+          {
+            "en": "Work",
+            "pt": "trabalhem"
+          },
+          {
+            "en": "in pairs",
+            "pt": "em duplas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Turn the page",
+        "phrase_pt": "Vire a página",
+        "word_by_word": [
+          {
+            "en": "Turn",
+            "pt": "vire"
+          },
+          {
+            "en": "the page",
+            "pt": "a página"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Open your book",
+      "word_pt": "Abra o seu livro",
+      "example_sentence_en": "Open your book at page ten.",
+      "example_sentence_pt": "Abra o seu livro na página dez."
+    },
+    {
+      "word_en": "Listen carefully",
+      "word_pt": "Escute com atenção",
+      "example_sentence_en": "Listen carefully and answer.",
+      "example_sentence_pt": "Escute com atenção e responda."
+    },
+    {
+      "word_en": "Write your name",
+      "word_pt": "Escreva o seu nome",
+      "example_sentence_en": "Write your name at the top.",
+      "example_sentence_pt": "Escreva o seu nome no alto."
+    },
+    {
+      "word_en": "Sit down, please",
+      "word_pt": "Sente-se, por favor",
+      "example_sentence_en": "Good morning. Sit down, please.",
+      "example_sentence_pt": "Bom dia. Sente-se, por favor."
+    },
+    {
+      "word_en": "Stand up",
+      "word_pt": "Levante-se",
+      "example_sentence_en": "Stand up when I say your name.",
+      "example_sentence_pt": "Levante-se quando eu disser o seu nome."
+    },
+    {
+      "word_en": "Read the text",
+      "word_pt": "Leia o texto",
+      "example_sentence_en": "Read the text before the class.",
+      "example_sentence_pt": "Leia o texto antes da aula."
+    },
+    {
+      "word_en": "Work in pairs",
+      "word_pt": "Trabalhem em duplas",
+      "example_sentence_en": "Work in pairs for five minutes.",
+      "example_sentence_pt": "Trabalhem em duplas por cinco minutos."
+    },
+    {
+      "word_en": "Turn the page",
+      "word_pt": "Vire a página",
+      "example_sentence_en": "Turn the page and look at the photo.",
+      "example_sentence_pt": "Vire a página e olhe a foto."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Frutas e legumes",
+  "theme": "Frutas e legumes",
+  "objective": "Dar nome às frutas e aos legumes.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une banane",
+        "phrase_pt": "uma banana",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "banane",
+            "pt": "banana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une orange",
+        "phrase_pt": "uma laranja",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "orange",
+            "pt": "laranja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "des fraises",
+        "phrase_pt": "morangos",
+        "word_by_word": [
+          {
+            "en": "des",
+            "pt": "uns"
+          },
+          {
+            "en": "fraises",
+            "pt": "morangos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une tomate",
+        "phrase_pt": "um tomate",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "um"
+          },
+          {
+            "en": "tomate",
+            "pt": "tomate"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une carotte",
+        "phrase_pt": "uma cenoura",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "carotte",
+            "pt": "cenoura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pomme de terre",
+        "phrase_pt": "uma batata",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "pomme",
+            "pt": "maçã"
+          },
+          {
+            "en": "de terre",
+            "pt": "da terra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un oignon",
+        "phrase_pt": "uma cebola",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "oignon",
+            "pt": "cebola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'aime les fruits",
+        "phrase_pt": "Eu gosto de frutas",
+        "word_by_word": [
+          {
+            "en": "J'aime",
+            "pt": "eu gosto de"
+          },
+          {
+            "en": "les fruits",
+            "pt": "as frutas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une banane",
+      "word_pt": "uma banana",
+      "example_sentence_en": "Je mange une banane chaque jour.",
+      "example_sentence_pt": "Eu como uma banana todo dia."
+    },
+    {
+      "word_en": "une orange",
+      "word_pt": "uma laranja",
+      "example_sentence_en": "Tu veux une orange ?",
+      "example_sentence_pt": "Você quer uma laranja?"
+    },
+    {
+      "word_en": "des fraises",
+      "word_pt": "morangos",
+      "example_sentence_en": "J'achète des fraises au marché.",
+      "example_sentence_pt": "Eu compro morangos na feira."
+    },
+    {
+      "word_en": "une tomate",
+      "word_pt": "um tomate",
+      "example_sentence_en": "Mets une tomate dans la salade.",
+      "example_sentence_pt": "Coloque um tomate na salada."
+    },
+    {
+      "word_en": "une carotte",
+      "word_pt": "uma cenoura",
+      "example_sentence_en": "Le lapin mange une carotte.",
+      "example_sentence_pt": "O coelho come uma cenoura."
+    },
+    {
+      "word_en": "une pomme de terre",
+      "word_pt": "uma batata",
+      "example_sentence_en": "C'est une pomme de terre, pas une pomme.",
+      "example_sentence_pt": "É uma batata, não uma maçã."
+    },
+    {
+      "word_en": "un oignon",
+      "word_pt": "uma cebola",
+      "example_sentence_en": "Il faut un oignon pour la soupe.",
+      "example_sentence_pt": "É preciso uma cebola para a sopa."
+    },
+    {
+      "word_en": "J'aime les fruits",
+      "word_pt": "Eu gosto de frutas",
+      "example_sentence_en": "J'aime les fruits, surtout le matin.",
+      "example_sentence_pt": "Eu gosto de frutas, principalmente de manhã."
+    }
+  ]
+}

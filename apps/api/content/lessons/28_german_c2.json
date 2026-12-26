@@ -41,20 +41,20 @@
     {
       "word_en": "Die Entscheidung des Ausschusses wurde, obwohl umstritten, letztlich bestätigt.",
       "word_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
-      "example_sentence_en": "\"Obwohl\" opens a mid-sentence concession clause in formal writing.",
-      "example_sentence_pt": "\"Obwohl\" abre uma oração de concessão no meio da frase em textos formais."
+      "example_sentence_en": "Die Entscheidung des Ausschusses wurde, obwohl umstritten, letztlich bestätigt. Damit ist der Fall abgeschlossen.",
+      "example_sentence_pt": "A decisão do comitê, embora controversa, foi finalmente mantida. Com isso, o caso está encerrado."
     },
     {
       "word_en": "Sie hat eine erstaunliche Fähigkeit, zwischen den Zeilen zu lesen.",
       "word_pt": "Ela tem uma habilidade impressionante de ler nas entrelinhas.",
-      "example_sentence_en": "\"Zwischen den Zeilen lesen\" is an idiom for understanding a hidden meaning.",
-      "example_sentence_pt": "\"Zwischen den Zeilen lesen\" é uma expressão idiomática para entender um sentido oculto."
+      "example_sentence_en": "Ihr entgeht nichts. Sie hat eine erstaunliche Fähigkeit, zwischen den Zeilen zu lesen.",
+      "example_sentence_pt": "Nada escapa a ela. Ela tem uma habilidade impressionante de ler nas entrelinhas."
     },
     {
       "word_en": "Angesichts der Umstände wäre es klug, unseren Ansatz zu überdenken.",
       "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
-      "example_sentence_en": "\"Angesichts der Umstände\" is a formal way to say \"considering the situation\".",
-      "example_sentence_pt": "\"Angesichts der Umstände\" é uma forma formal de dizer \"considerando a situação\"."
+      "example_sentence_en": "Der Umsatz ist gesunken. Angesichts der Umstände wäre es klug, unseren Ansatz zu überdenken.",
+      "example_sentence_pt": "As vendas caíram. Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem."
     }
   ]
 }

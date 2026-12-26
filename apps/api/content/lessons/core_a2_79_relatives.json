@@ -1,0 +1,178 @@
+{
+  "title": "Inglês A2 - A família maior",
+  "theme": "Família",
+  "objective": "Falar de tios, primos e casamento.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "my aunt",
+        "phrase_pt": "minha tia",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "minha"
+          },
+          {
+            "en": "aunt",
+            "pt": "tia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my uncle",
+        "phrase_pt": "meu tio",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "uncle",
+            "pt": "tio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my cousins",
+        "phrase_pt": "meus primos",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meus"
+          },
+          {
+            "en": "cousins",
+            "pt": "primos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my nephew",
+        "phrase_pt": "meu sobrinho",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "nephew",
+            "pt": "sobrinho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my husband",
+        "phrase_pt": "meu marido",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "husband",
+            "pt": "marido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my wife",
+        "phrase_pt": "minha esposa",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "minha"
+          },
+          {
+            "en": "wife",
+            "pt": "esposa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an only child",
+        "phrase_pt": "filho único",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "um"
+          },
+          {
+            "en": "only",
+            "pt": "único"
+          },
+          {
+            "en": "child",
+            "pt": "filho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Are you married?",
+        "phrase_pt": "Você é casado?",
+        "word_by_word": [
+          {
+            "en": "Are you",
+            "pt": "você é"
+          },
+          {
+            "en": "married",
+            "pt": "casado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "my aunt",
+      "word_pt": "minha tia",
+      "example_sentence_en": "My aunt lives in Portugal.",
+      "example_sentence_pt": "Minha tia mora em Portugal."
+    },
+    {
+      "word_en": "my uncle",
+      "word_pt": "meu tio",
+      "example_sentence_en": "My uncle is a teacher.",
+      "example_sentence_pt": "Meu tio é professor."
+    },
+    {
+      "word_en": "my cousins",
+      "word_pt": "meus primos",
+      "example_sentence_en": "I play with my cousins.",
+      "example_sentence_pt": "Eu brinco com meus primos."
+    },
+    {
+      "word_en": "my nephew",
+      "word_pt": "meu sobrinho",
+      "example_sentence_en": "My nephew is three years old.",
+      "example_sentence_pt": "Meu sobrinho tem três anos."
+    },
+    {
+      "word_en": "my husband",
+      "word_pt": "meu marido",
+      "example_sentence_en": "This is my husband, Pedro.",
+      "example_sentence_pt": "Este é meu marido, Pedro."
+    },
+    {
+      "word_en": "my wife",
+      "word_pt": "minha esposa",
+      "example_sentence_en": "My wife works at a bank.",
+      "example_sentence_pt": "Minha esposa trabalha em um banco."
+    },
+    {
+      "word_en": "an only child",
+      "word_pt": "filho único",
+      "example_sentence_en": "I am an only child.",
+      "example_sentence_pt": "Eu sou filho único."
+    },
+    {
+      "word_en": "Are you married?",
+      "word_pt": "Você é casado?",
+      "example_sentence_en": "Are you married or single?",
+      "example_sentence_pt": "Você é casado ou solteiro?"
+    }
+  ]
+}

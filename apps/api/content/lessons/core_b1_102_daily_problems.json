@@ -1,0 +1,198 @@
+{
+  "title": "Inglês B1 - Pequenos problemas",
+  "theme": "Problemas do dia a dia",
+  "objective": "Contar um contratempo e pedir ajuda.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I have locked myself out",
+        "phrase_pt": "Eu me tranquei do lado de fora",
+        "word_by_word": [
+          {
+            "en": "I have locked",
+            "pt": "eu tranquei"
+          },
+          {
+            "en": "myself",
+            "pt": "a mim mesmo"
+          },
+          {
+            "en": "out",
+            "pt": "do lado de fora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The lift is out of order",
+        "phrase_pt": "O elevador está quebrado",
+        "word_by_word": [
+          {
+            "en": "The lift",
+            "pt": "o elevador"
+          },
+          {
+            "en": "is",
+            "pt": "está"
+          },
+          {
+            "en": "out of order",
+            "pt": "fora de serviço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I spilled coffee on my shirt",
+        "phrase_pt": "Derramei café na minha camisa",
+        "word_by_word": [
+          {
+            "en": "I spilled",
+            "pt": "derramei"
+          },
+          {
+            "en": "coffee",
+            "pt": "café"
+          },
+          {
+            "en": "on my shirt",
+            "pt": "na minha camisa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is a power cut",
+        "phrase_pt": "Está faltando luz",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "a power cut",
+            "pt": "um corte de energia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The tap is leaking",
+        "phrase_pt": "A torneira está vazando",
+        "word_by_word": [
+          {
+            "en": "The tap",
+            "pt": "a torneira"
+          },
+          {
+            "en": "is leaking",
+            "pt": "está vazando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I must have left it at work",
+        "phrase_pt": "Devo ter deixado no trabalho",
+        "word_by_word": [
+          {
+            "en": "I must have",
+            "pt": "eu devo ter"
+          },
+          {
+            "en": "left it",
+            "pt": "deixado isso"
+          },
+          {
+            "en": "at work",
+            "pt": "no trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can you fix it?",
+        "phrase_pt": "Você consegue consertar?",
+        "word_by_word": [
+          {
+            "en": "Can you",
+            "pt": "você consegue"
+          },
+          {
+            "en": "fix",
+            "pt": "consertar"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is driving me mad",
+        "phrase_pt": "Isso está me deixando louco",
+        "word_by_word": [
+          {
+            "en": "It is driving",
+            "pt": "isso está deixando"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "mad",
+            "pt": "louco"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I have locked myself out",
+      "word_pt": "Eu me tranquei do lado de fora",
+      "example_sentence_en": "Can you help? I have locked myself out.",
+      "example_sentence_pt": "Você pode ajudar? Eu me tranquei do lado de fora."
+    },
+    {
+      "word_en": "The lift is out of order",
+      "word_pt": "O elevador está quebrado",
+      "example_sentence_en": "The lift is out of order again.",
+      "example_sentence_pt": "O elevador está quebrado de novo."
+    },
+    {
+      "word_en": "I spilled coffee on my shirt",
+      "word_pt": "Derramei café na minha camisa",
+      "example_sentence_en": "I spilled coffee on my shirt before the interview.",
+      "example_sentence_pt": "Derramei café na minha camisa antes da entrevista."
+    },
+    {
+      "word_en": "There is a power cut",
+      "word_pt": "Está faltando luz",
+      "example_sentence_en": "There is a power cut in my street.",
+      "example_sentence_pt": "Está faltando luz na minha rua."
+    },
+    {
+      "word_en": "The tap is leaking",
+      "word_pt": "A torneira está vazando",
+      "example_sentence_en": "The tap is leaking in the kitchen.",
+      "example_sentence_pt": "A torneira está vazando na cozinha."
+    },
+    {
+      "word_en": "I must have left it at work",
+      "word_pt": "Devo ter deixado no trabalho",
+      "example_sentence_en": "My umbrella? I must have left it at work.",
+      "example_sentence_pt": "Meu guarda-chuva? Devo ter deixado no trabalho."
+    },
+    {
+      "word_en": "Can you fix it?",
+      "word_pt": "Você consegue consertar?",
+      "example_sentence_en": "My laptop is broken. Can you fix it?",
+      "example_sentence_pt": "Meu notebook está quebrado. Você consegue consertar?"
+    },
+    {
+      "word_en": "It is driving me mad",
+      "word_pt": "Isso está me deixando louco",
+      "example_sentence_en": "That noise! It is driving me mad.",
+      "example_sentence_pt": "Esse barulho! Isso está me deixando louco."
+    }
+  ]
+}

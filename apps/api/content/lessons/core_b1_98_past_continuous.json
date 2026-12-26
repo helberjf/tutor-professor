@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - O que estava acontecendo",
+  "theme": "Passado contínuo",
+  "objective": "Contar o que estava em andamento quando algo aconteceu.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I was sleeping",
+        "phrase_pt": "Eu estava dormindo",
+        "word_by_word": [
+          {
+            "en": "I was",
+            "pt": "eu estava"
+          },
+          {
+            "en": "sleeping",
+            "pt": "dormindo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What were you doing?",
+        "phrase_pt": "O que você estava fazendo?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "were you",
+            "pt": "você estava"
+          },
+          {
+            "en": "doing",
+            "pt": "fazendo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "while I was cooking",
+        "phrase_pt": "enquanto eu cozinhava",
+        "word_by_word": [
+          {
+            "en": "while",
+            "pt": "enquanto"
+          },
+          {
+            "en": "I was cooking",
+            "pt": "eu cozinhava"
+          }
+        ]
+      },
+      {
+        "phrase_en": "They were arguing",
+        "phrase_pt": "Eles estavam discutindo",
+        "word_by_word": [
+          {
+            "en": "They were",
+            "pt": "eles estavam"
+          },
+          {
+            "en": "arguing",
+            "pt": "discutindo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "when the lights went out",
+        "phrase_pt": "quando as luzes se apagaram",
+        "word_by_word": [
+          {
+            "en": "when",
+            "pt": "quando"
+          },
+          {
+            "en": "the lights",
+            "pt": "as luzes"
+          },
+          {
+            "en": "went out",
+            "pt": "se apagaram"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It was getting dark",
+        "phrase_pt": "Estava escurecendo",
+        "word_by_word": [
+          {
+            "en": "It was",
+            "pt": "estava"
+          },
+          {
+            "en": "getting",
+            "pt": "ficando"
+          },
+          {
+            "en": "dark",
+            "pt": "escuro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I was about to leave",
+        "phrase_pt": "Eu estava prestes a sair",
+        "word_by_word": [
+          {
+            "en": "I was",
+            "pt": "eu estava"
+          },
+          {
+            "en": "about to",
+            "pt": "prestes a"
+          },
+          {
+            "en": "leave",
+            "pt": "sair"
+          }
+        ]
+      },
+      {
+        "phrase_en": "all day long",
+        "phrase_pt": "o dia inteiro",
+        "word_by_word": [
+          {
+            "en": "all",
+            "pt": "todo"
+          },
+          {
+            "en": "day",
+            "pt": "o dia"
+          },
+          {
+            "en": "long",
+            "pt": "ao longo de"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I was sleeping",
+      "word_pt": "Eu estava dormindo",
+      "example_sentence_en": "I was sleeping when you called.",
+      "example_sentence_pt": "Eu estava dormindo quando você ligou."
+    },
+    {
+      "word_en": "What were you doing?",
+      "word_pt": "O que você estava fazendo?",
+      "example_sentence_en": "What were you doing at nine last night?",
+      "example_sentence_pt": "O que você estava fazendo às nove da noite de ontem?"
+    },
+    {
+      "word_en": "while I was cooking",
+      "word_pt": "enquanto eu cozinhava",
+      "example_sentence_en": "The phone rang while I was cooking.",
+      "example_sentence_pt": "O telefone tocou enquanto eu cozinhava."
+    },
+    {
+      "word_en": "They were arguing",
+      "word_pt": "Eles estavam discutindo",
+      "example_sentence_en": "They were arguing about money.",
+      "example_sentence_pt": "Eles estavam discutindo por causa de dinheiro."
+    },
+    {
+      "word_en": "when the lights went out",
+      "word_pt": "quando as luzes se apagaram",
+      "example_sentence_en": "We were watching TV when the lights went out.",
+      "example_sentence_pt": "Nós estávamos vendo TV quando as luzes se apagaram."
+    },
+    {
+      "word_en": "It was getting dark",
+      "word_pt": "Estava escurecendo",
+      "example_sentence_en": "It was getting dark, so we went home.",
+      "example_sentence_pt": "Estava escurecendo, então fomos para casa."
+    },
+    {
+      "word_en": "I was about to leave",
+      "word_pt": "Eu estava prestes a sair",
+      "example_sentence_en": "I was about to leave when it started to rain.",
+      "example_sentence_pt": "Eu estava prestes a sair quando começou a chover."
+    },
+    {
+      "word_en": "all day long",
+      "word_pt": "o dia inteiro",
+      "example_sentence_en": "She was working all day long.",
+      "example_sentence_pt": "Ela estava trabalhando o dia inteiro."
+    }
+  ]
+}

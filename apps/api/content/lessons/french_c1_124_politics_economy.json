@@ -1,0 +1,182 @@
+{
+  "title": "Francês C1 - Política e economia",
+  "theme": "Política e economia",
+  "objective": "Comentar eleições, leis e preços.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "le pouvoir d'achat",
+        "phrase_pt": "o poder de compra",
+        "word_by_word": [
+          {
+            "en": "le pouvoir",
+            "pt": "o poder"
+          },
+          {
+            "en": "d'achat",
+            "pt": "de compra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "adopter une loi",
+        "phrase_pt": "aprovar uma lei",
+        "word_by_word": [
+          {
+            "en": "adopter",
+            "pt": "adotar"
+          },
+          {
+            "en": "une loi",
+            "pt": "uma lei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la hausse des prix",
+        "phrase_pt": "a alta dos preços",
+        "word_by_word": [
+          {
+            "en": "la hausse",
+            "pt": "a alta"
+          },
+          {
+            "en": "des prix",
+            "pt": "dos preços"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un taux de chômage élevé",
+        "phrase_pt": "uma taxa de desemprego alta",
+        "word_by_word": [
+          {
+            "en": "un taux",
+            "pt": "uma taxa"
+          },
+          {
+            "en": "de chômage",
+            "pt": "de desemprego"
+          },
+          {
+            "en": "élevé",
+            "pt": "alta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "l'offre et la demande",
+        "phrase_pt": "a oferta e a procura",
+        "word_by_word": [
+          {
+            "en": "l'offre",
+            "pt": "a oferta"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "la demande",
+            "pt": "a procura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être en tête des sondages",
+        "phrase_pt": "liderar as pesquisas",
+        "word_by_word": [
+          {
+            "en": "être en tête",
+            "pt": "estar à frente"
+          },
+          {
+            "en": "des sondages",
+            "pt": "das pesquisas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "relancer la croissance",
+        "phrase_pt": "retomar o crescimento",
+        "word_by_word": [
+          {
+            "en": "relancer",
+            "pt": "reativar"
+          },
+          {
+            "en": "la croissance",
+            "pt": "o crescimento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une réforme controversée",
+        "phrase_pt": "uma reforma polêmica",
+        "word_by_word": [
+          {
+            "en": "une réforme",
+            "pt": "uma reforma"
+          },
+          {
+            "en": "controversée",
+            "pt": "controversa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "le pouvoir d'achat",
+      "word_pt": "o poder de compra",
+      "example_sentence_en": "Le pouvoir d'achat des familles diminue.",
+      "example_sentence_pt": "O poder de compra das famílias está diminuindo."
+    },
+    {
+      "word_en": "adopter une loi",
+      "word_pt": "aprovar uma lei",
+      "example_sentence_en": "Le Parlement s'apprête à adopter une loi.",
+      "example_sentence_pt": "O Parlamento se prepara para aprovar uma lei."
+    },
+    {
+      "word_en": "la hausse des prix",
+      "word_pt": "a alta dos preços",
+      "example_sentence_en": "La hausse des prix inquiète les ménages.",
+      "example_sentence_pt": "A alta dos preços preocupa as famílias."
+    },
+    {
+      "word_en": "un taux de chômage élevé",
+      "word_pt": "uma taxa de desemprego alta",
+      "example_sentence_en": "La région connaît un taux de chômage élevé.",
+      "example_sentence_pt": "A região tem uma taxa de desemprego alta."
+    },
+    {
+      "word_en": "l'offre et la demande",
+      "word_pt": "a oferta e a procura",
+      "example_sentence_en": "Le prix dépend de l'équilibre entre l'offre et la demande.",
+      "example_sentence_pt": "O preço depende do equilíbrio entre a oferta e a procura."
+    },
+    {
+      "word_en": "être en tête des sondages",
+      "word_pt": "liderar as pesquisas",
+      "example_sentence_en": "Elle continue d'être en tête des sondages.",
+      "example_sentence_pt": "Ela continua a liderar as pesquisas."
+    },
+    {
+      "word_en": "relancer la croissance",
+      "word_pt": "retomar o crescimento",
+      "example_sentence_en": "Le plan vise à relancer la croissance.",
+      "example_sentence_pt": "O plano pretende retomar o crescimento."
+    },
+    {
+      "word_en": "une réforme controversée",
+      "word_pt": "uma reforma polêmica",
+      "example_sentence_en": "Le gouvernement défend une réforme controversée.",
+      "example_sentence_pt": "O governo defende uma reforma polêmica."
+    }
+  ]
+}

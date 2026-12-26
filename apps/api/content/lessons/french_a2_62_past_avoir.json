@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Passado com avoir",
+  "theme": "Passado",
+  "objective": "Contar o que você fez.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "J'ai mangé une pizza",
+        "phrase_pt": "Eu comi uma pizza",
+        "word_by_word": [
+          {
+            "en": "J'ai mangé",
+            "pt": "eu comi"
+          },
+          {
+            "en": "une pizza",
+            "pt": "uma pizza"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as vu ce film ?",
+        "phrase_pt": "Você viu este filme?",
+        "word_by_word": [
+          {
+            "en": "Tu as vu",
+            "pt": "você viu"
+          },
+          {
+            "en": "ce film",
+            "pt": "este filme"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il a perdu ses clés",
+        "phrase_pt": "Ele perdeu as chaves",
+        "word_by_word": [
+          {
+            "en": "Il a perdu",
+            "pt": "ele perdeu"
+          },
+          {
+            "en": "ses clés",
+            "pt": "as chaves dele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous avons fini",
+        "phrase_pt": "Nós terminamos",
+        "word_by_word": [
+          {
+            "en": "Nous avons",
+            "pt": "nós temos"
+          },
+          {
+            "en": "fini",
+            "pt": "terminado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle a reçu une lettre",
+        "phrase_pt": "Ela recebeu uma carta",
+        "word_by_word": [
+          {
+            "en": "Elle a reçu",
+            "pt": "ela recebeu"
+          },
+          {
+            "en": "une lettre",
+            "pt": "uma carta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ils ont gagné le match",
+        "phrase_pt": "Eles ganharam o jogo",
+        "word_by_word": [
+          {
+            "en": "Ils ont gagné",
+            "pt": "eles ganharam"
+          },
+          {
+            "en": "le match",
+            "pt": "o jogo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai pas compris",
+        "phrase_pt": "Eu não entendi",
+        "word_by_word": [
+          {
+            "en": "Je n'ai pas",
+            "pt": "eu não tenho"
+          },
+          {
+            "en": "compris",
+            "pt": "entendido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous avez bien dormi ?",
+        "phrase_pt": "Vocês dormiram bem?",
+        "word_by_word": [
+          {
+            "en": "Vous avez",
+            "pt": "vocês têm"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          },
+          {
+            "en": "dormi",
+            "pt": "dormido"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "J'ai mangé une pizza",
+      "word_pt": "Eu comi uma pizza",
+      "example_sentence_en": "J'ai mangé une pizza hier soir.",
+      "example_sentence_pt": "Eu comi uma pizza ontem à noite."
+    },
+    {
+      "word_en": "Tu as vu ce film ?",
+      "word_pt": "Você viu este filme?",
+      "example_sentence_en": "Tu as vu ce film au cinéma ?",
+      "example_sentence_pt": "Você viu este filme no cinema?"
+    },
+    {
+      "word_en": "Il a perdu ses clés",
+      "word_pt": "Ele perdeu as chaves",
+      "example_sentence_en": "Il a perdu ses clés dans le parc.",
+      "example_sentence_pt": "Ele perdeu as chaves no parque."
+    },
+    {
+      "word_en": "Nous avons fini",
+      "word_pt": "Nós terminamos",
+      "example_sentence_en": "Nous avons fini l'exercice.",
+      "example_sentence_pt": "Nós terminamos o exercício."
+    },
+    {
+      "word_en": "Elle a reçu une lettre",
+      "word_pt": "Ela recebeu uma carta",
+      "example_sentence_en": "Elle a reçu une lettre de sa cousine.",
+      "example_sentence_pt": "Ela recebeu uma carta da prima."
+    },
+    {
+      "word_en": "Ils ont gagné le match",
+      "word_pt": "Eles ganharam o jogo",
+      "example_sentence_en": "Ils ont gagné le match samedi.",
+      "example_sentence_pt": "Eles ganharam o jogo no sábado."
+    },
+    {
+      "word_en": "Je n'ai pas compris",
+      "word_pt": "Eu não entendi",
+      "example_sentence_en": "Pardon, je n'ai pas compris la question.",
+      "example_sentence_pt": "Desculpe, eu não entendi a pergunta."
+    },
+    {
+      "word_en": "Vous avez bien dormi ?",
+      "word_pt": "Vocês dormiram bem?",
+      "example_sentence_en": "Bonjour ! Vous avez bien dormi ?",
+      "example_sentence_pt": "Bom dia! Vocês dormiram bem?"
+    }
+  ]
+}

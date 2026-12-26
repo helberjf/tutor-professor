@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Combinações com take e have",
+  "theme": "Take e have",
+  "objective": "Usar combinações fixas com take e have.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "take advantage of the offer",
+        "phrase_pt": "aproveitar a oferta",
+        "word_by_word": [
+          {
+            "en": "take advantage of",
+            "pt": "aproveitar"
+          },
+          {
+            "en": "the offer",
+            "pt": "a oferta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take part in the race",
+        "phrase_pt": "participar da corrida",
+        "word_by_word": [
+          {
+            "en": "take part in",
+            "pt": "participar de"
+          },
+          {
+            "en": "the race",
+            "pt": "a corrida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take responsibility for it",
+        "phrase_pt": "assumir a responsabilidade por isso",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "assumir"
+          },
+          {
+            "en": "responsibility",
+            "pt": "a responsabilidade"
+          },
+          {
+            "en": "for it",
+            "pt": "por isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take it for granted",
+        "phrase_pt": "achar que é garantido",
+        "word_by_word": [
+          {
+            "en": "take it",
+            "pt": "considerar isso"
+          },
+          {
+            "en": "for granted",
+            "pt": "como garantido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Take your time",
+        "phrase_pt": "Não tenha pressa",
+        "word_by_word": [
+          {
+            "en": "Take",
+            "pt": "use"
+          },
+          {
+            "en": "your time",
+            "pt": "o seu tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have a look at this",
+        "phrase_pt": "dar uma olhada nisto",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "dar"
+          },
+          {
+            "en": "a look",
+            "pt": "uma olhada"
+          },
+          {
+            "en": "at this",
+            "pt": "nisto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have second thoughts",
+        "phrase_pt": "ficar em dúvida",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "ter"
+          },
+          {
+            "en": "second thoughts",
+            "pt": "segundos pensamentos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have an impact on prices",
+        "phrase_pt": "ter um impacto nos preços",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "ter"
+          },
+          {
+            "en": "an impact",
+            "pt": "um impacto"
+          },
+          {
+            "en": "on prices",
+            "pt": "nos preços"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "take advantage of the offer",
+      "word_pt": "aproveitar a oferta",
+      "example_sentence_en": "You should take advantage of the offer now.",
+      "example_sentence_pt": "Você deveria aproveitar a oferta agora."
+    },
+    {
+      "word_en": "take part in the race",
+      "word_pt": "participar da corrida",
+      "example_sentence_en": "Over a thousand people will take part in the race.",
+      "example_sentence_pt": "Mais de mil pessoas vão participar da corrida."
+    },
+    {
+      "word_en": "take responsibility for it",
+      "word_pt": "assumir a responsabilidade por isso",
+      "example_sentence_en": "It was my mistake and I take responsibility for it.",
+      "example_sentence_pt": "Foi erro meu e eu assumo a responsabilidade por isso."
+    },
+    {
+      "word_en": "take it for granted",
+      "word_pt": "achar que é garantido",
+      "example_sentence_en": "Health is precious. Do not take it for granted.",
+      "example_sentence_pt": "A saúde é preciosa. Não ache que é garantida."
+    },
+    {
+      "word_en": "Take your time",
+      "word_pt": "Não tenha pressa",
+      "example_sentence_en": "There is no rush. Take your time.",
+      "example_sentence_pt": "Não há correria. Não tenha pressa."
+    },
+    {
+      "word_en": "have a look at this",
+      "word_pt": "dar uma olhada nisto",
+      "example_sentence_en": "Could you have a look at this?",
+      "example_sentence_pt": "Você poderia dar uma olhada nisto?"
+    },
+    {
+      "word_en": "have second thoughts",
+      "word_pt": "ficar em dúvida",
+      "example_sentence_en": "I am starting to have second thoughts about the move.",
+      "example_sentence_pt": "Estou começando a ficar em dúvida sobre a mudança."
+    },
+    {
+      "word_en": "have an impact on prices",
+      "word_pt": "ter um impacto nos preços",
+      "example_sentence_en": "The drought will have an impact on prices.",
+      "example_sentence_pt": "A seca vai ter um impacto nos preços."
+    }
+  ]
+}

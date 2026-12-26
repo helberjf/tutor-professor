@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Fazer, deixar e convencer alguém",
+  "theme": "Causativas",
+  "objective": "Dizer que alguém fez outra pessoa agir.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Let me explain",
+        "phrase_pt": "Deixe-me explicar",
+        "word_by_word": [
+          {
+            "en": "Let me",
+            "pt": "deixe-me"
+          },
+          {
+            "en": "explain",
+            "pt": "explicar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have the car repaired",
+        "phrase_pt": "mandar consertar o carro",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "mandar"
+          },
+          {
+            "en": "the car",
+            "pt": "o carro"
+          },
+          {
+            "en": "repaired",
+            "pt": "consertado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get him to agree",
+        "phrase_pt": "fazer com que ele concorde",
+        "word_by_word": [
+          {
+            "en": "get him",
+            "pt": "fazer com que ele"
+          },
+          {
+            "en": "to agree",
+            "pt": "concorde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "persuade her to stay",
+        "phrase_pt": "convencê-la a ficar",
+        "word_by_word": [
+          {
+            "en": "persuade her",
+            "pt": "convencê-la"
+          },
+          {
+            "en": "to stay",
+            "pt": "a ficar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He made us wait",
+        "phrase_pt": "Ele nos fez esperar",
+        "word_by_word": [
+          {
+            "en": "He made",
+            "pt": "ele fez"
+          },
+          {
+            "en": "us",
+            "pt": "a gente"
+          },
+          {
+            "en": "wait",
+            "pt": "esperar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "force us to choose",
+        "phrase_pt": "nos obrigar a escolher",
+        "word_by_word": [
+          {
+            "en": "force us",
+            "pt": "nos obrigar"
+          },
+          {
+            "en": "to choose",
+            "pt": "a escolher"
+          }
+        ]
+      },
+      {
+        "phrase_en": "allow you to enter",
+        "phrase_pt": "permitir que você entre",
+        "word_by_word": [
+          {
+            "en": "allow you",
+            "pt": "permitir que você"
+          },
+          {
+            "en": "to enter",
+            "pt": "entre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prevent it from happening",
+        "phrase_pt": "impedir que isso aconteça",
+        "word_by_word": [
+          {
+            "en": "prevent it",
+            "pt": "impedir isso"
+          },
+          {
+            "en": "from happening",
+            "pt": "de acontecer"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Let me explain",
+      "word_pt": "Deixe-me explicar",
+      "example_sentence_en": "Wait, please. Let me explain.",
+      "example_sentence_pt": "Espere, por favor. Deixe-me explicar."
+    },
+    {
+      "word_en": "have the car repaired",
+      "word_pt": "mandar consertar o carro",
+      "example_sentence_en": "I need to have the car repaired this week.",
+      "example_sentence_pt": "Eu preciso mandar consertar o carro esta semana."
+    },
+    {
+      "word_en": "get him to agree",
+      "word_pt": "fazer com que ele concorde",
+      "example_sentence_en": "How did you get him to agree?",
+      "example_sentence_pt": "Como você fez com que ele concordasse?"
+    },
+    {
+      "word_en": "persuade her to stay",
+      "word_pt": "convencê-la a ficar",
+      "example_sentence_en": "Nobody could persuade her to stay.",
+      "example_sentence_pt": "Ninguém conseguiu convencê-la a ficar."
+    },
+    {
+      "word_en": "He made us wait",
+      "word_pt": "Ele nos fez esperar",
+      "example_sentence_en": "He made us wait for two hours.",
+      "example_sentence_pt": "Ele nos fez esperar por duas horas."
+    },
+    {
+      "word_en": "force us to choose",
+      "word_pt": "nos obrigar a escolher",
+      "example_sentence_en": "Do not force us to choose.",
+      "example_sentence_pt": "Não nos obrigue a escolher."
+    },
+    {
+      "word_en": "allow you to enter",
+      "word_pt": "permitir que você entre",
+      "example_sentence_en": "This ticket will allow you to enter.",
+      "example_sentence_pt": "Este ingresso vai permitir que você entre."
+    },
+    {
+      "word_en": "prevent it from happening",
+      "word_pt": "impedir que isso aconteça",
+      "example_sentence_en": "What can we do to prevent it from happening again?",
+      "example_sentence_pt": "O que podemos fazer para impedir que isso aconteça de novo?"
+    }
+  ]
+}

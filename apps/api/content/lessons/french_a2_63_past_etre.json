@@ -1,0 +1,174 @@
+{
+  "title": "Francês A2 - Passado com être",
+  "theme": "Passado",
+  "objective": "Usar o passado com verbos de movimento.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je suis allé au marché",
+        "phrase_pt": "Eu fui à feira",
+        "word_by_word": [
+          {
+            "en": "Je suis allé",
+            "pt": "eu fui"
+          },
+          {
+            "en": "au marché",
+            "pt": "à feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est partie tôt",
+        "phrase_pt": "Ela saiu cedo",
+        "word_by_word": [
+          {
+            "en": "Elle est partie",
+            "pt": "ela saiu"
+          },
+          {
+            "en": "tôt",
+            "pt": "cedo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est arrivé en retard",
+        "phrase_pt": "Ele chegou atrasado",
+        "word_by_word": [
+          {
+            "en": "Il est arrivé",
+            "pt": "ele chegou"
+          },
+          {
+            "en": "en retard",
+            "pt": "atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous sommes restés à la maison",
+        "phrase_pt": "Nós ficamos em casa",
+        "word_by_word": [
+          {
+            "en": "Nous sommes restés",
+            "pt": "nós ficamos"
+          },
+          {
+            "en": "à la maison",
+            "pt": "em casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis né à Recife",
+        "phrase_pt": "Eu nasci em Recife",
+        "word_by_word": [
+          {
+            "en": "Je suis né",
+            "pt": "eu nasci"
+          },
+          {
+            "en": "à Recife",
+            "pt": "em Recife"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ils sont venus en voiture",
+        "phrase_pt": "Eles vieram de carro",
+        "word_by_word": [
+          {
+            "en": "Ils sont venus",
+            "pt": "eles vieram"
+          },
+          {
+            "en": "en voiture",
+            "pt": "de carro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est tombée dans l'escalier",
+        "phrase_pt": "Ela caiu na escada",
+        "word_by_word": [
+          {
+            "en": "Elle est tombée",
+            "pt": "ela caiu"
+          },
+          {
+            "en": "dans l'escalier",
+            "pt": "na escada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu es rentré à quelle heure ?",
+        "phrase_pt": "A que horas você voltou?",
+        "word_by_word": [
+          {
+            "en": "Tu es rentré",
+            "pt": "você voltou"
+          },
+          {
+            "en": "à quelle heure",
+            "pt": "a que horas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je suis allé au marché",
+      "word_pt": "Eu fui à feira",
+      "example_sentence_en": "Je suis allé au marché ce matin.",
+      "example_sentence_pt": "Eu fui à feira hoje de manhã."
+    },
+    {
+      "word_en": "Elle est partie tôt",
+      "word_pt": "Ela saiu cedo",
+      "example_sentence_en": "Elle est partie tôt pour prendre l'avion.",
+      "example_sentence_pt": "Ela saiu cedo para pegar o avião."
+    },
+    {
+      "word_en": "Il est arrivé en retard",
+      "word_pt": "Ele chegou atrasado",
+      "example_sentence_en": "Il est arrivé en retard à la réunion.",
+      "example_sentence_pt": "Ele chegou atrasado à reunião."
+    },
+    {
+      "word_en": "Nous sommes restés à la maison",
+      "word_pt": "Nós ficamos em casa",
+      "example_sentence_en": "Nous sommes restés à la maison tout le week-end.",
+      "example_sentence_pt": "Nós ficamos em casa o fim de semana todo."
+    },
+    {
+      "word_en": "Je suis né à Recife",
+      "word_pt": "Eu nasci em Recife",
+      "example_sentence_en": "Je suis né à Recife, mais j'habite à Rio.",
+      "example_sentence_pt": "Eu nasci em Recife, mas moro no Rio."
+    },
+    {
+      "word_en": "Ils sont venus en voiture",
+      "word_pt": "Eles vieram de carro",
+      "example_sentence_en": "Ils sont venus en voiture avec les enfants.",
+      "example_sentence_pt": "Eles vieram de carro com as crianças."
+    },
+    {
+      "word_en": "Elle est tombée dans l'escalier",
+      "word_pt": "Ela caiu na escada",
+      "example_sentence_en": "Elle est tombée dans l'escalier hier.",
+      "example_sentence_pt": "Ela caiu na escada ontem."
+    },
+    {
+      "word_en": "Tu es rentré à quelle heure ?",
+      "word_pt": "A que horas você voltou?",
+      "example_sentence_en": "Alors, tu es rentré à quelle heure ?",
+      "example_sentence_pt": "E então, a que horas você voltou?"
+    }
+  ]
+}

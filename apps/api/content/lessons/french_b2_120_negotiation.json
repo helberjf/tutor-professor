@@ -1,0 +1,194 @@
+{
+  "title": "Francês B2 - Negociar",
+  "theme": "Negociação",
+  "objective": "Propor, ceder e chegar a um acordo.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "trouver un terrain d'entente",
+        "phrase_pt": "chegar a um meio-termo",
+        "word_by_word": [
+          {
+            "en": "trouver",
+            "pt": "encontrar"
+          },
+          {
+            "en": "un terrain",
+            "pt": "um terreno"
+          },
+          {
+            "en": "d'entente",
+            "pt": "de entendimento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire des concessions",
+        "phrase_pt": "fazer concessões",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "des concessions",
+            "pt": "concessões"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est à prendre ou à laisser",
+        "phrase_pt": "É pegar ou largar",
+        "word_by_word": [
+          {
+            "en": "C'est à prendre",
+            "pt": "é para pegar"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "à laisser",
+            "pt": "para largar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à condition que vous signiez",
+        "phrase_pt": "com a condição de que vocês assinem",
+        "word_by_word": [
+          {
+            "en": "à condition",
+            "pt": "com a condição"
+          },
+          {
+            "en": "que",
+            "pt": "de que"
+          },
+          {
+            "en": "vous signiez",
+            "pt": "vocês assinem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis prêt à baisser le prix",
+        "phrase_pt": "Estou disposto a baixar o preço",
+        "word_by_word": [
+          {
+            "en": "Je suis prêt",
+            "pt": "estou disposto"
+          },
+          {
+            "en": "à baisser",
+            "pt": "a baixar"
+          },
+          {
+            "en": "le prix",
+            "pt": "o preço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "couper la poire en deux",
+        "phrase_pt": "rachar a diferença",
+        "word_by_word": [
+          {
+            "en": "couper",
+            "pt": "cortar"
+          },
+          {
+            "en": "la poire",
+            "pt": "a pera"
+          },
+          {
+            "en": "en deux",
+            "pt": "em duas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cela ne me convient pas",
+        "phrase_pt": "Isso não me serve",
+        "word_by_word": [
+          {
+            "en": "Cela",
+            "pt": "isso"
+          },
+          {
+            "en": "ne me convient pas",
+            "pt": "não me convém"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Marché conclu !",
+        "phrase_pt": "Negócio fechado!",
+        "word_by_word": [
+          {
+            "en": "Marché",
+            "pt": "negócio"
+          },
+          {
+            "en": "conclu",
+            "pt": "concluído"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "trouver un terrain d'entente",
+      "word_pt": "chegar a um meio-termo",
+      "example_sentence_en": "Nous devons trouver un terrain d'entente.",
+      "example_sentence_pt": "Nós precisamos chegar a um meio-termo."
+    },
+    {
+      "word_en": "faire des concessions",
+      "word_pt": "fazer concessões",
+      "example_sentence_en": "Chacun est prêt à faire des concessions.",
+      "example_sentence_pt": "Cada um está disposto a fazer concessões."
+    },
+    {
+      "word_en": "C'est à prendre ou à laisser",
+      "word_pt": "É pegar ou largar",
+      "example_sentence_en": "Voilà mon prix : c'est à prendre ou à laisser.",
+      "example_sentence_pt": "Este é o meu preço: é pegar ou largar."
+    },
+    {
+      "word_en": "à condition que vous signiez",
+      "word_pt": "com a condição de que vocês assinem",
+      "example_sentence_en": "J'accepte, à condition que vous signiez aujourd'hui.",
+      "example_sentence_pt": "Eu aceito, com a condição de que vocês assinem hoje."
+    },
+    {
+      "word_en": "Je suis prêt à baisser le prix",
+      "word_pt": "Estou disposto a baixar o preço",
+      "example_sentence_en": "Je suis prêt à baisser le prix de cinq pour cent.",
+      "example_sentence_pt": "Estou disposto a baixar o preço em cinco por cento."
+    },
+    {
+      "word_en": "couper la poire en deux",
+      "word_pt": "rachar a diferença",
+      "example_sentence_en": "Je propose de couper la poire en deux.",
+      "example_sentence_pt": "Eu proponho rachar a diferença."
+    },
+    {
+      "word_en": "Cela ne me convient pas",
+      "word_pt": "Isso não me serve",
+      "example_sentence_en": "Désolé, mais cela ne me convient pas.",
+      "example_sentence_pt": "Desculpe, mas isso não me serve."
+    },
+    {
+      "word_en": "Marché conclu !",
+      "word_pt": "Negócio fechado!",
+      "example_sentence_en": "Trois cents euros ? Marché conclu !",
+      "example_sentence_pt": "Trezentos euros? Negócio fechado!"
+    }
+  ]
+}

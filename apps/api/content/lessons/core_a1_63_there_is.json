@@ -1,0 +1,190 @@
+{
+  "title": "Inglês A1 - Existe, há",
+  "theme": "Existe, há",
+  "objective": "Dizer o que existe em um lugar.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "There is a park",
+        "phrase_pt": "Há um parque",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "a park",
+            "pt": "um parque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There are two rooms",
+        "phrase_pt": "Há dois quartos",
+        "word_by_word": [
+          {
+            "en": "There are",
+            "pt": "há"
+          },
+          {
+            "en": "two",
+            "pt": "dois"
+          },
+          {
+            "en": "rooms",
+            "pt": "quartos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is no milk",
+        "phrase_pt": "Não há leite",
+        "word_by_word": [
+          {
+            "en": "There is no",
+            "pt": "não há"
+          },
+          {
+            "en": "milk",
+            "pt": "leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There are no seats",
+        "phrase_pt": "Não há lugares",
+        "word_by_word": [
+          {
+            "en": "There are no",
+            "pt": "não há"
+          },
+          {
+            "en": "seats",
+            "pt": "lugares"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Is there a bank here?",
+        "phrase_pt": "Há um banco aqui?",
+        "word_by_word": [
+          {
+            "en": "Is there",
+            "pt": "há"
+          },
+          {
+            "en": "a bank",
+            "pt": "um banco"
+          },
+          {
+            "en": "here",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Are there any shops?",
+        "phrase_pt": "Há lojas?",
+        "word_by_word": [
+          {
+            "en": "Are there",
+            "pt": "há"
+          },
+          {
+            "en": "any",
+            "pt": "alguma"
+          },
+          {
+            "en": "shops",
+            "pt": "lojas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Yes, there is",
+        "phrase_pt": "Sim, há",
+        "word_by_word": [
+          {
+            "en": "Yes",
+            "pt": "sim"
+          },
+          {
+            "en": "there is",
+            "pt": "há"
+          }
+        ]
+      },
+      {
+        "phrase_en": "How many people are there?",
+        "phrase_pt": "Quantas pessoas há?",
+        "word_by_word": [
+          {
+            "en": "How many",
+            "pt": "quantas"
+          },
+          {
+            "en": "people",
+            "pt": "pessoas"
+          },
+          {
+            "en": "are there",
+            "pt": "há"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "There is a park",
+      "word_pt": "Há um parque",
+      "example_sentence_en": "There is a park near my house.",
+      "example_sentence_pt": "Há um parque perto da minha casa."
+    },
+    {
+      "word_en": "There are two rooms",
+      "word_pt": "Há dois quartos",
+      "example_sentence_en": "There are two rooms in the flat.",
+      "example_sentence_pt": "Há dois quartos no apartamento."
+    },
+    {
+      "word_en": "There is no milk",
+      "word_pt": "Não há leite",
+      "example_sentence_en": "There is no milk in the fridge.",
+      "example_sentence_pt": "Não há leite na geladeira."
+    },
+    {
+      "word_en": "There are no seats",
+      "word_pt": "Não há lugares",
+      "example_sentence_en": "There are no seats on this bus.",
+      "example_sentence_pt": "Não há lugares neste ônibus."
+    },
+    {
+      "word_en": "Is there a bank here?",
+      "word_pt": "Há um banco aqui?",
+      "example_sentence_en": "Excuse me, is there a bank here?",
+      "example_sentence_pt": "Com licença, há um banco aqui?"
+    },
+    {
+      "word_en": "Are there any shops?",
+      "word_pt": "Há lojas?",
+      "example_sentence_en": "Are there any shops near the station?",
+      "example_sentence_pt": "Há lojas perto da estação?"
+    },
+    {
+      "word_en": "Yes, there is",
+      "word_pt": "Sim, há",
+      "example_sentence_en": "Is there a lift? Yes, there is.",
+      "example_sentence_pt": "Há um elevador? Sim, há."
+    },
+    {
+      "word_en": "How many people are there?",
+      "word_pt": "Quantas pessoas há?",
+      "example_sentence_en": "How many people are there in your class?",
+      "example_sentence_pt": "Quantas pessoas há na sua turma?"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Viajar sem roteiro",
+  "theme": "Viagens",
+  "objective": "Contar viagens fora do comum.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "off the beaten track",
+        "phrase_pt": "fora dos roteiros turísticos",
+        "word_by_word": [
+          {
+            "en": "off",
+            "pt": "fora de"
+          },
+          {
+            "en": "the beaten track",
+            "pt": "o caminho batido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "travel light",
+        "phrase_pt": "viajar com pouca bagagem",
+        "word_by_word": [
+          {
+            "en": "travel",
+            "pt": "viajar"
+          },
+          {
+            "en": "light",
+            "pt": "leve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a once-in-a-lifetime experience",
+        "phrase_pt": "uma experiência única na vida",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "once-in-a-lifetime",
+            "pt": "única na vida"
+          },
+          {
+            "en": "experience",
+            "pt": "experiência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hit the road",
+        "phrase_pt": "pegar a estrada",
+        "word_by_word": [
+          {
+            "en": "hit",
+            "pt": "bater em"
+          },
+          {
+            "en": "the road",
+            "pt": "a estrada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "live out of a suitcase",
+        "phrase_pt": "viver com a mala na mão",
+        "word_by_word": [
+          {
+            "en": "live",
+            "pt": "viver"
+          },
+          {
+            "en": "out of",
+            "pt": "de dentro de"
+          },
+          {
+            "en": "a suitcase",
+            "pt": "uma mala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a tourist trap",
+        "phrase_pt": "uma armadilha para turistas",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "tourist",
+            "pt": "para turistas"
+          },
+          {
+            "en": "trap",
+            "pt": "armadilha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "soak up the atmosphere",
+        "phrase_pt": "curtir o clima do lugar",
+        "word_by_word": [
+          {
+            "en": "soak up",
+            "pt": "absorver"
+          },
+          {
+            "en": "the atmosphere",
+            "pt": "o clima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "play it by ear",
+        "phrase_pt": "decidir na hora",
+        "word_by_word": [
+          {
+            "en": "play it",
+            "pt": "tocar isso"
+          },
+          {
+            "en": "by ear",
+            "pt": "de ouvido"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "off the beaten track",
+      "word_pt": "fora dos roteiros turísticos",
+      "example_sentence_en": "We prefer places off the beaten track.",
+      "example_sentence_pt": "Preferimos lugares fora dos roteiros turísticos."
+    },
+    {
+      "word_en": "travel light",
+      "word_pt": "viajar com pouca bagagem",
+      "example_sentence_en": "If you travel light, you move faster.",
+      "example_sentence_pt": "Se você viaja com pouca bagagem, anda mais rápido."
+    },
+    {
+      "word_en": "a once-in-a-lifetime experience",
+      "word_pt": "uma experiência única na vida",
+      "example_sentence_en": "Seeing the northern lights was a once-in-a-lifetime experience.",
+      "example_sentence_pt": "Ver a aurora boreal foi uma experiência única na vida."
+    },
+    {
+      "word_en": "hit the road",
+      "word_pt": "pegar a estrada",
+      "example_sentence_en": "It is late. Let us hit the road.",
+      "example_sentence_pt": "Está tarde. Vamos pegar a estrada."
+    },
+    {
+      "word_en": "live out of a suitcase",
+      "word_pt": "viver com a mala na mão",
+      "example_sentence_en": "Musicians often live out of a suitcase.",
+      "example_sentence_pt": "Os músicos muitas vezes vivem com a mala na mão."
+    },
+    {
+      "word_en": "a tourist trap",
+      "word_pt": "uma armadilha para turistas",
+      "example_sentence_en": "That restaurant is a tourist trap.",
+      "example_sentence_pt": "Aquele restaurante é uma armadilha para turistas."
+    },
+    {
+      "word_en": "soak up the atmosphere",
+      "word_pt": "curtir o clima do lugar",
+      "example_sentence_en": "We sat in the square to soak up the atmosphere.",
+      "example_sentence_pt": "Sentamos na praça para curtir o clima do lugar."
+    },
+    {
+      "word_en": "play it by ear",
+      "word_pt": "decidir na hora",
+      "example_sentence_en": "We have no plans. We will play it by ear.",
+      "example_sentence_pt": "Não temos planos. Vamos decidir na hora."
+    }
+  ]
+}

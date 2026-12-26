@@ -40,20 +40,20 @@
     {
       "word_en": "La décision du comité, bien que controversée, a finalement été maintenue.",
       "word_pt": "A decisão do comitê, embora controversa, foi finalmente mantida.",
-      "example_sentence_en": "\"Bien que\" requires the subjunctive and opens a mid-sentence concession.",
-      "example_sentence_pt": "\"Bien que\" exige o subjuntivo e abre uma concessão no meio da frase."
+      "example_sentence_en": "La décision du comité, bien que controversée, a finalement été maintenue par le tribunal.",
+      "example_sentence_pt": "A decisão do comitê, embora controversa, foi finalmente mantida pelo tribunal."
     },
     {
       "word_en": "Elle a une capacité remarquable à lire entre les lignes.",
       "word_pt": "Ela tem uma habilidade notável de ler nas entrelinhas.",
-      "example_sentence_en": "\"Lire entre les lignes\" is an idiom for understanding a hidden meaning.",
-      "example_sentence_pt": "\"Lire entre les lignes\" é uma expressão idiomática para entender um sentido oculto."
+      "example_sentence_en": "Rien ne lui échappe : elle a une capacité remarquable à lire entre les lignes.",
+      "example_sentence_pt": "Nada escapa a ela: ela tem uma habilidade notável de ler nas entrelinhas."
     },
     {
       "word_en": "Vu les circonstances, il serait prudent de reconsidérer notre approche.",
       "word_pt": "Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem.",
-      "example_sentence_en": "\"Vu les circonstances\" is a formal way to say \"considering the situation\".",
-      "example_sentence_pt": "\"Vu les circonstances\" é uma forma formal de dizer \"considerando a situação\"."
+      "example_sentence_en": "Les ventes ont chuté. Vu les circonstances, il serait prudent de reconsidérer notre approche.",
+      "example_sentence_pt": "As vendas caíram. Dadas as circunstâncias, seria prudente reconsiderar nossa abordagem."
     }
   ]
 }

@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Emergências",
+  "theme": "Emergências",
+  "objective": "Pedir socorro e explicar o que aconteceu.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Appelez les pompiers !",
+        "phrase_pt": "Chamem os bombeiros!",
+        "word_by_word": [
+          {
+            "en": "Appelez",
+            "pt": "chamem"
+          },
+          {
+            "en": "les pompiers",
+            "pt": "os bombeiros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On m'a volé mon sac",
+        "phrase_pt": "Roubaram a minha bolsa",
+        "word_by_word": [
+          {
+            "en": "On m'a volé",
+            "pt": "roubaram de mim"
+          },
+          {
+            "en": "mon sac",
+            "pt": "minha bolsa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je voudrais porter plainte",
+        "phrase_pt": "Eu gostaria de registrar uma ocorrência",
+        "word_by_word": [
+          {
+            "en": "Je voudrais",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "porter",
+            "pt": "levar"
+          },
+          {
+            "en": "plainte",
+            "pt": "queixa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a des blessés ?",
+        "phrase_pt": "Há feridos?",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "des blessés",
+            "pt": "feridos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Au secours !",
+        "phrase_pt": "Socorro!",
+        "word_by_word": [
+          {
+            "en": "Au",
+            "pt": "ao"
+          },
+          {
+            "en": "secours",
+            "pt": "socorro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Restez calme",
+        "phrase_pt": "Fique calmo",
+        "word_by_word": [
+          {
+            "en": "Restez",
+            "pt": "fique"
+          },
+          {
+            "en": "calme",
+            "pt": "calmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la sortie de secours",
+        "phrase_pt": "a saída de emergência",
+        "word_by_word": [
+          {
+            "en": "la sortie",
+            "pt": "a saída"
+          },
+          {
+            "en": "de secours",
+            "pt": "de emergência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je me suis coupé le doigt",
+        "phrase_pt": "Eu cortei o dedo",
+        "word_by_word": [
+          {
+            "en": "Je me suis coupé",
+            "pt": "eu me cortei"
+          },
+          {
+            "en": "le doigt",
+            "pt": "o dedo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Appelez les pompiers !",
+      "word_pt": "Chamem os bombeiros!",
+      "example_sentence_en": "Appelez les pompiers, vite !",
+      "example_sentence_pt": "Chamem os bombeiros, rápido!"
+    },
+    {
+      "word_en": "On m'a volé mon sac",
+      "word_pt": "Roubaram a minha bolsa",
+      "example_sentence_en": "On m'a volé mon sac dans le métro.",
+      "example_sentence_pt": "Roubaram a minha bolsa no metrô."
+    },
+    {
+      "word_en": "Je voudrais porter plainte",
+      "word_pt": "Eu gostaria de registrar uma ocorrência",
+      "example_sentence_en": "Je voudrais porter plainte pour vol.",
+      "example_sentence_pt": "Eu gostaria de registrar uma ocorrência por roubo."
+    },
+    {
+      "word_en": "Il y a des blessés ?",
+      "word_pt": "Há feridos?",
+      "example_sentence_en": "Un accident ? Il y a des blessés ?",
+      "example_sentence_pt": "Um acidente? Há feridos?"
+    },
+    {
+      "word_en": "Au secours !",
+      "word_pt": "Socorro!",
+      "example_sentence_en": "Au secours, je ne sais pas nager !",
+      "example_sentence_pt": "Socorro, eu não sei nadar!"
+    },
+    {
+      "word_en": "Restez calme",
+      "word_pt": "Fique calmo",
+      "example_sentence_en": "Restez calme et donnez-moi l'adresse.",
+      "example_sentence_pt": "Fique calmo e me dê o endereço."
+    },
+    {
+      "word_en": "la sortie de secours",
+      "word_pt": "a saída de emergência",
+      "example_sentence_en": "Où se trouve la sortie de secours ?",
+      "example_sentence_pt": "Onde fica a saída de emergência?"
+    },
+    {
+      "word_en": "Je me suis coupé le doigt",
+      "word_pt": "Eu cortei o dedo",
+      "example_sentence_en": "Je me suis coupé le doigt en cuisinant.",
+      "example_sentence_pt": "Eu cortei o dedo cozinhando."
+    }
+  ]
+}

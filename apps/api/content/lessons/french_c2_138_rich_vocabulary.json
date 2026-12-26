@@ -1,0 +1,174 @@
+{
+  "title": "Francês C2 - Vocabulário refinado",
+  "theme": "Vocabulário refinado",
+  "objective": "Trocar palavras comuns por outras mais exatas.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une curiosité insatiable",
+        "phrase_pt": "uma curiosidade insaciável",
+        "word_by_word": [
+          {
+            "en": "une curiosité",
+            "pt": "uma curiosidade"
+          },
+          {
+            "en": "insatiable",
+            "pt": "insaciável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un bonheur éphémère",
+        "phrase_pt": "uma felicidade passageira",
+        "word_by_word": [
+          {
+            "en": "un bonheur",
+            "pt": "uma felicidade"
+          },
+          {
+            "en": "éphémère",
+            "pt": "efêmera"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une foule bigarrée",
+        "phrase_pt": "uma multidão variada e colorida",
+        "word_by_word": [
+          {
+            "en": "une foule",
+            "pt": "uma multidão"
+          },
+          {
+            "en": "bigarrée",
+            "pt": "de muitas cores"
+          }
+        ]
+      },
+      {
+        "phrase_en": "étayer son propos",
+        "phrase_pt": "embasar o que se diz",
+        "word_by_word": [
+          {
+            "en": "étayer",
+            "pt": "escorar"
+          },
+          {
+            "en": "son propos",
+            "pt": "o seu discurso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pallier un manque",
+        "phrase_pt": "suprir uma falta",
+        "word_by_word": [
+          {
+            "en": "pallier",
+            "pt": "compensar"
+          },
+          {
+            "en": "un manque",
+            "pt": "uma falta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tomber en désuétude",
+        "phrase_pt": "cair em desuso",
+        "word_by_word": [
+          {
+            "en": "tomber",
+            "pt": "cair"
+          },
+          {
+            "en": "en désuétude",
+            "pt": "em desuso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une franchise désarmante",
+        "phrase_pt": "uma franqueza desconcertante",
+        "word_by_word": [
+          {
+            "en": "une franchise",
+            "pt": "uma franqueza"
+          },
+          {
+            "en": "désarmante",
+            "pt": "que desarma"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un silence éloquent",
+        "phrase_pt": "um silêncio eloquente",
+        "word_by_word": [
+          {
+            "en": "un silence",
+            "pt": "um silêncio"
+          },
+          {
+            "en": "éloquent",
+            "pt": "eloquente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une curiosité insatiable",
+      "word_pt": "uma curiosidade insaciável",
+      "example_sentence_en": "Elle a une curiosité insatiable pour les langues.",
+      "example_sentence_pt": "Ela tem uma curiosidade insaciável por línguas."
+    },
+    {
+      "word_en": "un bonheur éphémère",
+      "word_pt": "uma felicidade passageira",
+      "example_sentence_en": "Ce fut un bonheur éphémère.",
+      "example_sentence_pt": "Foi uma felicidade passageira."
+    },
+    {
+      "word_en": "une foule bigarrée",
+      "word_pt": "uma multidão variada e colorida",
+      "example_sentence_en": "Une foule bigarrée envahissait la place.",
+      "example_sentence_pt": "Uma multidão variada e colorida invadia a praça."
+    },
+    {
+      "word_en": "étayer son propos",
+      "word_pt": "embasar o que se diz",
+      "example_sentence_en": "Il cite des chiffres pour étayer son propos.",
+      "example_sentence_pt": "Ele cita números para embasar o que diz."
+    },
+    {
+      "word_en": "pallier un manque",
+      "word_pt": "suprir uma falta",
+      "example_sentence_en": "Cette aide vise à pallier un manque de personnel.",
+      "example_sentence_pt": "Esta ajuda pretende suprir uma falta de pessoal."
+    },
+    {
+      "word_en": "tomber en désuétude",
+      "word_pt": "cair em desuso",
+      "example_sentence_en": "Ce mot est sur le point de tomber en désuétude.",
+      "example_sentence_pt": "Esta palavra está prestes a cair em desuso."
+    },
+    {
+      "word_en": "une franchise désarmante",
+      "word_pt": "uma franqueza desconcertante",
+      "example_sentence_en": "Il répond avec une franchise désarmante.",
+      "example_sentence_pt": "Ele responde com uma franqueza desconcertante."
+    },
+    {
+      "word_en": "un silence éloquent",
+      "word_pt": "um silêncio eloquente",
+      "example_sentence_en": "Sa seule réponse fut un silence éloquent.",
+      "example_sentence_pt": "A única resposta dele foi um silêncio eloquente."
+    }
+  ]
+}

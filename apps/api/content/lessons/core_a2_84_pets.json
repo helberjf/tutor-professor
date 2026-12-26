@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Animais de estimação",
+  "theme": "Animais de estimação",
+  "objective": "Falar do seu bicho e cuidar dele.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I have a puppy",
+        "phrase_pt": "Eu tenho um filhote de cachorro",
+        "word_by_word": [
+          {
+            "en": "I have",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "a puppy",
+            "pt": "um filhote de cachorro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "feed the cat",
+        "phrase_pt": "dar comida para o gato",
+        "word_by_word": [
+          {
+            "en": "feed",
+            "pt": "alimentar"
+          },
+          {
+            "en": "the cat",
+            "pt": "o gato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "walk the dog",
+        "phrase_pt": "passear com o cachorro",
+        "word_by_word": [
+          {
+            "en": "walk",
+            "pt": "levar para passear"
+          },
+          {
+            "en": "the dog",
+            "pt": "o cachorro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Does it bite?",
+        "phrase_pt": "Ele morde?",
+        "word_by_word": [
+          {
+            "en": "Does it",
+            "pt": "ele"
+          },
+          {
+            "en": "bite",
+            "pt": "morde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is very friendly",
+        "phrase_pt": "Ele é muito manso",
+        "word_by_word": [
+          {
+            "en": "He is",
+            "pt": "ele é"
+          },
+          {
+            "en": "very",
+            "pt": "muito"
+          },
+          {
+            "en": "friendly",
+            "pt": "manso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go to the vet",
+        "phrase_pt": "ir ao veterinário",
+        "word_by_word": [
+          {
+            "en": "go to",
+            "pt": "ir a"
+          },
+          {
+            "en": "the vet",
+            "pt": "o veterinário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a fish tank",
+        "phrase_pt": "um aquário",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "fish",
+            "pt": "peixe"
+          },
+          {
+            "en": "tank",
+            "pt": "tanque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What breed is it?",
+        "phrase_pt": "De que raça é?",
+        "word_by_word": [
+          {
+            "en": "What breed",
+            "pt": "que raça"
+          },
+          {
+            "en": "is it",
+            "pt": "é"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I have a puppy",
+      "word_pt": "Eu tenho um filhote de cachorro",
+      "example_sentence_en": "I have a puppy. Her name is Mel.",
+      "example_sentence_pt": "Eu tenho um filhote de cachorro. O nome dela é Mel."
+    },
+    {
+      "word_en": "feed the cat",
+      "word_pt": "dar comida para o gato",
+      "example_sentence_en": "Please feed the cat at six.",
+      "example_sentence_pt": "Por favor, dê comida para o gato às seis."
+    },
+    {
+      "word_en": "walk the dog",
+      "word_pt": "passear com o cachorro",
+      "example_sentence_en": "I walk the dog every morning.",
+      "example_sentence_pt": "Eu passeio com o cachorro toda manhã."
+    },
+    {
+      "word_en": "Does it bite?",
+      "word_pt": "Ele morde?",
+      "example_sentence_en": "What a big dog! Does it bite?",
+      "example_sentence_pt": "Que cachorro grande! Ele morde?"
+    },
+    {
+      "word_en": "He is very friendly",
+      "word_pt": "Ele é muito manso",
+      "example_sentence_en": "Do not be afraid. He is very friendly.",
+      "example_sentence_pt": "Não tenha medo. Ele é muito manso."
+    },
+    {
+      "word_en": "go to the vet",
+      "word_pt": "ir ao veterinário",
+      "example_sentence_en": "We have to go to the vet today.",
+      "example_sentence_pt": "Nós temos que ir ao veterinário hoje."
+    },
+    {
+      "word_en": "a fish tank",
+      "word_pt": "um aquário",
+      "example_sentence_en": "There is a fish tank in his room.",
+      "example_sentence_pt": "Há um aquário no quarto dele."
+    },
+    {
+      "word_en": "What breed is it?",
+      "word_pt": "De que raça é?",
+      "example_sentence_en": "It is beautiful. What breed is it?",
+      "example_sentence_pt": "É lindo. De que raça é?"
+    }
+  ]
+}

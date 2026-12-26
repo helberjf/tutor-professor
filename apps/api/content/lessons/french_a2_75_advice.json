@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Dar conselhos",
+  "theme": "Conselhos",
+  "objective": "Aconselhar alguém com cuidado.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Tu devrais dormir",
+        "phrase_pt": "Você deveria dormir",
+        "word_by_word": [
+          {
+            "en": "Tu devrais",
+            "pt": "você deveria"
+          },
+          {
+            "en": "dormir",
+            "pt": "dormir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu as intérêt à réviser",
+        "phrase_pt": "É bom você revisar a matéria",
+        "word_by_word": [
+          {
+            "en": "Tu as intérêt",
+            "pt": "você tem interesse"
+          },
+          {
+            "en": "à réviser",
+            "pt": "em revisar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pourquoi ne pas essayer ?",
+        "phrase_pt": "Por que não tentar?",
+        "word_by_word": [
+          {
+            "en": "Pourquoi",
+            "pt": "por que"
+          },
+          {
+            "en": "ne pas",
+            "pt": "não"
+          },
+          {
+            "en": "essayer",
+            "pt": "tentar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Fais attention !",
+        "phrase_pt": "Tome cuidado!",
+        "word_by_word": [
+          {
+            "en": "Fais",
+            "pt": "faça"
+          },
+          {
+            "en": "attention",
+            "pt": "atenção"
+          }
+        ]
+      },
+      {
+        "phrase_en": "N'aie pas peur",
+        "phrase_pt": "Não tenha medo",
+        "word_by_word": [
+          {
+            "en": "N'aie pas",
+            "pt": "não tenha"
+          },
+          {
+            "en": "peur",
+            "pt": "medo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu ferais mieux de rester",
+        "phrase_pt": "É melhor você ficar",
+        "word_by_word": [
+          {
+            "en": "Tu ferais mieux",
+            "pt": "você faria melhor"
+          },
+          {
+            "en": "de rester",
+            "pt": "em ficar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je te conseille ce livre",
+        "phrase_pt": "Eu te recomendo este livro",
+        "word_by_word": [
+          {
+            "en": "Je te conseille",
+            "pt": "eu te aconselho"
+          },
+          {
+            "en": "ce livre",
+            "pt": "este livro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Prends ton temps",
+        "phrase_pt": "Vá com calma",
+        "word_by_word": [
+          {
+            "en": "Prends",
+            "pt": "tome"
+          },
+          {
+            "en": "ton temps",
+            "pt": "o seu tempo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Tu devrais dormir",
+      "word_pt": "Você deveria dormir",
+      "example_sentence_en": "Il est tard, tu devrais dormir.",
+      "example_sentence_pt": "Está tarde, você deveria dormir."
+    },
+    {
+      "word_en": "Tu as intérêt à réviser",
+      "word_pt": "É bom você revisar a matéria",
+      "example_sentence_en": "Tu as intérêt à réviser, l'examen est difficile.",
+      "example_sentence_pt": "É bom você revisar a matéria, a prova é difícil."
+    },
+    {
+      "word_en": "Pourquoi ne pas essayer ?",
+      "word_pt": "Por que não tentar?",
+      "example_sentence_en": "C'est nouveau, mais pourquoi ne pas essayer ?",
+      "example_sentence_pt": "É novo, mas por que não tentar?"
+    },
+    {
+      "word_en": "Fais attention !",
+      "word_pt": "Tome cuidado!",
+      "example_sentence_en": "Fais attention en traversant la rue !",
+      "example_sentence_pt": "Tome cuidado ao atravessar a rua!"
+    },
+    {
+      "word_en": "N'aie pas peur",
+      "word_pt": "Não tenha medo",
+      "example_sentence_en": "N'aie pas peur, ce chien est gentil.",
+      "example_sentence_pt": "Não tenha medo, este cachorro é bonzinho."
+    },
+    {
+      "word_en": "Tu ferais mieux de rester",
+      "word_pt": "É melhor você ficar",
+      "example_sentence_en": "Tu ferais mieux de rester au lit aujourd'hui.",
+      "example_sentence_pt": "É melhor você ficar na cama hoje."
+    },
+    {
+      "word_en": "Je te conseille ce livre",
+      "word_pt": "Eu te recomendo este livro",
+      "example_sentence_en": "Je te conseille ce livre, il est passionnant.",
+      "example_sentence_pt": "Eu te recomendo este livro, é apaixonante."
+    },
+    {
+      "word_en": "Prends ton temps",
+      "word_pt": "Vá com calma",
+      "example_sentence_en": "Prends ton temps, on n'est pas pressés.",
+      "example_sentence_pt": "Vá com calma, não estamos com pressa."
+    }
+  ]
+}

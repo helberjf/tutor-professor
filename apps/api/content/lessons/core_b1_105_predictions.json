@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Previsões",
+  "theme": "Previsões",
+  "objective": "Dizer o que você acha que vai acontecer.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "It will probably rain",
+        "phrase_pt": "Provavelmente vai chover",
+        "word_by_word": [
+          {
+            "en": "It will",
+            "pt": "vai"
+          },
+          {
+            "en": "probably",
+            "pt": "provavelmente"
+          },
+          {
+            "en": "rain",
+            "pt": "chover"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is a good chance",
+        "phrase_pt": "É bem provável",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "a good chance",
+            "pt": "uma boa chance"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I doubt it",
+        "phrase_pt": "Eu duvido",
+        "word_by_word": [
+          {
+            "en": "I doubt",
+            "pt": "eu duvido"
+          },
+          {
+            "en": "it",
+            "pt": "disso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is likely to change",
+        "phrase_pt": "É provável que mude",
+        "word_by_word": [
+          {
+            "en": "It is likely",
+            "pt": "é provável"
+          },
+          {
+            "en": "to change",
+            "pt": "mudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sooner or later",
+        "phrase_pt": "mais cedo ou mais tarde",
+        "word_by_word": [
+          {
+            "en": "sooner",
+            "pt": "mais cedo"
+          },
+          {
+            "en": "or",
+            "pt": "ou"
+          },
+          {
+            "en": "later",
+            "pt": "mais tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in ten years' time",
+        "phrase_pt": "daqui a dez anos",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "ten years'",
+            "pt": "de dez anos"
+          },
+          {
+            "en": "time",
+            "pt": "tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "By then, I will have finished",
+        "phrase_pt": "Até lá, eu já vou ter terminado",
+        "word_by_word": [
+          {
+            "en": "By then",
+            "pt": "até lá"
+          },
+          {
+            "en": "I will have",
+            "pt": "eu vou ter"
+          },
+          {
+            "en": "finished",
+            "pt": "terminado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Who knows?",
+        "phrase_pt": "Quem sabe?",
+        "word_by_word": [
+          {
+            "en": "Who",
+            "pt": "quem"
+          },
+          {
+            "en": "knows",
+            "pt": "sabe"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "It will probably rain",
+      "word_pt": "Provavelmente vai chover",
+      "example_sentence_en": "It will probably rain this afternoon.",
+      "example_sentence_pt": "Provavelmente vai chover hoje à tarde."
+    },
+    {
+      "word_en": "There is a good chance",
+      "word_pt": "É bem provável",
+      "example_sentence_en": "There is a good chance that they will win.",
+      "example_sentence_pt": "É bem provável que eles ganhem."
+    },
+    {
+      "word_en": "I doubt it",
+      "word_pt": "Eu duvido",
+      "example_sentence_en": "Will he come? I doubt it.",
+      "example_sentence_pt": "Ele vem? Eu duvido."
+    },
+    {
+      "word_en": "It is likely to change",
+      "word_pt": "É provável que mude",
+      "example_sentence_en": "This is the plan, but it is likely to change.",
+      "example_sentence_pt": "Este é o plano, mas é provável que mude."
+    },
+    {
+      "word_en": "sooner or later",
+      "word_pt": "mais cedo ou mais tarde",
+      "example_sentence_en": "They will find out sooner or later.",
+      "example_sentence_pt": "Eles vão descobrir mais cedo ou mais tarde."
+    },
+    {
+      "word_en": "in ten years' time",
+      "word_pt": "daqui a dez anos",
+      "example_sentence_en": "Where will you be in ten years' time?",
+      "example_sentence_pt": "Onde você vai estar daqui a dez anos?"
+    },
+    {
+      "word_en": "By then, I will have finished",
+      "word_pt": "Até lá, eu já vou ter terminado",
+      "example_sentence_en": "Call me at six. By then, I will have finished.",
+      "example_sentence_pt": "Me ligue às seis. Até lá, eu já vou ter terminado."
+    },
+    {
+      "word_en": "Who knows?",
+      "word_pt": "Quem sabe?",
+      "example_sentence_en": "Who knows? Maybe we will move to Canada.",
+      "example_sentence_pt": "Quem sabe? Talvez a gente se mude para o Canadá."
+    }
+  ]
+}

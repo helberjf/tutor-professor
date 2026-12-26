@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B2 - Expressões com animais",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender expressões que usam animais.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "kill two birds with one stone",
+        "phrase_pt": "matar dois coelhos com uma cajadada só",
+        "word_by_word": [
+          {
+            "en": "kill",
+            "pt": "matar"
+          },
+          {
+            "en": "two birds",
+            "pt": "dois pássaros"
+          },
+          {
+            "en": "with one stone",
+            "pt": "com uma pedra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Hold your horses",
+        "phrase_pt": "Calma aí",
+        "word_by_word": [
+          {
+            "en": "Hold",
+            "pt": "segure"
+          },
+          {
+            "en": "your horses",
+            "pt": "os seus cavalos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the black sheep of the family",
+        "phrase_pt": "a ovelha negra da família",
+        "word_by_word": [
+          {
+            "en": "the black sheep",
+            "pt": "a ovelha negra"
+          },
+          {
+            "en": "of the family",
+            "pt": "da família"
+          }
+        ]
+      },
+      {
+        "phrase_en": "like a fish out of water",
+        "phrase_pt": "como um peixe fora d'água",
+        "word_by_word": [
+          {
+            "en": "like",
+            "pt": "como"
+          },
+          {
+            "en": "a fish",
+            "pt": "um peixe"
+          },
+          {
+            "en": "out of water",
+            "pt": "fora da água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have butterflies in my stomach",
+        "phrase_pt": "sentir um frio na barriga",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "ter"
+          },
+          {
+            "en": "butterflies",
+            "pt": "borboletas"
+          },
+          {
+            "en": "in my stomach",
+            "pt": "no meu estômago"
+          }
+        ]
+      },
+      {
+        "phrase_en": "let sleeping dogs lie",
+        "phrase_pt": "não mexer em casa de marimbondo",
+        "word_by_word": [
+          {
+            "en": "let",
+            "pt": "deixar"
+          },
+          {
+            "en": "sleeping dogs",
+            "pt": "cães adormecidos"
+          },
+          {
+            "en": "lie",
+            "pt": "deitados"
+          }
+        ]
+      },
+      {
+        "phrase_en": "smell a rat",
+        "phrase_pt": "desconfiar de alguma coisa",
+        "word_by_word": [
+          {
+            "en": "smell",
+            "pt": "sentir o cheiro de"
+          },
+          {
+            "en": "a rat",
+            "pt": "um rato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the lion's share",
+        "phrase_pt": "a maior parte",
+        "word_by_word": [
+          {
+            "en": "the lion's",
+            "pt": "do leão"
+          },
+          {
+            "en": "share",
+            "pt": "a parte"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "kill two birds with one stone",
+      "word_pt": "matar dois coelhos com uma cajadada só",
+      "example_sentence_en": "If we go by train, we kill two birds with one stone.",
+      "example_sentence_pt": "Se formos de trem, matamos dois coelhos com uma cajadada só."
+    },
+    {
+      "word_en": "Hold your horses",
+      "word_pt": "Calma aí",
+      "example_sentence_en": "Hold your horses! We have not decided yet.",
+      "example_sentence_pt": "Calma aí! Ainda não decidimos."
+    },
+    {
+      "word_en": "the black sheep of the family",
+      "word_pt": "a ovelha negra da família",
+      "example_sentence_en": "He was always the black sheep of the family.",
+      "example_sentence_pt": "Ele sempre foi a ovelha negra da família."
+    },
+    {
+      "word_en": "like a fish out of water",
+      "word_pt": "como um peixe fora d'água",
+      "example_sentence_en": "I felt like a fish out of water at that party.",
+      "example_sentence_pt": "Eu me senti como um peixe fora d'água naquela festa."
+    },
+    {
+      "word_en": "have butterflies in my stomach",
+      "word_pt": "sentir um frio na barriga",
+      "example_sentence_en": "Before a test, I always have butterflies in my stomach.",
+      "example_sentence_pt": "Antes de uma prova, eu sempre sinto um frio na barriga."
+    },
+    {
+      "word_en": "let sleeping dogs lie",
+      "word_pt": "não mexer em casa de marimbondo",
+      "example_sentence_en": "Do not ask him. It is better to let sleeping dogs lie.",
+      "example_sentence_pt": "Não pergunte a ele. É melhor não mexer em casa de marimbondo."
+    },
+    {
+      "word_en": "smell a rat",
+      "word_pt": "desconfiar de alguma coisa",
+      "example_sentence_en": "When he refused to answer, I began to smell a rat.",
+      "example_sentence_pt": "Quando ele se recusou a responder, comecei a desconfiar de alguma coisa."
+    },
+    {
+      "word_en": "the lion's share",
+      "word_pt": "a maior parte",
+      "example_sentence_en": "The eldest son got the lion's share.",
+      "example_sentence_pt": "O filho mais velho ficou com a maior parte."
+    }
+  ]
+}

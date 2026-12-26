@@ -1,0 +1,182 @@
+{
+  "title": "Francês B2 - E-mail profissional",
+  "theme": "E-mails",
+  "objective": "Escrever um e-mail formal do começo ao fim.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je me permets de vous écrire",
+        "phrase_pt": "Tomo a liberdade de lhe escrever",
+        "word_by_word": [
+          {
+            "en": "Je me permets",
+            "pt": "eu me permito"
+          },
+          {
+            "en": "de vous écrire",
+            "pt": "lhe escrever"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous trouverez en pièce jointe",
+        "phrase_pt": "O senhor encontrará em anexo",
+        "word_by_word": [
+          {
+            "en": "Vous trouverez",
+            "pt": "o senhor encontrará"
+          },
+          {
+            "en": "en pièce",
+            "pt": "em documento"
+          },
+          {
+            "en": "jointe",
+            "pt": "anexo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "suite à notre conversation",
+        "phrase_pt": "em seguimento à nossa conversa",
+        "word_by_word": [
+          {
+            "en": "suite",
+            "pt": "em seguimento"
+          },
+          {
+            "en": "à notre",
+            "pt": "à nossa"
+          },
+          {
+            "en": "conversation",
+            "pt": "conversa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vous prie de m'excuser",
+        "phrase_pt": "Peço que me desculpe",
+        "word_by_word": [
+          {
+            "en": "Je vous prie",
+            "pt": "eu lhe peço"
+          },
+          {
+            "en": "de m'excuser",
+            "pt": "que me desculpe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pourriez-vous me confirmer",
+        "phrase_pt": "O senhor poderia me confirmar",
+        "word_by_word": [
+          {
+            "en": "Pourriez-vous",
+            "pt": "o senhor poderia"
+          },
+          {
+            "en": "me confirmer",
+            "pt": "me confirmar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "N'hésitez pas à me contacter",
+        "phrase_pt": "Não hesite em entrar em contato comigo",
+        "word_by_word": [
+          {
+            "en": "N'hésitez pas",
+            "pt": "não hesite"
+          },
+          {
+            "en": "à me contacter",
+            "pt": "em me contatar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je vous en remercie par avance",
+        "phrase_pt": "Desde já lhe agradeço",
+        "word_by_word": [
+          {
+            "en": "Je vous en remercie",
+            "pt": "eu lhe agradeço por isso"
+          },
+          {
+            "en": "par avance",
+            "pt": "com antecedência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bien cordialement",
+        "phrase_pt": "Atenciosamente",
+        "word_by_word": [
+          {
+            "en": "Bien",
+            "pt": "bem"
+          },
+          {
+            "en": "cordialement",
+            "pt": "cordialmente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je me permets de vous écrire",
+      "word_pt": "Tomo a liberdade de lhe escrever",
+      "example_sentence_en": "Je me permets de vous écrire au sujet de votre annonce.",
+      "example_sentence_pt": "Tomo a liberdade de lhe escrever a respeito do seu anúncio."
+    },
+    {
+      "word_en": "Vous trouverez en pièce jointe",
+      "word_pt": "O senhor encontrará em anexo",
+      "example_sentence_en": "Vous trouverez en pièce jointe mon dossier complet.",
+      "example_sentence_pt": "O senhor encontrará em anexo a minha documentação completa."
+    },
+    {
+      "word_en": "suite à notre conversation",
+      "word_pt": "em seguimento à nossa conversa",
+      "example_sentence_en": "Suite à notre conversation, je vous envoie le devis.",
+      "example_sentence_pt": "Em seguimento à nossa conversa, envio o orçamento."
+    },
+    {
+      "word_en": "Je vous prie de m'excuser",
+      "word_pt": "Peço que me desculpe",
+      "example_sentence_en": "Je vous prie de m'excuser pour ce retard.",
+      "example_sentence_pt": "Peço que me desculpe por este atraso."
+    },
+    {
+      "word_en": "Pourriez-vous me confirmer",
+      "word_pt": "O senhor poderia me confirmar",
+      "example_sentence_en": "Pourriez-vous me confirmer la date du rendez-vous ?",
+      "example_sentence_pt": "O senhor poderia me confirmar a data do encontro?"
+    },
+    {
+      "word_en": "N'hésitez pas à me contacter",
+      "word_pt": "Não hesite em entrar em contato comigo",
+      "example_sentence_en": "N'hésitez pas à me contacter en cas de besoin.",
+      "example_sentence_pt": "Não hesite em entrar em contato comigo em caso de necessidade."
+    },
+    {
+      "word_en": "Je vous en remercie par avance",
+      "word_pt": "Desde já lhe agradeço",
+      "example_sentence_en": "Merci de me répondre avant lundi. Je vous en remercie par avance.",
+      "example_sentence_pt": "Peço que me responda antes de segunda. Desde já lhe agradeço."
+    },
+    {
+      "word_en": "Bien cordialement",
+      "word_pt": "Atenciosamente",
+      "example_sentence_en": "Merci d'avance. Bien cordialement, Léa Martin.",
+      "example_sentence_pt": "Desde já, obrigada. Atenciosamente, Léa Martin."
+    }
+  ]
+}

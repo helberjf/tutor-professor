@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B2 - Adjetivos fortes",
+  "theme": "Adjetivos fortes",
+  "objective": "Trocar \"very\" por uma palavra mais expressiva.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I am absolutely exhausted",
+        "phrase_pt": "Estou completamente exausto",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "estou"
+          },
+          {
+            "en": "absolutely",
+            "pt": "completamente"
+          },
+          {
+            "en": "exhausted",
+            "pt": "exausto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We are starving",
+        "phrase_pt": "Estamos morrendo de fome",
+        "word_by_word": [
+          {
+            "en": "We are",
+            "pt": "estamos"
+          },
+          {
+            "en": "starving",
+            "pt": "famintos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is freezing outside",
+        "phrase_pt": "Está um gelo lá fora",
+        "word_by_word": [
+          {
+            "en": "It is freezing",
+            "pt": "está congelando"
+          },
+          {
+            "en": "outside",
+            "pt": "lá fora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That is hilarious",
+        "phrase_pt": "Isso é hilário",
+        "word_by_word": [
+          {
+            "en": "That is",
+            "pt": "isso é"
+          },
+          {
+            "en": "hilarious",
+            "pt": "hilário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She was furious",
+        "phrase_pt": "Ela ficou furiosa",
+        "word_by_word": [
+          {
+            "en": "She was",
+            "pt": "ela estava"
+          },
+          {
+            "en": "furious",
+            "pt": "furiosa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a tiny village",
+        "phrase_pt": "uma vila minúscula",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "tiny",
+            "pt": "minúscula"
+          },
+          {
+            "en": "village",
+            "pt": "vila"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The view is breathtaking",
+        "phrase_pt": "A vista é de tirar o fôlego",
+        "word_by_word": [
+          {
+            "en": "The view",
+            "pt": "a vista"
+          },
+          {
+            "en": "is",
+            "pt": "é"
+          },
+          {
+            "en": "breathtaking",
+            "pt": "de tirar o fôlego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an outstanding performance",
+        "phrase_pt": "uma atuação excepcional",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "outstanding",
+            "pt": "excepcional"
+          },
+          {
+            "en": "performance",
+            "pt": "atuação"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I am absolutely exhausted",
+      "word_pt": "Estou completamente exausto",
+      "example_sentence_en": "I am absolutely exhausted. I am going to bed.",
+      "example_sentence_pt": "Estou completamente exausto. Vou dormir."
+    },
+    {
+      "word_en": "We are starving",
+      "word_pt": "Estamos morrendo de fome",
+      "example_sentence_en": "Is dinner ready? We are starving!",
+      "example_sentence_pt": "O jantar está pronto? Estamos morrendo de fome!"
+    },
+    {
+      "word_en": "It is freezing outside",
+      "word_pt": "Está um gelo lá fora",
+      "example_sentence_en": "Put on a coat, it is freezing outside.",
+      "example_sentence_pt": "Coloque um casaco, está um gelo lá fora."
+    },
+    {
+      "word_en": "That is hilarious",
+      "word_pt": "Isso é hilário",
+      "example_sentence_en": "Tell it again, that is hilarious!",
+      "example_sentence_pt": "Conte de novo, isso é hilário!"
+    },
+    {
+      "word_en": "She was furious",
+      "word_pt": "Ela ficou furiosa",
+      "example_sentence_en": "She was furious when she heard the news.",
+      "example_sentence_pt": "Ela ficou furiosa quando soube da notícia."
+    },
+    {
+      "word_en": "a tiny village",
+      "word_pt": "uma vila minúscula",
+      "example_sentence_en": "He grew up in a tiny village.",
+      "example_sentence_pt": "Ele cresceu em uma vila minúscula."
+    },
+    {
+      "word_en": "The view is breathtaking",
+      "word_pt": "A vista é de tirar o fôlego",
+      "example_sentence_en": "The view is breathtaking from up here.",
+      "example_sentence_pt": "A vista é de tirar o fôlego aqui de cima."
+    },
+    {
+      "word_en": "an outstanding performance",
+      "word_pt": "uma atuação excepcional",
+      "example_sentence_en": "The actress gave an outstanding performance.",
+      "example_sentence_pt": "A atriz teve uma atuação excepcional."
+    }
+  ]
+}

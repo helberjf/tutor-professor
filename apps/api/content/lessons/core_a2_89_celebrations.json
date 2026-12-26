@@ -1,0 +1,166 @@
+{
+  "title": "Inglês A2 - Festas e parabéns",
+  "theme": "Comemorações",
+  "objective": "Dar os parabéns e desejar coisas boas.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Happy birthday!",
+        "phrase_pt": "Feliz aniversário!",
+        "word_by_word": [
+          {
+            "en": "Happy",
+            "pt": "feliz"
+          },
+          {
+            "en": "birthday",
+            "pt": "aniversário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Merry Christmas!",
+        "phrase_pt": "Feliz Natal!",
+        "word_by_word": [
+          {
+            "en": "Merry",
+            "pt": "feliz"
+          },
+          {
+            "en": "Christmas",
+            "pt": "Natal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Happy New Year!",
+        "phrase_pt": "Feliz Ano-Novo!",
+        "word_by_word": [
+          {
+            "en": "Happy",
+            "pt": "feliz"
+          },
+          {
+            "en": "New Year",
+            "pt": "Ano-Novo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Congratulations!",
+        "phrase_pt": "Parabéns!",
+        "word_by_word": [
+          {
+            "en": "Congratulations",
+            "pt": "parabéns"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Make a wish",
+        "phrase_pt": "Faça um pedido",
+        "word_by_word": [
+          {
+            "en": "Make",
+            "pt": "faça"
+          },
+          {
+            "en": "a wish",
+            "pt": "um pedido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "blow out the candles",
+        "phrase_pt": "apagar as velas",
+        "word_by_word": [
+          {
+            "en": "blow out",
+            "pt": "apagar soprando"
+          },
+          {
+            "en": "the candles",
+            "pt": "as velas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a gift for you",
+        "phrase_pt": "um presente para você",
+        "word_by_word": [
+          {
+            "en": "a gift",
+            "pt": "um presente"
+          },
+          {
+            "en": "for you",
+            "pt": "para você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cheers!",
+        "phrase_pt": "Saúde!",
+        "word_by_word": [
+          {
+            "en": "Cheers",
+            "pt": "saúde"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Happy birthday!",
+      "word_pt": "Feliz aniversário!",
+      "example_sentence_en": "Happy birthday, Julia!",
+      "example_sentence_pt": "Feliz aniversário, Julia!"
+    },
+    {
+      "word_en": "Merry Christmas!",
+      "word_pt": "Feliz Natal!",
+      "example_sentence_en": "Merry Christmas to you and your family!",
+      "example_sentence_pt": "Feliz Natal para você e a sua família!"
+    },
+    {
+      "word_en": "Happy New Year!",
+      "word_pt": "Feliz Ano-Novo!",
+      "example_sentence_en": "It is midnight. Happy New Year, everybody!",
+      "example_sentence_pt": "É meia-noite. Feliz Ano-Novo, pessoal!"
+    },
+    {
+      "word_en": "Congratulations!",
+      "word_pt": "Parabéns!",
+      "example_sentence_en": "Congratulations on your new job!",
+      "example_sentence_pt": "Parabéns pelo seu novo emprego!"
+    },
+    {
+      "word_en": "Make a wish",
+      "word_pt": "Faça um pedido",
+      "example_sentence_en": "Close your eyes. Make a wish.",
+      "example_sentence_pt": "Feche os olhos. Faça um pedido."
+    },
+    {
+      "word_en": "blow out the candles",
+      "word_pt": "apagar as velas",
+      "example_sentence_en": "Come and blow out the candles!",
+      "example_sentence_pt": "Venha apagar as velas!"
+    },
+    {
+      "word_en": "a gift for you",
+      "word_pt": "um presente para você",
+      "example_sentence_en": "I brought a gift for you.",
+      "example_sentence_pt": "Eu trouxe um presente para você."
+    },
+    {
+      "word_en": "Cheers!",
+      "word_pt": "Saúde!",
+      "example_sentence_en": "Cheers, everyone! To the future!",
+      "example_sentence_pt": "Saúde, pessoal! Ao futuro!"
+    }
+  ]
+}

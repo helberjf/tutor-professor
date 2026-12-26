@@ -41,20 +41,20 @@
     {
       "word_en": "Ich bin gestern auf den Markt gegangen.",
       "word_pt": "Eu fui ao mercado ontem.",
-      "example_sentence_en": "Verbs of movement like \"gehen\" use \"sein\" in the perfect tense.",
-      "example_sentence_pt": "Verbos de movimento como \"gehen\" usam \"sein\" no perfeito."
+      "example_sentence_en": "Ich bin gestern auf den Markt gegangen. Dort habe ich Obst gekauft.",
+      "example_sentence_pt": "Eu fui ao mercado ontem. Lá comprei frutas."
     },
     {
       "word_en": "Sie wird dich später anrufen.",
       "word_pt": "Ela vai te ligar mais tarde.",
-      "example_sentence_en": "\"Werden\" + infinitive builds the future tense in German.",
-      "example_sentence_pt": "\"Werden\" + infinitivo forma o futuro em alemão."
+      "example_sentence_en": "Keine Sorge, sie wird dich später anrufen.",
+      "example_sentence_pt": "Não se preocupe, ela vai te ligar mais tarde."
     },
     {
       "word_en": "Kannst du mir bitte damit helfen?",
       "word_pt": "Você pode me ajudar com isso, por favor?",
-      "example_sentence_en": "A polite way to ask someone for help.",
-      "example_sentence_pt": "Uma forma educada de pedir ajuda a alguém."
+      "example_sentence_en": "Die Tasche ist schwer. Kannst du mir bitte damit helfen?",
+      "example_sentence_pt": "A bolsa está pesada. Você pode me ajudar com isso, por favor?"
     }
   ]
 }

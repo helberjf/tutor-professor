@@ -1,0 +1,170 @@
+{
+  "title": "Francês A1 - Instruções na aula",
+  "theme": "Instruções",
+  "objective": "Entender o que o professor pede.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Ouvrez votre livre",
+        "phrase_pt": "Abram o livro",
+        "word_by_word": [
+          {
+            "en": "Ouvrez",
+            "pt": "abram"
+          },
+          {
+            "en": "votre livre",
+            "pt": "o livro de vocês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Écoutez bien",
+        "phrase_pt": "Escutem bem",
+        "word_by_word": [
+          {
+            "en": "Écoutez",
+            "pt": "escutem"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Écris ton nom",
+        "phrase_pt": "Escreva o seu nome",
+        "word_by_word": [
+          {
+            "en": "Écris",
+            "pt": "escreva"
+          },
+          {
+            "en": "ton nom",
+            "pt": "o seu nome"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Asseyez-vous",
+        "phrase_pt": "Sentem-se",
+        "word_by_word": [
+          {
+            "en": "Asseyez-vous",
+            "pt": "sentem-se"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Lisez le texte",
+        "phrase_pt": "Leiam o texto",
+        "word_by_word": [
+          {
+            "en": "Lisez",
+            "pt": "leiam"
+          },
+          {
+            "en": "le texte",
+            "pt": "o texto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Répétez après moi",
+        "phrase_pt": "Repitam depois de mim",
+        "word_by_word": [
+          {
+            "en": "Répétez",
+            "pt": "repitam"
+          },
+          {
+            "en": "après moi",
+            "pt": "depois de mim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Regardez le tableau",
+        "phrase_pt": "Olhem para o quadro",
+        "word_by_word": [
+          {
+            "en": "Regardez",
+            "pt": "olhem"
+          },
+          {
+            "en": "le tableau",
+            "pt": "o quadro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Travaillez à deux",
+        "phrase_pt": "Trabalhem em duplas",
+        "word_by_word": [
+          {
+            "en": "Travaillez",
+            "pt": "trabalhem"
+          },
+          {
+            "en": "à deux",
+            "pt": "em dois"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Ouvrez votre livre",
+      "word_pt": "Abram o livro",
+      "example_sentence_en": "Ouvrez votre livre à la page dix.",
+      "example_sentence_pt": "Abram o livro na página dez."
+    },
+    {
+      "word_en": "Écoutez bien",
+      "word_pt": "Escutem bem",
+      "example_sentence_en": "Écoutez bien et répondez.",
+      "example_sentence_pt": "Escutem bem e respondam."
+    },
+    {
+      "word_en": "Écris ton nom",
+      "word_pt": "Escreva o seu nome",
+      "example_sentence_en": "Écris ton nom en haut de la feuille.",
+      "example_sentence_pt": "Escreva o seu nome no alto da folha."
+    },
+    {
+      "word_en": "Asseyez-vous",
+      "word_pt": "Sentem-se",
+      "example_sentence_en": "Bonjour à tous, asseyez-vous.",
+      "example_sentence_pt": "Bom dia a todos, sentem-se."
+    },
+    {
+      "word_en": "Lisez le texte",
+      "word_pt": "Leiam o texto",
+      "example_sentence_en": "Lisez le texte avant le cours.",
+      "example_sentence_pt": "Leiam o texto antes da aula."
+    },
+    {
+      "word_en": "Répétez après moi",
+      "word_pt": "Repitam depois de mim",
+      "example_sentence_en": "Répétez après moi : bonjour !",
+      "example_sentence_pt": "Repitam depois de mim: bom dia!"
+    },
+    {
+      "word_en": "Regardez le tableau",
+      "word_pt": "Olhem para o quadro",
+      "example_sentence_en": "Regardez le tableau, s'il vous plaît.",
+      "example_sentence_pt": "Olhem para o quadro, por favor."
+    },
+    {
+      "word_en": "Travaillez à deux",
+      "word_pt": "Trabalhem em duplas",
+      "example_sentence_en": "Travaillez à deux pendant cinq minutes.",
+      "example_sentence_pt": "Trabalhem em duplas por cinco minutos."
+    }
+  ]
+}

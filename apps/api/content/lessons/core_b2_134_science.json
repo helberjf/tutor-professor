@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Ciência e descobertas",
+  "theme": "Ciência",
+  "objective": "Falar de pesquisas e de seus resultados.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "carry out an experiment",
+        "phrase_pt": "realizar um experimento",
+        "word_by_word": [
+          {
+            "en": "carry out",
+            "pt": "realizar"
+          },
+          {
+            "en": "an experiment",
+            "pt": "um experimento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a major breakthrough",
+        "phrase_pt": "um grande avanço",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "major",
+            "pt": "grande"
+          },
+          {
+            "en": "breakthrough",
+            "pt": "avanço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "test the hypothesis",
+        "phrase_pt": "testar a hipótese",
+        "word_by_word": [
+          {
+            "en": "test",
+            "pt": "testar"
+          },
+          {
+            "en": "the hypothesis",
+            "pt": "a hipótese"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the results show that",
+        "phrase_pt": "os resultados mostram que",
+        "word_by_word": [
+          {
+            "en": "the results",
+            "pt": "os resultados"
+          },
+          {
+            "en": "show that",
+            "pt": "mostram que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is no evidence that",
+        "phrase_pt": "Não há provas de que",
+        "word_by_word": [
+          {
+            "en": "There is no",
+            "pt": "não há"
+          },
+          {
+            "en": "evidence",
+            "pt": "provas"
+          },
+          {
+            "en": "that",
+            "pt": "de que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "raise more questions than answers",
+        "phrase_pt": "trazer mais perguntas do que respostas",
+        "word_by_word": [
+          {
+            "en": "raise",
+            "pt": "levantar"
+          },
+          {
+            "en": "more questions",
+            "pt": "mais perguntas"
+          },
+          {
+            "en": "than answers",
+            "pt": "do que respostas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in the long run",
+        "phrase_pt": "a longo prazo",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "the long run",
+            "pt": "a longa corrida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "under a microscope",
+        "phrase_pt": "em um microscópio",
+        "word_by_word": [
+          {
+            "en": "under",
+            "pt": "sob"
+          },
+          {
+            "en": "a microscope",
+            "pt": "um microscópio"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "carry out an experiment",
+      "word_pt": "realizar um experimento",
+      "example_sentence_en": "They will carry out an experiment on mice.",
+      "example_sentence_pt": "Eles vão realizar um experimento com ratos."
+    },
+    {
+      "word_en": "a major breakthrough",
+      "word_pt": "um grande avanço",
+      "example_sentence_en": "The vaccine was a major breakthrough.",
+      "example_sentence_pt": "A vacina foi um grande avanço."
+    },
+    {
+      "word_en": "test the hypothesis",
+      "word_pt": "testar a hipótese",
+      "example_sentence_en": "We need more data to test the hypothesis.",
+      "example_sentence_pt": "Precisamos de mais dados para testar a hipótese."
+    },
+    {
+      "word_en": "the results show that",
+      "word_pt": "os resultados mostram que",
+      "example_sentence_en": "So far, the results show that the drug works.",
+      "example_sentence_pt": "Até agora, os resultados mostram que o remédio funciona."
+    },
+    {
+      "word_en": "There is no evidence that",
+      "word_pt": "Não há provas de que",
+      "example_sentence_en": "There is no evidence that it causes harm.",
+      "example_sentence_pt": "Não há provas de que isso faça mal."
+    },
+    {
+      "word_en": "raise more questions than answers",
+      "word_pt": "trazer mais perguntas do que respostas",
+      "example_sentence_en": "Some studies raise more questions than answers.",
+      "example_sentence_pt": "Alguns estudos trazem mais perguntas do que respostas."
+    },
+    {
+      "word_en": "in the long run",
+      "word_pt": "a longo prazo",
+      "example_sentence_en": "In the long run, prevention is cheaper.",
+      "example_sentence_pt": "A longo prazo, a prevenção é mais barata."
+    },
+    {
+      "word_en": "under a microscope",
+      "word_pt": "em um microscópio",
+      "example_sentence_en": "Look at this cell under a microscope.",
+      "example_sentence_pt": "Olhe esta célula em um microscópio."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C2 - Crítica literária",
+  "theme": "Literatura",
+  "objective": "Comentar narradores, personagens e estilo.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "an unreliable narrator",
+        "phrase_pt": "um narrador não confiável",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "um"
+          },
+          {
+            "en": "unreliable",
+            "pt": "não confiável"
+          },
+          {
+            "en": "narrator",
+            "pt": "narrador"
+          }
+        ]
+      },
+      {
+        "phrase_en": "larger than life",
+        "phrase_pt": "exuberante, fora do comum",
+        "word_by_word": [
+          {
+            "en": "larger",
+            "pt": "maior"
+          },
+          {
+            "en": "than life",
+            "pt": "do que a vida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a recurring theme",
+        "phrase_pt": "um tema recorrente",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "recurring",
+            "pt": "recorrente"
+          },
+          {
+            "en": "theme",
+            "pt": "tema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "convoluted prose",
+        "phrase_pt": "prosa rebuscada",
+        "word_by_word": [
+          {
+            "en": "convoluted",
+            "pt": "rebuscada"
+          },
+          {
+            "en": "prose",
+            "pt": "prosa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a poignant ending",
+        "phrase_pt": "um final comovente",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "poignant",
+            "pt": "comovente"
+          },
+          {
+            "en": "ending",
+            "pt": "final"
+          }
+        ]
+      },
+      {
+        "phrase_en": "suspend disbelief",
+        "phrase_pt": "entrar no jogo da ficção",
+        "word_by_word": [
+          {
+            "en": "suspend",
+            "pt": "suspender"
+          },
+          {
+            "en": "disbelief",
+            "pt": "a descrença"
+          }
+        ]
+      },
+      {
+        "phrase_en": "riddled with clichés",
+        "phrase_pt": "cheio de clichês",
+        "word_by_word": [
+          {
+            "en": "riddled with",
+            "pt": "cheio de"
+          },
+          {
+            "en": "clichés",
+            "pt": "clichês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a scene laden with symbolism",
+        "phrase_pt": "uma cena carregada de simbolismo",
+        "word_by_word": [
+          {
+            "en": "a scene",
+            "pt": "uma cena"
+          },
+          {
+            "en": "laden with",
+            "pt": "carregada de"
+          },
+          {
+            "en": "symbolism",
+            "pt": "simbolismo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "an unreliable narrator",
+      "word_pt": "um narrador não confiável",
+      "example_sentence_en": "The novel is told by an unreliable narrator.",
+      "example_sentence_pt": "O romance é contado por um narrador não confiável."
+    },
+    {
+      "word_en": "larger than life",
+      "word_pt": "exuberante, fora do comum",
+      "example_sentence_en": "The captain is a character who is larger than life.",
+      "example_sentence_pt": "O capitão é um personagem exuberante, fora do comum."
+    },
+    {
+      "word_en": "a recurring theme",
+      "word_pt": "um tema recorrente",
+      "example_sentence_en": "Exile is a recurring theme in her poems.",
+      "example_sentence_pt": "O exílio é um tema recorrente nos poemas dela."
+    },
+    {
+      "word_en": "convoluted prose",
+      "word_pt": "prosa rebuscada",
+      "example_sentence_en": "His convoluted prose puts many readers off.",
+      "example_sentence_pt": "A prosa rebuscada dele afasta muitos leitores."
+    },
+    {
+      "word_en": "a poignant ending",
+      "word_pt": "um final comovente",
+      "example_sentence_en": "The story builds to a poignant ending.",
+      "example_sentence_pt": "A história caminha para um final comovente."
+    },
+    {
+      "word_en": "suspend disbelief",
+      "word_pt": "entrar no jogo da ficção",
+      "example_sentence_en": "Good fantasy makes us suspend disbelief.",
+      "example_sentence_pt": "A boa fantasia nos faz entrar no jogo da ficção."
+    },
+    {
+      "word_en": "riddled with clichés",
+      "word_pt": "cheio de clichês",
+      "example_sentence_en": "The script is riddled with clichés.",
+      "example_sentence_pt": "O roteiro é cheio de clichês."
+    },
+    {
+      "word_en": "a scene laden with symbolism",
+      "word_pt": "uma cena carregada de simbolismo",
+      "example_sentence_en": "It opens with a scene laden with symbolism.",
+      "example_sentence_pt": "Começa com uma cena carregada de simbolismo."
+    }
+  ]
+}

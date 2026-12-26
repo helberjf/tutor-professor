@@ -98,8 +98,10 @@ muda de prioridade.
      palavra em 100% das frases. Os dados ficam em
      `scripts/english_core_pack_data.py` e viram JSON com
      `python scripts/build_lesson_packs.py`; `scripts/init_db.py` semeia como
-     sempre. Gerar em vez de escrever 30 arquivos à mão é o que mantém o
-     glossário consistente — "my" é traduzido igual nas trinta lições.
+     sempre. **Atualizado em 2026-12-25:** a decomposição passou a ser escrita
+     frase a frase, porque um glossário único ensinava my = "meu" em "my mother".
+     Com os outros quatro `scripts/*_pack_data.py`, são 294 lições curadas de
+     8 frases nos níveis 1 a 10: 156 de inglês e 138 de francês.
   2. **Questões sem IA:** `services/offline_question_service.py` deriva da própria
      lição as perguntas de revisão (`LessonQuestion`) e as de múltipla escolha
      (`StudyQuestion`), determinísticas e sem gastar crédito.

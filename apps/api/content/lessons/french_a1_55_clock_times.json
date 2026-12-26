@@ -1,0 +1,186 @@
+{
+  "title": "Francês A1 - Horas e pontualidade",
+  "theme": "Horas",
+  "objective": "Dizer as horas e falar de atrasos.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il est huit heures et demie",
+        "phrase_pt": "São oito e meia",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "são"
+          },
+          {
+            "en": "huit heures",
+            "pt": "oito horas"
+          },
+          {
+            "en": "et demie",
+            "pt": "e meia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "neuf heures moins le quart",
+        "phrase_pt": "quinze para as nove",
+        "word_by_word": [
+          {
+            "en": "neuf heures",
+            "pt": "nove horas"
+          },
+          {
+            "en": "moins",
+            "pt": "menos"
+          },
+          {
+            "en": "le quart",
+            "pt": "o quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à midi",
+        "phrase_pt": "ao meio-dia",
+        "word_by_word": [
+          {
+            "en": "à",
+            "pt": "a"
+          },
+          {
+            "en": "midi",
+            "pt": "meio-dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à minuit",
+        "phrase_pt": "à meia-noite",
+        "word_by_word": [
+          {
+            "en": "à",
+            "pt": "a"
+          },
+          {
+            "en": "minuit",
+            "pt": "meia-noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis en retard",
+        "phrase_pt": "Estou atrasado",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "estou"
+          },
+          {
+            "en": "en retard",
+            "pt": "atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu es à l'heure",
+        "phrase_pt": "Você chegou na hora",
+        "word_by_word": [
+          {
+            "en": "Tu es",
+            "pt": "você está"
+          },
+          {
+            "en": "à l'heure",
+            "pt": "na hora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans dix minutes",
+        "phrase_pt": "em dez minutos",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "dix",
+            "pt": "dez"
+          },
+          {
+            "en": "minutes",
+            "pt": "minutos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu finis à quelle heure ?",
+        "phrase_pt": "A que horas você termina?",
+        "word_by_word": [
+          {
+            "en": "Tu finis",
+            "pt": "você termina"
+          },
+          {
+            "en": "à quelle heure",
+            "pt": "a que horas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il est huit heures et demie",
+      "word_pt": "São oito e meia",
+      "example_sentence_en": "Il est huit heures et demie, on y va !",
+      "example_sentence_pt": "São oito e meia, vamos!"
+    },
+    {
+      "word_en": "neuf heures moins le quart",
+      "word_pt": "quinze para as nove",
+      "example_sentence_en": "Il est neuf heures moins le quart.",
+      "example_sentence_pt": "São quinze para as nove."
+    },
+    {
+      "word_en": "à midi",
+      "word_pt": "ao meio-dia",
+      "example_sentence_en": "Nous mangeons à midi.",
+      "example_sentence_pt": "Nós comemos ao meio-dia."
+    },
+    {
+      "word_en": "à minuit",
+      "word_pt": "à meia-noite",
+      "example_sentence_en": "La fête finit à minuit.",
+      "example_sentence_pt": "A festa termina à meia-noite."
+    },
+    {
+      "word_en": "Je suis en retard",
+      "word_pt": "Estou atrasado",
+      "example_sentence_en": "Désolé, je suis en retard.",
+      "example_sentence_pt": "Desculpe, estou atrasado."
+    },
+    {
+      "word_en": "Tu es à l'heure",
+      "word_pt": "Você chegou na hora",
+      "example_sentence_en": "Bravo, tu es à l'heure !",
+      "example_sentence_pt": "Muito bem, você chegou na hora!"
+    },
+    {
+      "word_en": "dans dix minutes",
+      "word_pt": "em dez minutos",
+      "example_sentence_en": "Le bus part dans dix minutes.",
+      "example_sentence_pt": "O ônibus sai em dez minutos."
+    },
+    {
+      "word_en": "Tu finis à quelle heure ?",
+      "word_pt": "A que horas você termina?",
+      "example_sentence_en": "Ce soir, tu finis à quelle heure ?",
+      "example_sentence_pt": "Hoje à noite, a que horas você termina?"
+    }
+  ]
+}

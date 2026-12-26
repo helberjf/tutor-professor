@@ -1,0 +1,186 @@
+{
+  "title": "Inglês A2 - O tempo lá fora",
+  "theme": "Clima",
+  "objective": "Falar do tempo e se preparar para ele.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "What is the weather like?",
+        "phrase_pt": "Como está o tempo?",
+        "word_by_word": [
+          {
+            "en": "What is",
+            "pt": "como está"
+          },
+          {
+            "en": "the weather",
+            "pt": "o tempo"
+          },
+          {
+            "en": "like",
+            "pt": "como"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is windy",
+        "phrase_pt": "Está ventando",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "está"
+          },
+          {
+            "en": "windy",
+            "pt": "com vento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is cloudy",
+        "phrase_pt": "Está nublado",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "está"
+          },
+          {
+            "en": "cloudy",
+            "pt": "nublado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is hot today",
+        "phrase_pt": "Está calor hoje",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "está"
+          },
+          {
+            "en": "hot",
+            "pt": "quente"
+          },
+          {
+            "en": "today",
+            "pt": "hoje"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is going to snow",
+        "phrase_pt": "Vai nevar",
+        "word_by_word": [
+          {
+            "en": "It is going to",
+            "pt": "vai"
+          },
+          {
+            "en": "snow",
+            "pt": "nevar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a big storm",
+        "phrase_pt": "uma grande tempestade",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "big",
+            "pt": "grande"
+          },
+          {
+            "en": "storm",
+            "pt": "tempestade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "twenty-five degrees",
+        "phrase_pt": "vinte e cinco graus",
+        "word_by_word": [
+          {
+            "en": "twenty-five",
+            "pt": "vinte e cinco"
+          },
+          {
+            "en": "degrees",
+            "pt": "graus"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Take an umbrella",
+        "phrase_pt": "Leve um guarda-chuva",
+        "word_by_word": [
+          {
+            "en": "Take",
+            "pt": "leve"
+          },
+          {
+            "en": "an umbrella",
+            "pt": "um guarda-chuva"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "What is the weather like?",
+      "word_pt": "Como está o tempo?",
+      "example_sentence_en": "What is the weather like in Lisbon today?",
+      "example_sentence_pt": "Como está o tempo em Lisboa hoje?"
+    },
+    {
+      "word_en": "It is windy",
+      "word_pt": "Está ventando",
+      "example_sentence_en": "It is windy. Close the window.",
+      "example_sentence_pt": "Está ventando. Feche a janela."
+    },
+    {
+      "word_en": "It is cloudy",
+      "word_pt": "Está nublado",
+      "example_sentence_en": "It is cloudy, but it is not raining.",
+      "example_sentence_pt": "Está nublado, mas não está chovendo."
+    },
+    {
+      "word_en": "It is hot today",
+      "word_pt": "Está calor hoje",
+      "example_sentence_en": "It is hot today. Let us go to the beach.",
+      "example_sentence_pt": "Está calor hoje. Vamos à praia."
+    },
+    {
+      "word_en": "It is going to snow",
+      "word_pt": "Vai nevar",
+      "example_sentence_en": "It is going to snow tonight.",
+      "example_sentence_pt": "Vai nevar hoje à noite."
+    },
+    {
+      "word_en": "a big storm",
+      "word_pt": "uma grande tempestade",
+      "example_sentence_en": "There was a big storm last night.",
+      "example_sentence_pt": "Houve uma grande tempestade ontem à noite."
+    },
+    {
+      "word_en": "twenty-five degrees",
+      "word_pt": "vinte e cinco graus",
+      "example_sentence_en": "It is twenty-five degrees outside.",
+      "example_sentence_pt": "Está fazendo vinte e cinco graus lá fora."
+    },
+    {
+      "word_en": "Take an umbrella",
+      "word_pt": "Leve um guarda-chuva",
+      "example_sentence_en": "Take an umbrella, just in case.",
+      "example_sentence_pt": "Leve um guarda-chuva, por via das dúvidas."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C2 - Poder e bastidores",
+  "theme": "Poder",
+  "objective": "Descrever disputas e acordos com sutileza.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a tacit agreement",
+        "phrase_pt": "um acordo tácito",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "tacit",
+            "pt": "tácito"
+          },
+          {
+            "en": "agreement",
+            "pt": "acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a veiled threat",
+        "phrase_pt": "uma ameaça velada",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "veiled",
+            "pt": "velada"
+          },
+          {
+            "en": "threat",
+            "pt": "ameaça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "save face",
+        "phrase_pt": "salvar as aparências",
+        "word_by_word": [
+          {
+            "en": "save",
+            "pt": "salvar"
+          },
+          {
+            "en": "face",
+            "pt": "a cara"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a bone of contention",
+        "phrase_pt": "um motivo de discórdia",
+        "word_by_word": [
+          {
+            "en": "a bone",
+            "pt": "um osso"
+          },
+          {
+            "en": "of contention",
+            "pt": "de discórdia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "toe the line",
+        "phrase_pt": "seguir a cartilha",
+        "word_by_word": [
+          {
+            "en": "toe",
+            "pt": "encostar o pé em"
+          },
+          {
+            "en": "the line",
+            "pt": "a linha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pull strings",
+        "phrase_pt": "mexer os pauzinhos",
+        "word_by_word": [
+          {
+            "en": "pull",
+            "pt": "puxar"
+          },
+          {
+            "en": "strings",
+            "pt": "cordões"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pay lip service to equality",
+        "phrase_pt": "defender a igualdade só da boca para fora",
+        "word_by_word": [
+          {
+            "en": "pay",
+            "pt": "prestar"
+          },
+          {
+            "en": "lip service",
+            "pt": "apoio da boca para fora"
+          },
+          {
+            "en": "to equality",
+            "pt": "à igualdade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a power vacuum",
+        "phrase_pt": "um vácuo de poder",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "power",
+            "pt": "de poder"
+          },
+          {
+            "en": "vacuum",
+            "pt": "vácuo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a tacit agreement",
+      "word_pt": "um acordo tácito",
+      "example_sentence_en": "There was a tacit agreement not to mention it.",
+      "example_sentence_pt": "Havia um acordo tácito de não tocar no assunto."
+    },
+    {
+      "word_en": "a veiled threat",
+      "word_pt": "uma ameaça velada",
+      "example_sentence_en": "Her smile concealed a veiled threat.",
+      "example_sentence_pt": "O sorriso dela escondia uma ameaça velada."
+    },
+    {
+      "word_en": "save face",
+      "word_pt": "salvar as aparências",
+      "example_sentence_en": "He resigned first to save face.",
+      "example_sentence_pt": "Ele se demitiu antes para salvar as aparências."
+    },
+    {
+      "word_en": "a bone of contention",
+      "word_pt": "um motivo de discórdia",
+      "example_sentence_en": "The border has long been a bone of contention.",
+      "example_sentence_pt": "A fronteira é há muito tempo um motivo de discórdia."
+    },
+    {
+      "word_en": "toe the line",
+      "word_pt": "seguir a cartilha",
+      "example_sentence_en": "Ministers are expected to toe the line.",
+      "example_sentence_pt": "Espera-se que os ministros sigam a cartilha."
+    },
+    {
+      "word_en": "pull strings",
+      "word_pt": "mexer os pauzinhos",
+      "example_sentence_en": "She had to pull strings to get a visa.",
+      "example_sentence_pt": "Ela teve que mexer os pauzinhos para conseguir um visto."
+    },
+    {
+      "word_en": "pay lip service to equality",
+      "word_pt": "defender a igualdade só da boca para fora",
+      "example_sentence_en": "Companies often pay lip service to equality.",
+      "example_sentence_pt": "As empresas muitas vezes defendem a igualdade só da boca para fora."
+    },
+    {
+      "word_en": "a power vacuum",
+      "word_pt": "um vácuo de poder",
+      "example_sentence_en": "His death left a power vacuum.",
+      "example_sentence_pt": "A morte dele deixou um vácuo de poder."
+    }
+  ]
+}

@@ -395,6 +395,7 @@ from services.offline_question_service import (
     build_offline_choice_questions,
     build_offline_lesson_questions,
     build_placement_questions,
+    language_in_sentence,
     level_from_placement,
 )
 from services.study_log_service import STUDY_LANGUAGE_LABELS_PT
@@ -1909,11 +1910,17 @@ def build_lesson_response(session: Session, lesson: Lesson, child_id: int) -> Le
 def build_generated_quiz_questions(session: Session, lesson_items: list[LessonItem], target_language: str = "English") -> list[QuizQuestionSchema]:
     phrase_pool = [
         item.word_en
-        for item in session.exec(select(LessonItem).order_by(LessonItem.id)).all()
+        for item in session.exec(
+            # Wrong answers in another language give the right one away.
+            select(LessonItem)
+            .join(Lesson, Lesson.id == LessonItem.lesson_id)
+            .where(Lesson.target_language == target_language)
+            .order_by(LessonItem.id)
+        ).all()
         if item.word_en not in {lesson_item.word_en for lesson_item in lesson_items}
     ]
     generated_questions: list[QuizQuestionSchema] = []
-    lang_lower = target_language.lower()
+    language_name = language_in_sentence(target_language, "Portuguese")
 
     for index, lesson_item in enumerate(lesson_items, start=1):
         options = [lesson_item.word_en]
@@ -1937,7 +1944,7 @@ def build_generated_quiz_questions(session: Session, lesson_items: list[LessonIt
         generated_questions.append(
             QuizQuestionSchema(
                 id=index,
-                question=f"Como se diz '{lesson_item.word_pt}' em {lang_lower}?",
+                question=f"Como se diz '{lesson_item.word_pt}' em {language_name}?",
                 options=ordered_options,
                 correct_option=lesson_item.word_en,
                 explanation=f"{lesson_item.word_en} significa {lesson_item.word_pt}.",

@@ -1,0 +1,194 @@
+{
+  "title": "Francês C1 - Expressões com cores",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender o que as cores querem dizer.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "voir la vie en rose",
+        "phrase_pt": "ver tudo cor-de-rosa",
+        "word_by_word": [
+          {
+            "en": "voir",
+            "pt": "ver"
+          },
+          {
+            "en": "la vie",
+            "pt": "a vida"
+          },
+          {
+            "en": "en rose",
+            "pt": "em rosa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "passer une nuit blanche",
+        "phrase_pt": "passar a noite em claro",
+        "word_by_word": [
+          {
+            "en": "passer",
+            "pt": "passar"
+          },
+          {
+            "en": "une nuit",
+            "pt": "uma noite"
+          },
+          {
+            "en": "blanche",
+            "pt": "branca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être dans le rouge",
+        "phrase_pt": "estar no vermelho",
+        "word_by_word": [
+          {
+            "en": "être",
+            "pt": "estar"
+          },
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "le rouge",
+            "pt": "o vermelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rire jaune",
+        "phrase_pt": "dar um riso amarelo",
+        "word_by_word": [
+          {
+            "en": "rire",
+            "pt": "rir"
+          },
+          {
+            "en": "jaune",
+            "pt": "amarelo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "donner le feu vert",
+        "phrase_pt": "dar sinal verde",
+        "word_by_word": [
+          {
+            "en": "donner",
+            "pt": "dar"
+          },
+          {
+            "en": "le feu",
+            "pt": "o sinal"
+          },
+          {
+            "en": "vert",
+            "pt": "verde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "broyer du noir",
+        "phrase_pt": "ficar na fossa",
+        "word_by_word": [
+          {
+            "en": "broyer",
+            "pt": "moer"
+          },
+          {
+            "en": "du noir",
+            "pt": "preto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une peur bleue",
+        "phrase_pt": "um medo terrível",
+        "word_by_word": [
+          {
+            "en": "une peur",
+            "pt": "um medo"
+          },
+          {
+            "en": "bleue",
+            "pt": "azul"
+          }
+        ]
+      },
+      {
+        "phrase_en": "noir sur blanc",
+        "phrase_pt": "preto no branco",
+        "word_by_word": [
+          {
+            "en": "noir",
+            "pt": "preto"
+          },
+          {
+            "en": "sur",
+            "pt": "no"
+          },
+          {
+            "en": "blanc",
+            "pt": "branco"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "voir la vie en rose",
+      "word_pt": "ver tudo cor-de-rosa",
+      "example_sentence_en": "Il a toujours su voir la vie en rose.",
+      "example_sentence_pt": "Ele sempre soube ver tudo cor-de-rosa."
+    },
+    {
+      "word_en": "passer une nuit blanche",
+      "word_pt": "passar a noite em claro",
+      "example_sentence_en": "J'ai dû passer une nuit blanche pour finir.",
+      "example_sentence_pt": "Eu tive que passar a noite em claro para terminar."
+    },
+    {
+      "word_en": "être dans le rouge",
+      "word_pt": "estar no vermelho",
+      "example_sentence_en": "L'association continue d'être dans le rouge.",
+      "example_sentence_pt": "A associação continua no vermelho."
+    },
+    {
+      "word_en": "rire jaune",
+      "word_pt": "dar um riso amarelo",
+      "example_sentence_en": "Sa remarque m'a fait rire jaune.",
+      "example_sentence_pt": "O comentário dele me fez dar um riso amarelo."
+    },
+    {
+      "word_en": "donner le feu vert",
+      "word_pt": "dar sinal verde",
+      "example_sentence_en": "La mairie va donner le feu vert aux travaux.",
+      "example_sentence_pt": "A prefeitura vai dar sinal verde às obras."
+    },
+    {
+      "word_en": "broyer du noir",
+      "word_pt": "ficar na fossa",
+      "example_sentence_en": "Depuis son départ, il passe ses journées à broyer du noir.",
+      "example_sentence_pt": "Desde a partida dela, ele passa os dias na fossa."
+    },
+    {
+      "word_en": "une peur bleue",
+      "word_pt": "um medo terrível",
+      "example_sentence_en": "Elle a une peur bleue des araignées.",
+      "example_sentence_pt": "Ela tem um medo terrível de aranhas."
+    },
+    {
+      "word_en": "noir sur blanc",
+      "word_pt": "preto no branco",
+      "example_sentence_en": "C'est écrit noir sur blanc.",
+      "example_sentence_pt": "Está escrito preto no branco."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês C1 - Contratos e termos jurídicos",
+  "theme": "Linguagem jurídica",
+  "objective": "Reconhecer as fórmulas de um contrato.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "conformément à la loi",
+        "phrase_pt": "em conformidade com a lei",
+        "word_by_word": [
+          {
+            "en": "conformément",
+            "pt": "em conformidade"
+          },
+          {
+            "en": "à la loi",
+            "pt": "com a lei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "nul et non avenu",
+        "phrase_pt": "nulo e sem efeito",
+        "word_by_word": [
+          {
+            "en": "nul",
+            "pt": "nulo"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "non avenu",
+            "pt": "não ocorrido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sous réserve de votre accord",
+        "phrase_pt": "sujeito à sua concordância",
+        "word_by_word": [
+          {
+            "en": "sous réserve",
+            "pt": "sob reserva"
+          },
+          {
+            "en": "de votre accord",
+            "pt": "da sua concordância"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le présent contrat",
+        "phrase_pt": "o presente contrato",
+        "word_by_word": [
+          {
+            "en": "le présent",
+            "pt": "o presente"
+          },
+          {
+            "en": "contrat",
+            "pt": "contrato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "résilier un abonnement",
+        "phrase_pt": "cancelar uma assinatura",
+        "word_by_word": [
+          {
+            "en": "résilier",
+            "pt": "rescindir"
+          },
+          {
+            "en": "un abonnement",
+            "pt": "uma assinatura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à titre gratuit",
+        "phrase_pt": "a título gratuito",
+        "word_by_word": [
+          {
+            "en": "à titre",
+            "pt": "a título"
+          },
+          {
+            "en": "gratuit",
+            "pt": "gratuito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "engager des poursuites",
+        "phrase_pt": "entrar com uma ação",
+        "word_by_word": [
+          {
+            "en": "engager",
+            "pt": "iniciar"
+          },
+          {
+            "en": "des poursuites",
+            "pt": "processos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire appel de la décision",
+        "phrase_pt": "recorrer da decisão",
+        "word_by_word": [
+          {
+            "en": "faire appel",
+            "pt": "recorrer"
+          },
+          {
+            "en": "de la décision",
+            "pt": "da decisão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "conformément à la loi",
+      "word_pt": "em conformidade com a lei",
+      "example_sentence_en": "Conformément à la loi, vous disposez d'un délai de dix jours.",
+      "example_sentence_pt": "Em conformidade com a lei, você dispõe de um prazo de dez dias."
+    },
+    {
+      "word_en": "nul et non avenu",
+      "word_pt": "nulo e sem efeito",
+      "example_sentence_en": "Le contrat est déclaré nul et non avenu.",
+      "example_sentence_pt": "O contrato é declarado nulo e sem efeito."
+    },
+    {
+      "word_en": "sous réserve de votre accord",
+      "word_pt": "sujeito à sua concordância",
+      "example_sentence_en": "La vente aura lieu, sous réserve de votre accord.",
+      "example_sentence_pt": "A venda acontecerá, sujeita à sua concordância."
+    },
+    {
+      "word_en": "le présent contrat",
+      "word_pt": "o presente contrato",
+      "example_sentence_en": "Le présent contrat prend effet le 1er mai.",
+      "example_sentence_pt": "O presente contrato entra em vigor no dia 1º de maio."
+    },
+    {
+      "word_en": "résilier un abonnement",
+      "word_pt": "cancelar uma assinatura",
+      "example_sentence_en": "Comment résilier un abonnement en ligne ?",
+      "example_sentence_pt": "Como cancelar uma assinatura pela internet?"
+    },
+    {
+      "word_en": "à titre gratuit",
+      "word_pt": "a título gratuito",
+      "example_sentence_en": "Le logement est prêté à titre gratuit.",
+      "example_sentence_pt": "A moradia é cedida a título gratuito."
+    },
+    {
+      "word_en": "engager des poursuites",
+      "word_pt": "entrar com uma ação",
+      "example_sentence_en": "La société pourrait engager des poursuites.",
+      "example_sentence_pt": "A empresa poderia entrar com uma ação."
+    },
+    {
+      "word_en": "faire appel de la décision",
+      "word_pt": "recorrer da decisão",
+      "example_sentence_en": "Son avocat compte faire appel de la décision.",
+      "example_sentence_pt": "O advogado dele pretende recorrer da decisão."
+    }
+  ]
+}

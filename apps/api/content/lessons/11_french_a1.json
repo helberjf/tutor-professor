@@ -37,20 +37,20 @@
     {
       "word_en": "Bonjour ! Comment allez-vous ?",
       "word_pt": "Olá! Como você está?",
-      "example_sentence_en": "A polite greeting used with someone you don't know well.",
-      "example_sentence_pt": "Uma saudação educada usada com alguém que você não conhece bem."
+      "example_sentence_en": "Bonjour ! Comment allez-vous ? Entrez, je vous en prie.",
+      "example_sentence_pt": "Olá! Como você está? Entre, por favor."
     },
     {
       "word_en": "Je m'appelle Ana.",
       "word_pt": "Meu nome é Ana.",
-      "example_sentence_en": "Use this phrase to introduce yourself.",
-      "example_sentence_pt": "Use essa frase para se apresentar."
+      "example_sentence_en": "Bonjour, je m'appelle Ana. Et vous ?",
+      "example_sentence_pt": "Olá, meu nome é Ana. E o seu?"
     },
     {
       "word_en": "Merci beaucoup.",
       "word_pt": "Muito obrigado(a).",
-      "example_sentence_en": "Say this to thank someone warmly.",
-      "example_sentence_pt": "Diga isso para agradecer alguém calorosamente."
+      "example_sentence_en": "Merci beaucoup pour votre aide.",
+      "example_sentence_pt": "Muito obrigado(a) pela sua ajuda."
     }
   ]
 }

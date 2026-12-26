@@ -1,0 +1,178 @@
+{
+  "title": "Inglês A1 - Bebidas",
+  "theme": "Bebidas",
+  "objective": "Pedir e oferecer uma bebida.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a cup of tea",
+        "phrase_pt": "uma xícara de chá",
+        "word_by_word": [
+          {
+            "en": "a cup",
+            "pt": "uma xícara"
+          },
+          {
+            "en": "of tea",
+            "pt": "de chá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a glass of juice",
+        "phrase_pt": "um copo de suco",
+        "word_by_word": [
+          {
+            "en": "a glass",
+            "pt": "um copo"
+          },
+          {
+            "en": "of juice",
+            "pt": "de suco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "black coffee",
+        "phrase_pt": "café preto",
+        "word_by_word": [
+          {
+            "en": "black",
+            "pt": "preto"
+          },
+          {
+            "en": "coffee",
+            "pt": "café"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hot chocolate",
+        "phrase_pt": "chocolate quente",
+        "word_by_word": [
+          {
+            "en": "hot",
+            "pt": "quente"
+          },
+          {
+            "en": "chocolate",
+            "pt": "chocolate"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cold water",
+        "phrase_pt": "água gelada",
+        "word_by_word": [
+          {
+            "en": "cold",
+            "pt": "gelada"
+          },
+          {
+            "en": "water",
+            "pt": "água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "with milk",
+        "phrase_pt": "com leite",
+        "word_by_word": [
+          {
+            "en": "with",
+            "pt": "com"
+          },
+          {
+            "en": "milk",
+            "pt": "leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "No sugar, please",
+        "phrase_pt": "Sem açúcar, por favor",
+        "word_by_word": [
+          {
+            "en": "No sugar",
+            "pt": "sem açúcar"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I drink a lot of water",
+        "phrase_pt": "Eu bebo muita água",
+        "word_by_word": [
+          {
+            "en": "I drink",
+            "pt": "eu bebo"
+          },
+          {
+            "en": "a lot of",
+            "pt": "muita"
+          },
+          {
+            "en": "water",
+            "pt": "água"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a cup of tea",
+      "word_pt": "uma xícara de chá",
+      "example_sentence_en": "Would you like a cup of tea?",
+      "example_sentence_pt": "Você gostaria de uma xícara de chá?"
+    },
+    {
+      "word_en": "a glass of juice",
+      "word_pt": "um copo de suco",
+      "example_sentence_en": "I have a glass of juice with lunch.",
+      "example_sentence_pt": "Eu tomo um copo de suco no almoço."
+    },
+    {
+      "word_en": "black coffee",
+      "word_pt": "café preto",
+      "example_sentence_en": "My father drinks black coffee.",
+      "example_sentence_pt": "Meu pai toma café preto."
+    },
+    {
+      "word_en": "hot chocolate",
+      "word_pt": "chocolate quente",
+      "example_sentence_en": "The children want hot chocolate.",
+      "example_sentence_pt": "As crianças querem chocolate quente."
+    },
+    {
+      "word_en": "cold water",
+      "word_pt": "água gelada",
+      "example_sentence_en": "I drink cold water after sport.",
+      "example_sentence_pt": "Eu bebo água gelada depois do esporte."
+    },
+    {
+      "word_en": "with milk",
+      "word_pt": "com leite",
+      "example_sentence_en": "I like my coffee with milk.",
+      "example_sentence_pt": "Eu gosto do meu café com leite."
+    },
+    {
+      "word_en": "No sugar, please",
+      "word_pt": "Sem açúcar, por favor",
+      "example_sentence_en": "A tea for me. No sugar, please.",
+      "example_sentence_pt": "Um chá para mim. Sem açúcar, por favor."
+    },
+    {
+      "word_en": "I drink a lot of water",
+      "word_pt": "Eu bebo muita água",
+      "example_sentence_en": "I drink a lot of water in summer.",
+      "example_sentence_pt": "Eu bebo muita água no verão."
+    }
+  ]
+}

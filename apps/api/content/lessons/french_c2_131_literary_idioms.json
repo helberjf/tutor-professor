@@ -1,0 +1,190 @@
+{
+  "title": "Francês C2 - Expressões que vêm dos livros",
+  "theme": "Expressões literárias",
+  "objective": "Usar expressões que a literatura e os mitos espalharam.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "le talon d'Achille",
+        "phrase_pt": "o calcanhar de Aquiles",
+        "word_by_word": [
+          {
+            "en": "le talon",
+            "pt": "o calcanhar"
+          },
+          {
+            "en": "d'Achille",
+            "pt": "de Aquiles"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une épée de Damoclès",
+        "phrase_pt": "uma espada de Dâmocles",
+        "word_by_word": [
+          {
+            "en": "une épée",
+            "pt": "uma espada"
+          },
+          {
+            "en": "de Damoclès",
+            "pt": "de Dâmocles"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Revenons à nos moutons",
+        "phrase_pt": "Voltemos ao assunto",
+        "word_by_word": [
+          {
+            "en": "Revenons",
+            "pt": "voltemos"
+          },
+          {
+            "en": "à nos moutons",
+            "pt": "aos nossos carneiros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se battre contre des moulins à vent",
+        "phrase_pt": "lutar contra moinhos de vento",
+        "word_by_word": [
+          {
+            "en": "se battre",
+            "pt": "lutar"
+          },
+          {
+            "en": "contre",
+            "pt": "contra"
+          },
+          {
+            "en": "des moulins",
+            "pt": "moinhos"
+          },
+          {
+            "en": "à vent",
+            "pt": "de vento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un travail de Romain",
+        "phrase_pt": "um trabalho hercúleo",
+        "word_by_word": [
+          {
+            "en": "un travail",
+            "pt": "um trabalho"
+          },
+          {
+            "en": "de Romain",
+            "pt": "de romano"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la boîte de Pandore",
+        "phrase_pt": "a caixa de Pandora",
+        "word_by_word": [
+          {
+            "en": "la boîte",
+            "pt": "a caixa"
+          },
+          {
+            "en": "de Pandore",
+            "pt": "de Pandora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tirer les marrons du feu",
+        "phrase_pt": "arriscar-se em proveito dos outros",
+        "word_by_word": [
+          {
+            "en": "tirer",
+            "pt": "tirar"
+          },
+          {
+            "en": "les marrons",
+            "pt": "as castanhas"
+          },
+          {
+            "en": "du feu",
+            "pt": "do fogo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tomber de Charybde en Scylla",
+        "phrase_pt": "sair da frigideira para o fogo",
+        "word_by_word": [
+          {
+            "en": "tomber",
+            "pt": "cair"
+          },
+          {
+            "en": "de Charybde",
+            "pt": "de Caríbdis"
+          },
+          {
+            "en": "en Scylla",
+            "pt": "em Cila"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "le talon d'Achille",
+      "word_pt": "o calcanhar de Aquiles",
+      "example_sentence_en": "La défense est le talon d'Achille de l'équipe.",
+      "example_sentence_pt": "A defesa é o calcanhar de Aquiles do time."
+    },
+    {
+      "word_en": "une épée de Damoclès",
+      "word_pt": "uma espada de Dâmocles",
+      "example_sentence_en": "Cette dette est une épée de Damoclès au-dessus de lui.",
+      "example_sentence_pt": "Esta dívida é uma espada de Dâmocles sobre a cabeça dele."
+    },
+    {
+      "word_en": "Revenons à nos moutons",
+      "word_pt": "Voltemos ao assunto",
+      "example_sentence_en": "Assez plaisanté, revenons à nos moutons !",
+      "example_sentence_pt": "Chega de brincadeira, voltemos ao assunto!"
+    },
+    {
+      "word_en": "se battre contre des moulins à vent",
+      "word_pt": "lutar contra moinhos de vento",
+      "example_sentence_en": "J'ai l'impression de se battre contre des moulins à vent.",
+      "example_sentence_pt": "Tenho a impressão de lutar contra moinhos de vento."
+    },
+    {
+      "word_en": "un travail de Romain",
+      "word_pt": "um trabalho hercúleo",
+      "example_sentence_en": "Classer ces archives, c'est un travail de Romain.",
+      "example_sentence_pt": "Organizar estes arquivos é um trabalho hercúleo."
+    },
+    {
+      "word_en": "la boîte de Pandore",
+      "word_pt": "a caixa de Pandora",
+      "example_sentence_en": "Ce procès a ouvert la boîte de Pandore.",
+      "example_sentence_pt": "Este processo abriu a caixa de Pandora."
+    },
+    {
+      "word_en": "tirer les marrons du feu",
+      "word_pt": "arriscar-se em proveito dos outros",
+      "example_sentence_en": "Je refuse de tirer les marrons du feu pour eux.",
+      "example_sentence_pt": "Eu me recuso a me arriscar em proveito dos outros."
+    },
+    {
+      "word_en": "tomber de Charybde en Scylla",
+      "word_pt": "sair da frigideira para o fogo",
+      "example_sentence_en": "En changeant de patron, il a cru tomber de Charybde en Scylla.",
+      "example_sentence_pt": "Ao trocar de chefe, ele achou que saiu da frigideira para o fogo."
+    }
+  ]
+}

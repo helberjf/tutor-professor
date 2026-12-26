@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - Personalidade",
+  "theme": "Personalidade",
+  "objective": "Descrever o jeito de ser de alguém.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "She is very outgoing",
+        "phrase_pt": "Ela é muito extrovertida",
+        "word_by_word": [
+          {
+            "en": "She is",
+            "pt": "ela é"
+          },
+          {
+            "en": "very",
+            "pt": "muito"
+          },
+          {
+            "en": "outgoing",
+            "pt": "extrovertida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is quite shy",
+        "phrase_pt": "Ele é bem tímido",
+        "word_by_word": [
+          {
+            "en": "He is",
+            "pt": "ele é"
+          },
+          {
+            "en": "quite",
+            "pt": "bem"
+          },
+          {
+            "en": "shy",
+            "pt": "tímido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as stubborn as a mule",
+        "phrase_pt": "teimoso como uma mula",
+        "word_by_word": [
+          {
+            "en": "as stubborn",
+            "pt": "tão teimoso"
+          },
+          {
+            "en": "as a mule",
+            "pt": "quanto uma mula"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You can rely on her",
+        "phrase_pt": "Você pode contar com ela",
+        "word_by_word": [
+          {
+            "en": "You can",
+            "pt": "você pode"
+          },
+          {
+            "en": "rely on",
+            "pt": "contar com"
+          },
+          {
+            "en": "her",
+            "pt": "ela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He keeps his word",
+        "phrase_pt": "Ele cumpre o que promete",
+        "word_by_word": [
+          {
+            "en": "He keeps",
+            "pt": "ele mantém"
+          },
+          {
+            "en": "his word",
+            "pt": "a palavra dele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an easy-going person",
+        "phrase_pt": "uma pessoa tranquila",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "easy-going",
+            "pt": "tranquila"
+          },
+          {
+            "en": "person",
+            "pt": "pessoa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She has a sense of humour",
+        "phrase_pt": "Ela tem senso de humor",
+        "word_by_word": [
+          {
+            "en": "She has",
+            "pt": "ela tem"
+          },
+          {
+            "en": "a sense",
+            "pt": "um senso"
+          },
+          {
+            "en": "of humour",
+            "pt": "de humor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is always complaining",
+        "phrase_pt": "Ele vive reclamando",
+        "word_by_word": [
+          {
+            "en": "He is always",
+            "pt": "ele está sempre"
+          },
+          {
+            "en": "complaining",
+            "pt": "reclamando"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "She is very outgoing",
+      "word_pt": "Ela é muito extrovertida",
+      "example_sentence_en": "She is very outgoing and talks to everyone.",
+      "example_sentence_pt": "Ela é muito extrovertida e fala com todo mundo."
+    },
+    {
+      "word_en": "He is quite shy",
+      "word_pt": "Ele é bem tímido",
+      "example_sentence_en": "He is quite shy at parties.",
+      "example_sentence_pt": "Ele é bem tímido em festas."
+    },
+    {
+      "word_en": "as stubborn as a mule",
+      "word_pt": "teimoso como uma mula",
+      "example_sentence_en": "My brother is as stubborn as a mule.",
+      "example_sentence_pt": "Meu irmão é teimoso como uma mula."
+    },
+    {
+      "word_en": "You can rely on her",
+      "word_pt": "Você pode contar com ela",
+      "example_sentence_en": "She never forgets. You can rely on her.",
+      "example_sentence_pt": "Ela nunca esquece. Você pode contar com ela."
+    },
+    {
+      "word_en": "He keeps his word",
+      "word_pt": "Ele cumpre o que promete",
+      "example_sentence_en": "Trust him: he keeps his word.",
+      "example_sentence_pt": "Confie nele: ele cumpre o que promete."
+    },
+    {
+      "word_en": "an easy-going person",
+      "word_pt": "uma pessoa tranquila",
+      "example_sentence_en": "Ana is an easy-going person.",
+      "example_sentence_pt": "A Ana é uma pessoa tranquila."
+    },
+    {
+      "word_en": "She has a sense of humour",
+      "word_pt": "Ela tem senso de humor",
+      "example_sentence_en": "She has a sense of humour, so she did not mind.",
+      "example_sentence_pt": "Ela tem senso de humor, então não se importou."
+    },
+    {
+      "word_en": "He is always complaining",
+      "word_pt": "Ele vive reclamando",
+      "example_sentence_en": "He is always complaining about the food.",
+      "example_sentence_pt": "Ele vive reclamando da comida."
+    }
+  ]
+}

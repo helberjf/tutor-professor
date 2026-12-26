@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Combinar um encontro",
+  "theme": "Combinar algo",
+  "objective": "Sugerir, marcar e remarcar.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "How about going out tonight?",
+        "phrase_pt": "Que tal sair hoje à noite?",
+        "word_by_word": [
+          {
+            "en": "How about",
+            "pt": "que tal"
+          },
+          {
+            "en": "going out",
+            "pt": "sair"
+          },
+          {
+            "en": "tonight",
+            "pt": "hoje à noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Does Friday suit you?",
+        "phrase_pt": "Sexta-feira fica bom para você?",
+        "word_by_word": [
+          {
+            "en": "Does Friday",
+            "pt": "sexta-feira"
+          },
+          {
+            "en": "suit you",
+            "pt": "fica bom para você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Something came up",
+        "phrase_pt": "Surgiu um imprevisto",
+        "word_by_word": [
+          {
+            "en": "Something",
+            "pt": "alguma coisa"
+          },
+          {
+            "en": "came up",
+            "pt": "surgiu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can we reschedule?",
+        "phrase_pt": "Podemos remarcar?",
+        "word_by_word": [
+          {
+            "en": "Can we",
+            "pt": "podemos"
+          },
+          {
+            "en": "reschedule",
+            "pt": "remarcar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Count me in!",
+        "phrase_pt": "Pode contar comigo!",
+        "word_by_word": [
+          {
+            "en": "Count",
+            "pt": "conte"
+          },
+          {
+            "en": "me",
+            "pt": "comigo"
+          },
+          {
+            "en": "in",
+            "pt": "dentro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Shall we split the bill?",
+        "phrase_pt": "Vamos dividir a conta?",
+        "word_by_word": [
+          {
+            "en": "Shall we",
+            "pt": "vamos"
+          },
+          {
+            "en": "split",
+            "pt": "dividir"
+          },
+          {
+            "en": "the bill",
+            "pt": "a conta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I will pick you up at eight",
+        "phrase_pt": "Eu passo para te buscar às oito",
+        "word_by_word": [
+          {
+            "en": "I will",
+            "pt": "eu vou"
+          },
+          {
+            "en": "pick you up",
+            "pt": "te buscar"
+          },
+          {
+            "en": "at eight",
+            "pt": "às oito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It slipped my mind",
+        "phrase_pt": "Eu me esqueci completamente",
+        "word_by_word": [
+          {
+            "en": "It slipped",
+            "pt": "isso escapou de"
+          },
+          {
+            "en": "my mind",
+            "pt": "minha mente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "How about going out tonight?",
+      "word_pt": "Que tal sair hoje à noite?",
+      "example_sentence_en": "I am bored. How about going out tonight?",
+      "example_sentence_pt": "Estou entediado. Que tal sair hoje à noite?"
+    },
+    {
+      "word_en": "Does Friday suit you?",
+      "word_pt": "Sexta-feira fica bom para você?",
+      "example_sentence_en": "We need to meet. Does Friday suit you?",
+      "example_sentence_pt": "Precisamos nos encontrar. Sexta-feira fica bom para você?"
+    },
+    {
+      "word_en": "Something came up",
+      "word_pt": "Surgiu um imprevisto",
+      "example_sentence_en": "I am sorry, I cannot go. Something came up.",
+      "example_sentence_pt": "Desculpe, não posso ir. Surgiu um imprevisto."
+    },
+    {
+      "word_en": "Can we reschedule?",
+      "word_pt": "Podemos remarcar?",
+      "example_sentence_en": "I am ill today. Can we reschedule?",
+      "example_sentence_pt": "Estou doente hoje. Podemos remarcar?"
+    },
+    {
+      "word_en": "Count me in!",
+      "word_pt": "Pode contar comigo!",
+      "example_sentence_en": "A trip to the beach? Count me in!",
+      "example_sentence_pt": "Uma viagem para a praia? Pode contar comigo!"
+    },
+    {
+      "word_en": "Shall we split the bill?",
+      "word_pt": "Vamos dividir a conta?",
+      "example_sentence_en": "It was a great dinner. Shall we split the bill?",
+      "example_sentence_pt": "Foi um ótimo jantar. Vamos dividir a conta?"
+    },
+    {
+      "word_en": "I will pick you up at eight",
+      "word_pt": "Eu passo para te buscar às oito",
+      "example_sentence_en": "Be ready. I will pick you up at eight.",
+      "example_sentence_pt": "Esteja pronto. Eu passo para te buscar às oito."
+    },
+    {
+      "word_en": "It slipped my mind",
+      "word_pt": "Eu me esqueci completamente",
+      "example_sentence_en": "I am so sorry, it slipped my mind.",
+      "example_sentence_pt": "Me desculpe, eu me esqueci completamente."
+    }
+  ]
+}

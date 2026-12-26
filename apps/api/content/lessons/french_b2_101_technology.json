@@ -1,0 +1,182 @@
+{
+  "title": "Francês B2 - Tecnologia e sociedade digital",
+  "theme": "Tecnologia",
+  "objective": "Discutir vantagens e riscos da tecnologia.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "l'intelligence artificielle",
+        "phrase_pt": "a inteligência artificial",
+        "word_by_word": [
+          {
+            "en": "l'intelligence",
+            "pt": "a inteligência"
+          },
+          {
+            "en": "artificielle",
+            "pt": "artificial"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sauvegarder ses données",
+        "phrase_pt": "fazer backup dos próprios dados",
+        "word_by_word": [
+          {
+            "en": "sauvegarder",
+            "pt": "salvar"
+          },
+          {
+            "en": "ses données",
+            "pt": "os próprios dados"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la vie privée",
+        "phrase_pt": "a vida privada",
+        "word_by_word": [
+          {
+            "en": "la vie",
+            "pt": "a vida"
+          },
+          {
+            "en": "privée",
+            "pt": "privada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un outil facile à utiliser",
+        "phrase_pt": "uma ferramenta fácil de usar",
+        "word_by_word": [
+          {
+            "en": "un outil",
+            "pt": "uma ferramenta"
+          },
+          {
+            "en": "facile",
+            "pt": "fácil"
+          },
+          {
+            "en": "à utiliser",
+            "pt": "de usar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être accro aux écrans",
+        "phrase_pt": "ser viciado em telas",
+        "word_by_word": [
+          {
+            "en": "être accro",
+            "pt": "ser viciado"
+          },
+          {
+            "en": "aux écrans",
+            "pt": "em telas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les réseaux sociaux",
+        "phrase_pt": "as redes sociais",
+        "word_by_word": [
+          {
+            "en": "les réseaux",
+            "pt": "as redes"
+          },
+          {
+            "en": "sociaux",
+            "pt": "sociais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une panne informatique",
+        "phrase_pt": "uma pane no sistema",
+        "word_by_word": [
+          {
+            "en": "une panne",
+            "pt": "uma pane"
+          },
+          {
+            "en": "informatique",
+            "pt": "de informática"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être à la pointe du progrès",
+        "phrase_pt": "estar na vanguarda do progresso",
+        "word_by_word": [
+          {
+            "en": "être",
+            "pt": "estar"
+          },
+          {
+            "en": "à la pointe",
+            "pt": "na ponta"
+          },
+          {
+            "en": "du progrès",
+            "pt": "do progresso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "l'intelligence artificielle",
+      "word_pt": "a inteligência artificial",
+      "example_sentence_en": "L'intelligence artificielle transforme de nombreux métiers.",
+      "example_sentence_pt": "A inteligência artificial transforma muitas profissões."
+    },
+    {
+      "word_en": "sauvegarder ses données",
+      "word_pt": "fazer backup dos próprios dados",
+      "example_sentence_en": "Il est prudent de sauvegarder ses données.",
+      "example_sentence_pt": "É prudente fazer backup dos próprios dados."
+    },
+    {
+      "word_en": "la vie privée",
+      "word_pt": "a vida privada",
+      "example_sentence_en": "Cette application menace la vie privée.",
+      "example_sentence_pt": "Este aplicativo ameaça a vida privada."
+    },
+    {
+      "word_en": "un outil facile à utiliser",
+      "word_pt": "uma ferramenta fácil de usar",
+      "example_sentence_en": "C'est un outil facile à utiliser, même pour les débutants.",
+      "example_sentence_pt": "É uma ferramenta fácil de usar, mesmo para iniciantes."
+    },
+    {
+      "word_en": "être accro aux écrans",
+      "word_pt": "ser viciado em telas",
+      "example_sentence_en": "Beaucoup d'adolescents avouent être accro aux écrans.",
+      "example_sentence_pt": "Muitos adolescentes admitem ser viciados em telas."
+    },
+    {
+      "word_en": "les réseaux sociaux",
+      "word_pt": "as redes sociais",
+      "example_sentence_en": "Elle a quitté les réseaux sociaux.",
+      "example_sentence_pt": "Ela saiu das redes sociais."
+    },
+    {
+      "word_en": "une panne informatique",
+      "word_pt": "uma pane no sistema",
+      "example_sentence_en": "Une panne informatique a bloqué l'aéroport.",
+      "example_sentence_pt": "Uma pane no sistema parou o aeroporto."
+    },
+    {
+      "word_en": "être à la pointe du progrès",
+      "word_pt": "estar na vanguarda do progresso",
+      "example_sentence_en": "Ce laboratoire veut être à la pointe du progrès.",
+      "example_sentence_pt": "Este laboratório quer estar na vanguarda do progresso."
+    }
+  ]
+}

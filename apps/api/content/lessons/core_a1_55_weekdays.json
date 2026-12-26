@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Dias da semana",
+  "theme": "Dias da semana",
+  "objective": "Dizer em que dia as coisas acontecem.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "on Tuesday",
+        "phrase_pt": "na terça-feira",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "na"
+          },
+          {
+            "en": "Tuesday",
+            "pt": "terça-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on Wednesday",
+        "phrase_pt": "na quarta-feira",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "na"
+          },
+          {
+            "en": "Wednesday",
+            "pt": "quarta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on Thursday",
+        "phrase_pt": "na quinta-feira",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "na"
+          },
+          {
+            "en": "Thursday",
+            "pt": "quinta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on Friday",
+        "phrase_pt": "na sexta-feira",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "na"
+          },
+          {
+            "en": "Friday",
+            "pt": "sexta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on Saturday",
+        "phrase_pt": "no sábado",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "no"
+          },
+          {
+            "en": "Saturday",
+            "pt": "sábado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on Sunday",
+        "phrase_pt": "no domingo",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "no"
+          },
+          {
+            "en": "Sunday",
+            "pt": "domingo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the weekend",
+        "phrase_pt": "o fim de semana",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "weekend",
+            "pt": "fim de semana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What day is it?",
+        "phrase_pt": "Que dia é hoje?",
+        "word_by_word": [
+          {
+            "en": "What day",
+            "pt": "que dia"
+          },
+          {
+            "en": "is it",
+            "pt": "é"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "on Tuesday",
+      "word_pt": "na terça-feira",
+      "example_sentence_en": "My class is on Tuesday.",
+      "example_sentence_pt": "A minha aula é na terça-feira."
+    },
+    {
+      "word_en": "on Wednesday",
+      "word_pt": "na quarta-feira",
+      "example_sentence_en": "I work on Wednesday.",
+      "example_sentence_pt": "Eu trabalho na quarta-feira."
+    },
+    {
+      "word_en": "on Thursday",
+      "word_pt": "na quinta-feira",
+      "example_sentence_en": "The shop is closed on Thursday.",
+      "example_sentence_pt": "A loja fica fechada na quinta-feira."
+    },
+    {
+      "word_en": "on Friday",
+      "word_pt": "na sexta-feira",
+      "example_sentence_en": "We go out on Friday.",
+      "example_sentence_pt": "Nós saímos na sexta-feira."
+    },
+    {
+      "word_en": "on Saturday",
+      "word_pt": "no sábado",
+      "example_sentence_en": "They play football on Saturday.",
+      "example_sentence_pt": "Eles jogam futebol no sábado."
+    },
+    {
+      "word_en": "on Sunday",
+      "word_pt": "no domingo",
+      "example_sentence_en": "I rest on Sunday.",
+      "example_sentence_pt": "Eu descanso no domingo."
+    },
+    {
+      "word_en": "the weekend",
+      "word_pt": "o fim de semana",
+      "example_sentence_en": "I love the weekend.",
+      "example_sentence_pt": "Eu adoro o fim de semana."
+    },
+    {
+      "word_en": "What day is it?",
+      "word_pt": "Que dia é hoje?",
+      "example_sentence_en": "Sorry, what day is it today?",
+      "example_sentence_pt": "Desculpe, que dia é hoje?"
+    }
+  ]
+}

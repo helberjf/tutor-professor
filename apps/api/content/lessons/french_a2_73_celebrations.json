@@ -1,0 +1,170 @@
+{
+  "title": "Francês A2 - Festas e datas",
+  "theme": "Festas",
+  "objective": "Dar parabéns e falar de comemorações.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Joyeux anniversaire !",
+        "phrase_pt": "Feliz aniversário!",
+        "word_by_word": [
+          {
+            "en": "Joyeux",
+            "pt": "feliz"
+          },
+          {
+            "en": "anniversaire",
+            "pt": "aniversário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Bonne année !",
+        "phrase_pt": "Feliz Ano-Novo!",
+        "word_by_word": [
+          {
+            "en": "Bonne",
+            "pt": "bom"
+          },
+          {
+            "en": "année",
+            "pt": "ano"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Joyeux Noël !",
+        "phrase_pt": "Feliz Natal!",
+        "word_by_word": [
+          {
+            "en": "Joyeux",
+            "pt": "feliz"
+          },
+          {
+            "en": "Noël",
+            "pt": "Natal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "offrir un cadeau",
+        "phrase_pt": "dar um presente",
+        "word_by_word": [
+          {
+            "en": "offrir",
+            "pt": "oferecer"
+          },
+          {
+            "en": "un cadeau",
+            "pt": "um presente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fêter son diplôme",
+        "phrase_pt": "comemorar a formatura",
+        "word_by_word": [
+          {
+            "en": "fêter",
+            "pt": "comemorar"
+          },
+          {
+            "en": "son diplôme",
+            "pt": "o diploma dela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire une surprise",
+        "phrase_pt": "fazer uma surpresa",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "une surprise",
+            "pt": "uma surpresa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "souffler les bougies",
+        "phrase_pt": "soprar as velas",
+        "word_by_word": [
+          {
+            "en": "souffler",
+            "pt": "soprar"
+          },
+          {
+            "en": "les bougies",
+            "pt": "as velas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Félicitations !",
+        "phrase_pt": "Parabéns!",
+        "word_by_word": [
+          {
+            "en": "Félicitations",
+            "pt": "parabéns"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Joyeux anniversaire !",
+      "word_pt": "Feliz aniversário!",
+      "example_sentence_en": "Joyeux anniversaire, Camille !",
+      "example_sentence_pt": "Feliz aniversário, Camille!"
+    },
+    {
+      "word_en": "Bonne année !",
+      "word_pt": "Feliz Ano-Novo!",
+      "example_sentence_en": "Bonne année à toute la famille !",
+      "example_sentence_pt": "Feliz Ano-Novo para toda a família!"
+    },
+    {
+      "word_en": "Joyeux Noël !",
+      "word_pt": "Feliz Natal!",
+      "example_sentence_en": "Joyeux Noël et bonnes vacances !",
+      "example_sentence_pt": "Feliz Natal e boas férias!"
+    },
+    {
+      "word_en": "offrir un cadeau",
+      "word_pt": "dar um presente",
+      "example_sentence_en": "Je veux offrir un cadeau à ma mère.",
+      "example_sentence_pt": "Eu quero dar um presente para a minha mãe."
+    },
+    {
+      "word_en": "fêter son diplôme",
+      "word_pt": "comemorar a formatura",
+      "example_sentence_en": "Elle va fêter son diplôme samedi.",
+      "example_sentence_pt": "Ela vai comemorar a formatura no sábado."
+    },
+    {
+      "word_en": "faire une surprise",
+      "word_pt": "fazer uma surpresa",
+      "example_sentence_en": "On va lui faire une surprise.",
+      "example_sentence_pt": "A gente vai fazer uma surpresa para ele."
+    },
+    {
+      "word_en": "souffler les bougies",
+      "word_pt": "soprar as velas",
+      "example_sentence_en": "C'est le moment de souffler les bougies.",
+      "example_sentence_pt": "É a hora de soprar as velas."
+    },
+    {
+      "word_en": "Félicitations !",
+      "word_pt": "Parabéns!",
+      "example_sentence_en": "Félicitations pour ton nouveau travail !",
+      "example_sentence_pt": "Parabéns pelo novo trabalho!"
+    }
+  ]
+}

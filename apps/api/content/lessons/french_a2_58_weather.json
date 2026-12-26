@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - Previsão do tempo",
+  "theme": "Tempo",
+  "objective": "Falar do tempo que está fazendo e do que vai fazer.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il va pleuvoir",
+        "phrase_pt": "Vai chover",
+        "word_by_word": [
+          {
+            "en": "Il va",
+            "pt": "vai"
+          },
+          {
+            "en": "pleuvoir",
+            "pt": "chover"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a du vent",
+        "phrase_pt": "Está ventando",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "du vent",
+            "pt": "vento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a du soleil",
+        "phrase_pt": "Está ensolarado",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "du soleil",
+            "pt": "sol"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le ciel est gris",
+        "phrase_pt": "O céu está cinza",
+        "word_by_word": [
+          {
+            "en": "Le ciel",
+            "pt": "o céu"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "gris",
+            "pt": "cinza"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un orage",
+        "phrase_pt": "uma tempestade",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "orage",
+            "pt": "tempestade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il fait vingt degrés",
+        "phrase_pt": "Está fazendo vinte graus",
+        "word_by_word": [
+          {
+            "en": "Il fait",
+            "pt": "faz"
+          },
+          {
+            "en": "vingt",
+            "pt": "vinte"
+          },
+          {
+            "en": "degrés",
+            "pt": "graus"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quel temps fera-t-il demain ?",
+        "phrase_pt": "Como vai estar o tempo amanhã?",
+        "word_by_word": [
+          {
+            "en": "Quel temps",
+            "pt": "que tempo"
+          },
+          {
+            "en": "fera-t-il",
+            "pt": "fará"
+          },
+          {
+            "en": "demain",
+            "pt": "amanhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis mouillé",
+        "phrase_pt": "Estou molhado",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "estou"
+          },
+          {
+            "en": "mouillé",
+            "pt": "molhado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il va pleuvoir",
+      "word_pt": "Vai chover",
+      "example_sentence_en": "Prends ton parapluie, il va pleuvoir.",
+      "example_sentence_pt": "Pegue o guarda-chuva, vai chover."
+    },
+    {
+      "word_en": "Il y a du vent",
+      "word_pt": "Está ventando",
+      "example_sentence_en": "Il y a du vent sur la plage.",
+      "example_sentence_pt": "Está ventando na praia."
+    },
+    {
+      "word_en": "Il y a du soleil",
+      "word_pt": "Está ensolarado",
+      "example_sentence_en": "Il y a du soleil, allons nous promener !",
+      "example_sentence_pt": "Está ensolarado, vamos passear!"
+    },
+    {
+      "word_en": "Le ciel est gris",
+      "word_pt": "O céu está cinza",
+      "example_sentence_en": "Le ciel est gris ce matin.",
+      "example_sentence_pt": "O céu está cinza hoje de manhã."
+    },
+    {
+      "word_en": "un orage",
+      "word_pt": "uma tempestade",
+      "example_sentence_en": "Il y a eu un orage cette nuit.",
+      "example_sentence_pt": "Houve uma tempestade esta noite."
+    },
+    {
+      "word_en": "Il fait vingt degrés",
+      "word_pt": "Está fazendo vinte graus",
+      "example_sentence_en": "Il fait vingt degrés à Paris.",
+      "example_sentence_pt": "Está fazendo vinte graus em Paris."
+    },
+    {
+      "word_en": "Quel temps fera-t-il demain ?",
+      "word_pt": "Como vai estar o tempo amanhã?",
+      "example_sentence_en": "Tu sais quel temps fera-t-il demain ?",
+      "example_sentence_pt": "Você sabe como vai estar o tempo amanhã?"
+    },
+    {
+      "word_en": "Je suis mouillé",
+      "word_pt": "Estou molhado",
+      "example_sentence_en": "Je suis mouillé à cause de la pluie.",
+      "example_sentence_pt": "Estou molhado por causa da chuva."
+    }
+  ]
+}

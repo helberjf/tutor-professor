@@ -1,0 +1,178 @@
+{
+  "title": "Francês C2 - Palavras do latim",
+  "theme": "Latinismos",
+  "objective": "Reconhecer o latim que sobrevive no francês culto.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a priori favorable",
+        "phrase_pt": "favorável em princípio",
+        "word_by_word": [
+          {
+            "en": "a priori",
+            "pt": "em princípio"
+          },
+          {
+            "en": "favorable",
+            "pt": "favorável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un ultimatum",
+        "phrase_pt": "um ultimato",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "ultimatum",
+            "pt": "ultimato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "grosso modo",
+        "phrase_pt": "por alto",
+        "word_by_word": [
+          {
+            "en": "grosso",
+            "pt": "grosseiro"
+          },
+          {
+            "en": "modo",
+            "pt": "modo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "de facto",
+        "phrase_pt": "na prática",
+        "word_by_word": [
+          {
+            "en": "de",
+            "pt": "de"
+          },
+          {
+            "en": "facto",
+            "pt": "fato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un mea culpa",
+        "phrase_pt": "uma admissão de culpa",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "mea culpa",
+            "pt": "por minha culpa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sine qua non",
+        "phrase_pt": "indispensável",
+        "word_by_word": [
+          {
+            "en": "sine",
+            "pt": "sem"
+          },
+          {
+            "en": "qua",
+            "pt": "a qual"
+          },
+          {
+            "en": "non",
+            "pt": "não"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un statu quo fragile",
+        "phrase_pt": "um equilíbrio frágil",
+        "word_by_word": [
+          {
+            "en": "un statu quo",
+            "pt": "um estado atual das coisas"
+          },
+          {
+            "en": "fragile",
+            "pt": "frágil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in extremis",
+        "phrase_pt": "no último instante",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "nos"
+          },
+          {
+            "en": "extremis",
+            "pt": "extremos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a priori favorable",
+      "word_pt": "favorável em princípio",
+      "example_sentence_en": "Le jury est a priori favorable à votre idée.",
+      "example_sentence_pt": "O júri é favorável em princípio à sua ideia."
+    },
+    {
+      "word_en": "un ultimatum",
+      "word_pt": "um ultimato",
+      "example_sentence_en": "Elle lui a posé un ultimatum.",
+      "example_sentence_pt": "Ela lhe deu um ultimato."
+    },
+    {
+      "word_en": "grosso modo",
+      "word_pt": "por alto",
+      "example_sentence_en": "Grosso modo, cela représente la moitié.",
+      "example_sentence_pt": "Por alto, isso representa a metade."
+    },
+    {
+      "word_en": "de facto",
+      "word_pt": "na prática",
+      "example_sentence_en": "Il dirige de facto, sans en avoir le titre.",
+      "example_sentence_pt": "Ele dirige na prática, sem ter o título."
+    },
+    {
+      "word_en": "un mea culpa",
+      "word_pt": "uma admissão de culpa",
+      "example_sentence_en": "Le maire a fait un mea culpa public.",
+      "example_sentence_pt": "O prefeito fez uma admissão de culpa pública."
+    },
+    {
+      "word_en": "sine qua non",
+      "word_pt": "indispensável",
+      "example_sentence_en": "C'est une condition sine qua non.",
+      "example_sentence_pt": "É uma condição indispensável."
+    },
+    {
+      "word_en": "un statu quo fragile",
+      "word_pt": "um equilíbrio frágil",
+      "example_sentence_en": "Les deux pays maintiennent un statu quo fragile.",
+      "example_sentence_pt": "Os dois países mantêm um equilíbrio frágil."
+    },
+    {
+      "word_en": "in extremis",
+      "word_pt": "no último instante",
+      "example_sentence_en": "Ils ont évité l'accident in extremis.",
+      "example_sentence_pt": "Eles evitaram o acidente no último instante."
+    }
+  ]
+}

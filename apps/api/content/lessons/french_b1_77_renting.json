@@ -1,0 +1,186 @@
+{
+  "title": "Francês B1 - Alugar um apartamento",
+  "theme": "Moradia",
+  "objective": "Procurar um lugar para morar e fazer perguntas.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je cherche un appartement",
+        "phrase_pt": "Estou procurando um apartamento",
+        "word_by_word": [
+          {
+            "en": "Je cherche",
+            "pt": "eu procuro"
+          },
+          {
+            "en": "un appartement",
+            "pt": "um apartamento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le loyer est de combien ?",
+        "phrase_pt": "De quanto é o aluguel?",
+        "word_by_word": [
+          {
+            "en": "Le loyer",
+            "pt": "o aluguel"
+          },
+          {
+            "en": "est",
+            "pt": "é"
+          },
+          {
+            "en": "de combien",
+            "pt": "de quanto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Les charges sont comprises ?",
+        "phrase_pt": "O condomínio está incluído?",
+        "word_by_word": [
+          {
+            "en": "Les charges",
+            "pt": "as despesas do prédio"
+          },
+          {
+            "en": "sont",
+            "pt": "estão"
+          },
+          {
+            "en": "comprises",
+            "pt": "incluídas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "signer le bail",
+        "phrase_pt": "assinar o contrato de aluguel",
+        "word_by_word": [
+          {
+            "en": "signer",
+            "pt": "assinar"
+          },
+          {
+            "en": "le bail",
+            "pt": "o contrato de aluguel"
+          }
+        ]
+      },
+      {
+        "phrase_en": "verser une caution",
+        "phrase_pt": "pagar um depósito de garantia",
+        "word_by_word": [
+          {
+            "en": "verser",
+            "pt": "pagar"
+          },
+          {
+            "en": "une caution",
+            "pt": "um depósito de garantia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un studio meublé",
+        "phrase_pt": "uma quitinete mobiliada",
+        "word_by_word": [
+          {
+            "en": "un studio",
+            "pt": "uma quitinete"
+          },
+          {
+            "en": "meublé",
+            "pt": "mobiliada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vivre en colocation",
+        "phrase_pt": "morar em república",
+        "word_by_word": [
+          {
+            "en": "vivre",
+            "pt": "viver"
+          },
+          {
+            "en": "en colocation",
+            "pt": "em casa dividida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quand est-ce que je peux visiter ?",
+        "phrase_pt": "Quando eu posso visitar?",
+        "word_by_word": [
+          {
+            "en": "Quand est-ce que",
+            "pt": "quando"
+          },
+          {
+            "en": "je peux",
+            "pt": "eu posso"
+          },
+          {
+            "en": "visiter",
+            "pt": "visitar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je cherche un appartement",
+      "word_pt": "Estou procurando um apartamento",
+      "example_sentence_en": "Je cherche un appartement près du centre.",
+      "example_sentence_pt": "Estou procurando um apartamento perto do centro."
+    },
+    {
+      "word_en": "Le loyer est de combien ?",
+      "word_pt": "De quanto é o aluguel?",
+      "example_sentence_en": "Le loyer est de combien par mois ?",
+      "example_sentence_pt": "De quanto é o aluguel por mês?"
+    },
+    {
+      "word_en": "Les charges sont comprises ?",
+      "word_pt": "O condomínio está incluído?",
+      "example_sentence_en": "Sept cents euros ? Les charges sont comprises ?",
+      "example_sentence_pt": "Setecentos euros? O condomínio está incluído?"
+    },
+    {
+      "word_en": "signer le bail",
+      "word_pt": "assinar o contrato de aluguel",
+      "example_sentence_en": "On va signer le bail demain.",
+      "example_sentence_pt": "A gente vai assinar o contrato de aluguel amanhã."
+    },
+    {
+      "word_en": "verser une caution",
+      "word_pt": "pagar um depósito de garantia",
+      "example_sentence_en": "Il faut verser une caution d'un mois.",
+      "example_sentence_pt": "É preciso pagar um depósito de garantia de um mês."
+    },
+    {
+      "word_en": "un studio meublé",
+      "word_pt": "uma quitinete mobiliada",
+      "example_sentence_en": "Il loue un studio meublé à Lille.",
+      "example_sentence_pt": "Ele aluga uma quitinete mobiliada em Lille."
+    },
+    {
+      "word_en": "vivre en colocation",
+      "word_pt": "morar em república",
+      "example_sentence_en": "Beaucoup d'étudiants préfèrent vivre en colocation.",
+      "example_sentence_pt": "Muitos estudantes preferem morar em república."
+    },
+    {
+      "word_en": "Quand est-ce que je peux visiter ?",
+      "word_pt": "Quando eu posso visitar?",
+      "example_sentence_en": "L'annonce m'intéresse. Quand est-ce que je peux visiter ?",
+      "example_sentence_pt": "O anúncio me interessa. Quando eu posso visitar?"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Francês B2 - Ciência e descobertas",
+  "theme": "Ciência",
+  "objective": "Falar de pesquisas e de seus resultados.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "mener une expérience",
+        "phrase_pt": "realizar um experimento",
+        "word_by_word": [
+          {
+            "en": "mener",
+            "pt": "conduzir"
+          },
+          {
+            "en": "une expérience",
+            "pt": "uma experiência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une avancée majeure",
+        "phrase_pt": "um grande avanço",
+        "word_by_word": [
+          {
+            "en": "une avancée",
+            "pt": "um avanço"
+          },
+          {
+            "en": "majeure",
+            "pt": "maior"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vérifier une hypothèse",
+        "phrase_pt": "verificar uma hipótese",
+        "word_by_word": [
+          {
+            "en": "vérifier",
+            "pt": "verificar"
+          },
+          {
+            "en": "une hypothèse",
+            "pt": "uma hipótese"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Les chercheurs ont démontré que",
+        "phrase_pt": "Os pesquisadores demonstraram que",
+        "word_by_word": [
+          {
+            "en": "Les chercheurs",
+            "pt": "os pesquisadores"
+          },
+          {
+            "en": "ont démontré",
+            "pt": "demonstraram"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Rien ne prouve que",
+        "phrase_pt": "Nada prova que",
+        "word_by_word": [
+          {
+            "en": "Rien",
+            "pt": "nada"
+          },
+          {
+            "en": "ne prouve",
+            "pt": "prova"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à long terme",
+        "phrase_pt": "a longo prazo",
+        "word_by_word": [
+          {
+            "en": "à",
+            "pt": "a"
+          },
+          {
+            "en": "long",
+            "pt": "longo"
+          },
+          {
+            "en": "terme",
+            "pt": "prazo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire une découverte",
+        "phrase_pt": "fazer uma descoberta",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "une découverte",
+            "pt": "uma descoberta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire des recherches",
+        "phrase_pt": "fazer pesquisas",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "des recherches",
+            "pt": "pesquisas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "mener une expérience",
+      "word_pt": "realizar um experimento",
+      "example_sentence_en": "L'équipe va mener une expérience sur le sommeil.",
+      "example_sentence_pt": "A equipe vai realizar um experimento sobre o sono."
+    },
+    {
+      "word_en": "une avancée majeure",
+      "word_pt": "um grande avanço",
+      "example_sentence_en": "Ce vaccin représente une avancée majeure.",
+      "example_sentence_pt": "Esta vacina representa um grande avanço."
+    },
+    {
+      "word_en": "vérifier une hypothèse",
+      "word_pt": "verificar uma hipótese",
+      "example_sentence_en": "Il faut du temps pour vérifier une hypothèse.",
+      "example_sentence_pt": "É preciso tempo para verificar uma hipótese."
+    },
+    {
+      "word_en": "Les chercheurs ont démontré que",
+      "word_pt": "Os pesquisadores demonstraram que",
+      "example_sentence_en": "Les chercheurs ont démontré que le bruit nuit à la mémoire.",
+      "example_sentence_pt": "Os pesquisadores demonstraram que o barulho prejudica a memória."
+    },
+    {
+      "word_en": "Rien ne prouve que",
+      "word_pt": "Nada prova que",
+      "example_sentence_en": "Rien ne prouve que ce soit dangereux.",
+      "example_sentence_pt": "Nada prova que isso seja perigoso."
+    },
+    {
+      "word_en": "à long terme",
+      "word_pt": "a longo prazo",
+      "example_sentence_en": "À long terme, les effets sont inconnus.",
+      "example_sentence_pt": "A longo prazo, os efeitos são desconhecidos."
+    },
+    {
+      "word_en": "faire une découverte",
+      "word_pt": "fazer uma descoberta",
+      "example_sentence_en": "Elle rêve de faire une découverte importante.",
+      "example_sentence_pt": "Ela sonha em fazer uma descoberta importante."
+    },
+    {
+      "word_en": "faire des recherches",
+      "word_pt": "fazer pesquisas",
+      "example_sentence_en": "Elle continue à faire des recherches sur le cancer.",
+      "example_sentence_pt": "Ela continua a fazer pesquisas sobre o câncer."
+    }
+  ]
+}

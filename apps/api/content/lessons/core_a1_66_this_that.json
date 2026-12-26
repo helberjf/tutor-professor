@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Este, aquele, meu e seu",
+  "theme": "Este e aquele",
+  "objective": "Mostrar coisas e dizer de quem são.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "this book",
+        "phrase_pt": "este livro",
+        "word_by_word": [
+          {
+            "en": "this",
+            "pt": "este"
+          },
+          {
+            "en": "book",
+            "pt": "livro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "that car",
+        "phrase_pt": "aquele carro",
+        "word_by_word": [
+          {
+            "en": "that",
+            "pt": "aquele"
+          },
+          {
+            "en": "car",
+            "pt": "carro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "these shoes",
+        "phrase_pt": "estes sapatos",
+        "word_by_word": [
+          {
+            "en": "these",
+            "pt": "estes"
+          },
+          {
+            "en": "shoes",
+            "pt": "sapatos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "those people",
+        "phrase_pt": "aquelas pessoas",
+        "word_by_word": [
+          {
+            "en": "those",
+            "pt": "aquelas"
+          },
+          {
+            "en": "people",
+            "pt": "pessoas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Is this yours?",
+        "phrase_pt": "Isto é seu?",
+        "word_by_word": [
+          {
+            "en": "Is this",
+            "pt": "isto é"
+          },
+          {
+            "en": "yours",
+            "pt": "seu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is mine",
+        "phrase_pt": "É meu",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "é"
+          },
+          {
+            "en": "mine",
+            "pt": "meu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is hers",
+        "phrase_pt": "É dela",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "é"
+          },
+          {
+            "en": "hers",
+            "pt": "dela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Whose is it?",
+        "phrase_pt": "De quem é?",
+        "word_by_word": [
+          {
+            "en": "Whose",
+            "pt": "de quem"
+          },
+          {
+            "en": "is it",
+            "pt": "é"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "this book",
+      "word_pt": "este livro",
+      "example_sentence_en": "I like this book.",
+      "example_sentence_pt": "Eu gosto deste livro."
+    },
+    {
+      "word_en": "that car",
+      "word_pt": "aquele carro",
+      "example_sentence_en": "That car is very fast.",
+      "example_sentence_pt": "Aquele carro é muito rápido."
+    },
+    {
+      "word_en": "these shoes",
+      "word_pt": "estes sapatos",
+      "example_sentence_en": "These shoes are new.",
+      "example_sentence_pt": "Estes sapatos são novos."
+    },
+    {
+      "word_en": "those people",
+      "word_pt": "aquelas pessoas",
+      "example_sentence_en": "Do you know those people?",
+      "example_sentence_pt": "Você conhece aquelas pessoas?"
+    },
+    {
+      "word_en": "Is this yours?",
+      "word_pt": "Isto é seu?",
+      "example_sentence_en": "I found a pen. Is this yours?",
+      "example_sentence_pt": "Achei uma caneta. Isto é seu?"
+    },
+    {
+      "word_en": "It is mine",
+      "word_pt": "É meu",
+      "example_sentence_en": "Do not touch that. It is mine.",
+      "example_sentence_pt": "Não mexa nisso. É meu."
+    },
+    {
+      "word_en": "It is hers",
+      "word_pt": "É dela",
+      "example_sentence_en": "The coat is not mine. It is hers.",
+      "example_sentence_pt": "O casaco não é meu. É dela."
+    },
+    {
+      "word_en": "Whose is it?",
+      "word_pt": "De quem é?",
+      "example_sentence_en": "This bag is nice. Whose is it?",
+      "example_sentence_pt": "Esta bolsa é bonita. De quem é?"
+    }
+  ]
+}

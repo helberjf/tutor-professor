@@ -39,20 +39,20 @@
     {
       "word_en": "Penso che dovremmo partire prima la prossima volta.",
       "word_pt": "Eu acho que deveríamos sair mais cedo da próxima vez.",
-      "example_sentence_en": "\"Dovremmo\" (conditional of \"dovere\") softens a suggestion.",
-      "example_sentence_pt": "\"Dovremmo\" (condicional de \"dovere\") suaviza uma sugestão."
+      "example_sentence_en": "Siamo arrivati in ritardo. Penso che dovremmo partire prima la prossima volta.",
+      "example_sentence_pt": "Chegamos atrasados. Eu acho que deveríamos sair mais cedo da próxima vez."
     },
     {
       "word_en": "Se domani piove, resteremo a casa.",
       "word_pt": "Se chover amanhã, vamos ficar em casa.",
-      "example_sentence_en": "A real future condition: \"se\" + present, main clause in the future.",
-      "example_sentence_pt": "Uma condição real no futuro: \"se\" + presente, oração principal no futuro."
+      "example_sentence_en": "Se domani piove, resteremo a casa e guarderemo un film.",
+      "example_sentence_pt": "Se chover amanhã, vamos ficar em casa e assistir a um filme."
     },
     {
       "word_en": "Sto imparando questa lingua da due anni.",
       "word_pt": "Eu aprendo esse idioma há dois anos.",
-      "example_sentence_en": "\"Stare\" + gerund with \"da\" shows an action still in progress.",
-      "example_sentence_pt": "\"Stare\" + gerúndio com \"da\" mostra uma ação ainda em andamento."
+      "example_sentence_en": "Sto imparando questa lingua da due anni e mi piace molto.",
+      "example_sentence_pt": "Eu aprendo esse idioma há dois anos e gosto muito dele."
     }
   ]
 }

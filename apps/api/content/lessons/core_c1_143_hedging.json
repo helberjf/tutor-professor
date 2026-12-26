@@ -1,0 +1,182 @@
+{
+  "title": "Inglês C1 - Suavizar uma afirmação",
+  "theme": "Cautela ao afirmar",
+  "objective": "Afirmar algo sem parecer categórico.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "It would appear that",
+        "phrase_pt": "Ao que parece",
+        "word_by_word": [
+          {
+            "en": "It would appear",
+            "pt": "pareceria"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "to some extent",
+        "phrase_pt": "até certo ponto",
+        "word_by_word": [
+          {
+            "en": "to",
+            "pt": "até"
+          },
+          {
+            "en": "some",
+            "pt": "certo"
+          },
+          {
+            "en": "extent",
+            "pt": "ponto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "arguably the best",
+        "phrase_pt": "provavelmente o melhor",
+        "word_by_word": [
+          {
+            "en": "arguably",
+            "pt": "pode-se dizer"
+          },
+          {
+            "en": "the best",
+            "pt": "o melhor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It remains to be seen",
+        "phrase_pt": "Resta saber",
+        "word_by_word": [
+          {
+            "en": "It remains",
+            "pt": "resta"
+          },
+          {
+            "en": "to be seen",
+            "pt": "ser visto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in all likelihood",
+        "phrase_pt": "muito provavelmente",
+        "word_by_word": [
+          {
+            "en": "in all",
+            "pt": "com toda"
+          },
+          {
+            "en": "likelihood",
+            "pt": "probabilidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "broadly speaking",
+        "phrase_pt": "de modo geral",
+        "word_by_word": [
+          {
+            "en": "broadly",
+            "pt": "de modo amplo"
+          },
+          {
+            "en": "speaking",
+            "pt": "falando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is little doubt that",
+        "phrase_pt": "Há poucas dúvidas de que",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "little doubt",
+            "pt": "pouca dúvida"
+          },
+          {
+            "en": "that",
+            "pt": "de que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tend to overestimate",
+        "phrase_pt": "ter a tendência de superestimar",
+        "word_by_word": [
+          {
+            "en": "tend to",
+            "pt": "tender a"
+          },
+          {
+            "en": "overestimate",
+            "pt": "superestimar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "It would appear that",
+      "word_pt": "Ao que parece",
+      "example_sentence_en": "It would appear that the file was deleted.",
+      "example_sentence_pt": "Ao que parece, o arquivo foi apagado."
+    },
+    {
+      "word_en": "to some extent",
+      "word_pt": "até certo ponto",
+      "example_sentence_en": "I agree with you to some extent.",
+      "example_sentence_pt": "Eu concordo com você até certo ponto."
+    },
+    {
+      "word_en": "arguably the best",
+      "word_pt": "provavelmente o melhor",
+      "example_sentence_en": "This is arguably the best hotel in town.",
+      "example_sentence_pt": "Este é provavelmente o melhor hotel da cidade."
+    },
+    {
+      "word_en": "It remains to be seen",
+      "word_pt": "Resta saber",
+      "example_sentence_en": "It remains to be seen whether the plan will work.",
+      "example_sentence_pt": "Resta saber se o plano vai funcionar."
+    },
+    {
+      "word_en": "in all likelihood",
+      "word_pt": "muito provavelmente",
+      "example_sentence_en": "In all likelihood, the match will be postponed.",
+      "example_sentence_pt": "Muito provavelmente, a partida será adiada."
+    },
+    {
+      "word_en": "broadly speaking",
+      "word_pt": "de modo geral",
+      "example_sentence_en": "Broadly speaking, the reform was a success.",
+      "example_sentence_pt": "De modo geral, a reforma foi um sucesso."
+    },
+    {
+      "word_en": "There is little doubt that",
+      "word_pt": "Há poucas dúvidas de que",
+      "example_sentence_en": "There is little doubt that she will be chosen.",
+      "example_sentence_pt": "Há poucas dúvidas de que ela será escolhida."
+    },
+    {
+      "word_en": "tend to overestimate",
+      "word_pt": "ter a tendência de superestimar",
+      "example_sentence_en": "People tend to overestimate their own abilities.",
+      "example_sentence_pt": "As pessoas têm a tendência de superestimar as próprias capacidades."
+    }
+  ]
+}

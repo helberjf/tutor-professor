@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B2 - Arte e cultura",
+  "theme": "Arte",
+  "objective": "Comentar um quadro, um livro ou uma peça.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "It is open to interpretation",
+        "phrase_pt": "Está aberto a interpretações",
+        "word_by_word": [
+          {
+            "en": "It is open",
+            "pt": "está aberto"
+          },
+          {
+            "en": "to interpretation",
+            "pt": "a interpretações"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a masterpiece",
+        "phrase_pt": "uma obra-prima",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "masterpiece",
+            "pt": "obra-prima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ahead of its time",
+        "phrase_pt": "à frente do seu tempo",
+        "word_by_word": [
+          {
+            "en": "ahead of",
+            "pt": "à frente de"
+          },
+          {
+            "en": "its time",
+            "pt": "o seu tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "critically acclaimed",
+        "phrase_pt": "aclamado pela crítica",
+        "word_by_word": [
+          {
+            "en": "critically",
+            "pt": "pela crítica"
+          },
+          {
+            "en": "acclaimed",
+            "pt": "aclamado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a thought-provoking book",
+        "phrase_pt": "um livro que faz pensar",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "thought-provoking",
+            "pt": "que faz pensar"
+          },
+          {
+            "en": "book",
+            "pt": "livro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It did not live up to the hype",
+        "phrase_pt": "Não fez jus a tanta propaganda",
+        "word_by_word": [
+          {
+            "en": "It did not",
+            "pt": "isso não"
+          },
+          {
+            "en": "live up to",
+            "pt": "correspondeu a"
+          },
+          {
+            "en": "the hype",
+            "pt": "toda a propaganda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an acquired taste",
+        "phrase_pt": "algo que se aprende a gostar",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "um"
+          },
+          {
+            "en": "acquired",
+            "pt": "adquirido"
+          },
+          {
+            "en": "taste",
+            "pt": "gosto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "leave a lasting impression",
+        "phrase_pt": "deixar uma impressão duradoura",
+        "word_by_word": [
+          {
+            "en": "leave",
+            "pt": "deixar"
+          },
+          {
+            "en": "a lasting",
+            "pt": "uma duradoura"
+          },
+          {
+            "en": "impression",
+            "pt": "impressão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "It is open to interpretation",
+      "word_pt": "Está aberto a interpretações",
+      "example_sentence_en": "The ending? It is open to interpretation.",
+      "example_sentence_pt": "O final? Está aberto a interpretações."
+    },
+    {
+      "word_en": "a masterpiece",
+      "word_pt": "uma obra-prima",
+      "example_sentence_en": "Critics called the film a masterpiece.",
+      "example_sentence_pt": "Os críticos chamaram o filme de obra-prima."
+    },
+    {
+      "word_en": "ahead of its time",
+      "word_pt": "à frente do seu tempo",
+      "example_sentence_en": "The novel was ahead of its time.",
+      "example_sentence_pt": "O romance estava à frente do seu tempo."
+    },
+    {
+      "word_en": "critically acclaimed",
+      "word_pt": "aclamado pela crítica",
+      "example_sentence_en": "She wrote a critically acclaimed play.",
+      "example_sentence_pt": "Ela escreveu uma peça aclamada pela crítica."
+    },
+    {
+      "word_en": "a thought-provoking book",
+      "word_pt": "um livro que faz pensar",
+      "example_sentence_en": "It is short, but it is a thought-provoking book.",
+      "example_sentence_pt": "É curto, mas é um livro que faz pensar."
+    },
+    {
+      "word_en": "It did not live up to the hype",
+      "word_pt": "Não fez jus a tanta propaganda",
+      "example_sentence_en": "I saw the show, and it did not live up to the hype.",
+      "example_sentence_pt": "Eu vi o espetáculo, e não fez jus a tanta propaganda."
+    },
+    {
+      "word_en": "an acquired taste",
+      "word_pt": "algo que se aprende a gostar",
+      "example_sentence_en": "Modern jazz is an acquired taste.",
+      "example_sentence_pt": "Jazz moderno é algo que se aprende a gostar."
+    },
+    {
+      "word_en": "leave a lasting impression",
+      "word_pt": "deixar uma impressão duradoura",
+      "example_sentence_en": "The best stories leave a lasting impression.",
+      "example_sentence_pt": "As melhores histórias deixam uma impressão duradoura."
+    }
+  ]
+}

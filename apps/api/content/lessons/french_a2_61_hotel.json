@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - No hotel",
+  "theme": "Hotel",
+  "objective": "Chegar, pedir e reclamar no hotel.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une chambre double",
+        "phrase_pt": "um quarto de casal",
+        "word_by_word": [
+          {
+            "en": "une chambre",
+            "pt": "um quarto"
+          },
+          {
+            "en": "double",
+            "pt": "duplo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai fait une réservation",
+        "phrase_pt": "Eu fiz uma reserva",
+        "word_by_word": [
+          {
+            "en": "J'ai fait",
+            "pt": "eu fiz"
+          },
+          {
+            "en": "une réservation",
+            "pt": "uma reserva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le petit déjeuner est compris ?",
+        "phrase_pt": "O café da manhã está incluído?",
+        "word_by_word": [
+          {
+            "en": "Le petit déjeuner",
+            "pt": "o café da manhã"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "compris",
+            "pt": "incluído"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la clé de la chambre",
+        "phrase_pt": "a chave do quarto",
+        "word_by_word": [
+          {
+            "en": "la clé",
+            "pt": "a chave"
+          },
+          {
+            "en": "de la chambre",
+            "pt": "do quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au troisième étage",
+        "phrase_pt": "no terceiro andar",
+        "word_by_word": [
+          {
+            "en": "au",
+            "pt": "no"
+          },
+          {
+            "en": "troisième",
+            "pt": "terceiro"
+          },
+          {
+            "en": "étage",
+            "pt": "andar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La douche ne marche pas",
+        "phrase_pt": "O chuveiro não funciona",
+        "word_by_word": [
+          {
+            "en": "La douche",
+            "pt": "o chuveiro"
+          },
+          {
+            "en": "ne marche pas",
+            "pt": "não funciona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il manque une serviette",
+        "phrase_pt": "Está faltando uma toalha",
+        "word_by_word": [
+          {
+            "en": "Il manque",
+            "pt": "falta"
+          },
+          {
+            "en": "une serviette",
+            "pt": "uma toalha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À quelle heure faut-il partir ?",
+        "phrase_pt": "A que horas é preciso sair?",
+        "word_by_word": [
+          {
+            "en": "À quelle heure",
+            "pt": "a que horas"
+          },
+          {
+            "en": "faut-il",
+            "pt": "é preciso"
+          },
+          {
+            "en": "partir",
+            "pt": "sair"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une chambre double",
+      "word_pt": "um quarto de casal",
+      "example_sentence_en": "Je voudrais une chambre double pour deux nuits.",
+      "example_sentence_pt": "Eu gostaria de um quarto de casal por duas noites."
+    },
+    {
+      "word_en": "J'ai fait une réservation",
+      "word_pt": "Eu fiz uma reserva",
+      "example_sentence_en": "Bonsoir, j'ai fait une réservation au nom de Costa.",
+      "example_sentence_pt": "Boa noite, eu fiz uma reserva em nome de Costa."
+    },
+    {
+      "word_en": "Le petit déjeuner est compris ?",
+      "word_pt": "O café da manhã está incluído?",
+      "example_sentence_en": "Le petit déjeuner est compris dans le prix ?",
+      "example_sentence_pt": "O café da manhã está incluído no preço?"
+    },
+    {
+      "word_en": "la clé de la chambre",
+      "word_pt": "a chave do quarto",
+      "example_sentence_en": "Voici la clé de la chambre.",
+      "example_sentence_pt": "Aqui está a chave do quarto."
+    },
+    {
+      "word_en": "au troisième étage",
+      "word_pt": "no terceiro andar",
+      "example_sentence_en": "Votre chambre est au troisième étage.",
+      "example_sentence_pt": "Seu quarto fica no terceiro andar."
+    },
+    {
+      "word_en": "La douche ne marche pas",
+      "word_pt": "O chuveiro não funciona",
+      "example_sentence_en": "Excusez-moi, la douche ne marche pas.",
+      "example_sentence_pt": "Com licença, o chuveiro não funciona."
+    },
+    {
+      "word_en": "Il manque une serviette",
+      "word_pt": "Está faltando uma toalha",
+      "example_sentence_en": "Il manque une serviette dans la salle de bains.",
+      "example_sentence_pt": "Está faltando uma toalha no banheiro."
+    },
+    {
+      "word_en": "À quelle heure faut-il partir ?",
+      "word_pt": "A que horas é preciso sair?",
+      "example_sentence_en": "À quelle heure faut-il partir demain ?",
+      "example_sentence_pt": "A que horas é preciso sair amanhã?"
+    }
+  ]
+}

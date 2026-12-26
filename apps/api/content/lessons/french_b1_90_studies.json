@@ -1,0 +1,174 @@
+{
+  "title": "Francês B1 - Faculdade e formação",
+  "theme": "Estudos",
+  "objective": "Falar do seu percurso de estudos.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "s'inscrire à l'université",
+        "phrase_pt": "matricular-se na universidade",
+        "word_by_word": [
+          {
+            "en": "s'inscrire",
+            "pt": "inscrever-se"
+          },
+          {
+            "en": "à l'université",
+            "pt": "na universidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "obtenir une bourse",
+        "phrase_pt": "conseguir uma bolsa",
+        "word_by_word": [
+          {
+            "en": "obtenir",
+            "pt": "obter"
+          },
+          {
+            "en": "une bourse",
+            "pt": "uma bolsa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "passer un examen",
+        "phrase_pt": "fazer uma prova",
+        "word_by_word": [
+          {
+            "en": "passer",
+            "pt": "fazer"
+          },
+          {
+            "en": "un examen",
+            "pt": "uma prova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "réussir son année",
+        "phrase_pt": "passar de ano",
+        "word_by_word": [
+          {
+            "en": "réussir",
+            "pt": "ter sucesso em"
+          },
+          {
+            "en": "son année",
+            "pt": "o ano dela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rater un cours",
+        "phrase_pt": "perder uma aula",
+        "word_by_word": [
+          {
+            "en": "rater",
+            "pt": "perder"
+          },
+          {
+            "en": "un cours",
+            "pt": "uma aula"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire un stage",
+        "phrase_pt": "fazer um estágio",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "un stage",
+            "pt": "um estágio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un petit boulot",
+        "phrase_pt": "um bico",
+        "word_by_word": [
+          {
+            "en": "un petit",
+            "pt": "um pequeno"
+          },
+          {
+            "en": "boulot",
+            "pt": "trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "arrêter ses études",
+        "phrase_pt": "largar os estudos",
+        "word_by_word": [
+          {
+            "en": "arrêter",
+            "pt": "parar"
+          },
+          {
+            "en": "ses études",
+            "pt": "os estudos dela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "s'inscrire à l'université",
+      "word_pt": "matricular-se na universidade",
+      "example_sentence_en": "Elle va s'inscrire à l'université en septembre.",
+      "example_sentence_pt": "Ela vai se matricular na universidade em setembro."
+    },
+    {
+      "word_en": "obtenir une bourse",
+      "word_pt": "conseguir uma bolsa",
+      "example_sentence_en": "Il espère obtenir une bourse pour étudier à Genève.",
+      "example_sentence_pt": "Ele espera conseguir uma bolsa para estudar em Genebra."
+    },
+    {
+      "word_en": "passer un examen",
+      "word_pt": "fazer uma prova",
+      "example_sentence_en": "Je dois passer un examen demain.",
+      "example_sentence_pt": "Eu tenho que fazer uma prova amanhã."
+    },
+    {
+      "word_en": "réussir son année",
+      "word_pt": "passar de ano",
+      "example_sentence_en": "Elle a travaillé dur pour réussir son année.",
+      "example_sentence_pt": "Ela estudou muito para passar de ano."
+    },
+    {
+      "word_en": "rater un cours",
+      "word_pt": "perder uma aula",
+      "example_sentence_en": "Je ne veux pas rater un cours.",
+      "example_sentence_pt": "Eu não quero perder uma aula."
+    },
+    {
+      "word_en": "faire un stage",
+      "word_pt": "fazer um estágio",
+      "example_sentence_en": "Il faut faire un stage de trois mois.",
+      "example_sentence_pt": "É preciso fazer um estágio de três meses."
+    },
+    {
+      "word_en": "un petit boulot",
+      "word_pt": "um bico",
+      "example_sentence_en": "J'ai trouvé un petit boulot au café.",
+      "example_sentence_pt": "Eu arranjei um bico no café."
+    },
+    {
+      "word_en": "arrêter ses études",
+      "word_pt": "largar os estudos",
+      "example_sentence_en": "Elle ne veut pas arrêter ses études.",
+      "example_sentence_pt": "Ela não quer largar os estudos."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Francês B1 - Filmes e séries",
+  "theme": "Filmes e séries",
+  "objective": "Contar uma história e dizer o que achou.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Ça parle de quoi ?",
+        "phrase_pt": "É sobre o quê?",
+        "word_by_word": [
+          {
+            "en": "Ça parle",
+            "pt": "isso fala"
+          },
+          {
+            "en": "de quoi",
+            "pt": "de quê"
+          }
+        ]
+      },
+      {
+        "phrase_en": "L'histoire se passe à Marseille",
+        "phrase_pt": "A história se passa em Marselha",
+        "word_by_word": [
+          {
+            "en": "L'histoire",
+            "pt": "a história"
+          },
+          {
+            "en": "se passe",
+            "pt": "se passa"
+          },
+          {
+            "en": "à Marseille",
+            "pt": "em Marselha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le personnage principal",
+        "phrase_pt": "o personagem principal",
+        "word_by_word": [
+          {
+            "en": "le personnage",
+            "pt": "o personagem"
+          },
+          {
+            "en": "principal",
+            "pt": "principal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai pas pu m'arrêter",
+        "phrase_pt": "Eu não consegui parar",
+        "word_by_word": [
+          {
+            "en": "Je n'ai pas pu",
+            "pt": "eu não consegui"
+          },
+          {
+            "en": "m'arrêter",
+            "pt": "parar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La fin m'a déçu",
+        "phrase_pt": "O final me decepcionou",
+        "word_by_word": [
+          {
+            "en": "La fin",
+            "pt": "o final"
+          },
+          {
+            "en": "m'a déçu",
+            "pt": "me decepcionou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en version originale",
+        "phrase_pt": "com o áudio original",
+        "word_by_word": [
+          {
+            "en": "en version",
+            "pt": "em versão"
+          },
+          {
+            "en": "originale",
+            "pt": "original"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est tiré d'une histoire vraie",
+        "phrase_pt": "É baseado em uma história real",
+        "word_by_word": [
+          {
+            "en": "C'est tiré",
+            "pt": "é tirado"
+          },
+          {
+            "en": "d'une histoire",
+            "pt": "de uma história"
+          },
+          {
+            "en": "vraie",
+            "pt": "verdadeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça vaut le coup",
+        "phrase_pt": "Vale a pena",
+        "word_by_word": [
+          {
+            "en": "Ça vaut",
+            "pt": "isso vale"
+          },
+          {
+            "en": "le coup",
+            "pt": "o esforço"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Ça parle de quoi ?",
+      "word_pt": "É sobre o quê?",
+      "example_sentence_en": "Je ne connais pas ce film. Ça parle de quoi ?",
+      "example_sentence_pt": "Eu não conheço esse filme. É sobre o quê?"
+    },
+    {
+      "word_en": "L'histoire se passe à Marseille",
+      "word_pt": "A história se passa em Marselha",
+      "example_sentence_en": "L'histoire se passe à Marseille dans les années vingt.",
+      "example_sentence_pt": "A história se passa em Marselha nos anos vinte."
+    },
+    {
+      "word_en": "le personnage principal",
+      "word_pt": "o personagem principal",
+      "example_sentence_en": "J'ai détesté le personnage principal.",
+      "example_sentence_pt": "Eu detestei o personagem principal."
+    },
+    {
+      "word_en": "Je n'ai pas pu m'arrêter",
+      "word_pt": "Eu não consegui parar",
+      "example_sentence_en": "J'ai regardé six épisodes, je n'ai pas pu m'arrêter.",
+      "example_sentence_pt": "Eu vi seis episódios, não consegui parar."
+    },
+    {
+      "word_en": "La fin m'a déçu",
+      "word_pt": "O final me decepcionou",
+      "example_sentence_en": "J'ai aimé le début, mais la fin m'a déçu.",
+      "example_sentence_pt": "Eu gostei do começo, mas o final me decepcionou."
+    },
+    {
+      "word_en": "en version originale",
+      "word_pt": "com o áudio original",
+      "example_sentence_en": "Je préfère voir les films en version originale.",
+      "example_sentence_pt": "Eu prefiro ver os filmes com o áudio original."
+    },
+    {
+      "word_en": "C'est tiré d'une histoire vraie",
+      "word_pt": "É baseado em uma história real",
+      "example_sentence_en": "Incroyable, mais c'est tiré d'une histoire vraie.",
+      "example_sentence_pt": "Incrível, mas é baseado em uma história real."
+    },
+    {
+      "word_en": "Ça vaut le coup",
+      "word_pt": "Vale a pena",
+      "example_sentence_en": "Va le voir, ça vaut le coup !",
+      "example_sentence_pt": "Vá ver, vale a pena!"
+    }
+  ]
+}

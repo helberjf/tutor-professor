@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - E-mail profissional",
+  "theme": "E-mails",
+  "objective": "Escrever um e-mail formal do começo ao fim.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I am writing to enquire about",
+        "phrase_pt": "Escrevo para perguntar sobre",
+        "word_by_word": [
+          {
+            "en": "I am writing",
+            "pt": "estou escrevendo"
+          },
+          {
+            "en": "to enquire about",
+            "pt": "para perguntar sobre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Please find attached",
+        "phrase_pt": "Segue em anexo",
+        "word_by_word": [
+          {
+            "en": "Please",
+            "pt": "por favor"
+          },
+          {
+            "en": "find",
+            "pt": "encontre"
+          },
+          {
+            "en": "attached",
+            "pt": "em anexo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I look forward to hearing from you",
+        "phrase_pt": "Aguardo a sua resposta",
+        "word_by_word": [
+          {
+            "en": "I look forward to",
+            "pt": "espero com interesse"
+          },
+          {
+            "en": "hearing from you",
+            "pt": "ter notícias suas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Thank you for your prompt reply",
+        "phrase_pt": "Agradeço a resposta rápida",
+        "word_by_word": [
+          {
+            "en": "Thank you",
+            "pt": "obrigado"
+          },
+          {
+            "en": "for your prompt reply",
+            "pt": "pela sua resposta rápida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I apologise for the delay",
+        "phrase_pt": "Peço desculpas pelo atraso",
+        "word_by_word": [
+          {
+            "en": "I apologise",
+            "pt": "peço desculpas"
+          },
+          {
+            "en": "for the delay",
+            "pt": "pelo atraso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Could you please confirm",
+        "phrase_pt": "Você poderia confirmar",
+        "word_by_word": [
+          {
+            "en": "Could you",
+            "pt": "você poderia"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          },
+          {
+            "en": "confirm",
+            "pt": "confirmar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as discussed",
+        "phrase_pt": "conforme combinado",
+        "word_by_word": [
+          {
+            "en": "as",
+            "pt": "conforme"
+          },
+          {
+            "en": "discussed",
+            "pt": "conversado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Do not hesitate to contact me",
+        "phrase_pt": "Não hesite em entrar em contato comigo",
+        "word_by_word": [
+          {
+            "en": "Do not hesitate",
+            "pt": "não hesite"
+          },
+          {
+            "en": "to contact me",
+            "pt": "em me contatar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I am writing to enquire about",
+      "word_pt": "Escrevo para perguntar sobre",
+      "example_sentence_en": "I am writing to enquire about your evening courses.",
+      "example_sentence_pt": "Escrevo para perguntar sobre os seus cursos noturnos."
+    },
+    {
+      "word_en": "Please find attached",
+      "word_pt": "Segue em anexo",
+      "example_sentence_en": "Please find attached the signed contract.",
+      "example_sentence_pt": "Segue em anexo o contrato assinado."
+    },
+    {
+      "word_en": "I look forward to hearing from you",
+      "word_pt": "Aguardo a sua resposta",
+      "example_sentence_en": "I look forward to hearing from you. Kind regards, Ana.",
+      "example_sentence_pt": "Aguardo a sua resposta. Atenciosamente, Ana."
+    },
+    {
+      "word_en": "Thank you for your prompt reply",
+      "word_pt": "Agradeço a resposta rápida",
+      "example_sentence_en": "Dear Mr Lee, thank you for your prompt reply.",
+      "example_sentence_pt": "Prezado Sr. Lee, agradeço a resposta rápida."
+    },
+    {
+      "word_en": "I apologise for the delay",
+      "word_pt": "Peço desculpas pelo atraso",
+      "example_sentence_en": "I apologise for the delay in getting back to you.",
+      "example_sentence_pt": "Peço desculpas pelo atraso em responder."
+    },
+    {
+      "word_en": "Could you please confirm",
+      "word_pt": "Você poderia confirmar",
+      "example_sentence_en": "Could you please confirm the date of the meeting?",
+      "example_sentence_pt": "Você poderia confirmar a data da reunião?"
+    },
+    {
+      "word_en": "as discussed",
+      "word_pt": "conforme combinado",
+      "example_sentence_en": "As discussed, I am sending you the figures.",
+      "example_sentence_pt": "Conforme combinado, estou enviando os números."
+    },
+    {
+      "word_en": "Do not hesitate to contact me",
+      "word_pt": "Não hesite em entrar em contato comigo",
+      "example_sentence_en": "Do not hesitate to contact me if you have any questions.",
+      "example_sentence_pt": "Não hesite em entrar em contato comigo se tiver alguma pergunta."
+    }
+  ]
+}

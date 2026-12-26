@@ -1,0 +1,174 @@
+{
+  "title": "Francês B1 - Amor e amizade",
+  "theme": "Relacionamentos",
+  "objective": "Falar de namoro, amizade e brigas.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "tomber amoureux",
+        "phrase_pt": "apaixonar-se",
+        "word_by_word": [
+          {
+            "en": "tomber",
+            "pt": "cair"
+          },
+          {
+            "en": "amoureux",
+            "pt": "apaixonado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ils sortent ensemble",
+        "phrase_pt": "Eles estão namorando",
+        "word_by_word": [
+          {
+            "en": "Ils sortent",
+            "pt": "eles saem"
+          },
+          {
+            "en": "ensemble",
+            "pt": "juntos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se disputer pour rien",
+        "phrase_pt": "brigar por nada",
+        "word_by_word": [
+          {
+            "en": "se disputer",
+            "pt": "brigar"
+          },
+          {
+            "en": "pour rien",
+            "pt": "por nada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ils se sont séparés",
+        "phrase_pt": "Eles se separaram",
+        "word_by_word": [
+          {
+            "en": "Ils se sont",
+            "pt": "eles se"
+          },
+          {
+            "en": "séparés",
+            "pt": "separaram"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se marier à l'église",
+        "phrase_pt": "casar-se na igreja",
+        "word_by_word": [
+          {
+            "en": "se marier",
+            "pt": "casar-se"
+          },
+          {
+            "en": "à l'église",
+            "pt": "na igreja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu me manques",
+        "phrase_pt": "Sinto sua falta",
+        "word_by_word": [
+          {
+            "en": "Tu",
+            "pt": "você"
+          },
+          {
+            "en": "me manques",
+            "pt": "me faz falta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On s'entend bien",
+        "phrase_pt": "A gente se dá bem",
+        "word_by_word": [
+          {
+            "en": "On s'entend",
+            "pt": "a gente se entende"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "garder le contact",
+        "phrase_pt": "manter contato",
+        "word_by_word": [
+          {
+            "en": "garder",
+            "pt": "manter"
+          },
+          {
+            "en": "le contact",
+            "pt": "o contato"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "tomber amoureux",
+      "word_pt": "apaixonar-se",
+      "example_sentence_en": "On peut tomber amoureux à tout âge.",
+      "example_sentence_pt": "A gente pode se apaixonar em qualquer idade."
+    },
+    {
+      "word_en": "Ils sortent ensemble",
+      "word_pt": "Eles estão namorando",
+      "example_sentence_en": "Ils sortent ensemble depuis six mois.",
+      "example_sentence_pt": "Eles estão namorando há seis meses."
+    },
+    {
+      "word_en": "se disputer pour rien",
+      "word_pt": "brigar por nada",
+      "example_sentence_en": "Arrêtez de se disputer pour rien !",
+      "example_sentence_pt": "Parem de brigar por nada!"
+    },
+    {
+      "word_en": "Ils se sont séparés",
+      "word_pt": "Eles se separaram",
+      "example_sentence_en": "Ils se sont séparés l'an dernier.",
+      "example_sentence_pt": "Eles se separaram no ano passado."
+    },
+    {
+      "word_en": "se marier à l'église",
+      "word_pt": "casar-se na igreja",
+      "example_sentence_en": "Ils veulent se marier à l'église.",
+      "example_sentence_pt": "Eles querem se casar na igreja."
+    },
+    {
+      "word_en": "Tu me manques",
+      "word_pt": "Sinto sua falta",
+      "example_sentence_en": "Tu me manques beaucoup.",
+      "example_sentence_pt": "Sinto muito a sua falta."
+    },
+    {
+      "word_en": "On s'entend bien",
+      "word_pt": "A gente se dá bem",
+      "example_sentence_en": "On s'entend bien malgré nos différences.",
+      "example_sentence_pt": "A gente se dá bem apesar das nossas diferenças."
+    },
+    {
+      "word_en": "garder le contact",
+      "word_pt": "manter contato",
+      "example_sentence_en": "J'espère que nous allons garder le contact.",
+      "example_sentence_pt": "Espero que a gente vá manter contato."
+    }
+  ]
+}

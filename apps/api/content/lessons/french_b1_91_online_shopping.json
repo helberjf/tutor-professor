@@ -1,0 +1,186 @@
+{
+  "title": "Francês B1 - Comprar pela internet",
+  "theme": "Compras online",
+  "objective": "Comprar, acompanhar e devolver um pedido.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "ajouter au panier",
+        "phrase_pt": "colocar no carrinho",
+        "word_by_word": [
+          {
+            "en": "ajouter",
+            "pt": "acrescentar"
+          },
+          {
+            "en": "au panier",
+            "pt": "ao carrinho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "suivre ma commande",
+        "phrase_pt": "acompanhar meu pedido",
+        "word_by_word": [
+          {
+            "en": "suivre",
+            "pt": "seguir"
+          },
+          {
+            "en": "ma commande",
+            "pt": "meu pedido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La livraison est gratuite",
+        "phrase_pt": "O frete é grátis",
+        "word_by_word": [
+          {
+            "en": "La livraison",
+            "pt": "a entrega"
+          },
+          {
+            "en": "est",
+            "pt": "é"
+          },
+          {
+            "en": "gratuite",
+            "pt": "gratuita"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le colis est arrivé abîmé",
+        "phrase_pt": "A encomenda chegou danificada",
+        "word_by_word": [
+          {
+            "en": "Le colis",
+            "pt": "a encomenda"
+          },
+          {
+            "en": "est arrivé",
+            "pt": "chegou"
+          },
+          {
+            "en": "abîmé",
+            "pt": "danificada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en rupture de stock",
+        "phrase_pt": "esgotado no estoque",
+        "word_by_word": [
+          {
+            "en": "en rupture",
+            "pt": "em falta"
+          },
+          {
+            "en": "de stock",
+            "pt": "de estoque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lire les avis des clients",
+        "phrase_pt": "ler as avaliações dos clientes",
+        "word_by_word": [
+          {
+            "en": "lire",
+            "pt": "ler"
+          },
+          {
+            "en": "les avis",
+            "pt": "as opiniões"
+          },
+          {
+            "en": "des clients",
+            "pt": "dos clientes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un code de réduction",
+        "phrase_pt": "um cupom de desconto",
+        "word_by_word": [
+          {
+            "en": "un code",
+            "pt": "um código"
+          },
+          {
+            "en": "de réduction",
+            "pt": "de desconto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "renvoyer un article",
+        "phrase_pt": "devolver um produto",
+        "word_by_word": [
+          {
+            "en": "renvoyer",
+            "pt": "enviar de volta"
+          },
+          {
+            "en": "un article",
+            "pt": "um artigo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "ajouter au panier",
+      "word_pt": "colocar no carrinho",
+      "example_sentence_en": "Cliquez sur « ajouter au panier ».",
+      "example_sentence_pt": "Clique em \"colocar no carrinho\"."
+    },
+    {
+      "word_en": "suivre ma commande",
+      "word_pt": "acompanhar meu pedido",
+      "example_sentence_en": "Comment puis-je suivre ma commande ?",
+      "example_sentence_pt": "Como eu posso acompanhar meu pedido?"
+    },
+    {
+      "word_en": "La livraison est gratuite",
+      "word_pt": "O frete é grátis",
+      "example_sentence_en": "La livraison est gratuite à partir de trente euros.",
+      "example_sentence_pt": "O frete é grátis a partir de trinta euros."
+    },
+    {
+      "word_en": "Le colis est arrivé abîmé",
+      "word_pt": "A encomenda chegou danificada",
+      "example_sentence_en": "Regardez, le colis est arrivé abîmé.",
+      "example_sentence_pt": "Olhem, a encomenda chegou danificada."
+    },
+    {
+      "word_en": "en rupture de stock",
+      "word_pt": "esgotado no estoque",
+      "example_sentence_en": "Ce modèle est en rupture de stock.",
+      "example_sentence_pt": "Este modelo está esgotado no estoque."
+    },
+    {
+      "word_en": "lire les avis des clients",
+      "word_pt": "ler as avaliações dos clientes",
+      "example_sentence_en": "Je conseille de lire les avis des clients.",
+      "example_sentence_pt": "Eu aconselho ler as avaliações dos clientes."
+    },
+    {
+      "word_en": "un code de réduction",
+      "word_pt": "um cupom de desconto",
+      "example_sentence_en": "J'ai un code de réduction de dix pour cent.",
+      "example_sentence_pt": "Eu tenho um cupom de desconto de dez por cento."
+    },
+    {
+      "word_en": "renvoyer un article",
+      "word_pt": "devolver um produto",
+      "example_sentence_en": "Vous avez quinze jours pour renvoyer un article.",
+      "example_sentence_pt": "Você tem quinze dias para devolver um produto."
+    }
+  ]
+}

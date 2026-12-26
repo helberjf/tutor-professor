@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Móveis e cômodos",
+  "theme": "Móveis e cômodos",
+  "objective": "Descrever o que há em casa.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "the living room",
+        "phrase_pt": "a sala de estar",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "living room",
+            "pt": "sala de estar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an armchair",
+        "phrase_pt": "uma poltrona",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "armchair",
+            "pt": "poltrona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a lamp",
+        "phrase_pt": "um abajur",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "lamp",
+            "pt": "abajur"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the fridge",
+        "phrase_pt": "a geladeira",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "fridge",
+            "pt": "geladeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the stove",
+        "phrase_pt": "o fogão",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "stove",
+            "pt": "fogão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a mirror",
+        "phrase_pt": "um espelho",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "mirror",
+            "pt": "espelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the stairs",
+        "phrase_pt": "a escada",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "stairs",
+            "pt": "escada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Open the window",
+        "phrase_pt": "Abra a janela",
+        "word_by_word": [
+          {
+            "en": "Open",
+            "pt": "abra"
+          },
+          {
+            "en": "the window",
+            "pt": "a janela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "the living room",
+      "word_pt": "a sala de estar",
+      "example_sentence_en": "The sofa is in the living room.",
+      "example_sentence_pt": "O sofá fica na sala de estar."
+    },
+    {
+      "word_en": "an armchair",
+      "word_pt": "uma poltrona",
+      "example_sentence_en": "My grandfather sleeps in an armchair.",
+      "example_sentence_pt": "Meu avô dorme em uma poltrona."
+    },
+    {
+      "word_en": "a lamp",
+      "word_pt": "um abajur",
+      "example_sentence_en": "There is a lamp on my desk.",
+      "example_sentence_pt": "Há um abajur na minha escrivaninha."
+    },
+    {
+      "word_en": "the fridge",
+      "word_pt": "a geladeira",
+      "example_sentence_en": "The juice is in the fridge.",
+      "example_sentence_pt": "O suco está na geladeira."
+    },
+    {
+      "word_en": "the stove",
+      "word_pt": "o fogão",
+      "example_sentence_en": "Be careful, the stove is hot.",
+      "example_sentence_pt": "Cuidado, o fogão está quente."
+    },
+    {
+      "word_en": "a mirror",
+      "word_pt": "um espelho",
+      "example_sentence_en": "There is a mirror in the bathroom.",
+      "example_sentence_pt": "Há um espelho no banheiro."
+    },
+    {
+      "word_en": "the stairs",
+      "word_pt": "a escada",
+      "example_sentence_en": "Go up the stairs and turn left.",
+      "example_sentence_pt": "Suba a escada e vire à esquerda."
+    },
+    {
+      "word_en": "Open the window",
+      "word_pt": "Abra a janela",
+      "example_sentence_en": "It is hot. Open the window, please.",
+      "example_sentence_pt": "Está calor. Abra a janela, por favor."
+    }
+  ]
+}

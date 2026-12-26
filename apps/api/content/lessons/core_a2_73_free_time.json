@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Tempo livre",
+  "theme": "Tempo livre",
+  "objective": "Contar o que você faz quando não está ocupado.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "go for a walk",
+        "phrase_pt": "dar uma caminhada",
+        "word_by_word": [
+          {
+            "en": "go for",
+            "pt": "ir dar"
+          },
+          {
+            "en": "a walk",
+            "pt": "uma caminhada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "watch a series",
+        "phrase_pt": "assistir a uma série",
+        "word_by_word": [
+          {
+            "en": "watch",
+            "pt": "assistir a"
+          },
+          {
+            "en": "a series",
+            "pt": "uma série"
+          }
+        ]
+      },
+      {
+        "phrase_en": "listen to podcasts",
+        "phrase_pt": "ouvir podcasts",
+        "word_by_word": [
+          {
+            "en": "listen to",
+            "pt": "ouvir"
+          },
+          {
+            "en": "podcasts",
+            "pt": "podcasts"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take photos",
+        "phrase_pt": "tirar fotos",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "tirar"
+          },
+          {
+            "en": "photos",
+            "pt": "fotos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "meet my friends",
+        "phrase_pt": "encontrar meus amigos",
+        "word_by_word": [
+          {
+            "en": "meet",
+            "pt": "encontrar"
+          },
+          {
+            "en": "my friends",
+            "pt": "meus amigos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "play video games",
+        "phrase_pt": "jogar videogame",
+        "word_by_word": [
+          {
+            "en": "play",
+            "pt": "jogar"
+          },
+          {
+            "en": "video games",
+            "pt": "videogame"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in my free time",
+        "phrase_pt": "no meu tempo livre",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "free time",
+            "pt": "tempo livre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What are your hobbies?",
+        "phrase_pt": "Quais são os seus hobbies?",
+        "word_by_word": [
+          {
+            "en": "What are",
+            "pt": "quais são"
+          },
+          {
+            "en": "your",
+            "pt": "seus"
+          },
+          {
+            "en": "hobbies",
+            "pt": "hobbies"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "go for a walk",
+      "word_pt": "dar uma caminhada",
+      "example_sentence_en": "Let us go for a walk in the park.",
+      "example_sentence_pt": "Vamos dar uma caminhada no parque."
+    },
+    {
+      "word_en": "watch a series",
+      "word_pt": "assistir a uma série",
+      "example_sentence_en": "I want to watch a series tonight.",
+      "example_sentence_pt": "Eu quero assistir a uma série hoje à noite."
+    },
+    {
+      "word_en": "listen to podcasts",
+      "word_pt": "ouvir podcasts",
+      "example_sentence_en": "I listen to podcasts on the bus.",
+      "example_sentence_pt": "Eu ouço podcasts no ônibus."
+    },
+    {
+      "word_en": "take photos",
+      "word_pt": "tirar fotos",
+      "example_sentence_en": "She likes to take photos.",
+      "example_sentence_pt": "Ela gosta de tirar fotos."
+    },
+    {
+      "word_en": "meet my friends",
+      "word_pt": "encontrar meus amigos",
+      "example_sentence_en": "I meet my friends at the weekend.",
+      "example_sentence_pt": "Eu encontro meus amigos no fim de semana."
+    },
+    {
+      "word_en": "play video games",
+      "word_pt": "jogar videogame",
+      "example_sentence_en": "We play video games after school.",
+      "example_sentence_pt": "Nós jogamos videogame depois da escola."
+    },
+    {
+      "word_en": "in my free time",
+      "word_pt": "no meu tempo livre",
+      "example_sentence_en": "I draw in my free time.",
+      "example_sentence_pt": "Eu desenho no meu tempo livre."
+    },
+    {
+      "word_en": "What are your hobbies?",
+      "word_pt": "Quais são os seus hobbies?",
+      "example_sentence_en": "Tell me, what are your hobbies?",
+      "example_sentence_pt": "Me conte, quais são os seus hobbies?"
+    }
+  ]
+}

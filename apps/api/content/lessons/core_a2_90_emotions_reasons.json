@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - O que você sente e por quê",
+  "theme": "Emoções",
+  "objective": "Explicar o motivo do que você sente.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "What is wrong?",
+        "phrase_pt": "O que aconteceu?",
+        "word_by_word": [
+          {
+            "en": "What is",
+            "pt": "o que está"
+          },
+          {
+            "en": "wrong",
+            "pt": "errado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am worried about the test",
+        "phrase_pt": "Estou preocupado com a prova",
+        "word_by_word": [
+          {
+            "en": "I am worried",
+            "pt": "estou preocupado"
+          },
+          {
+            "en": "about the test",
+            "pt": "com a prova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She is angry with me",
+        "phrase_pt": "Ela está brava comigo",
+        "word_by_word": [
+          {
+            "en": "She is",
+            "pt": "ela está"
+          },
+          {
+            "en": "angry",
+            "pt": "brava"
+          },
+          {
+            "en": "with me",
+            "pt": "comigo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am proud of you",
+        "phrase_pt": "Estou orgulhoso de você",
+        "word_by_word": [
+          {
+            "en": "I am proud",
+            "pt": "estou orgulhoso"
+          },
+          {
+            "en": "of you",
+            "pt": "de você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is bored",
+        "phrase_pt": "Ele está entediado",
+        "word_by_word": [
+          {
+            "en": "He is",
+            "pt": "ele está"
+          },
+          {
+            "en": "bored",
+            "pt": "entediado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We are surprised",
+        "phrase_pt": "Nós estamos surpresos",
+        "word_by_word": [
+          {
+            "en": "We are",
+            "pt": "nós estamos"
+          },
+          {
+            "en": "surprised",
+            "pt": "surpresos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I feel lonely",
+        "phrase_pt": "Eu me sinto sozinho",
+        "word_by_word": [
+          {
+            "en": "I feel",
+            "pt": "eu me sinto"
+          },
+          {
+            "en": "lonely",
+            "pt": "sozinho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It makes me laugh",
+        "phrase_pt": "Isso me faz rir",
+        "word_by_word": [
+          {
+            "en": "It makes",
+            "pt": "isso faz"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "laugh",
+            "pt": "rir"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "What is wrong?",
+      "word_pt": "O que aconteceu?",
+      "example_sentence_en": "You look sad. What is wrong?",
+      "example_sentence_pt": "Você parece triste. O que aconteceu?"
+    },
+    {
+      "word_en": "I am worried about the test",
+      "word_pt": "Estou preocupado com a prova",
+      "example_sentence_en": "I cannot sleep. I am worried about the test.",
+      "example_sentence_pt": "Não consigo dormir. Estou preocupado com a prova."
+    },
+    {
+      "word_en": "She is angry with me",
+      "word_pt": "Ela está brava comigo",
+      "example_sentence_en": "She is angry with me because I forgot.",
+      "example_sentence_pt": "Ela está brava comigo porque eu esqueci."
+    },
+    {
+      "word_en": "I am proud of you",
+      "word_pt": "Estou orgulhoso de você",
+      "example_sentence_en": "Well done! I am proud of you.",
+      "example_sentence_pt": "Muito bem! Estou orgulhoso de você."
+    },
+    {
+      "word_en": "He is bored",
+      "word_pt": "Ele está entediado",
+      "example_sentence_en": "He is bored at home.",
+      "example_sentence_pt": "Ele está entediado em casa."
+    },
+    {
+      "word_en": "We are surprised",
+      "word_pt": "Nós estamos surpresos",
+      "example_sentence_en": "We are surprised by the news.",
+      "example_sentence_pt": "Nós estamos surpresos com a notícia."
+    },
+    {
+      "word_en": "I feel lonely",
+      "word_pt": "Eu me sinto sozinho",
+      "example_sentence_en": "I feel lonely when you travel.",
+      "example_sentence_pt": "Eu me sinto sozinho quando você viaja."
+    },
+    {
+      "word_en": "It makes me laugh",
+      "word_pt": "Isso me faz rir",
+      "example_sentence_en": "I love this show. It makes me laugh.",
+      "example_sentence_pt": "Eu adoro esse programa. Isso me faz rir."
+    }
+  ]
+}

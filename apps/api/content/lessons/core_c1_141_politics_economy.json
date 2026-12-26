@@ -1,0 +1,182 @@
+{
+  "title": "Inglês C1 - Política e economia",
+  "theme": "Política e economia",
+  "objective": "Comentar eleições, leis e preços.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "win by a landslide",
+        "phrase_pt": "ganhar de lavada",
+        "word_by_word": [
+          {
+            "en": "win",
+            "pt": "ganhar"
+          },
+          {
+            "en": "by a landslide",
+            "pt": "por uma avalanche"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the cost of living",
+        "phrase_pt": "o custo de vida",
+        "word_by_word": [
+          {
+            "en": "the cost",
+            "pt": "o custo"
+          },
+          {
+            "en": "of living",
+            "pt": "de vida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "curb inflation",
+        "phrase_pt": "conter a inflação",
+        "word_by_word": [
+          {
+            "en": "curb",
+            "pt": "conter"
+          },
+          {
+            "en": "inflation",
+            "pt": "a inflação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pass a law",
+        "phrase_pt": "aprovar uma lei",
+        "word_by_word": [
+          {
+            "en": "pass",
+            "pt": "aprovar"
+          },
+          {
+            "en": "a law",
+            "pt": "uma lei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "supply and demand",
+        "phrase_pt": "oferta e procura",
+        "word_by_word": [
+          {
+            "en": "supply",
+            "pt": "oferta"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "demand",
+            "pt": "procura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a trade agreement",
+        "phrase_pt": "um acordo comercial",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "trade",
+            "pt": "comercial"
+          },
+          {
+            "en": "agreement",
+            "pt": "acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lose ground",
+        "phrase_pt": "perder terreno",
+        "word_by_word": [
+          {
+            "en": "lose",
+            "pt": "perder"
+          },
+          {
+            "en": "ground",
+            "pt": "terreno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "step down as leader",
+        "phrase_pt": "deixar a liderança",
+        "word_by_word": [
+          {
+            "en": "step down",
+            "pt": "deixar o cargo"
+          },
+          {
+            "en": "as leader",
+            "pt": "como líder"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "win by a landslide",
+      "word_pt": "ganhar de lavada",
+      "example_sentence_en": "The polls say she will win by a landslide.",
+      "example_sentence_pt": "As pesquisas dizem que ela vai ganhar de lavada."
+    },
+    {
+      "word_en": "the cost of living",
+      "word_pt": "o custo de vida",
+      "example_sentence_en": "The cost of living has doubled in ten years.",
+      "example_sentence_pt": "O custo de vida dobrou em dez anos."
+    },
+    {
+      "word_en": "curb inflation",
+      "word_pt": "conter a inflação",
+      "example_sentence_en": "The bank raised rates to curb inflation.",
+      "example_sentence_pt": "O banco aumentou os juros para conter a inflação."
+    },
+    {
+      "word_en": "pass a law",
+      "word_pt": "aprovar uma lei",
+      "example_sentence_en": "Parliament is expected to pass a law this week.",
+      "example_sentence_pt": "Espera-se que o parlamento aprove uma lei esta semana."
+    },
+    {
+      "word_en": "supply and demand",
+      "word_pt": "oferta e procura",
+      "example_sentence_en": "Prices depend on supply and demand.",
+      "example_sentence_pt": "Os preços dependem da oferta e procura."
+    },
+    {
+      "word_en": "a trade agreement",
+      "word_pt": "um acordo comercial",
+      "example_sentence_en": "The two countries signed a trade agreement.",
+      "example_sentence_pt": "Os dois países assinaram um acordo comercial."
+    },
+    {
+      "word_en": "lose ground",
+      "word_pt": "perder terreno",
+      "example_sentence_en": "The party continues to lose ground.",
+      "example_sentence_pt": "O partido continua a perder terreno."
+    },
+    {
+      "word_en": "step down as leader",
+      "word_pt": "deixar a liderança",
+      "example_sentence_en": "He agreed to step down as leader.",
+      "example_sentence_pt": "Ele concordou em deixar a liderança."
+    }
+  ]
+}

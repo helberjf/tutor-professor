@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Profissões",
+  "theme": "Profissões",
+  "objective": "Dizer o que as pessoas fazem.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "What do you do?",
+        "phrase_pt": "O que você faz?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "do you do",
+            "pt": "você faz"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am a student",
+        "phrase_pt": "Eu sou estudante",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          },
+          {
+            "en": "a student",
+            "pt": "estudante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She is a doctor",
+        "phrase_pt": "Ela é médica",
+        "word_by_word": [
+          {
+            "en": "She is",
+            "pt": "ela é"
+          },
+          {
+            "en": "a doctor",
+            "pt": "médica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is a driver",
+        "phrase_pt": "Ele é motorista",
+        "word_by_word": [
+          {
+            "en": "He is",
+            "pt": "ele é"
+          },
+          {
+            "en": "a driver",
+            "pt": "motorista"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a nurse",
+        "phrase_pt": "um enfermeiro",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "nurse",
+            "pt": "enfermeiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an engineer",
+        "phrase_pt": "uma engenheira",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "engineer",
+            "pt": "engenheira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a cook",
+        "phrase_pt": "um cozinheiro",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "cook",
+            "pt": "cozinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a police officer",
+        "phrase_pt": "um policial",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "police officer",
+            "pt": "policial"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "What do you do?",
+      "word_pt": "O que você faz?",
+      "example_sentence_en": "Nice to meet you. What do you do?",
+      "example_sentence_pt": "Prazer em conhecer você. O que você faz?"
+    },
+    {
+      "word_en": "I am a student",
+      "word_pt": "Eu sou estudante",
+      "example_sentence_en": "I am a student at this school.",
+      "example_sentence_pt": "Eu sou estudante nesta escola."
+    },
+    {
+      "word_en": "She is a doctor",
+      "word_pt": "Ela é médica",
+      "example_sentence_en": "She is a doctor in a big hospital.",
+      "example_sentence_pt": "Ela é médica em um hospital grande."
+    },
+    {
+      "word_en": "He is a driver",
+      "word_pt": "Ele é motorista",
+      "example_sentence_en": "He is a driver and he works at night.",
+      "example_sentence_pt": "Ele é motorista e trabalha à noite."
+    },
+    {
+      "word_en": "a nurse",
+      "word_pt": "um enfermeiro",
+      "example_sentence_en": "My brother is a nurse.",
+      "example_sentence_pt": "Meu irmão é enfermeiro."
+    },
+    {
+      "word_en": "an engineer",
+      "word_pt": "uma engenheira",
+      "example_sentence_en": "My sister is an engineer.",
+      "example_sentence_pt": "Minha irmã é engenheira."
+    },
+    {
+      "word_en": "a cook",
+      "word_pt": "um cozinheiro",
+      "example_sentence_en": "He is a cook in a restaurant.",
+      "example_sentence_pt": "Ele é cozinheiro em um restaurante."
+    },
+    {
+      "word_en": "a police officer",
+      "word_pt": "um policial",
+      "example_sentence_en": "Ask a police officer.",
+      "example_sentence_pt": "Pergunte a um policial."
+    }
+  ]
+}

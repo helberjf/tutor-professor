@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B2 - Negócios e vendas",
+  "theme": "Negócios",
+  "objective": "Falar de produtos, clientes e resultados.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "launch a new product",
+        "phrase_pt": "lançar um novo produto",
+        "word_by_word": [
+          {
+            "en": "launch",
+            "pt": "lançar"
+          },
+          {
+            "en": "a new product",
+            "pt": "um novo produto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "our target audience",
+        "phrase_pt": "nosso público-alvo",
+        "word_by_word": [
+          {
+            "en": "our",
+            "pt": "nosso"
+          },
+          {
+            "en": "target",
+            "pt": "alvo"
+          },
+          {
+            "en": "audience",
+            "pt": "público"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cut costs",
+        "phrase_pt": "cortar custos",
+        "word_by_word": [
+          {
+            "en": "cut",
+            "pt": "cortar"
+          },
+          {
+            "en": "costs",
+            "pt": "custos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go bankrupt",
+        "phrase_pt": "ir à falência",
+        "word_by_word": [
+          {
+            "en": "go",
+            "pt": "ir"
+          },
+          {
+            "en": "bankrupt",
+            "pt": "falido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a loyal customer",
+        "phrase_pt": "um cliente fiel",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "loyal",
+            "pt": "fiel"
+          },
+          {
+            "en": "customer",
+            "pt": "cliente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a win-win situation",
+        "phrase_pt": "uma situação em que todos ganham",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "win-win",
+            "pt": "em que todos ganham"
+          },
+          {
+            "en": "situation",
+            "pt": "situação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make a profit",
+        "phrase_pt": "ter lucro",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "obter"
+          },
+          {
+            "en": "a profit",
+            "pt": "um lucro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "meet the demand",
+        "phrase_pt": "atender à demanda",
+        "word_by_word": [
+          {
+            "en": "meet",
+            "pt": "atender a"
+          },
+          {
+            "en": "the demand",
+            "pt": "a demanda"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "launch a new product",
+      "word_pt": "lançar um novo produto",
+      "example_sentence_en": "They plan to launch a new product in spring.",
+      "example_sentence_pt": "Eles planejam lançar um novo produto na primavera."
+    },
+    {
+      "word_en": "our target audience",
+      "word_pt": "nosso público-alvo",
+      "example_sentence_en": "Our target audience is under thirty.",
+      "example_sentence_pt": "Nosso público-alvo tem menos de trinta anos."
+    },
+    {
+      "word_en": "cut costs",
+      "word_pt": "cortar custos",
+      "example_sentence_en": "The board wants to cut costs.",
+      "example_sentence_pt": "A diretoria quer cortar custos."
+    },
+    {
+      "word_en": "go bankrupt",
+      "word_pt": "ir à falência",
+      "example_sentence_en": "Many small shops go bankrupt.",
+      "example_sentence_pt": "Muitas lojas pequenas vão à falência."
+    },
+    {
+      "word_en": "a loyal customer",
+      "word_pt": "um cliente fiel",
+      "example_sentence_en": "She has been a loyal customer for years.",
+      "example_sentence_pt": "Ela é uma cliente fiel há anos."
+    },
+    {
+      "word_en": "a win-win situation",
+      "word_pt": "uma situação em que todos ganham",
+      "example_sentence_en": "If both sides agree, it is a win-win situation.",
+      "example_sentence_pt": "Se os dois lados concordarem, é uma situação em que todos ganham."
+    },
+    {
+      "word_en": "make a profit",
+      "word_pt": "ter lucro",
+      "example_sentence_en": "It took them two years to make a profit.",
+      "example_sentence_pt": "Eles levaram dois anos para ter lucro."
+    },
+    {
+      "word_en": "meet the demand",
+      "word_pt": "atender à demanda",
+      "example_sentence_en": "The factory cannot meet the demand.",
+      "example_sentence_pt": "A fábrica não consegue atender à demanda."
+    }
+  ]
+}

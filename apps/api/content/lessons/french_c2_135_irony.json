@@ -1,0 +1,190 @@
+{
+  "title": "Francês C2 - Ironia e humor",
+  "theme": "Ironia",
+  "objective": "Perceber quando alguém diz o contrário do que pensa.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "C'est du propre !",
+        "phrase_pt": "Que beleza, hein!",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "du propre",
+            "pt": "coisa limpa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'a pas inventé la poudre",
+        "phrase_pt": "Ele não é nenhum gênio",
+        "word_by_word": [
+          {
+            "en": "Il n'a pas inventé",
+            "pt": "ele não inventou"
+          },
+          {
+            "en": "la poudre",
+            "pt": "a pólvora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ce n'est pas la mer à boire",
+        "phrase_pt": "Não é nenhum bicho de sete cabeças",
+        "word_by_word": [
+          {
+            "en": "Ce n'est pas",
+            "pt": "não é"
+          },
+          {
+            "en": "la mer",
+            "pt": "o mar"
+          },
+          {
+            "en": "à boire",
+            "pt": "para beber"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une tempête dans un verre d'eau",
+        "phrase_pt": "uma tempestade em copo d'água",
+        "word_by_word": [
+          {
+            "en": "une tempête",
+            "pt": "uma tempestade"
+          },
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "un verre",
+            "pt": "um copo"
+          },
+          {
+            "en": "d'eau",
+            "pt": "de água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu parles d'une affaire !",
+        "phrase_pt": "Grande negócio, hein!",
+        "word_by_word": [
+          {
+            "en": "Tu parles",
+            "pt": "você fala"
+          },
+          {
+            "en": "d'une affaire",
+            "pt": "de um negócio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Grand bien vous fasse !",
+        "phrase_pt": "Bom proveito, então!",
+        "word_by_word": [
+          {
+            "en": "Grand bien",
+            "pt": "grande bem"
+          },
+          {
+            "en": "vous fasse",
+            "pt": "lhes faça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On ne peut pas dire qu'il se tue au travail",
+        "phrase_pt": "Não se pode dizer que ele se mata de trabalhar",
+        "word_by_word": [
+          {
+            "en": "On ne peut pas dire",
+            "pt": "não se pode dizer"
+          },
+          {
+            "en": "qu'il se tue",
+            "pt": "que ele se mata"
+          },
+          {
+            "en": "au travail",
+            "pt": "no trabalho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il ne manquait plus que ça !",
+        "phrase_pt": "Era só o que faltava!",
+        "word_by_word": [
+          {
+            "en": "Il ne manquait plus",
+            "pt": "não faltava mais"
+          },
+          {
+            "en": "que ça",
+            "pt": "do que isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "C'est du propre !",
+      "word_pt": "Que beleza, hein!",
+      "example_sentence_en": "Tu as cassé le vase ? C'est du propre !",
+      "example_sentence_pt": "Você quebrou o vaso? Que beleza, hein!"
+    },
+    {
+      "word_en": "Il n'a pas inventé la poudre",
+      "word_pt": "Ele não é nenhum gênio",
+      "example_sentence_en": "Il est gentil, mais il n'a pas inventé la poudre.",
+      "example_sentence_pt": "Ele é gentil, mas não é nenhum gênio."
+    },
+    {
+      "word_en": "Ce n'est pas la mer à boire",
+      "word_pt": "Não é nenhum bicho de sete cabeças",
+      "example_sentence_en": "Allez, courage, ce n'est pas la mer à boire !",
+      "example_sentence_pt": "Vamos, coragem, não é nenhum bicho de sete cabeças!"
+    },
+    {
+      "word_en": "une tempête dans un verre d'eau",
+      "word_pt": "uma tempestade em copo d'água",
+      "example_sentence_en": "Leur dispute, c'est une tempête dans un verre d'eau.",
+      "example_sentence_pt": "A briga deles é uma tempestade em copo d'água."
+    },
+    {
+      "word_en": "Tu parles d'une affaire !",
+      "word_pt": "Grande negócio, hein!",
+      "example_sentence_en": "Dix euros pour ça ? Tu parles d'une affaire !",
+      "example_sentence_pt": "Dez euros por isso? Grande negócio, hein!"
+    },
+    {
+      "word_en": "Grand bien vous fasse !",
+      "word_pt": "Bom proveito, então!",
+      "example_sentence_en": "Vous préférez attendre ? Grand bien vous fasse !",
+      "example_sentence_pt": "Vocês preferem esperar? Bom proveito, então!"
+    },
+    {
+      "word_en": "On ne peut pas dire qu'il se tue au travail",
+      "word_pt": "Não se pode dizer que ele se mata de trabalhar",
+      "example_sentence_en": "Il est sympathique, mais on ne peut pas dire qu'il se tue au travail.",
+      "example_sentence_pt": "Ele é simpático, mas não se pode dizer que se mata de trabalhar."
+    },
+    {
+      "word_en": "Il ne manquait plus que ça !",
+      "word_pt": "Era só o que faltava!",
+      "example_sentence_en": "Une grève ? Il ne manquait plus que ça !",
+      "example_sentence_pt": "Uma greve? Era só o que faltava!"
+    }
+  ]
+}

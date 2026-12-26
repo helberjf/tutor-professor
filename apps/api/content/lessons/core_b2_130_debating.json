@@ -1,0 +1,202 @@
+{
+  "title": "Inglês B2 - Debater ideias",
+  "theme": "Debate",
+  "objective": "Defender um ponto de vista e responder ao outro.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I strongly believe that",
+        "phrase_pt": "Eu acredito firmemente que",
+        "word_by_word": [
+          {
+            "en": "I strongly",
+            "pt": "eu firmemente"
+          },
+          {
+            "en": "believe that",
+            "pt": "acredito que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I could not agree more",
+        "phrase_pt": "Concordo plenamente",
+        "word_by_word": [
+          {
+            "en": "I could not",
+            "pt": "eu não poderia"
+          },
+          {
+            "en": "agree",
+            "pt": "concordar"
+          },
+          {
+            "en": "more",
+            "pt": "mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That is not necessarily true",
+        "phrase_pt": "Isso não é necessariamente verdade",
+        "word_by_word": [
+          {
+            "en": "That is not",
+            "pt": "isso não é"
+          },
+          {
+            "en": "necessarily",
+            "pt": "necessariamente"
+          },
+          {
+            "en": "true",
+            "pt": "verdade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "play devil's advocate",
+        "phrase_pt": "fazer o papel de advogado do diabo",
+        "word_by_word": [
+          {
+            "en": "play",
+            "pt": "fazer o papel de"
+          },
+          {
+            "en": "devil's",
+            "pt": "do diabo"
+          },
+          {
+            "en": "advocate",
+            "pt": "advogado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on balance",
+        "phrase_pt": "no fim das contas",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em"
+          },
+          {
+            "en": "balance",
+            "pt": "equilíbrio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There are pros and cons",
+        "phrase_pt": "Há prós e contras",
+        "word_by_word": [
+          {
+            "en": "There are",
+            "pt": "há"
+          },
+          {
+            "en": "pros",
+            "pt": "prós"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "cons",
+            "pt": "contras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "That is beside the point",
+        "phrase_pt": "Isso não vem ao caso",
+        "word_by_word": [
+          {
+            "en": "That is",
+            "pt": "isso está"
+          },
+          {
+            "en": "beside",
+            "pt": "ao lado de"
+          },
+          {
+            "en": "the point",
+            "pt": "o ponto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Where do you stand on this?",
+        "phrase_pt": "Qual é a sua posição sobre isso?",
+        "word_by_word": [
+          {
+            "en": "Where",
+            "pt": "onde"
+          },
+          {
+            "en": "do you stand",
+            "pt": "você se posiciona"
+          },
+          {
+            "en": "on this",
+            "pt": "sobre isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I strongly believe that",
+      "word_pt": "Eu acredito firmemente que",
+      "example_sentence_en": "I strongly believe that education should be free.",
+      "example_sentence_pt": "Eu acredito firmemente que a educação deveria ser gratuita."
+    },
+    {
+      "word_en": "I could not agree more",
+      "word_pt": "Concordo plenamente",
+      "example_sentence_en": "You are right. I could not agree more.",
+      "example_sentence_pt": "Você tem razão. Concordo plenamente."
+    },
+    {
+      "word_en": "That is not necessarily true",
+      "word_pt": "Isso não é necessariamente verdade",
+      "example_sentence_en": "That is not necessarily true. It depends on the country.",
+      "example_sentence_pt": "Isso não é necessariamente verdade. Depende do país."
+    },
+    {
+      "word_en": "play devil's advocate",
+      "word_pt": "fazer o papel de advogado do diabo",
+      "example_sentence_en": "Let me play devil's advocate for a moment.",
+      "example_sentence_pt": "Deixe-me fazer o papel de advogado do diabo por um momento."
+    },
+    {
+      "word_en": "on balance",
+      "word_pt": "no fim das contas",
+      "example_sentence_en": "On balance, I think it is a good idea.",
+      "example_sentence_pt": "No fim das contas, acho que é uma boa ideia."
+    },
+    {
+      "word_en": "There are pros and cons",
+      "word_pt": "Há prós e contras",
+      "example_sentence_en": "There are pros and cons to living alone.",
+      "example_sentence_pt": "Há prós e contras em morar sozinho."
+    },
+    {
+      "word_en": "That is beside the point",
+      "word_pt": "Isso não vem ao caso",
+      "example_sentence_en": "Yes, it is cheap, but that is beside the point.",
+      "example_sentence_pt": "Sim, é barato, mas isso não vem ao caso."
+    },
+    {
+      "word_en": "Where do you stand on this?",
+      "word_pt": "Qual é a sua posição sobre isso?",
+      "example_sentence_en": "You have been quiet. Where do you stand on this?",
+      "example_sentence_pt": "Você está quieto. Qual é a sua posição sobre isso?"
+    }
+  ]
+}

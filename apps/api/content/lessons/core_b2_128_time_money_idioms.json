@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Expressões de tempo e dinheiro",
+  "theme": "Expressões idiomáticas",
+  "objective": "Falar de tempo e dinheiro como um nativo.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Time flies",
+        "phrase_pt": "O tempo voa",
+        "word_by_word": [
+          {
+            "en": "Time",
+            "pt": "o tempo"
+          },
+          {
+            "en": "flies",
+            "pt": "voa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in the nick of time",
+        "phrase_pt": "na hora H",
+        "word_by_word": [
+          {
+            "en": "in the nick",
+            "pt": "no instante exato"
+          },
+          {
+            "en": "of time",
+            "pt": "de tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "save for a rainy day",
+        "phrase_pt": "guardar para uma emergência",
+        "word_by_word": [
+          {
+            "en": "save",
+            "pt": "guardar"
+          },
+          {
+            "en": "for a rainy day",
+            "pt": "para um dia de chuva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make ends meet",
+        "phrase_pt": "fechar as contas do mês",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "fazer"
+          },
+          {
+            "en": "ends",
+            "pt": "pontas"
+          },
+          {
+            "en": "meet",
+            "pt": "se encontrarem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "break even",
+        "phrase_pt": "empatar as despesas com a receita",
+        "word_by_word": [
+          {
+            "en": "break",
+            "pt": "ficar"
+          },
+          {
+            "en": "even",
+            "pt": "quite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "kill time",
+        "phrase_pt": "matar o tempo",
+        "word_by_word": [
+          {
+            "en": "kill",
+            "pt": "matar"
+          },
+          {
+            "en": "time",
+            "pt": "o tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "better late than never",
+        "phrase_pt": "antes tarde do que nunca",
+        "word_by_word": [
+          {
+            "en": "better late",
+            "pt": "melhor tarde"
+          },
+          {
+            "en": "than never",
+            "pt": "do que nunca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Money does not grow on trees",
+        "phrase_pt": "Dinheiro não dá em árvore",
+        "word_by_word": [
+          {
+            "en": "Money",
+            "pt": "dinheiro"
+          },
+          {
+            "en": "does not grow",
+            "pt": "não cresce"
+          },
+          {
+            "en": "on trees",
+            "pt": "em árvores"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Time flies",
+      "word_pt": "O tempo voa",
+      "example_sentence_en": "Time flies when you are having fun.",
+      "example_sentence_pt": "O tempo voa quando você está se divertindo."
+    },
+    {
+      "word_en": "in the nick of time",
+      "word_pt": "na hora H",
+      "example_sentence_en": "The ambulance arrived in the nick of time.",
+      "example_sentence_pt": "A ambulância chegou na hora H."
+    },
+    {
+      "word_en": "save for a rainy day",
+      "word_pt": "guardar para uma emergência",
+      "example_sentence_en": "My parents taught me to save for a rainy day.",
+      "example_sentence_pt": "Meus pais me ensinaram a guardar para uma emergência."
+    },
+    {
+      "word_en": "make ends meet",
+      "word_pt": "fechar as contas do mês",
+      "example_sentence_en": "With two jobs, she can barely make ends meet.",
+      "example_sentence_pt": "Com dois empregos, ela mal consegue fechar as contas do mês."
+    },
+    {
+      "word_en": "break even",
+      "word_pt": "empatar as despesas com a receita",
+      "example_sentence_en": "The café should break even by June.",
+      "example_sentence_pt": "O café deve empatar as despesas com a receita até junho."
+    },
+    {
+      "word_en": "kill time",
+      "word_pt": "matar o tempo",
+      "example_sentence_en": "We played cards to kill time.",
+      "example_sentence_pt": "Jogamos cartas para matar o tempo."
+    },
+    {
+      "word_en": "better late than never",
+      "word_pt": "antes tarde do que nunca",
+      "example_sentence_en": "You are here at last. Better late than never!",
+      "example_sentence_pt": "Até que enfim você chegou. Antes tarde do que nunca!"
+    },
+    {
+      "word_en": "Money does not grow on trees",
+      "word_pt": "Dinheiro não dá em árvore",
+      "example_sentence_en": "Turn off the lights. Money does not grow on trees!",
+      "example_sentence_pt": "Apague as luzes. Dinheiro não dá em árvore!"
+    }
+  ]
+}

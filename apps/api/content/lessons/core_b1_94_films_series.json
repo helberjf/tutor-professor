@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Filmes e séries",
+  "theme": "Filmes e séries",
+  "objective": "Contar a história de um filme e dizer o que achou.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "What is it about?",
+        "phrase_pt": "É sobre o quê?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "is it",
+            "pt": "é"
+          },
+          {
+            "en": "about",
+            "pt": "sobre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is set in Paris",
+        "phrase_pt": "A história se passa em Paris",
+        "word_by_word": [
+          {
+            "en": "It is set",
+            "pt": "a história se passa"
+          },
+          {
+            "en": "in Paris",
+            "pt": "em Paris"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the main character",
+        "phrase_pt": "o personagem principal",
+        "word_by_word": [
+          {
+            "en": "the main",
+            "pt": "o principal"
+          },
+          {
+            "en": "character",
+            "pt": "personagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I could not stop watching",
+        "phrase_pt": "Eu não conseguia parar de assistir",
+        "word_by_word": [
+          {
+            "en": "I could not",
+            "pt": "eu não conseguia"
+          },
+          {
+            "en": "stop",
+            "pt": "parar"
+          },
+          {
+            "en": "watching",
+            "pt": "de assistir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The ending was disappointing",
+        "phrase_pt": "O final foi decepcionante",
+        "word_by_word": [
+          {
+            "en": "The ending",
+            "pt": "o final"
+          },
+          {
+            "en": "was",
+            "pt": "foi"
+          },
+          {
+            "en": "disappointing",
+            "pt": "decepcionante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "with subtitles",
+        "phrase_pt": "com legendas",
+        "word_by_word": [
+          {
+            "en": "with",
+            "pt": "com"
+          },
+          {
+            "en": "subtitles",
+            "pt": "legendas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "based on a true story",
+        "phrase_pt": "baseado em uma história real",
+        "word_by_word": [
+          {
+            "en": "based on",
+            "pt": "baseado em"
+          },
+          {
+            "en": "a true story",
+            "pt": "uma história real"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I highly recommend it",
+        "phrase_pt": "Eu recomendo muito",
+        "word_by_word": [
+          {
+            "en": "I highly",
+            "pt": "eu muito"
+          },
+          {
+            "en": "recommend",
+            "pt": "recomendo"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "What is it about?",
+      "word_pt": "É sobre o quê?",
+      "example_sentence_en": "I have not seen that film. What is it about?",
+      "example_sentence_pt": "Eu não vi esse filme. É sobre o quê?"
+    },
+    {
+      "word_en": "It is set in Paris",
+      "word_pt": "A história se passa em Paris",
+      "example_sentence_en": "It is set in Paris in the 1920s.",
+      "example_sentence_pt": "A história se passa em Paris nos anos 1920."
+    },
+    {
+      "word_en": "the main character",
+      "word_pt": "o personagem principal",
+      "example_sentence_en": "I did not like the main character.",
+      "example_sentence_pt": "Eu não gostei do personagem principal."
+    },
+    {
+      "word_en": "I could not stop watching",
+      "word_pt": "Eu não conseguia parar de assistir",
+      "example_sentence_en": "It was so good that i could not stop watching.",
+      "example_sentence_pt": "Era tão bom que eu não conseguia parar de assistir."
+    },
+    {
+      "word_en": "The ending was disappointing",
+      "word_pt": "O final foi decepcionante",
+      "example_sentence_en": "I loved it, but the ending was disappointing.",
+      "example_sentence_pt": "Eu adorei, mas o final foi decepcionante."
+    },
+    {
+      "word_en": "with subtitles",
+      "word_pt": "com legendas",
+      "example_sentence_en": "I prefer to watch films with subtitles.",
+      "example_sentence_pt": "Eu prefiro assistir a filmes com legendas."
+    },
+    {
+      "word_en": "based on a true story",
+      "word_pt": "baseado em uma história real",
+      "example_sentence_en": "The series is based on a true story.",
+      "example_sentence_pt": "A série é baseada em uma história real."
+    },
+    {
+      "word_en": "I highly recommend it",
+      "word_pt": "Eu recomendo muito",
+      "example_sentence_en": "It is a great show. I highly recommend it.",
+      "example_sentence_pt": "É um programa ótimo. Eu recomendo muito."
+    }
+  ]
+}

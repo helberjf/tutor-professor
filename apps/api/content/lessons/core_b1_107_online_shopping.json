@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Comprar pela internet",
+  "theme": "Compras online",
+  "objective": "Comprar, acompanhar e devolver um pedido.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "add it to the basket",
+        "phrase_pt": "colocar no carrinho",
+        "word_by_word": [
+          {
+            "en": "add it",
+            "pt": "acrescentar isso"
+          },
+          {
+            "en": "to the basket",
+            "pt": "ao carrinho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "track my order",
+        "phrase_pt": "rastrear meu pedido",
+        "word_by_word": [
+          {
+            "en": "track",
+            "pt": "rastrear"
+          },
+          {
+            "en": "my order",
+            "pt": "meu pedido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "free shipping",
+        "phrase_pt": "frete grátis",
+        "word_by_word": [
+          {
+            "en": "free",
+            "pt": "grátis"
+          },
+          {
+            "en": "shipping",
+            "pt": "frete"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It arrived damaged",
+        "phrase_pt": "Chegou com defeito",
+        "word_by_word": [
+          {
+            "en": "It arrived",
+            "pt": "chegou"
+          },
+          {
+            "en": "damaged",
+            "pt": "danificado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "out of stock",
+        "phrase_pt": "fora de estoque",
+        "word_by_word": [
+          {
+            "en": "out of",
+            "pt": "fora de"
+          },
+          {
+            "en": "stock",
+            "pt": "estoque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "read the reviews",
+        "phrase_pt": "ler as avaliações",
+        "word_by_word": [
+          {
+            "en": "read",
+            "pt": "ler"
+          },
+          {
+            "en": "the reviews",
+            "pt": "as avaliações"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a discount code",
+        "phrase_pt": "um cupom de desconto",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "discount",
+            "pt": "de desconto"
+          },
+          {
+            "en": "code",
+            "pt": "código"
+          }
+        ]
+      },
+      {
+        "phrase_en": "send it back",
+        "phrase_pt": "devolver pelo correio",
+        "word_by_word": [
+          {
+            "en": "send it",
+            "pt": "enviar isso"
+          },
+          {
+            "en": "back",
+            "pt": "de volta"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "add it to the basket",
+      "word_pt": "colocar no carrinho",
+      "example_sentence_en": "Choose the size and add it to the basket.",
+      "example_sentence_pt": "Escolha o tamanho e coloque no carrinho."
+    },
+    {
+      "word_en": "track my order",
+      "word_pt": "rastrear meu pedido",
+      "example_sentence_en": "How can I track my order?",
+      "example_sentence_pt": "Como eu posso rastrear meu pedido?"
+    },
+    {
+      "word_en": "free shipping",
+      "word_pt": "frete grátis",
+      "example_sentence_en": "There is free shipping on orders over fifty dollars.",
+      "example_sentence_pt": "Há frete grátis em pedidos acima de cinquenta dólares."
+    },
+    {
+      "word_en": "It arrived damaged",
+      "word_pt": "Chegou com defeito",
+      "example_sentence_en": "I am returning the lamp because it arrived damaged.",
+      "example_sentence_pt": "Estou devolvendo o abajur porque chegou com defeito."
+    },
+    {
+      "word_en": "out of stock",
+      "word_pt": "fora de estoque",
+      "example_sentence_en": "Sorry, this item is out of stock.",
+      "example_sentence_pt": "Desculpe, este item está fora de estoque."
+    },
+    {
+      "word_en": "read the reviews",
+      "word_pt": "ler as avaliações",
+      "example_sentence_en": "I always read the reviews before I buy.",
+      "example_sentence_pt": "Eu sempre leio as avaliações antes de comprar."
+    },
+    {
+      "word_en": "a discount code",
+      "word_pt": "um cupom de desconto",
+      "example_sentence_en": "I have a discount code for this shop.",
+      "example_sentence_pt": "Eu tenho um cupom de desconto para esta loja."
+    },
+    {
+      "word_en": "send it back",
+      "word_pt": "devolver pelo correio",
+      "example_sentence_en": "If it does not fit, send it back.",
+      "example_sentence_pt": "Se não servir, devolva pelo correio."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Ações que ainda continuam",
+  "theme": "Present perfect contínuo",
+  "objective": "Falar do que começou antes e continua até agora.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I have been working all day",
+        "phrase_pt": "Trabalhei o dia todo",
+        "word_by_word": [
+          {
+            "en": "I have been working",
+            "pt": "eu tenho trabalhado"
+          },
+          {
+            "en": "all day",
+            "pt": "o dia todo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "How long have you been waiting?",
+        "phrase_pt": "Há quanto tempo você está esperando?",
+        "word_by_word": [
+          {
+            "en": "How long",
+            "pt": "há quanto tempo"
+          },
+          {
+            "en": "have you been waiting",
+            "pt": "você está esperando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She has been learning to drive",
+        "phrase_pt": "Ela está aprendendo a dirigir",
+        "word_by_word": [
+          {
+            "en": "She has been learning",
+            "pt": "ela está aprendendo"
+          },
+          {
+            "en": "to drive",
+            "pt": "a dirigir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It has been raining for days",
+        "phrase_pt": "Está chovendo há dias",
+        "word_by_word": [
+          {
+            "en": "It has been raining",
+            "pt": "está chovendo"
+          },
+          {
+            "en": "for days",
+            "pt": "há dias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have not been sleeping well",
+        "phrase_pt": "Não tenho dormido bem",
+        "word_by_word": [
+          {
+            "en": "I have not been sleeping",
+            "pt": "eu não tenho dormido"
+          },
+          {
+            "en": "well",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We have been talking about you",
+        "phrase_pt": "Estávamos falando de você",
+        "word_by_word": [
+          {
+            "en": "We have been talking",
+            "pt": "nós estávamos falando"
+          },
+          {
+            "en": "about you",
+            "pt": "sobre você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What have you been up to?",
+        "phrase_pt": "O que você tem feito?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "have you been",
+            "pt": "você tem estado"
+          },
+          {
+            "en": "up to",
+            "pt": "aprontando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ever since we moved",
+        "phrase_pt": "desde que nos mudamos",
+        "word_by_word": [
+          {
+            "en": "ever since",
+            "pt": "desde que"
+          },
+          {
+            "en": "we moved",
+            "pt": "nos mudamos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I have been working all day",
+      "word_pt": "Trabalhei o dia todo",
+      "example_sentence_en": "I have been working all day and I need a rest.",
+      "example_sentence_pt": "Trabalhei o dia todo e preciso descansar."
+    },
+    {
+      "word_en": "How long have you been waiting?",
+      "word_pt": "Há quanto tempo você está esperando?",
+      "example_sentence_en": "Sorry! How long have you been waiting?",
+      "example_sentence_pt": "Desculpe! Há quanto tempo você está esperando?"
+    },
+    {
+      "word_en": "She has been learning to drive",
+      "word_pt": "Ela está aprendendo a dirigir",
+      "example_sentence_en": "She has been learning to drive since March.",
+      "example_sentence_pt": "Ela está aprendendo a dirigir desde março."
+    },
+    {
+      "word_en": "It has been raining for days",
+      "word_pt": "Está chovendo há dias",
+      "example_sentence_en": "It has been raining for days and the river is high.",
+      "example_sentence_pt": "Está chovendo há dias e o rio está alto."
+    },
+    {
+      "word_en": "I have not been sleeping well",
+      "word_pt": "Não tenho dormido bem",
+      "example_sentence_en": "I have not been sleeping well lately.",
+      "example_sentence_pt": "Não tenho dormido bem ultimamente."
+    },
+    {
+      "word_en": "We have been talking about you",
+      "word_pt": "Estávamos falando de você",
+      "example_sentence_en": "Come in! We have been talking about you.",
+      "example_sentence_pt": "Entre! Estávamos falando de você."
+    },
+    {
+      "word_en": "What have you been up to?",
+      "word_pt": "O que você tem feito?",
+      "example_sentence_en": "Long time no see! What have you been up to?",
+      "example_sentence_pt": "Quanto tempo! O que você tem feito?"
+    },
+    {
+      "word_en": "ever since we moved",
+      "word_pt": "desde que nos mudamos",
+      "example_sentence_en": "He has been happier ever since we moved.",
+      "example_sentence_pt": "Ele está mais feliz desde que nos mudamos."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Inglês A1 - Saber fazer",
+  "theme": "Verbo can",
+  "objective": "Dizer o que você sabe e o que não sabe fazer.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I can swim",
+        "phrase_pt": "Eu sei nadar",
+        "word_by_word": [
+          {
+            "en": "I can",
+            "pt": "eu sei"
+          },
+          {
+            "en": "swim",
+            "pt": "nadar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I cannot drive",
+        "phrase_pt": "Eu não sei dirigir",
+        "word_by_word": [
+          {
+            "en": "I cannot",
+            "pt": "eu não sei"
+          },
+          {
+            "en": "drive",
+            "pt": "dirigir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She can cook",
+        "phrase_pt": "Ela sabe cozinhar",
+        "word_by_word": [
+          {
+            "en": "She can",
+            "pt": "ela sabe"
+          },
+          {
+            "en": "cook",
+            "pt": "cozinhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can you ride a bike?",
+        "phrase_pt": "Você sabe andar de bicicleta?",
+        "word_by_word": [
+          {
+            "en": "Can you",
+            "pt": "você sabe"
+          },
+          {
+            "en": "ride a bike",
+            "pt": "andar de bicicleta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He can play the guitar",
+        "phrase_pt": "Ele sabe tocar violão",
+        "word_by_word": [
+          {
+            "en": "He can",
+            "pt": "ele sabe"
+          },
+          {
+            "en": "play",
+            "pt": "tocar"
+          },
+          {
+            "en": "the guitar",
+            "pt": "violão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We can walk there",
+        "phrase_pt": "Nós podemos ir a pé",
+        "word_by_word": [
+          {
+            "en": "We can",
+            "pt": "nós podemos"
+          },
+          {
+            "en": "walk",
+            "pt": "ir a pé"
+          },
+          {
+            "en": "there",
+            "pt": "lá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can you see it?",
+        "phrase_pt": "Você consegue ver?",
+        "word_by_word": [
+          {
+            "en": "Can you",
+            "pt": "você consegue"
+          },
+          {
+            "en": "see",
+            "pt": "ver"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I cannot hear you",
+        "phrase_pt": "Eu não consigo te ouvir",
+        "word_by_word": [
+          {
+            "en": "I cannot",
+            "pt": "eu não consigo"
+          },
+          {
+            "en": "hear",
+            "pt": "ouvir"
+          },
+          {
+            "en": "you",
+            "pt": "você"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I can swim",
+      "word_pt": "Eu sei nadar",
+      "example_sentence_en": "I can swim, but not very well.",
+      "example_sentence_pt": "Eu sei nadar, mas não muito bem."
+    },
+    {
+      "word_en": "I cannot drive",
+      "word_pt": "Eu não sei dirigir",
+      "example_sentence_en": "I cannot drive, so I take the bus.",
+      "example_sentence_pt": "Eu não sei dirigir, então pego o ônibus."
+    },
+    {
+      "word_en": "She can cook",
+      "word_pt": "Ela sabe cozinhar",
+      "example_sentence_en": "She can cook very well.",
+      "example_sentence_pt": "Ela sabe cozinhar muito bem."
+    },
+    {
+      "word_en": "Can you ride a bike?",
+      "word_pt": "Você sabe andar de bicicleta?",
+      "example_sentence_en": "Can you ride a bike in the city?",
+      "example_sentence_pt": "Você sabe andar de bicicleta na cidade?"
+    },
+    {
+      "word_en": "He can play the guitar",
+      "word_pt": "Ele sabe tocar violão",
+      "example_sentence_en": "He can play the guitar and sing.",
+      "example_sentence_pt": "Ele sabe tocar violão e cantar."
+    },
+    {
+      "word_en": "We can walk there",
+      "word_pt": "Nós podemos ir a pé",
+      "example_sentence_en": "It is close. We can walk there.",
+      "example_sentence_pt": "É perto. Nós podemos ir a pé."
+    },
+    {
+      "word_en": "Can you see it?",
+      "word_pt": "Você consegue ver?",
+      "example_sentence_en": "The moon is big. Can you see it?",
+      "example_sentence_pt": "A lua está grande. Você consegue ver?"
+    },
+    {
+      "word_en": "I cannot hear you",
+      "word_pt": "Eu não consigo te ouvir",
+      "example_sentence_en": "Speak up, please. I cannot hear you.",
+      "example_sentence_pt": "Fale mais alto, por favor. Eu não consigo te ouvir."
+    }
+  ]
+}

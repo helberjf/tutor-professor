@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Regras e obrigações",
+  "theme": "Regras",
+  "objective": "Dizer o que é obrigatório e o que é proibido.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "You must stop here",
+        "phrase_pt": "Você deve parar aqui",
+        "word_by_word": [
+          {
+            "en": "You must",
+            "pt": "você deve"
+          },
+          {
+            "en": "stop",
+            "pt": "parar"
+          },
+          {
+            "en": "here",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You must not smoke",
+        "phrase_pt": "Você não pode fumar",
+        "word_by_word": [
+          {
+            "en": "You must not",
+            "pt": "você não pode"
+          },
+          {
+            "en": "smoke",
+            "pt": "fumar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have to work",
+        "phrase_pt": "Eu tenho que trabalhar",
+        "word_by_word": [
+          {
+            "en": "I have to",
+            "pt": "eu tenho que"
+          },
+          {
+            "en": "work",
+            "pt": "trabalhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Do I have to pay?",
+        "phrase_pt": "Eu tenho que pagar?",
+        "word_by_word": [
+          {
+            "en": "Do I have to",
+            "pt": "eu tenho que"
+          },
+          {
+            "en": "pay",
+            "pt": "pagar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You can park here",
+        "phrase_pt": "Você pode estacionar aqui",
+        "word_by_word": [
+          {
+            "en": "You can",
+            "pt": "você pode"
+          },
+          {
+            "en": "park",
+            "pt": "estacionar"
+          },
+          {
+            "en": "here",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is not allowed",
+        "phrase_pt": "Não é permitido",
+        "word_by_word": [
+          {
+            "en": "It is not",
+            "pt": "não é"
+          },
+          {
+            "en": "allowed",
+            "pt": "permitido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "follow the rules",
+        "phrase_pt": "seguir as regras",
+        "word_by_word": [
+          {
+            "en": "follow",
+            "pt": "seguir"
+          },
+          {
+            "en": "the rules",
+            "pt": "as regras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Keep off the grass",
+        "phrase_pt": "Não pise na grama",
+        "word_by_word": [
+          {
+            "en": "Keep off",
+            "pt": "mantenha-se fora de"
+          },
+          {
+            "en": "the grass",
+            "pt": "a grama"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "You must stop here",
+      "word_pt": "Você deve parar aqui",
+      "example_sentence_en": "You must stop here. The light is red.",
+      "example_sentence_pt": "Você deve parar aqui. O sinal está vermelho."
+    },
+    {
+      "word_en": "You must not smoke",
+      "word_pt": "Você não pode fumar",
+      "example_sentence_en": "You must not smoke inside the building.",
+      "example_sentence_pt": "Você não pode fumar dentro do prédio."
+    },
+    {
+      "word_en": "I have to work",
+      "word_pt": "Eu tenho que trabalhar",
+      "example_sentence_en": "I have to work this Saturday.",
+      "example_sentence_pt": "Eu tenho que trabalhar neste sábado."
+    },
+    {
+      "word_en": "Do I have to pay?",
+      "word_pt": "Eu tenho que pagar?",
+      "example_sentence_en": "Do I have to pay for this bag?",
+      "example_sentence_pt": "Eu tenho que pagar por esta sacola?"
+    },
+    {
+      "word_en": "You can park here",
+      "word_pt": "Você pode estacionar aqui",
+      "example_sentence_en": "You can park here after six.",
+      "example_sentence_pt": "Você pode estacionar aqui depois das seis."
+    },
+    {
+      "word_en": "It is not allowed",
+      "word_pt": "Não é permitido",
+      "example_sentence_en": "No photos, please. It is not allowed.",
+      "example_sentence_pt": "Sem fotos, por favor. Não é permitido."
+    },
+    {
+      "word_en": "follow the rules",
+      "word_pt": "seguir as regras",
+      "example_sentence_en": "Everyone has to follow the rules.",
+      "example_sentence_pt": "Todos têm que seguir as regras."
+    },
+    {
+      "word_en": "Keep off the grass",
+      "word_pt": "Não pise na grama",
+      "example_sentence_en": "The sign says \"Keep off the grass\".",
+      "example_sentence_pt": "A placa diz \"Não pise na grama\"."
+    }
+  ]
+}

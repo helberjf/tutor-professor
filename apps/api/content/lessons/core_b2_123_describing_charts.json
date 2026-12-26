@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Descrever gráficos",
+  "theme": "Gráficos",
+  "objective": "Explicar altas, quedas e comparações.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "rose sharply",
+        "phrase_pt": "subiu bruscamente",
+        "word_by_word": [
+          {
+            "en": "rose",
+            "pt": "subiu"
+          },
+          {
+            "en": "sharply",
+            "pt": "bruscamente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fell slightly",
+        "phrase_pt": "caiu um pouco",
+        "word_by_word": [
+          {
+            "en": "fell",
+            "pt": "caiu"
+          },
+          {
+            "en": "slightly",
+            "pt": "um pouco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "remained stable",
+        "phrase_pt": "permaneceu estável",
+        "word_by_word": [
+          {
+            "en": "remained",
+            "pt": "permaneceu"
+          },
+          {
+            "en": "stable",
+            "pt": "estável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "reached a peak",
+        "phrase_pt": "atingiu um pico",
+        "word_by_word": [
+          {
+            "en": "reached",
+            "pt": "atingiu"
+          },
+          {
+            "en": "a peak",
+            "pt": "um pico"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a steady increase",
+        "phrase_pt": "um aumento constante",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "steady",
+            "pt": "constante"
+          },
+          {
+            "en": "increase",
+            "pt": "aumento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "compared with last year",
+        "phrase_pt": "em comparação com o ano passado",
+        "word_by_word": [
+          {
+            "en": "compared with",
+            "pt": "em comparação com"
+          },
+          {
+            "en": "last year",
+            "pt": "o ano passado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "account for half of the total",
+        "phrase_pt": "representar metade do total",
+        "word_by_word": [
+          {
+            "en": "account for",
+            "pt": "representar"
+          },
+          {
+            "en": "half",
+            "pt": "metade"
+          },
+          {
+            "en": "of the total",
+            "pt": "do total"
+          }
+        ]
+      },
+      {
+        "phrase_en": "roughly a third",
+        "phrase_pt": "aproximadamente um terço",
+        "word_by_word": [
+          {
+            "en": "roughly",
+            "pt": "aproximadamente"
+          },
+          {
+            "en": "a third",
+            "pt": "um terço"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "rose sharply",
+      "word_pt": "subiu bruscamente",
+      "example_sentence_en": "Prices rose sharply in March.",
+      "example_sentence_pt": "Os preços subiram bruscamente em março."
+    },
+    {
+      "word_en": "fell slightly",
+      "word_pt": "caiu um pouco",
+      "example_sentence_en": "Demand fell slightly last year.",
+      "example_sentence_pt": "A demanda caiu um pouco no ano passado."
+    },
+    {
+      "word_en": "remained stable",
+      "word_pt": "permaneceu estável",
+      "example_sentence_en": "The number of users remained stable.",
+      "example_sentence_pt": "O número de usuários permaneceu estável."
+    },
+    {
+      "word_en": "reached a peak",
+      "word_pt": "atingiu um pico",
+      "example_sentence_en": "Sales reached a peak in December.",
+      "example_sentence_pt": "As vendas atingiram um pico em dezembro."
+    },
+    {
+      "word_en": "a steady increase",
+      "word_pt": "um aumento constante",
+      "example_sentence_en": "There was a steady increase in exports.",
+      "example_sentence_pt": "Houve um aumento constante nas exportações."
+    },
+    {
+      "word_en": "compared with last year",
+      "word_pt": "em comparação com o ano passado",
+      "example_sentence_en": "Profits are up compared with last year.",
+      "example_sentence_pt": "Os lucros subiram em comparação com o ano passado."
+    },
+    {
+      "word_en": "account for half of the total",
+      "word_pt": "representar metade do total",
+      "example_sentence_en": "Online orders account for half of the total.",
+      "example_sentence_pt": "Os pedidos pela internet representam metade do total."
+    },
+    {
+      "word_en": "roughly a third",
+      "word_pt": "aproximadamente um terço",
+      "example_sentence_en": "Roughly a third of students work.",
+      "example_sentence_pt": "Aproximadamente um terço dos estudantes trabalha."
+    }
+  ]
+}

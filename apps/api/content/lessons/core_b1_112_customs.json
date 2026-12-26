@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Costumes e boas maneiras",
+  "theme": "Costumes",
+  "objective": "Entender o que é educado em outro país.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "take off your shoes",
+        "phrase_pt": "tirar os sapatos",
+        "word_by_word": [
+          {
+            "en": "take off",
+            "pt": "tirar"
+          },
+          {
+            "en": "your shoes",
+            "pt": "os seus sapatos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "leave a tip",
+        "phrase_pt": "deixar uma gorjeta",
+        "word_by_word": [
+          {
+            "en": "leave",
+            "pt": "deixar"
+          },
+          {
+            "en": "a tip",
+            "pt": "uma gorjeta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "shake hands",
+        "phrase_pt": "apertar as mãos",
+        "word_by_word": [
+          {
+            "en": "shake",
+            "pt": "apertar"
+          },
+          {
+            "en": "hands",
+            "pt": "mãos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is rude to point",
+        "phrase_pt": "É falta de educação apontar",
+        "word_by_word": [
+          {
+            "en": "It is rude",
+            "pt": "é falta de educação"
+          },
+          {
+            "en": "to point",
+            "pt": "apontar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a local custom",
+        "phrase_pt": "um costume local",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "local",
+            "pt": "local"
+          },
+          {
+            "en": "custom",
+            "pt": "costume"
+          }
+        ]
+      },
+      {
+        "phrase_en": "wait in line",
+        "phrase_pt": "esperar na fila",
+        "word_by_word": [
+          {
+            "en": "wait",
+            "pt": "esperar"
+          },
+          {
+            "en": "in line",
+            "pt": "na fila"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Help yourself!",
+        "phrase_pt": "Sirva-se!",
+        "word_by_word": [
+          {
+            "en": "Help",
+            "pt": "ajude"
+          },
+          {
+            "en": "yourself",
+            "pt": "você mesmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Make yourself at home",
+        "phrase_pt": "Sinta-se em casa",
+        "word_by_word": [
+          {
+            "en": "Make yourself",
+            "pt": "sinta-se"
+          },
+          {
+            "en": "at home",
+            "pt": "em casa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "take off your shoes",
+      "word_pt": "tirar os sapatos",
+      "example_sentence_en": "Please take off your shoes at the door.",
+      "example_sentence_pt": "Por favor, tire os sapatos na porta."
+    },
+    {
+      "word_en": "leave a tip",
+      "word_pt": "deixar uma gorjeta",
+      "example_sentence_en": "In the USA, people always leave a tip.",
+      "example_sentence_pt": "Nos EUA, as pessoas sempre deixam uma gorjeta."
+    },
+    {
+      "word_en": "shake hands",
+      "word_pt": "apertar as mãos",
+      "example_sentence_en": "They shake hands when they meet.",
+      "example_sentence_pt": "Eles apertam as mãos quando se encontram."
+    },
+    {
+      "word_en": "It is rude to point",
+      "word_pt": "É falta de educação apontar",
+      "example_sentence_en": "It is rude to point at people.",
+      "example_sentence_pt": "É falta de educação apontar para as pessoas."
+    },
+    {
+      "word_en": "a local custom",
+      "word_pt": "um costume local",
+      "example_sentence_en": "Eating with your hands is a local custom.",
+      "example_sentence_pt": "Comer com as mãos é um costume local."
+    },
+    {
+      "word_en": "wait in line",
+      "word_pt": "esperar na fila",
+      "example_sentence_en": "You have to wait in line, like everyone else.",
+      "example_sentence_pt": "Você tem que esperar na fila, como todo mundo."
+    },
+    {
+      "word_en": "Help yourself!",
+      "word_pt": "Sirva-se!",
+      "example_sentence_en": "There is plenty of food. Help yourself!",
+      "example_sentence_pt": "Há bastante comida. Sirva-se!"
+    },
+    {
+      "word_en": "Make yourself at home",
+      "word_pt": "Sinta-se em casa",
+      "example_sentence_en": "Come in and make yourself at home.",
+      "example_sentence_pt": "Entre e sinta-se em casa."
+    }
+  ]
+}

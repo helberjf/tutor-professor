@@ -1,0 +1,178 @@
+{
+  "title": "Francês B2 - Fazer duas coisas ao mesmo tempo",
+  "theme": "Gerúndio",
+  "objective": "Usar \"en\" + particípio para indicar tempo e modo.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "en marchant",
+        "phrase_pt": "caminhando",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "ao"
+          },
+          {
+            "en": "marchant",
+            "pt": "caminhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en attendant le bus",
+        "phrase_pt": "esperando o ônibus",
+        "word_by_word": [
+          {
+            "en": "en attendant",
+            "pt": "esperando"
+          },
+          {
+            "en": "le bus",
+            "pt": "o ônibus"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en travaillant davantage",
+        "phrase_pt": "trabalhando mais",
+        "word_by_word": [
+          {
+            "en": "en travaillant",
+            "pt": "trabalhando"
+          },
+          {
+            "en": "davantage",
+            "pt": "mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tout en souriant",
+        "phrase_pt": "sem deixar de sorrir",
+        "word_by_word": [
+          {
+            "en": "tout",
+            "pt": "ao mesmo tempo"
+          },
+          {
+            "en": "en souriant",
+            "pt": "sorrindo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je me suis blessé en tombant",
+        "phrase_pt": "Eu me machuquei ao cair",
+        "word_by_word": [
+          {
+            "en": "Je me suis blessé",
+            "pt": "eu me machuquei"
+          },
+          {
+            "en": "en tombant",
+            "pt": "caindo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en appuyant sur ce bouton",
+        "phrase_pt": "apertando este botão",
+        "word_by_word": [
+          {
+            "en": "en appuyant",
+            "pt": "apertando"
+          },
+          {
+            "en": "sur ce bouton",
+            "pt": "neste botão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en faisant attention",
+        "phrase_pt": "prestando atenção",
+        "word_by_word": [
+          {
+            "en": "en faisant",
+            "pt": "fazendo"
+          },
+          {
+            "en": "attention",
+            "pt": "atenção"
+          }
+        ]
+      },
+      {
+        "phrase_en": "L'appétit vient en mangeant",
+        "phrase_pt": "Comer e coçar é só começar",
+        "word_by_word": [
+          {
+            "en": "L'appétit",
+            "pt": "o apetite"
+          },
+          {
+            "en": "vient",
+            "pt": "vem"
+          },
+          {
+            "en": "en mangeant",
+            "pt": "comendo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "en marchant",
+      "word_pt": "caminhando",
+      "example_sentence_en": "J'écoute des podcasts en marchant.",
+      "example_sentence_pt": "Eu ouço podcasts caminhando."
+    },
+    {
+      "word_en": "en attendant le bus",
+      "word_pt": "esperando o ônibus",
+      "example_sentence_en": "Je lis en attendant le bus.",
+      "example_sentence_pt": "Eu leio esperando o ônibus."
+    },
+    {
+      "word_en": "en travaillant davantage",
+      "word_pt": "trabalhando mais",
+      "example_sentence_en": "Tu y arriveras en travaillant davantage.",
+      "example_sentence_pt": "Você vai conseguir trabalhando mais."
+    },
+    {
+      "word_en": "tout en souriant",
+      "word_pt": "sem deixar de sorrir",
+      "example_sentence_en": "Elle a refusé tout en souriant.",
+      "example_sentence_pt": "Ela recusou sem deixar de sorrir."
+    },
+    {
+      "word_en": "Je me suis blessé en tombant",
+      "word_pt": "Eu me machuquei ao cair",
+      "example_sentence_en": "Je me suis blessé en tombant de l'échelle.",
+      "example_sentence_pt": "Eu me machuquei ao cair da escada."
+    },
+    {
+      "word_en": "en appuyant sur ce bouton",
+      "word_pt": "apertando este botão",
+      "example_sentence_en": "On ouvre la porte en appuyant sur ce bouton.",
+      "example_sentence_pt": "Abre-se a porta apertando este botão."
+    },
+    {
+      "word_en": "en faisant attention",
+      "word_pt": "prestando atenção",
+      "example_sentence_en": "On évite les erreurs en faisant attention.",
+      "example_sentence_pt": "Evitam-se os erros prestando atenção."
+    },
+    {
+      "word_en": "L'appétit vient en mangeant",
+      "word_pt": "Comer e coçar é só começar",
+      "example_sentence_en": "Encore une part ? L'appétit vient en mangeant.",
+      "example_sentence_pt": "Mais um pedaço? Comer e coçar é só começar."
+    }
+  ]
+}

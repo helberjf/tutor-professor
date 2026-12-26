@@ -42,20 +42,20 @@
     {
       "word_en": "Creo que deberíamos salir más temprano la próxima vez.",
       "word_pt": "Eu acho que deveríamos sair mais cedo da próxima vez.",
-      "example_sentence_en": "\"Deberíamos\" (conditional of \"deber\") softens a suggestion.",
-      "example_sentence_pt": "\"Deberíamos\" (condicional de \"deber\") suaviza uma sugestão."
+      "example_sentence_en": "Llegamos tarde. Creo que deberíamos salir más temprano la próxima vez.",
+      "example_sentence_pt": "Chegamos atrasados. Eu acho que deveríamos sair mais cedo da próxima vez."
     },
     {
       "word_en": "Si llueve mañana, nos quedaremos en casa.",
       "word_pt": "Se chover amanhã, vamos ficar em casa.",
-      "example_sentence_en": "A real future condition: \"si\" + present, main clause in the future.",
-      "example_sentence_pt": "Uma condição real no futuro: \"si\" + presente, oração principal no futuro."
+      "example_sentence_en": "Si llueve mañana, nos quedaremos en casa y veremos una película.",
+      "example_sentence_pt": "Se chover amanhã, vamos ficar em casa e assistir a um filme."
     },
     {
       "word_en": "Llevo dos años aprendiendo este idioma.",
       "word_pt": "Eu aprendo esse idioma há dois anos.",
-      "example_sentence_en": "\"Llevar\" + time + gerund shows how long an action has been happening.",
-      "example_sentence_pt": "\"Llevar\" + tempo + gerúndio mostra há quanto tempo uma ação acontece."
+      "example_sentence_en": "Llevo dos años aprendiendo este idioma y me encanta.",
+      "example_sentence_pt": "Eu aprendo esse idioma há dois anos e adoro."
     }
   ]
 }

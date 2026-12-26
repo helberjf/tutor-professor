@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Onde estão as coisas",
+  "theme": "Onde estão as coisas",
+  "objective": "Dizer onde cada coisa está.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "on the table",
+        "phrase_pt": "em cima da mesa",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em cima de"
+          },
+          {
+            "en": "the table",
+            "pt": "a mesa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "under the bed",
+        "phrase_pt": "embaixo da cama",
+        "word_by_word": [
+          {
+            "en": "under",
+            "pt": "embaixo de"
+          },
+          {
+            "en": "the bed",
+            "pt": "a cama"
+          }
+        ]
+      },
+      {
+        "phrase_en": "next to the door",
+        "phrase_pt": "ao lado da porta",
+        "word_by_word": [
+          {
+            "en": "next to",
+            "pt": "ao lado de"
+          },
+          {
+            "en": "the door",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "behind the sofa",
+        "phrase_pt": "atrás do sofá",
+        "word_by_word": [
+          {
+            "en": "behind",
+            "pt": "atrás de"
+          },
+          {
+            "en": "the sofa",
+            "pt": "o sofá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in front of the house",
+        "phrase_pt": "em frente à casa",
+        "word_by_word": [
+          {
+            "en": "in front of",
+            "pt": "em frente a"
+          },
+          {
+            "en": "the house",
+            "pt": "a casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "between the chairs",
+        "phrase_pt": "entre as cadeiras",
+        "word_by_word": [
+          {
+            "en": "between",
+            "pt": "entre"
+          },
+          {
+            "en": "the chairs",
+            "pt": "as cadeiras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "inside the box",
+        "phrase_pt": "dentro da caixa",
+        "word_by_word": [
+          {
+            "en": "inside",
+            "pt": "dentro de"
+          },
+          {
+            "en": "the box",
+            "pt": "a caixa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "near the window",
+        "phrase_pt": "perto da janela",
+        "word_by_word": [
+          {
+            "en": "near",
+            "pt": "perto de"
+          },
+          {
+            "en": "the window",
+            "pt": "a janela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "on the table",
+      "word_pt": "em cima da mesa",
+      "example_sentence_en": "Your book is on the table.",
+      "example_sentence_pt": "Seu livro está em cima da mesa."
+    },
+    {
+      "word_en": "under the bed",
+      "word_pt": "embaixo da cama",
+      "example_sentence_en": "The cat is under the bed.",
+      "example_sentence_pt": "O gato está embaixo da cama."
+    },
+    {
+      "word_en": "next to the door",
+      "word_pt": "ao lado da porta",
+      "example_sentence_en": "My shoes are next to the door.",
+      "example_sentence_pt": "Meus sapatos estão ao lado da porta."
+    },
+    {
+      "word_en": "behind the sofa",
+      "word_pt": "atrás do sofá",
+      "example_sentence_en": "The ball is behind the sofa.",
+      "example_sentence_pt": "A bola está atrás do sofá."
+    },
+    {
+      "word_en": "in front of the house",
+      "word_pt": "em frente à casa",
+      "example_sentence_en": "The car is in front of the house.",
+      "example_sentence_pt": "O carro está em frente à casa."
+    },
+    {
+      "word_en": "between the chairs",
+      "word_pt": "entre as cadeiras",
+      "example_sentence_en": "Put the bag between the chairs.",
+      "example_sentence_pt": "Coloque a bolsa entre as cadeiras."
+    },
+    {
+      "word_en": "inside the box",
+      "word_pt": "dentro da caixa",
+      "example_sentence_en": "What is inside the box?",
+      "example_sentence_pt": "O que há dentro da caixa?"
+    },
+    {
+      "word_en": "near the window",
+      "word_pt": "perto da janela",
+      "example_sentence_en": "I like to sit near the window.",
+      "example_sentence_pt": "Eu gosto de sentar perto da janela."
+    }
+  ]
+}

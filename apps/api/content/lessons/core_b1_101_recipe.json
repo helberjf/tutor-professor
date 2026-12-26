@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B1 - Seguir uma receita",
+  "theme": "Receitas",
+  "objective": "Entender e explicar como se faz um prato.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "chop the onions",
+        "phrase_pt": "picar as cebolas",
+        "word_by_word": [
+          {
+            "en": "chop",
+            "pt": "picar"
+          },
+          {
+            "en": "the onions",
+            "pt": "as cebolas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bring the water to the boil",
+        "phrase_pt": "levar a água à fervura",
+        "word_by_word": [
+          {
+            "en": "bring",
+            "pt": "levar"
+          },
+          {
+            "en": "the water",
+            "pt": "a água"
+          },
+          {
+            "en": "to the boil",
+            "pt": "à fervura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a pinch of salt",
+        "phrase_pt": "uma pitada de sal",
+        "word_by_word": [
+          {
+            "en": "a pinch",
+            "pt": "uma pitada"
+          },
+          {
+            "en": "of salt",
+            "pt": "de sal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stir the sauce",
+        "phrase_pt": "mexer o molho",
+        "word_by_word": [
+          {
+            "en": "stir",
+            "pt": "mexer"
+          },
+          {
+            "en": "the sauce",
+            "pt": "o molho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "preheat the oven",
+        "phrase_pt": "preaquecer o forno",
+        "word_by_word": [
+          {
+            "en": "preheat",
+            "pt": "preaquecer"
+          },
+          {
+            "en": "the oven",
+            "pt": "o forno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bake for thirty minutes",
+        "phrase_pt": "assar por trinta minutos",
+        "word_by_word": [
+          {
+            "en": "bake",
+            "pt": "assar"
+          },
+          {
+            "en": "for",
+            "pt": "por"
+          },
+          {
+            "en": "thirty minutes",
+            "pt": "trinta minutos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Let it cool",
+        "phrase_pt": "Deixe esfriar",
+        "word_by_word": [
+          {
+            "en": "Let it",
+            "pt": "deixe"
+          },
+          {
+            "en": "cool",
+            "pt": "esfriar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "serve it hot",
+        "phrase_pt": "servir quente",
+        "word_by_word": [
+          {
+            "en": "serve it",
+            "pt": "servir"
+          },
+          {
+            "en": "hot",
+            "pt": "quente"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "chop the onions",
+      "word_pt": "picar as cebolas",
+      "example_sentence_en": "First, chop the onions.",
+      "example_sentence_pt": "Primeiro, pique as cebolas."
+    },
+    {
+      "word_en": "bring the water to the boil",
+      "word_pt": "levar a água à fervura",
+      "example_sentence_en": "Bring the water to the boil and add the pasta.",
+      "example_sentence_pt": "Leve a água à fervura e coloque o macarrão."
+    },
+    {
+      "word_en": "a pinch of salt",
+      "word_pt": "uma pitada de sal",
+      "example_sentence_en": "Add a pinch of salt to the eggs.",
+      "example_sentence_pt": "Coloque uma pitada de sal nos ovos."
+    },
+    {
+      "word_en": "stir the sauce",
+      "word_pt": "mexer o molho",
+      "example_sentence_en": "Stir the sauce for five minutes.",
+      "example_sentence_pt": "Mexa o molho por cinco minutos."
+    },
+    {
+      "word_en": "preheat the oven",
+      "word_pt": "preaquecer o forno",
+      "example_sentence_en": "Preheat the oven to 180 degrees.",
+      "example_sentence_pt": "Preaqueça o forno a 180 graus."
+    },
+    {
+      "word_en": "bake for thirty minutes",
+      "word_pt": "assar por trinta minutos",
+      "example_sentence_en": "Bake for thirty minutes or until golden.",
+      "example_sentence_pt": "Asse por trinta minutos ou até dourar."
+    },
+    {
+      "word_en": "Let it cool",
+      "word_pt": "Deixe esfriar",
+      "example_sentence_en": "Let it cool before you cut it.",
+      "example_sentence_pt": "Deixe esfriar antes de cortar."
+    },
+    {
+      "word_en": "serve it hot",
+      "word_pt": "servir quente",
+      "example_sentence_en": "This soup is better if you serve it hot.",
+      "example_sentence_pt": "Esta sopa fica melhor se você servir quente."
+    }
+  ]
+}

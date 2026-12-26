@@ -1,0 +1,186 @@
+{
+  "title": "Francês C1 - Comportamento e emoções",
+  "theme": "Psicologia",
+  "objective": "Falar com precisão do que as pessoas sentem.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "avoir le moral à zéro",
+        "phrase_pt": "estar com o moral lá embaixo",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "le moral",
+            "pt": "o moral"
+          },
+          {
+            "en": "à zéro",
+            "pt": "no zero"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être à fleur de peau",
+        "phrase_pt": "estar com os nervos à flor da pele",
+        "word_by_word": [
+          {
+            "en": "être",
+            "pt": "estar"
+          },
+          {
+            "en": "à fleur",
+            "pt": "à flor"
+          },
+          {
+            "en": "de peau",
+            "pt": "da pele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre sur soi",
+        "phrase_pt": "controlar-se",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "sur soi",
+            "pt": "sobre si"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire le deuil de cette relation",
+        "phrase_pt": "superar o fim dessa relação",
+        "word_by_word": [
+          {
+            "en": "faire le deuil",
+            "pt": "viver o luto"
+          },
+          {
+            "en": "de cette relation",
+            "pt": "dessa relação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "poser des limites",
+        "phrase_pt": "impor limites",
+        "word_by_word": [
+          {
+            "en": "poser",
+            "pt": "colocar"
+          },
+          {
+            "en": "des limites",
+            "pt": "limites"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoir confiance en soi",
+        "phrase_pt": "ter autoconfiança",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "confiance",
+            "pt": "confiança"
+          },
+          {
+            "en": "en soi",
+            "pt": "em si"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un mécanisme de défense",
+        "phrase_pt": "um mecanismo de defesa",
+        "word_by_word": [
+          {
+            "en": "un mécanisme",
+            "pt": "um mecanismo"
+          },
+          {
+            "en": "de défense",
+            "pt": "de defesa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "refouler ses émotions",
+        "phrase_pt": "reprimir as próprias emoções",
+        "word_by_word": [
+          {
+            "en": "refouler",
+            "pt": "reprimir"
+          },
+          {
+            "en": "ses émotions",
+            "pt": "as próprias emoções"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "avoir le moral à zéro",
+      "word_pt": "estar com o moral lá embaixo",
+      "example_sentence_en": "Il m'arrive d'avoir le moral à zéro en hiver.",
+      "example_sentence_pt": "Às vezes eu fico com o moral lá embaixo no inverno."
+    },
+    {
+      "word_en": "être à fleur de peau",
+      "word_pt": "estar com os nervos à flor da pele",
+      "example_sentence_en": "Depuis l'accident, elle semble être à fleur de peau.",
+      "example_sentence_pt": "Desde o acidente, ela parece estar com os nervos à flor da pele."
+    },
+    {
+      "word_en": "prendre sur soi",
+      "word_pt": "controlar-se",
+      "example_sentence_en": "J'ai dû prendre sur soi pour ne pas crier.",
+      "example_sentence_pt": "Eu tive que me controlar para não gritar."
+    },
+    {
+      "word_en": "faire le deuil de cette relation",
+      "word_pt": "superar o fim dessa relação",
+      "example_sentence_en": "Il lui a fallu un an pour faire le deuil de cette relation.",
+      "example_sentence_pt": "Ela precisou de um ano para superar o fim dessa relação."
+    },
+    {
+      "word_en": "poser des limites",
+      "word_pt": "impor limites",
+      "example_sentence_en": "Savoir poser des limites est essentiel.",
+      "example_sentence_pt": "Saber impor limites é essencial."
+    },
+    {
+      "word_en": "avoir confiance en soi",
+      "word_pt": "ter autoconfiança",
+      "example_sentence_en": "Pour réussir, il faut avoir confiance en soi.",
+      "example_sentence_pt": "Para ter sucesso, é preciso ter autoconfiança."
+    },
+    {
+      "word_en": "un mécanisme de défense",
+      "word_pt": "um mecanismo de defesa",
+      "example_sentence_en": "L'ironie est souvent un mécanisme de défense.",
+      "example_sentence_pt": "A ironia é muitas vezes um mecanismo de defesa."
+    },
+    {
+      "word_en": "refouler ses émotions",
+      "word_pt": "reprimir as próprias emoções",
+      "example_sentence_en": "On lui a appris à refouler ses émotions.",
+      "example_sentence_pt": "Ensinaram-no a reprimir as próprias emoções."
+    }
+  ]
+}

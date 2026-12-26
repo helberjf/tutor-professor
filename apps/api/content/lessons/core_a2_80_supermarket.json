@@ -1,0 +1,178 @@
+{
+  "title": "Inglês A2 - No supermercado",
+  "theme": "Supermercado",
+  "objective": "Encontrar e pedir o que está na lista.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a dozen eggs",
+        "phrase_pt": "uma dúzia de ovos",
+        "word_by_word": [
+          {
+            "en": "a dozen",
+            "pt": "uma dúzia"
+          },
+          {
+            "en": "eggs",
+            "pt": "ovos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a loaf of bread",
+        "phrase_pt": "um pão de forma",
+        "word_by_word": [
+          {
+            "en": "a loaf",
+            "pt": "um pão inteiro"
+          },
+          {
+            "en": "of bread",
+            "pt": "de pão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a bottle of oil",
+        "phrase_pt": "uma garrafa de óleo",
+        "word_by_word": [
+          {
+            "en": "a bottle",
+            "pt": "uma garrafa"
+          },
+          {
+            "en": "of oil",
+            "pt": "de óleo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a kilo of rice",
+        "phrase_pt": "um quilo de arroz",
+        "word_by_word": [
+          {
+            "en": "a kilo",
+            "pt": "um quilo"
+          },
+          {
+            "en": "of rice",
+            "pt": "de arroz"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Where can I find the milk?",
+        "phrase_pt": "Onde eu encontro o leite?",
+        "word_by_word": [
+          {
+            "en": "Where can I",
+            "pt": "onde eu posso"
+          },
+          {
+            "en": "find",
+            "pt": "encontrar"
+          },
+          {
+            "en": "the milk",
+            "pt": "o leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on sale",
+        "phrase_pt": "em promoção",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em"
+          },
+          {
+            "en": "sale",
+            "pt": "promoção"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my shopping list",
+        "phrase_pt": "minha lista de compras",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "minha"
+          },
+          {
+            "en": "shopping list",
+            "pt": "lista de compras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Do you need a bag?",
+        "phrase_pt": "Você precisa de uma sacola?",
+        "word_by_word": [
+          {
+            "en": "Do you need",
+            "pt": "você precisa de"
+          },
+          {
+            "en": "a bag",
+            "pt": "uma sacola"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a dozen eggs",
+      "word_pt": "uma dúzia de ovos",
+      "example_sentence_en": "We need a dozen eggs.",
+      "example_sentence_pt": "Nós precisamos de uma dúzia de ovos."
+    },
+    {
+      "word_en": "a loaf of bread",
+      "word_pt": "um pão de forma",
+      "example_sentence_en": "Buy a loaf of bread, please.",
+      "example_sentence_pt": "Compre um pão de forma, por favor."
+    },
+    {
+      "word_en": "a bottle of oil",
+      "word_pt": "uma garrafa de óleo",
+      "example_sentence_en": "There is a bottle of oil in the bag.",
+      "example_sentence_pt": "Há uma garrafa de óleo na sacola."
+    },
+    {
+      "word_en": "a kilo of rice",
+      "word_pt": "um quilo de arroz",
+      "example_sentence_en": "How much is a kilo of rice?",
+      "example_sentence_pt": "Quanto custa um quilo de arroz?"
+    },
+    {
+      "word_en": "Where can I find the milk?",
+      "word_pt": "Onde eu encontro o leite?",
+      "example_sentence_en": "Hello, where can I find the milk?",
+      "example_sentence_pt": "Olá, onde eu encontro o leite?"
+    },
+    {
+      "word_en": "on sale",
+      "word_pt": "em promoção",
+      "example_sentence_en": "The cheese is on sale today.",
+      "example_sentence_pt": "O queijo está em promoção hoje."
+    },
+    {
+      "word_en": "my shopping list",
+      "word_pt": "minha lista de compras",
+      "example_sentence_en": "I forgot my shopping list at home.",
+      "example_sentence_pt": "Eu esqueci minha lista de compras em casa."
+    },
+    {
+      "word_en": "Do you need a bag?",
+      "word_pt": "Você precisa de uma sacola?",
+      "example_sentence_en": "That is ten euros. Do you need a bag?",
+      "example_sentence_pt": "São dez euros. Você precisa de uma sacola?"
+    }
+  ]
+}

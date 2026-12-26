@@ -1,7 +1,7 @@
-"""The advanced English and the French packs, checked phrase by phrase.
+"""The advanced English pack, the French one and the two "more" packs, phrase by phrase.
 
 `test_english_core_pack.py` covers the A1-A2 English pack. On top of the same
-shape checks this pins, for the two newer packs:
+shape checks this pins, for those four:
 
   - every level of the ladder has lessons, which is why the packs were written;
   - no phrase is repeated within a language, older lessons included, because the
@@ -14,7 +14,8 @@ And for every lesson file, the hand-written ones included:
   - the breakdown explains the words of the phrase, spelled the same way;
   - foreign text keeps its own accents. Five of the first six French lessons
     were published without any ("Je suis alle au marche"), and a pass that
-    restored Portuguese accents had put "há" and "comitê" into the others.
+    restored Portuguese accents had put "há" and "comitê" into the others;
+  - the example of a French lesson is French, not a note about it in English.
 """
 
 from __future__ import annotations
@@ -35,7 +36,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_lesson_packs import written_breakdown  # noqa: E402
 from english_advanced_pack_data import LESSONS as ENGLISH_ADVANCED_LESSONS  # noqa: E402
+from english_more_pack_data import LESSONS as ENGLISH_MORE_LESSONS  # noqa: E402
 from french_core_pack_data import LESSONS as FRENCH_LESSONS  # noqa: E402
+from french_more_pack_data import LESSONS as FRENCH_MORE_LESSONS  # noqa: E402
 from services.offline_question_service import (  # noqa: E402
     build_offline_choice_questions,
     build_offline_lesson_questions,
@@ -46,6 +49,8 @@ PHRASES_PER_LESSON = 8
 PACKS = [
     ("English", ENGLISH_ADVANCED_LESSONS, {level: 4 for level in range(5, 11)}),
     ("French", FRENCH_LESSONS, {**{level: 6 for level in range(1, 5)}, **{level: 2 for level in range(5, 11)}}),
+    ("English", ENGLISH_MORE_LESSONS, {1: 8, 2: 8, 3: 10, 4: 10, 5: 12, 6: 12, 7: 12, 8: 12, 9: 9, 10: 9}),
+    ("French", FRENCH_MORE_LESSONS, {1: 10, 2: 10, 3: 10, 4: 10, 5: 12, 6: 12, 7: 11, 8: 11, 9: 8, 10: 8}),
 ]
 BAND_BY_LEVEL = {1: "A1", 2: "A1", 3: "A2", 4: "A2", 5: "B1", 6: "B1", 7: "B2", 8: "B2", 9: "C1", 10: "C2"}
 NAME_IN_TITLE = {"English": "Inglês", "French": "Francês"}
@@ -180,8 +185,23 @@ def test_foreign_text_keeps_its_own_accents() -> None:
             require(slip is None, f"{path.name}: {slip and slip.group(0)!r} is misspelled in {text!r}")
 
 
+def test_the_example_is_in_the_language_of_the_phrase() -> None:
+    """The first lessons of the other languages carried a grammar note in English there."""
+
+    for path in sorted(LESSONS_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("target_language", "English") == "English":
+            continue
+        for item in data["items"]:
+            phrase = item["word_en"].rstrip("!?.").strip()
+            require(
+                phrase.casefold() in item["example_sentence_en"].casefold(),
+                f"{path.name}: the example does not use {phrase!r}: {item['example_sentence_en']!r}",
+            )
+
+
 def test_french_follows_french_typography() -> None:
-    for entry in FRENCH_LESSONS:
+    for entry in [*FRENCH_LESSONS, *FRENCH_MORE_LESSONS]:
         for phrase, _phrase_pt, example, _example_pt, _breakdown in entry["items"]:
             for text in (phrase, example):
                 require(not re.search(r"\S[!?;:]", text), f"{text!r} needs a space before its punctuation")
@@ -223,6 +243,7 @@ def run() -> None:
     test_no_phrase_is_repeated_within_a_language()
     test_every_breakdown_spells_the_phrase_the_same_way()
     test_foreign_text_keeps_its_own_accents()
+    test_the_example_is_in_the_language_of_the_phrase()
     test_french_follows_french_typography()
     test_each_lesson_fills_an_offline_question_bank()
     test_the_builder_refuses_a_breakdown_that_misses_a_word()

@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Poder e saber",
+  "theme": "Pouvoir e savoir",
+  "objective": "Dizer o que você sabe e o que consegue fazer.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je sais nager",
+        "phrase_pt": "Eu sei nadar",
+        "word_by_word": [
+          {
+            "en": "Je sais",
+            "pt": "eu sei"
+          },
+          {
+            "en": "nager",
+            "pt": "nadar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne sais pas conduire",
+        "phrase_pt": "Eu não sei dirigir",
+        "word_by_word": [
+          {
+            "en": "Je ne sais pas",
+            "pt": "eu não sei"
+          },
+          {
+            "en": "conduire",
+            "pt": "dirigir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle sait cuisiner",
+        "phrase_pt": "Ela sabe cozinhar",
+        "word_by_word": [
+          {
+            "en": "Elle sait",
+            "pt": "ela sabe"
+          },
+          {
+            "en": "cuisiner",
+            "pt": "cozinhar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu sais jouer de la guitare ?",
+        "phrase_pt": "Você sabe tocar violão?",
+        "word_by_word": [
+          {
+            "en": "Tu sais",
+            "pt": "você sabe"
+          },
+          {
+            "en": "jouer",
+            "pt": "tocar"
+          },
+          {
+            "en": "de la guitare",
+            "pt": "violão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je peux t'aider",
+        "phrase_pt": "Eu posso te ajudar",
+        "word_by_word": [
+          {
+            "en": "Je peux",
+            "pt": "eu posso"
+          },
+          {
+            "en": "t'aider",
+            "pt": "te ajudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On peut y aller à pied",
+        "phrase_pt": "Dá para ir a pé",
+        "word_by_word": [
+          {
+            "en": "On peut",
+            "pt": "a gente pode"
+          },
+          {
+            "en": "y aller",
+            "pt": "ir lá"
+          },
+          {
+            "en": "à pied",
+            "pt": "a pé"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu peux répéter ?",
+        "phrase_pt": "Você pode repetir?",
+        "word_by_word": [
+          {
+            "en": "Tu peux",
+            "pt": "você pode"
+          },
+          {
+            "en": "répéter",
+            "pt": "repetir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne peux pas ouvrir",
+        "phrase_pt": "Eu não consigo abrir",
+        "word_by_word": [
+          {
+            "en": "Je ne peux pas",
+            "pt": "eu não posso"
+          },
+          {
+            "en": "ouvrir",
+            "pt": "abrir"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je sais nager",
+      "word_pt": "Eu sei nadar",
+      "example_sentence_en": "Je sais nager, mais pas très bien.",
+      "example_sentence_pt": "Eu sei nadar, mas não muito bem."
+    },
+    {
+      "word_en": "Je ne sais pas conduire",
+      "word_pt": "Eu não sei dirigir",
+      "example_sentence_en": "Je ne sais pas conduire, alors je prends le bus.",
+      "example_sentence_pt": "Eu não sei dirigir, então pego o ônibus."
+    },
+    {
+      "word_en": "Elle sait cuisiner",
+      "word_pt": "Ela sabe cozinhar",
+      "example_sentence_en": "Elle sait cuisiner des plats italiens.",
+      "example_sentence_pt": "Ela sabe cozinhar pratos italianos."
+    },
+    {
+      "word_en": "Tu sais jouer de la guitare ?",
+      "word_pt": "Você sabe tocar violão?",
+      "example_sentence_en": "Et toi, tu sais jouer de la guitare ?",
+      "example_sentence_pt": "E você, sabe tocar violão?"
+    },
+    {
+      "word_en": "Je peux t'aider",
+      "word_pt": "Eu posso te ajudar",
+      "example_sentence_en": "Je peux t'aider, si tu veux.",
+      "example_sentence_pt": "Eu posso te ajudar, se você quiser."
+    },
+    {
+      "word_en": "On peut y aller à pied",
+      "word_pt": "Dá para ir a pé",
+      "example_sentence_en": "C'est tout près, on peut y aller à pied.",
+      "example_sentence_pt": "É bem perto, dá para ir a pé."
+    },
+    {
+      "word_en": "Tu peux répéter ?",
+      "word_pt": "Você pode repetir?",
+      "example_sentence_en": "Pardon, tu peux répéter ?",
+      "example_sentence_pt": "Desculpe, você pode repetir?"
+    },
+    {
+      "word_en": "Je ne peux pas ouvrir",
+      "word_pt": "Eu não consigo abrir",
+      "example_sentence_en": "Je ne peux pas ouvrir cette bouteille.",
+      "example_sentence_pt": "Eu não consigo abrir esta garrafa."
+    }
+  ]
+}

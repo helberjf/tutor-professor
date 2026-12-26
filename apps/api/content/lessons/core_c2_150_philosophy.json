@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C2 - Ética e argumentação",
+  "theme": "Filosofia",
+  "objective": "Sustentar um raciocínio abstrato.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a moral dilemma",
+        "phrase_pt": "um dilema moral",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "moral",
+            "pt": "moral"
+          },
+          {
+            "en": "dilemma",
+            "pt": "dilema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a slippery slope",
+        "phrase_pt": "um caminho perigoso",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "slippery",
+            "pt": "escorregadia"
+          },
+          {
+            "en": "slope",
+            "pt": "ladeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in the eye of the beholder",
+        "phrase_pt": "nos olhos de quem vê",
+        "word_by_word": [
+          {
+            "en": "in the eye",
+            "pt": "no olho"
+          },
+          {
+            "en": "of the beholder",
+            "pt": "de quem observa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "for the greater good",
+        "phrase_pt": "pelo bem maior",
+        "word_by_word": [
+          {
+            "en": "for",
+            "pt": "por"
+          },
+          {
+            "en": "the greater",
+            "pt": "o maior"
+          },
+          {
+            "en": "good",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a double-edged sword",
+        "phrase_pt": "uma arma de dois gumes",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "double-edged",
+            "pt": "de dois gumes"
+          },
+          {
+            "en": "sword",
+            "pt": "espada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "food for thought",
+        "phrase_pt": "algo para refletir",
+        "word_by_word": [
+          {
+            "en": "food",
+            "pt": "alimento"
+          },
+          {
+            "en": "for thought",
+            "pt": "para o pensamento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a means to an end",
+        "phrase_pt": "um meio para atingir um fim",
+        "word_by_word": [
+          {
+            "en": "a means",
+            "pt": "um meio"
+          },
+          {
+            "en": "to an end",
+            "pt": "para um fim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It stands to reason that",
+        "phrase_pt": "É lógico que",
+        "word_by_word": [
+          {
+            "en": "It stands",
+            "pt": "isso se sustenta"
+          },
+          {
+            "en": "to reason",
+            "pt": "pela razão"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a moral dilemma",
+      "word_pt": "um dilema moral",
+      "example_sentence_en": "The doctor faced a moral dilemma.",
+      "example_sentence_pt": "O médico enfrentou um dilema moral."
+    },
+    {
+      "word_en": "a slippery slope",
+      "word_pt": "um caminho perigoso",
+      "example_sentence_en": "Banning one book is a slippery slope.",
+      "example_sentence_pt": "Proibir um livro é um caminho perigoso."
+    },
+    {
+      "word_en": "in the eye of the beholder",
+      "word_pt": "nos olhos de quem vê",
+      "example_sentence_en": "Beauty is in the eye of the beholder.",
+      "example_sentence_pt": "A beleza está nos olhos de quem vê."
+    },
+    {
+      "word_en": "for the greater good",
+      "word_pt": "pelo bem maior",
+      "example_sentence_en": "He gave up his seat for the greater good.",
+      "example_sentence_pt": "Ele abriu mão do cargo pelo bem maior."
+    },
+    {
+      "word_en": "a double-edged sword",
+      "word_pt": "uma arma de dois gumes",
+      "example_sentence_en": "Fame is a double-edged sword.",
+      "example_sentence_pt": "A fama é uma arma de dois gumes."
+    },
+    {
+      "word_en": "food for thought",
+      "word_pt": "algo para refletir",
+      "example_sentence_en": "Your question gave me food for thought.",
+      "example_sentence_pt": "Sua pergunta me deu algo para refletir."
+    },
+    {
+      "word_en": "a means to an end",
+      "word_pt": "um meio para atingir um fim",
+      "example_sentence_en": "For him, money is only a means to an end.",
+      "example_sentence_pt": "Para ele, o dinheiro é só um meio para atingir um fim."
+    },
+    {
+      "word_en": "It stands to reason that",
+      "word_pt": "É lógico que",
+      "example_sentence_en": "It stands to reason that costs will rise.",
+      "example_sentence_pt": "É lógico que os custos vão subir."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Carro e estrada",
+  "theme": "Carro",
+  "objective": "Dirigir, abastecer e lidar com o trânsito.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "fill up the tank",
+        "phrase_pt": "encher o tanque",
+        "word_by_word": [
+          {
+            "en": "fill up",
+            "pt": "encher"
+          },
+          {
+            "en": "the tank",
+            "pt": "o tanque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a flat tyre",
+        "phrase_pt": "um pneu furado",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "flat",
+            "pt": "murcho"
+          },
+          {
+            "en": "tyre",
+            "pt": "pneu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a driving licence",
+        "phrase_pt": "uma carteira de motorista",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "driving",
+            "pt": "de motorista"
+          },
+          {
+            "en": "licence",
+            "pt": "carteira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Fasten your seat belt",
+        "phrase_pt": "Coloque o cinto de segurança",
+        "word_by_word": [
+          {
+            "en": "Fasten",
+            "pt": "prenda"
+          },
+          {
+            "en": "your seat belt",
+            "pt": "o seu cinto de segurança"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stuck in traffic",
+        "phrase_pt": "preso no trânsito",
+        "word_by_word": [
+          {
+            "en": "stuck",
+            "pt": "preso"
+          },
+          {
+            "en": "in traffic",
+            "pt": "no trânsito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the speed limit",
+        "phrase_pt": "o limite de velocidade",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "speed",
+            "pt": "de velocidade"
+          },
+          {
+            "en": "limit",
+            "pt": "limite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give me a lift",
+        "phrase_pt": "me dar uma carona",
+        "word_by_word": [
+          {
+            "en": "give",
+            "pt": "dar"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "a lift",
+            "pt": "uma carona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The car broke down",
+        "phrase_pt": "O carro quebrou",
+        "word_by_word": [
+          {
+            "en": "The car",
+            "pt": "o carro"
+          },
+          {
+            "en": "broke down",
+            "pt": "quebrou"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "fill up the tank",
+      "word_pt": "encher o tanque",
+      "example_sentence_en": "We should fill up the tank before the trip.",
+      "example_sentence_pt": "Deveríamos encher o tanque antes da viagem."
+    },
+    {
+      "word_en": "a flat tyre",
+      "word_pt": "um pneu furado",
+      "example_sentence_en": "We had a flat tyre on the motorway.",
+      "example_sentence_pt": "Tivemos um pneu furado na rodovia."
+    },
+    {
+      "word_en": "a driving licence",
+      "word_pt": "uma carteira de motorista",
+      "example_sentence_en": "You need a driving licence to rent a car.",
+      "example_sentence_pt": "Você precisa de uma carteira de motorista para alugar um carro."
+    },
+    {
+      "word_en": "Fasten your seat belt",
+      "word_pt": "Coloque o cinto de segurança",
+      "example_sentence_en": "Fasten your seat belt. We are leaving.",
+      "example_sentence_pt": "Coloque o cinto de segurança. Estamos saindo."
+    },
+    {
+      "word_en": "stuck in traffic",
+      "word_pt": "preso no trânsito",
+      "example_sentence_en": "Sorry, I am stuck in traffic.",
+      "example_sentence_pt": "Desculpe, estou preso no trânsito."
+    },
+    {
+      "word_en": "the speed limit",
+      "word_pt": "o limite de velocidade",
+      "example_sentence_en": "What is the speed limit here?",
+      "example_sentence_pt": "Qual é o limite de velocidade aqui?"
+    },
+    {
+      "word_en": "give me a lift",
+      "word_pt": "me dar uma carona",
+      "example_sentence_en": "Could you give me a lift to the station?",
+      "example_sentence_pt": "Você poderia me dar uma carona até a estação?"
+    },
+    {
+      "word_en": "The car broke down",
+      "word_pt": "O carro quebrou",
+      "example_sentence_en": "The car broke down in the middle of the road.",
+      "example_sentence_pt": "O carro quebrou no meio da estrada."
+    }
+  ]
+}

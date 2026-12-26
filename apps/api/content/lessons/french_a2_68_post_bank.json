@@ -1,0 +1,174 @@
+{
+  "title": "Francês A2 - No banco e no correio",
+  "theme": "Banco e correio",
+  "objective": "Resolver coisas simples no balcão.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "envoyer un colis",
+        "phrase_pt": "enviar uma encomenda",
+        "word_by_word": [
+          {
+            "en": "envoyer",
+            "pt": "enviar"
+          },
+          {
+            "en": "un colis",
+            "pt": "uma encomenda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un timbre",
+        "phrase_pt": "um selo",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "timbre",
+            "pt": "selo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "retirer de l'argent",
+        "phrase_pt": "sacar dinheiro",
+        "word_by_word": [
+          {
+            "en": "retirer",
+            "pt": "sacar"
+          },
+          {
+            "en": "de l'argent",
+            "pt": "dinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ouvrir un compte",
+        "phrase_pt": "abrir uma conta",
+        "word_by_word": [
+          {
+            "en": "ouvrir",
+            "pt": "abrir"
+          },
+          {
+            "en": "un compte",
+            "pt": "uma conta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pièce d'identité",
+        "phrase_pt": "um documento de identidade",
+        "word_by_word": [
+          {
+            "en": "une pièce",
+            "pt": "um documento"
+          },
+          {
+            "en": "d'identité",
+            "pt": "de identidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "remplir ce formulaire",
+        "phrase_pt": "preencher este formulário",
+        "word_by_word": [
+          {
+            "en": "remplir",
+            "pt": "preencher"
+          },
+          {
+            "en": "ce formulaire",
+            "pt": "este formulário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Signez ici",
+        "phrase_pt": "Assine aqui",
+        "word_by_word": [
+          {
+            "en": "Signez",
+            "pt": "assine"
+          },
+          {
+            "en": "ici",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire la queue",
+        "phrase_pt": "ficar na fila",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la queue",
+            "pt": "a fila"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "envoyer un colis",
+      "word_pt": "enviar uma encomenda",
+      "example_sentence_en": "Je voudrais envoyer un colis au Brésil.",
+      "example_sentence_pt": "Eu gostaria de enviar uma encomenda para o Brasil."
+    },
+    {
+      "word_en": "un timbre",
+      "word_pt": "um selo",
+      "example_sentence_en": "Il me faut un timbre pour cette lettre.",
+      "example_sentence_pt": "Preciso de um selo para esta carta."
+    },
+    {
+      "word_en": "retirer de l'argent",
+      "word_pt": "sacar dinheiro",
+      "example_sentence_en": "Où est-ce que je peux retirer de l'argent ?",
+      "example_sentence_pt": "Onde eu posso sacar dinheiro?"
+    },
+    {
+      "word_en": "ouvrir un compte",
+      "word_pt": "abrir uma conta",
+      "example_sentence_en": "Je voudrais ouvrir un compte ici.",
+      "example_sentence_pt": "Eu gostaria de abrir uma conta aqui."
+    },
+    {
+      "word_en": "une pièce d'identité",
+      "word_pt": "um documento de identidade",
+      "example_sentence_en": "Vous avez une pièce d'identité ?",
+      "example_sentence_pt": "Você tem um documento de identidade?"
+    },
+    {
+      "word_en": "remplir ce formulaire",
+      "word_pt": "preencher este formulário",
+      "example_sentence_en": "Vous devez remplir ce formulaire.",
+      "example_sentence_pt": "Você tem que preencher este formulário."
+    },
+    {
+      "word_en": "Signez ici",
+      "word_pt": "Assine aqui",
+      "example_sentence_en": "Signez ici, s'il vous plaît.",
+      "example_sentence_pt": "Assine aqui, por favor."
+    },
+    {
+      "word_en": "faire la queue",
+      "word_pt": "ficar na fila",
+      "example_sentence_en": "Il faut faire la queue au guichet.",
+      "example_sentence_pt": "É preciso ficar na fila do guichê."
+    }
+  ]
+}

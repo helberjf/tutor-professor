@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C1 - Comportamento e emoções",
+  "theme": "Psicologia",
+  "objective": "Falar com precisão do que as pessoas sentem.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a gut feeling",
+        "phrase_pt": "uma intuição",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "gut",
+            "pt": "visceral"
+          },
+          {
+            "en": "feeling",
+            "pt": "sensação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "peer pressure",
+        "phrase_pt": "pressão do grupo",
+        "word_by_word": [
+          {
+            "en": "peer",
+            "pt": "dos pares"
+          },
+          {
+            "en": "pressure",
+            "pt": "pressão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have a short fuse",
+        "phrase_pt": "ter pavio curto",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "ter"
+          },
+          {
+            "en": "a short",
+            "pt": "um curto"
+          },
+          {
+            "en": "fuse",
+            "pt": "pavio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "come to terms with the loss",
+        "phrase_pt": "aceitar a perda",
+        "word_by_word": [
+          {
+            "en": "come to terms with",
+            "pt": "aceitar"
+          },
+          {
+            "en": "the loss",
+            "pt": "a perda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "set boundaries",
+        "phrase_pt": "impor limites",
+        "word_by_word": [
+          {
+            "en": "set",
+            "pt": "estabelecer"
+          },
+          {
+            "en": "boundaries",
+            "pt": "limites"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a defence mechanism",
+        "phrase_pt": "um mecanismo de defesa",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "defence",
+            "pt": "de defesa"
+          },
+          {
+            "en": "mechanism",
+            "pt": "mecanismo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bottle up your feelings",
+        "phrase_pt": "guardar os sentimentos",
+        "word_by_word": [
+          {
+            "en": "bottle up",
+            "pt": "engarrafar"
+          },
+          {
+            "en": "your feelings",
+            "pt": "os seus sentimentos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give someone the benefit of the doubt",
+        "phrase_pt": "dar um voto de confiança a alguém",
+        "word_by_word": [
+          {
+            "en": "give",
+            "pt": "dar"
+          },
+          {
+            "en": "someone",
+            "pt": "a alguém"
+          },
+          {
+            "en": "the benefit",
+            "pt": "o benefício"
+          },
+          {
+            "en": "of the doubt",
+            "pt": "da dúvida"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a gut feeling",
+      "word_pt": "uma intuição",
+      "example_sentence_en": "I have a gut feeling that she is right.",
+      "example_sentence_pt": "Eu tenho uma intuição de que ela está certa."
+    },
+    {
+      "word_en": "peer pressure",
+      "word_pt": "pressão do grupo",
+      "example_sentence_en": "Teenagers often give in to peer pressure.",
+      "example_sentence_pt": "Adolescentes muitas vezes cedem à pressão do grupo."
+    },
+    {
+      "word_en": "have a short fuse",
+      "word_pt": "ter pavio curto",
+      "example_sentence_en": "Be patient, he is known to have a short fuse.",
+      "example_sentence_pt": "Tenha paciência, ele é conhecido por ter pavio curto."
+    },
+    {
+      "word_en": "come to terms with the loss",
+      "word_pt": "aceitar a perda",
+      "example_sentence_en": "It took him years to come to terms with the loss.",
+      "example_sentence_pt": "Ele levou anos para aceitar a perda."
+    },
+    {
+      "word_en": "set boundaries",
+      "word_pt": "impor limites",
+      "example_sentence_en": "Learning to set boundaries is healthy.",
+      "example_sentence_pt": "Aprender a impor limites é saudável."
+    },
+    {
+      "word_en": "a defence mechanism",
+      "word_pt": "um mecanismo de defesa",
+      "example_sentence_en": "Humour can be a defence mechanism.",
+      "example_sentence_pt": "O humor pode ser um mecanismo de defesa."
+    },
+    {
+      "word_en": "bottle up your feelings",
+      "word_pt": "guardar os sentimentos",
+      "example_sentence_en": "It is not good to bottle up your feelings.",
+      "example_sentence_pt": "Não é bom guardar os sentimentos."
+    },
+    {
+      "word_en": "give someone the benefit of the doubt",
+      "word_pt": "dar um voto de confiança a alguém",
+      "example_sentence_en": "Sometimes you have to give someone the benefit of the doubt.",
+      "example_sentence_pt": "Às vezes é preciso dar um voto de confiança a alguém."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Francês B2 - Arrependimentos",
+  "theme": "Condicional passado",
+  "objective": "Falar do que poderia ter sido diferente.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je n'aurais pas dû partir",
+        "phrase_pt": "Eu não deveria ter ido embora",
+        "word_by_word": [
+          {
+            "en": "Je n'aurais pas dû",
+            "pt": "eu não deveria ter"
+          },
+          {
+            "en": "partir",
+            "pt": "ido embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Si j'avais su",
+        "phrase_pt": "Se eu soubesse",
+        "word_by_word": [
+          {
+            "en": "Si",
+            "pt": "se"
+          },
+          {
+            "en": "j'avais su",
+            "pt": "eu tivesse sabido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu aurais pu me prévenir",
+        "phrase_pt": "Você poderia ter me avisado",
+        "word_by_word": [
+          {
+            "en": "Tu aurais pu",
+            "pt": "você poderia ter"
+          },
+          {
+            "en": "me prévenir",
+            "pt": "me avisar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il ne fallait pas",
+        "phrase_pt": "Não precisava",
+        "word_by_word": [
+          {
+            "en": "Il ne fallait",
+            "pt": "não era preciso"
+          },
+          {
+            "en": "pas",
+            "pt": "não"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je regrette d'avoir dit ça",
+        "phrase_pt": "Eu me arrependo de ter dito isso",
+        "word_by_word": [
+          {
+            "en": "Je regrette",
+            "pt": "eu me arrependo"
+          },
+          {
+            "en": "d'avoir dit",
+            "pt": "de ter dito"
+          },
+          {
+            "en": "ça",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On aurait mieux fait de rester",
+        "phrase_pt": "Teria sido melhor a gente ficar",
+        "word_by_word": [
+          {
+            "en": "On aurait",
+            "pt": "a gente teria"
+          },
+          {
+            "en": "mieux fait",
+            "pt": "feito melhor"
+          },
+          {
+            "en": "de rester",
+            "pt": "em ficar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est dommage qu'il soit parti",
+        "phrase_pt": "É uma pena que ele tenha ido embora",
+        "word_by_word": [
+          {
+            "en": "C'est dommage",
+            "pt": "é uma pena"
+          },
+          {
+            "en": "qu'il soit parti",
+            "pt": "que ele tenha ido embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sans toi, je n'aurais pas réussi",
+        "phrase_pt": "sem você, eu não teria conseguido",
+        "word_by_word": [
+          {
+            "en": "sans toi",
+            "pt": "sem você"
+          },
+          {
+            "en": "je n'aurais pas",
+            "pt": "eu não teria"
+          },
+          {
+            "en": "réussi",
+            "pt": "conseguido"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je n'aurais pas dû partir",
+      "word_pt": "Eu não deveria ter ido embora",
+      "example_sentence_en": "Je n'aurais pas dû partir sans te parler.",
+      "example_sentence_pt": "Eu não deveria ter ido embora sem falar com você."
+    },
+    {
+      "word_en": "Si j'avais su",
+      "word_pt": "Se eu soubesse",
+      "example_sentence_en": "Si j'avais su, je serais venu plus tôt.",
+      "example_sentence_pt": "Se eu soubesse, teria vindo mais cedo."
+    },
+    {
+      "word_en": "Tu aurais pu me prévenir",
+      "word_pt": "Você poderia ter me avisado",
+      "example_sentence_en": "Tu aurais pu me prévenir, j'ai attendu une heure !",
+      "example_sentence_pt": "Você poderia ter me avisado, esperei uma hora!"
+    },
+    {
+      "word_en": "Il ne fallait pas",
+      "word_pt": "Não precisava",
+      "example_sentence_en": "Des fleurs ? Oh, il ne fallait pas !",
+      "example_sentence_pt": "Flores? Ah, não precisava!"
+    },
+    {
+      "word_en": "Je regrette d'avoir dit ça",
+      "word_pt": "Eu me arrependo de ter dito isso",
+      "example_sentence_en": "Je regrette d'avoir dit ça devant elle.",
+      "example_sentence_pt": "Eu me arrependo de ter dito isso na frente dela."
+    },
+    {
+      "word_en": "On aurait mieux fait de rester",
+      "word_pt": "Teria sido melhor a gente ficar",
+      "example_sentence_en": "Quel temps ! On aurait mieux fait de rester.",
+      "example_sentence_pt": "Que tempo! Teria sido melhor a gente ficar."
+    },
+    {
+      "word_en": "C'est dommage qu'il soit parti",
+      "word_pt": "É uma pena que ele tenha ido embora",
+      "example_sentence_en": "C'est dommage qu'il soit parti si vite.",
+      "example_sentence_pt": "É uma pena que ele tenha ido embora tão rápido."
+    },
+    {
+      "word_en": "sans toi, je n'aurais pas réussi",
+      "word_pt": "sem você, eu não teria conseguido",
+      "example_sentence_en": "Merci : sans toi, je n'aurais pas réussi.",
+      "example_sentence_pt": "Obrigado: sem você, eu não teria conseguido."
+    }
+  ]
+}

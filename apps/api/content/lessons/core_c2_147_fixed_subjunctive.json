@@ -1,0 +1,178 @@
+{
+  "title": "Inglês C2 - Fórmulas fixas",
+  "theme": "Fórmulas fixas",
+  "objective": "Dominar expressões que guardam formas antigas do inglês.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Be that as it may",
+        "phrase_pt": "Seja como for",
+        "word_by_word": [
+          {
+            "en": "Be that",
+            "pt": "seja isso"
+          },
+          {
+            "en": "as it may",
+            "pt": "como for"
+          }
+        ]
+      },
+      {
+        "phrase_en": "come what may",
+        "phrase_pt": "aconteça o que acontecer",
+        "word_by_word": [
+          {
+            "en": "come",
+            "pt": "venha"
+          },
+          {
+            "en": "what may",
+            "pt": "o que vier"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Suffice it to say that",
+        "phrase_pt": "Basta dizer que",
+        "word_by_word": [
+          {
+            "en": "Suffice it",
+            "pt": "que baste"
+          },
+          {
+            "en": "to say that",
+            "pt": "dizer que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "if need be",
+        "phrase_pt": "se for preciso",
+        "word_by_word": [
+          {
+            "en": "if",
+            "pt": "se"
+          },
+          {
+            "en": "need",
+            "pt": "necessidade"
+          },
+          {
+            "en": "be",
+            "pt": "houver"
+          }
+        ]
+      },
+      {
+        "phrase_en": "as it were",
+        "phrase_pt": "por assim dizer",
+        "word_by_word": [
+          {
+            "en": "as",
+            "pt": "como"
+          },
+          {
+            "en": "it were",
+            "pt": "se fosse"
+          }
+        ]
+      },
+      {
+        "phrase_en": "God forbid",
+        "phrase_pt": "Deus me livre",
+        "word_by_word": [
+          {
+            "en": "God",
+            "pt": "Deus"
+          },
+          {
+            "en": "forbid",
+            "pt": "proíba"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lest we forget",
+        "phrase_pt": "para que não esqueçamos",
+        "word_by_word": [
+          {
+            "en": "lest",
+            "pt": "para que não"
+          },
+          {
+            "en": "we forget",
+            "pt": "esqueçamos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "So be it",
+        "phrase_pt": "Que assim seja",
+        "word_by_word": [
+          {
+            "en": "So",
+            "pt": "assim"
+          },
+          {
+            "en": "be it",
+            "pt": "seja"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Be that as it may",
+      "word_pt": "Seja como for",
+      "example_sentence_en": "Be that as it may, the rules still apply.",
+      "example_sentence_pt": "Seja como for, as regras continuam valendo."
+    },
+    {
+      "word_en": "come what may",
+      "word_pt": "aconteça o que acontecer",
+      "example_sentence_en": "I will be there, come what may.",
+      "example_sentence_pt": "Eu vou estar lá, aconteça o que acontecer."
+    },
+    {
+      "word_en": "Suffice it to say that",
+      "word_pt": "Basta dizer que",
+      "example_sentence_en": "Suffice it to say that we never went back.",
+      "example_sentence_pt": "Basta dizer que nunca mais voltamos."
+    },
+    {
+      "word_en": "if need be",
+      "word_pt": "se for preciso",
+      "example_sentence_en": "We can stay longer, if need be.",
+      "example_sentence_pt": "Podemos ficar mais tempo, se for preciso."
+    },
+    {
+      "word_en": "as it were",
+      "word_pt": "por assim dizer",
+      "example_sentence_en": "He is, as it were, the father of the project.",
+      "example_sentence_pt": "Ele é, por assim dizer, o pai do projeto."
+    },
+    {
+      "word_en": "God forbid",
+      "word_pt": "Deus me livre",
+      "example_sentence_en": "God forbid, what if the engine fails?",
+      "example_sentence_pt": "Deus me livre, e se o motor falhar?"
+    },
+    {
+      "word_en": "lest we forget",
+      "word_pt": "para que não esqueçamos",
+      "example_sentence_en": "We keep the letters, lest we forget.",
+      "example_sentence_pt": "Guardamos as cartas, para que não esqueçamos."
+    },
+    {
+      "word_en": "So be it",
+      "word_pt": "Que assim seja",
+      "example_sentence_en": "If they want a fight, so be it.",
+      "example_sentence_pt": "Se eles querem briga, que assim seja."
+    }
+  ]
+}

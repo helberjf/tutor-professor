@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Na farmácia",
+  "theme": "Farmácia",
+  "objective": "Explicar o que sente e entender o conselho.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "J'ai mal à la gorge",
+        "phrase_pt": "Estou com dor de garganta",
+        "word_by_word": [
+          {
+            "en": "J'ai mal",
+            "pt": "eu tenho dor"
+          },
+          {
+            "en": "à la gorge",
+            "pt": "na garganta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai le nez bouché",
+        "phrase_pt": "Estou com o nariz entupido",
+        "word_by_word": [
+          {
+            "en": "J'ai",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "le nez",
+            "pt": "o nariz"
+          },
+          {
+            "en": "bouché",
+            "pt": "entupido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis enrhumé",
+        "phrase_pt": "Estou resfriado",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "estou"
+          },
+          {
+            "en": "enrhumé",
+            "pt": "resfriado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un médicament contre la douleur",
+        "phrase_pt": "um remédio para dor",
+        "word_by_word": [
+          {
+            "en": "un médicament",
+            "pt": "um remédio"
+          },
+          {
+            "en": "contre",
+            "pt": "contra"
+          },
+          {
+            "en": "la douleur",
+            "pt": "a dor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "trois fois par jour",
+        "phrase_pt": "três vezes por dia",
+        "word_by_word": [
+          {
+            "en": "trois fois",
+            "pt": "três vezes"
+          },
+          {
+            "en": "par jour",
+            "pt": "por dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "après les repas",
+        "phrase_pt": "depois das refeições",
+        "word_by_word": [
+          {
+            "en": "après",
+            "pt": "depois de"
+          },
+          {
+            "en": "les repas",
+            "pt": "as refeições"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous avez une ordonnance ?",
+        "phrase_pt": "Você tem receita médica?",
+        "word_by_word": [
+          {
+            "en": "Vous avez",
+            "pt": "você tem"
+          },
+          {
+            "en": "une ordonnance",
+            "pt": "uma receita médica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une boîte de pansements",
+        "phrase_pt": "uma caixa de curativos",
+        "word_by_word": [
+          {
+            "en": "une boîte",
+            "pt": "uma caixa"
+          },
+          {
+            "en": "de pansements",
+            "pt": "de curativos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "J'ai mal à la gorge",
+      "word_pt": "Estou com dor de garganta",
+      "example_sentence_en": "Bonjour, j'ai mal à la gorge.",
+      "example_sentence_pt": "Olá, estou com dor de garganta."
+    },
+    {
+      "word_en": "J'ai le nez bouché",
+      "word_pt": "Estou com o nariz entupido",
+      "example_sentence_en": "J'ai le nez bouché depuis hier.",
+      "example_sentence_pt": "Estou com o nariz entupido desde ontem."
+    },
+    {
+      "word_en": "Je suis enrhumé",
+      "word_pt": "Estou resfriado",
+      "example_sentence_en": "Je suis enrhumé, je tousse beaucoup.",
+      "example_sentence_pt": "Estou resfriado, tusso muito."
+    },
+    {
+      "word_en": "un médicament contre la douleur",
+      "word_pt": "um remédio para dor",
+      "example_sentence_en": "Vous avez un médicament contre la douleur ?",
+      "example_sentence_pt": "Vocês têm um remédio para dor?"
+    },
+    {
+      "word_en": "trois fois par jour",
+      "word_pt": "três vezes por dia",
+      "example_sentence_en": "Prenez ce sirop trois fois par jour.",
+      "example_sentence_pt": "Tome este xarope três vezes por dia."
+    },
+    {
+      "word_en": "après les repas",
+      "word_pt": "depois das refeições",
+      "example_sentence_en": "C'est à prendre après les repas.",
+      "example_sentence_pt": "É para tomar depois das refeições."
+    },
+    {
+      "word_en": "Vous avez une ordonnance ?",
+      "word_pt": "Você tem receita médica?",
+      "example_sentence_en": "Pour ce produit, vous avez une ordonnance ?",
+      "example_sentence_pt": "Para este produto, você tem receita médica?"
+    },
+    {
+      "word_en": "une boîte de pansements",
+      "word_pt": "uma caixa de curativos",
+      "example_sentence_en": "Je voudrais aussi une boîte de pansements.",
+      "example_sentence_pt": "Eu queria também uma caixa de curativos."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Celular e computador",
+  "theme": "Tecnologia",
+  "objective": "Falar de aparelhos e de internet.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "charger mon téléphone",
+        "phrase_pt": "carregar meu celular",
+        "word_by_word": [
+          {
+            "en": "charger",
+            "pt": "carregar"
+          },
+          {
+            "en": "mon téléphone",
+            "pt": "meu telefone"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai cassé mon chargeur",
+        "phrase_pt": "Quebrei o meu carregador",
+        "word_by_word": [
+          {
+            "en": "J'ai cassé",
+            "pt": "eu quebrei"
+          },
+          {
+            "en": "mon chargeur",
+            "pt": "meu carregador"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le mot de passe",
+        "phrase_pt": "a senha",
+        "word_by_word": [
+          {
+            "en": "le mot",
+            "pt": "a palavra"
+          },
+          {
+            "en": "de passe",
+            "pt": "de acesso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La connexion est lente",
+        "phrase_pt": "A conexão está lenta",
+        "word_by_word": [
+          {
+            "en": "La connexion",
+            "pt": "a conexão"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "lente",
+            "pt": "lenta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "télécharger un fichier",
+        "phrase_pt": "baixar um arquivo",
+        "word_by_word": [
+          {
+            "en": "télécharger",
+            "pt": "baixar"
+          },
+          {
+            "en": "un fichier",
+            "pt": "um arquivo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "éteindre l'ordinateur",
+        "phrase_pt": "desligar o computador",
+        "word_by_word": [
+          {
+            "en": "éteindre",
+            "pt": "desligar"
+          },
+          {
+            "en": "l'ordinateur",
+            "pt": "o computador"
+          }
+        ]
+      },
+      {
+        "phrase_en": "envoyer un message",
+        "phrase_pt": "mandar uma mensagem",
+        "word_by_word": [
+          {
+            "en": "envoyer",
+            "pt": "mandar"
+          },
+          {
+            "en": "un message",
+            "pt": "uma mensagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Mon écran est cassé",
+        "phrase_pt": "Minha tela está quebrada",
+        "word_by_word": [
+          {
+            "en": "Mon écran",
+            "pt": "minha tela"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "cassé",
+            "pt": "quebrada"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "charger mon téléphone",
+      "word_pt": "carregar meu celular",
+      "example_sentence_en": "Je dois charger mon téléphone.",
+      "example_sentence_pt": "Eu tenho que carregar meu celular."
+    },
+    {
+      "word_en": "J'ai cassé mon chargeur",
+      "word_pt": "Quebrei o meu carregador",
+      "example_sentence_en": "Prête-moi le tien, j'ai cassé mon chargeur.",
+      "example_sentence_pt": "Me empreste o seu, quebrei o meu carregador."
+    },
+    {
+      "word_en": "le mot de passe",
+      "word_pt": "a senha",
+      "example_sentence_en": "J'ai oublié le mot de passe.",
+      "example_sentence_pt": "Eu esqueci a senha."
+    },
+    {
+      "word_en": "La connexion est lente",
+      "word_pt": "A conexão está lenta",
+      "example_sentence_en": "La connexion est lente aujourd'hui.",
+      "example_sentence_pt": "A conexão está lenta hoje."
+    },
+    {
+      "word_en": "télécharger un fichier",
+      "word_pt": "baixar um arquivo",
+      "example_sentence_en": "Clique ici pour télécharger un fichier.",
+      "example_sentence_pt": "Clique aqui para baixar um arquivo."
+    },
+    {
+      "word_en": "éteindre l'ordinateur",
+      "word_pt": "desligar o computador",
+      "example_sentence_en": "N'oublie pas d'éteindre l'ordinateur.",
+      "example_sentence_pt": "Não se esqueça de desligar o computador."
+    },
+    {
+      "word_en": "envoyer un message",
+      "word_pt": "mandar uma mensagem",
+      "example_sentence_en": "Je vais envoyer un message à Julie.",
+      "example_sentence_pt": "Vou mandar uma mensagem para a Julie."
+    },
+    {
+      "word_en": "Mon écran est cassé",
+      "word_pt": "Minha tela está quebrada",
+      "example_sentence_en": "Mon écran est cassé, je dois le réparer.",
+      "example_sentence_pt": "Minha tela está quebrada, tenho que consertar."
+    }
+  ]
+}

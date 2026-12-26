@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Com que frequência?",
+  "theme": "Frequência",
+  "objective": "Dizer com que frequência você faz algo.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I always have breakfast",
+        "phrase_pt": "Eu sempre tomo café da manhã",
+        "word_by_word": [
+          {
+            "en": "I always",
+            "pt": "eu sempre"
+          },
+          {
+            "en": "have",
+            "pt": "tomo"
+          },
+          {
+            "en": "breakfast",
+            "pt": "café da manhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I usually walk",
+        "phrase_pt": "Eu costumo ir a pé",
+        "word_by_word": [
+          {
+            "en": "I usually",
+            "pt": "eu normalmente"
+          },
+          {
+            "en": "walk",
+            "pt": "ando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She often calls me",
+        "phrase_pt": "Ela me liga com frequência",
+        "word_by_word": [
+          {
+            "en": "She often",
+            "pt": "ela com frequência"
+          },
+          {
+            "en": "calls",
+            "pt": "liga"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We sometimes eat out",
+        "phrase_pt": "Às vezes nós comemos fora",
+        "word_by_word": [
+          {
+            "en": "We sometimes",
+            "pt": "nós às vezes"
+          },
+          {
+            "en": "eat out",
+            "pt": "comemos fora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I never smoke",
+        "phrase_pt": "Eu nunca fumo",
+        "word_by_word": [
+          {
+            "en": "I never",
+            "pt": "eu nunca"
+          },
+          {
+            "en": "smoke",
+            "pt": "fumo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "once a week",
+        "phrase_pt": "uma vez por semana",
+        "word_by_word": [
+          {
+            "en": "once",
+            "pt": "uma vez"
+          },
+          {
+            "en": "a week",
+            "pt": "por semana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "twice a month",
+        "phrase_pt": "duas vezes por mês",
+        "word_by_word": [
+          {
+            "en": "twice",
+            "pt": "duas vezes"
+          },
+          {
+            "en": "a month",
+            "pt": "por mês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "How often do you train?",
+        "phrase_pt": "Com que frequência você treina?",
+        "word_by_word": [
+          {
+            "en": "How often",
+            "pt": "com que frequência"
+          },
+          {
+            "en": "do you train",
+            "pt": "você treina"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I always have breakfast",
+      "word_pt": "Eu sempre tomo café da manhã",
+      "example_sentence_en": "I always have breakfast at seven.",
+      "example_sentence_pt": "Eu sempre tomo café da manhã às sete."
+    },
+    {
+      "word_en": "I usually walk",
+      "word_pt": "Eu costumo ir a pé",
+      "example_sentence_en": "I usually walk to work.",
+      "example_sentence_pt": "Eu costumo ir a pé para o trabalho."
+    },
+    {
+      "word_en": "She often calls me",
+      "word_pt": "Ela me liga com frequência",
+      "example_sentence_en": "She often calls me at night.",
+      "example_sentence_pt": "Ela me liga com frequência à noite."
+    },
+    {
+      "word_en": "We sometimes eat out",
+      "word_pt": "Às vezes nós comemos fora",
+      "example_sentence_en": "We sometimes eat out on Fridays.",
+      "example_sentence_pt": "Às vezes nós comemos fora às sextas-feiras."
+    },
+    {
+      "word_en": "I never smoke",
+      "word_pt": "Eu nunca fumo",
+      "example_sentence_en": "I never smoke and I do not drink.",
+      "example_sentence_pt": "Eu nunca fumo e não bebo."
+    },
+    {
+      "word_en": "once a week",
+      "word_pt": "uma vez por semana",
+      "example_sentence_en": "I call my mother once a week.",
+      "example_sentence_pt": "Eu ligo para a minha mãe uma vez por semana."
+    },
+    {
+      "word_en": "twice a month",
+      "word_pt": "duas vezes por mês",
+      "example_sentence_en": "They meet twice a month.",
+      "example_sentence_pt": "Eles se encontram duas vezes por mês."
+    },
+    {
+      "word_en": "How often do you train?",
+      "word_pt": "Com que frequência você treina?",
+      "example_sentence_en": "You look strong. How often do you train?",
+      "example_sentence_pt": "Você parece forte. Com que frequência você treina?"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "title": "Francês A1 - Países e nacionalidades",
+  "theme": "Países",
+  "objective": "Dizer de onde são as pessoas.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je viens du Brésil",
+        "phrase_pt": "Eu venho do Brasil",
+        "word_by_word": [
+          {
+            "en": "Je viens",
+            "pt": "eu venho"
+          },
+          {
+            "en": "du Brésil",
+            "pt": "do Brasil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est français",
+        "phrase_pt": "Ele é francês",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "français",
+            "pt": "francês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est canadienne",
+        "phrase_pt": "Ela é canadense",
+        "word_by_word": [
+          {
+            "en": "Elle est",
+            "pt": "ela é"
+          },
+          {
+            "en": "canadienne",
+            "pt": "canadense"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous sommes portugais",
+        "phrase_pt": "Nós somos portugueses",
+        "word_by_word": [
+          {
+            "en": "Nous sommes",
+            "pt": "nós somos"
+          },
+          {
+            "en": "portugais",
+            "pt": "portugueses"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en France",
+        "phrase_pt": "na França",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "na"
+          },
+          {
+            "en": "France",
+            "pt": "França"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au Canada",
+        "phrase_pt": "no Canadá",
+        "word_by_word": [
+          {
+            "en": "au",
+            "pt": "no"
+          },
+          {
+            "en": "Canada",
+            "pt": "Canadá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "aux États-Unis",
+        "phrase_pt": "nos Estados Unidos",
+        "word_by_word": [
+          {
+            "en": "aux",
+            "pt": "nos"
+          },
+          {
+            "en": "États-Unis",
+            "pt": "Estados Unidos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous êtes de quel pays ?",
+        "phrase_pt": "De que país vocês são?",
+        "word_by_word": [
+          {
+            "en": "Vous êtes",
+            "pt": "vocês são"
+          },
+          {
+            "en": "de quel pays",
+            "pt": "de que país"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je viens du Brésil",
+      "word_pt": "Eu venho do Brasil",
+      "example_sentence_en": "Bonjour, je viens du Brésil.",
+      "example_sentence_pt": "Olá, eu venho do Brasil."
+    },
+    {
+      "word_en": "Il est français",
+      "word_pt": "Ele é francês",
+      "example_sentence_en": "Il est français, de Lyon.",
+      "example_sentence_pt": "Ele é francês, de Lyon."
+    },
+    {
+      "word_en": "Elle est canadienne",
+      "word_pt": "Ela é canadense",
+      "example_sentence_en": "Elle est canadienne et parle deux langues.",
+      "example_sentence_pt": "Ela é canadense e fala duas línguas."
+    },
+    {
+      "word_en": "Nous sommes portugais",
+      "word_pt": "Nós somos portugueses",
+      "example_sentence_en": "Nous sommes portugais, mais nous habitons ici.",
+      "example_sentence_pt": "Nós somos portugueses, mas moramos aqui."
+    },
+    {
+      "word_en": "en France",
+      "word_pt": "na França",
+      "example_sentence_en": "Mon frère habite en France.",
+      "example_sentence_pt": "Meu irmão mora na França."
+    },
+    {
+      "word_en": "au Canada",
+      "word_pt": "no Canadá",
+      "example_sentence_en": "On parle français au Canada.",
+      "example_sentence_pt": "Fala-se francês no Canadá."
+    },
+    {
+      "word_en": "aux États-Unis",
+      "word_pt": "nos Estados Unidos",
+      "example_sentence_en": "Ils travaillent aux États-Unis.",
+      "example_sentence_pt": "Eles trabalham nos Estados Unidos."
+    },
+    {
+      "word_en": "Vous êtes de quel pays ?",
+      "word_pt": "De que país vocês são?",
+      "example_sentence_en": "Et vous, vous êtes de quel pays ?",
+      "example_sentence_pt": "E vocês, de que país vocês são?"
+    }
+  ]
+}

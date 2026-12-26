@@ -1,0 +1,198 @@
+{
+  "title": "Francês B1 - Personalidade",
+  "theme": "Personalidade",
+  "objective": "Descrever o jeito de ser de alguém.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Elle a bon caractère",
+        "phrase_pt": "Ela tem bom gênio",
+        "word_by_word": [
+          {
+            "en": "Elle a",
+            "pt": "ela tem"
+          },
+          {
+            "en": "bon",
+            "pt": "bom"
+          },
+          {
+            "en": "caractère",
+            "pt": "gênio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est plutôt timide",
+        "phrase_pt": "Ele é mais para tímido",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "plutôt",
+            "pt": "um tanto"
+          },
+          {
+            "en": "timide",
+            "pt": "tímido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "têtu comme une mule",
+        "phrase_pt": "teimoso como uma mula",
+        "word_by_word": [
+          {
+            "en": "têtu",
+            "pt": "teimoso"
+          },
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "une mule",
+            "pt": "uma mula"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On peut compter sur lui",
+        "phrase_pt": "Dá para contar com ele",
+        "word_by_word": [
+          {
+            "en": "On peut",
+            "pt": "a gente pode"
+          },
+          {
+            "en": "compter",
+            "pt": "contar"
+          },
+          {
+            "en": "sur lui",
+            "pt": "com ele"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle a le sens de l'humour",
+        "phrase_pt": "Ela tem senso de humor",
+        "word_by_word": [
+          {
+            "en": "Elle a",
+            "pt": "ela tem"
+          },
+          {
+            "en": "le sens",
+            "pt": "o senso"
+          },
+          {
+            "en": "de l'humour",
+            "pt": "de humor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est de mauvaise humeur",
+        "phrase_pt": "Ele está de mau humor",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele está"
+          },
+          {
+            "en": "de mauvaise",
+            "pt": "de mau"
+          },
+          {
+            "en": "humeur",
+            "pt": "humor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "quelqu'un de généreux",
+        "phrase_pt": "alguém generoso",
+        "word_by_word": [
+          {
+            "en": "quelqu'un",
+            "pt": "alguém"
+          },
+          {
+            "en": "de généreux",
+            "pt": "generoso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il se plaint tout le temps",
+        "phrase_pt": "Ele reclama o tempo todo",
+        "word_by_word": [
+          {
+            "en": "Il se plaint",
+            "pt": "ele se queixa"
+          },
+          {
+            "en": "tout le temps",
+            "pt": "o tempo todo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Elle a bon caractère",
+      "word_pt": "Ela tem bom gênio",
+      "example_sentence_en": "Elle a bon caractère et ne se fâche jamais.",
+      "example_sentence_pt": "Ela tem bom gênio e nunca se irrita."
+    },
+    {
+      "word_en": "Il est plutôt timide",
+      "word_pt": "Ele é mais para tímido",
+      "example_sentence_en": "Il est plutôt timide avec les inconnus.",
+      "example_sentence_pt": "Ele é mais para tímido com desconhecidos."
+    },
+    {
+      "word_en": "têtu comme une mule",
+      "word_pt": "teimoso como uma mula",
+      "example_sentence_en": "Mon frère est têtu comme une mule.",
+      "example_sentence_pt": "Meu irmão é teimoso como uma mula."
+    },
+    {
+      "word_en": "On peut compter sur lui",
+      "word_pt": "Dá para contar com ele",
+      "example_sentence_en": "Il tient parole, on peut compter sur lui.",
+      "example_sentence_pt": "Ele cumpre o que diz, dá para contar com ele."
+    },
+    {
+      "word_en": "Elle a le sens de l'humour",
+      "word_pt": "Ela tem senso de humor",
+      "example_sentence_en": "Elle a le sens de l'humour et rit de tout.",
+      "example_sentence_pt": "Ela tem senso de humor e ri de tudo."
+    },
+    {
+      "word_en": "Il est de mauvaise humeur",
+      "word_pt": "Ele está de mau humor",
+      "example_sentence_en": "Il est de mauvaise humeur ce matin.",
+      "example_sentence_pt": "Ele está de mau humor hoje de manhã."
+    },
+    {
+      "word_en": "quelqu'un de généreux",
+      "word_pt": "alguém generoso",
+      "example_sentence_en": "Ton père est quelqu'un de généreux.",
+      "example_sentence_pt": "Seu pai é alguém generoso."
+    },
+    {
+      "word_en": "Il se plaint tout le temps",
+      "word_pt": "Ele reclama o tempo todo",
+      "example_sentence_en": "Il se plaint tout le temps de son travail.",
+      "example_sentence_pt": "Ele reclama o tempo todo do trabalho."
+    }
+  ]
+}

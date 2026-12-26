@@ -1,0 +1,186 @@
+{
+  "title": "Francês B2 - Boatos e segredos",
+  "theme": "Boatos",
+  "objective": "Contar o que ouviu sem garantir que é verdade.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il paraît que",
+        "phrase_pt": "Dizem que",
+        "word_by_word": [
+          {
+            "en": "Il paraît",
+            "pt": "parece"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "entre nous",
+        "phrase_pt": "cá entre nós",
+        "word_by_word": [
+          {
+            "en": "entre",
+            "pt": "entre"
+          },
+          {
+            "en": "nous",
+            "pt": "nós"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vendre la mèche",
+        "phrase_pt": "dar com a língua nos dentes",
+        "word_by_word": [
+          {
+            "en": "vendre",
+            "pt": "vender"
+          },
+          {
+            "en": "la mèche",
+            "pt": "o pavio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai entendu dire que",
+        "phrase_pt": "Ouvi dizer que",
+        "word_by_word": [
+          {
+            "en": "J'ai entendu",
+            "pt": "eu ouvi"
+          },
+          {
+            "en": "dire",
+            "pt": "dizer"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Motus et bouche cousue !",
+        "phrase_pt": "Bico calado!",
+        "word_by_word": [
+          {
+            "en": "Motus",
+            "pt": "silêncio"
+          },
+          {
+            "en": "et bouche",
+            "pt": "e boca"
+          },
+          {
+            "en": "cousue",
+            "pt": "costurada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le secret a été éventé",
+        "phrase_pt": "O segredo vazou",
+        "word_by_word": [
+          {
+            "en": "Le secret",
+            "pt": "o segredo"
+          },
+          {
+            "en": "a été",
+            "pt": "foi"
+          },
+          {
+            "en": "éventé",
+            "pt": "revelado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans le dos des gens",
+        "phrase_pt": "pelas costas das pessoas",
+        "word_by_word": [
+          {
+            "en": "dans le dos",
+            "pt": "nas costas"
+          },
+          {
+            "en": "des gens",
+            "pt": "das pessoas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il aurait menti",
+        "phrase_pt": "Ele teria mentido",
+        "word_by_word": [
+          {
+            "en": "Il aurait",
+            "pt": "ele teria"
+          },
+          {
+            "en": "menti",
+            "pt": "mentido"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il paraît que",
+      "word_pt": "Dizem que",
+      "example_sentence_en": "Il paraît que le directeur va partir.",
+      "example_sentence_pt": "Dizem que o diretor vai sair."
+    },
+    {
+      "word_en": "entre nous",
+      "word_pt": "cá entre nós",
+      "example_sentence_en": "Entre nous, je n'y crois pas.",
+      "example_sentence_pt": "Cá entre nós, eu não acredito nisso."
+    },
+    {
+      "word_en": "vendre la mèche",
+      "word_pt": "dar com a língua nos dentes",
+      "example_sentence_en": "C'est une surprise, il ne faut pas vendre la mèche.",
+      "example_sentence_pt": "É uma surpresa, não se pode dar com a língua nos dentes."
+    },
+    {
+      "word_en": "J'ai entendu dire que",
+      "word_pt": "Ouvi dizer que",
+      "example_sentence_en": "J'ai entendu dire que vous déménagez.",
+      "example_sentence_pt": "Ouvi dizer que vocês vão se mudar."
+    },
+    {
+      "word_en": "Motus et bouche cousue !",
+      "word_pt": "Bico calado!",
+      "example_sentence_en": "C'est un secret. Motus et bouche cousue !",
+      "example_sentence_pt": "É um segredo. Bico calado!"
+    },
+    {
+      "word_en": "Le secret a été éventé",
+      "word_pt": "O segredo vazou",
+      "example_sentence_en": "Tout le monde est au courant, le secret a été éventé.",
+      "example_sentence_pt": "Todo mundo está sabendo, o segredo vazou."
+    },
+    {
+      "word_en": "dans le dos des gens",
+      "word_pt": "pelas costas das pessoas",
+      "example_sentence_en": "Je n'aime pas qu'on parle dans le dos des gens.",
+      "example_sentence_pt": "Eu não gosto que falem pelas costas das pessoas."
+    },
+    {
+      "word_en": "Il aurait menti",
+      "word_pt": "Ele teria mentido",
+      "example_sentence_en": "Selon la presse, il aurait menti aux juges.",
+      "example_sentence_pt": "Segundo a imprensa, ele teria mentido aos juízes."
+    }
+  ]
+}

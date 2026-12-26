@@ -1,0 +1,186 @@
+{
+  "title": "Inglês B1 - Pedir informações na rua",
+  "theme": "Informações",
+  "objective": "Perguntar o caminho e entender a resposta.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Could you tell me where the bank is?",
+        "phrase_pt": "Você poderia me dizer onde fica o banco?",
+        "word_by_word": [
+          {
+            "en": "Could you tell me",
+            "pt": "você poderia me dizer"
+          },
+          {
+            "en": "where",
+            "pt": "onde"
+          },
+          {
+            "en": "the bank is",
+            "pt": "fica o banco"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Do you know if it is open?",
+        "phrase_pt": "Você sabe se está aberto?",
+        "word_by_word": [
+          {
+            "en": "Do you know",
+            "pt": "você sabe"
+          },
+          {
+            "en": "if",
+            "pt": "se"
+          },
+          {
+            "en": "it is open",
+            "pt": "está aberto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have no idea",
+        "phrase_pt": "Não faço ideia",
+        "word_by_word": [
+          {
+            "en": "I have",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "no idea",
+            "pt": "nenhuma ideia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Follow the signs",
+        "phrase_pt": "Siga as placas",
+        "word_by_word": [
+          {
+            "en": "Follow",
+            "pt": "siga"
+          },
+          {
+            "en": "the signs",
+            "pt": "as placas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is on your right",
+        "phrase_pt": "Fica à sua direita",
+        "word_by_word": [
+          {
+            "en": "It is",
+            "pt": "fica"
+          },
+          {
+            "en": "on your right",
+            "pt": "à sua direita"
+          }
+        ]
+      },
+      {
+        "phrase_en": "about ten minutes on foot",
+        "phrase_pt": "uns dez minutos a pé",
+        "word_by_word": [
+          {
+            "en": "about",
+            "pt": "uns"
+          },
+          {
+            "en": "ten minutes",
+            "pt": "dez minutos"
+          },
+          {
+            "en": "on foot",
+            "pt": "a pé"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You cannot miss it",
+        "phrase_pt": "Não tem como errar",
+        "word_by_word": [
+          {
+            "en": "You cannot",
+            "pt": "você não pode"
+          },
+          {
+            "en": "miss it",
+            "pt": "deixar de ver"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You are going the wrong way",
+        "phrase_pt": "Você está indo para o lado errado",
+        "word_by_word": [
+          {
+            "en": "You are going",
+            "pt": "você está indo"
+          },
+          {
+            "en": "the wrong way",
+            "pt": "pelo caminho errado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Could you tell me where the bank is?",
+      "word_pt": "Você poderia me dizer onde fica o banco?",
+      "example_sentence_en": "Excuse me, could you tell me where the bank is?",
+      "example_sentence_pt": "Com licença, você poderia me dizer onde fica o banco?"
+    },
+    {
+      "word_en": "Do you know if it is open?",
+      "word_pt": "Você sabe se está aberto?",
+      "example_sentence_en": "The pharmacy is near here. Do you know if it is open?",
+      "example_sentence_pt": "A farmácia é aqui perto. Você sabe se está aberta?"
+    },
+    {
+      "word_en": "I have no idea",
+      "word_pt": "Não faço ideia",
+      "example_sentence_en": "Sorry, I have no idea. I am not from here.",
+      "example_sentence_pt": "Desculpe, não faço ideia. Não sou daqui."
+    },
+    {
+      "word_en": "Follow the signs",
+      "word_pt": "Siga as placas",
+      "example_sentence_en": "Follow the signs to the city centre.",
+      "example_sentence_pt": "Siga as placas para o centro da cidade."
+    },
+    {
+      "word_en": "It is on your right",
+      "word_pt": "Fica à sua direita",
+      "example_sentence_en": "Go past the church. It is on your right.",
+      "example_sentence_pt": "Passe pela igreja. Fica à sua direita."
+    },
+    {
+      "word_en": "about ten minutes on foot",
+      "word_pt": "uns dez minutos a pé",
+      "example_sentence_en": "The museum is about ten minutes on foot from here.",
+      "example_sentence_pt": "O museu fica a uns dez minutos a pé daqui."
+    },
+    {
+      "word_en": "You cannot miss it",
+      "word_pt": "Não tem como errar",
+      "example_sentence_en": "It is a huge red building. You cannot miss it.",
+      "example_sentence_pt": "É um prédio vermelho enorme. Não tem como errar."
+    },
+    {
+      "word_en": "You are going the wrong way",
+      "word_pt": "Você está indo para o lado errado",
+      "example_sentence_en": "I am afraid you are going the wrong way.",
+      "example_sentence_pt": "Receio que você esteja indo para o lado errado."
+    }
+  ]
+}

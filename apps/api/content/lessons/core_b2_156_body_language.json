@@ -1,0 +1,174 @@
+{
+  "title": "Inglês B2 - Linguagem corporal",
+  "theme": "Linguagem corporal",
+  "objective": "Descrever gestos e o que eles revelam.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "roll your eyes",
+        "phrase_pt": "revirar os olhos",
+        "word_by_word": [
+          {
+            "en": "roll",
+            "pt": "revirar"
+          },
+          {
+            "en": "your eyes",
+            "pt": "os seus olhos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "raise an eyebrow",
+        "phrase_pt": "levantar a sobrancelha",
+        "word_by_word": [
+          {
+            "en": "raise",
+            "pt": "levantar"
+          },
+          {
+            "en": "an eyebrow",
+            "pt": "uma sobrancelha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "shrug your shoulders",
+        "phrase_pt": "dar de ombros",
+        "word_by_word": [
+          {
+            "en": "shrug",
+            "pt": "encolher"
+          },
+          {
+            "en": "your shoulders",
+            "pt": "os seus ombros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cross your arms",
+        "phrase_pt": "cruzar os braços",
+        "word_by_word": [
+          {
+            "en": "cross",
+            "pt": "cruzar"
+          },
+          {
+            "en": "your arms",
+            "pt": "os seus braços"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoid eye contact",
+        "phrase_pt": "evitar contato visual",
+        "word_by_word": [
+          {
+            "en": "avoid",
+            "pt": "evitar"
+          },
+          {
+            "en": "eye contact",
+            "pt": "contato visual"
+          }
+        ]
+      },
+      {
+        "phrase_en": "nod your head",
+        "phrase_pt": "fazer que sim com a cabeça",
+        "word_by_word": [
+          {
+            "en": "nod",
+            "pt": "balançar para cima e para baixo"
+          },
+          {
+            "en": "your head",
+            "pt": "a sua cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "keep a straight face",
+        "phrase_pt": "segurar o riso",
+        "word_by_word": [
+          {
+            "en": "keep",
+            "pt": "manter"
+          },
+          {
+            "en": "a straight face",
+            "pt": "uma cara séria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give a thumbs up",
+        "phrase_pt": "fazer sinal de positivo",
+        "word_by_word": [
+          {
+            "en": "give",
+            "pt": "dar"
+          },
+          {
+            "en": "a thumbs up",
+            "pt": "um polegar para cima"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "roll your eyes",
+      "word_pt": "revirar os olhos",
+      "example_sentence_en": "Do not roll your eyes at me!",
+      "example_sentence_pt": "Não revire os olhos para mim!"
+    },
+    {
+      "word_en": "raise an eyebrow",
+      "word_pt": "levantar a sobrancelha",
+      "example_sentence_en": "That outfit will make people raise an eyebrow.",
+      "example_sentence_pt": "Essa roupa vai fazer as pessoas levantarem a sobrancelha."
+    },
+    {
+      "word_en": "shrug your shoulders",
+      "word_pt": "dar de ombros",
+      "example_sentence_en": "If you do not know, just shrug your shoulders.",
+      "example_sentence_pt": "Se você não sabe, apenas dê de ombros."
+    },
+    {
+      "word_en": "cross your arms",
+      "word_pt": "cruzar os braços",
+      "example_sentence_en": "When you cross your arms, you look defensive.",
+      "example_sentence_pt": "Quando você cruza os braços, parece estar na defensiva."
+    },
+    {
+      "word_en": "avoid eye contact",
+      "word_pt": "evitar contato visual",
+      "example_sentence_en": "Nervous people often avoid eye contact.",
+      "example_sentence_pt": "Pessoas nervosas muitas vezes evitam contato visual."
+    },
+    {
+      "word_en": "nod your head",
+      "word_pt": "fazer que sim com a cabeça",
+      "example_sentence_en": "Nod your head if you understand.",
+      "example_sentence_pt": "Faça que sim com a cabeça se você entende."
+    },
+    {
+      "word_en": "keep a straight face",
+      "word_pt": "segurar o riso",
+      "example_sentence_en": "It was so funny that I could not keep a straight face.",
+      "example_sentence_pt": "Foi tão engraçado que eu não consegui segurar o riso."
+    },
+    {
+      "word_en": "give a thumbs up",
+      "word_pt": "fazer sinal de positivo",
+      "example_sentence_en": "The pilot turned to give a thumbs up.",
+      "example_sentence_pt": "O piloto se virou para fazer sinal de positivo."
+    }
+  ]
+}

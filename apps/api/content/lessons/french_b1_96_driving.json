@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Carro e estrada",
+  "theme": "Carro",
+  "objective": "Dirigir, abastecer e lidar com o trânsito.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire le plein",
+        "phrase_pt": "encher o tanque",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "le plein",
+            "pt": "o cheio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un pneu crevé",
+        "phrase_pt": "um pneu furado",
+        "word_by_word": [
+          {
+            "en": "un pneu",
+            "pt": "um pneu"
+          },
+          {
+            "en": "crevé",
+            "pt": "furado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le permis de conduire",
+        "phrase_pt": "a carteira de motorista",
+        "word_by_word": [
+          {
+            "en": "le permis",
+            "pt": "a licença"
+          },
+          {
+            "en": "de conduire",
+            "pt": "de dirigir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Mets ta ceinture",
+        "phrase_pt": "Coloque o cinto",
+        "word_by_word": [
+          {
+            "en": "Mets",
+            "pt": "coloque"
+          },
+          {
+            "en": "ta ceinture",
+            "pt": "o seu cinto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être coincé dans les bouchons",
+        "phrase_pt": "ficar preso no trânsito",
+        "word_by_word": [
+          {
+            "en": "être coincé",
+            "pt": "estar preso"
+          },
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "les bouchons",
+            "pt": "os engarrafamentos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se garer devant l'immeuble",
+        "phrase_pt": "estacionar na frente do prédio",
+        "word_by_word": [
+          {
+            "en": "se garer",
+            "pt": "estacionar"
+          },
+          {
+            "en": "devant",
+            "pt": "na frente de"
+          },
+          {
+            "en": "l'immeuble",
+            "pt": "o prédio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La voiture est tombée en panne",
+        "phrase_pt": "O carro quebrou",
+        "word_by_word": [
+          {
+            "en": "La voiture",
+            "pt": "o carro"
+          },
+          {
+            "en": "est tombée",
+            "pt": "caiu"
+          },
+          {
+            "en": "en panne",
+            "pt": "em pane"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu peux me déposer à la gare ?",
+        "phrase_pt": "Você pode me deixar na estação?",
+        "word_by_word": [
+          {
+            "en": "Tu peux",
+            "pt": "você pode"
+          },
+          {
+            "en": "me déposer",
+            "pt": "me deixar"
+          },
+          {
+            "en": "à la gare",
+            "pt": "na estação"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire le plein",
+      "word_pt": "encher o tanque",
+      "example_sentence_en": "Il faut faire le plein avant de partir.",
+      "example_sentence_pt": "É preciso encher o tanque antes de sair."
+    },
+    {
+      "word_en": "un pneu crevé",
+      "word_pt": "um pneu furado",
+      "example_sentence_en": "J'ai un pneu crevé, je serai en retard.",
+      "example_sentence_pt": "Estou com um pneu furado, vou me atrasar."
+    },
+    {
+      "word_en": "le permis de conduire",
+      "word_pt": "a carteira de motorista",
+      "example_sentence_en": "Elle vient d'avoir le permis de conduire.",
+      "example_sentence_pt": "Ela acabou de tirar a carteira de motorista."
+    },
+    {
+      "word_en": "Mets ta ceinture",
+      "word_pt": "Coloque o cinto",
+      "example_sentence_en": "Mets ta ceinture, on démarre.",
+      "example_sentence_pt": "Coloque o cinto, estamos saindo."
+    },
+    {
+      "word_en": "être coincé dans les bouchons",
+      "word_pt": "ficar preso no trânsito",
+      "example_sentence_en": "Je déteste être coincé dans les bouchons.",
+      "example_sentence_pt": "Eu detesto ficar preso no trânsito."
+    },
+    {
+      "word_en": "se garer devant l'immeuble",
+      "word_pt": "estacionar na frente do prédio",
+      "example_sentence_en": "Il est interdit de se garer devant l'immeuble.",
+      "example_sentence_pt": "É proibido estacionar na frente do prédio."
+    },
+    {
+      "word_en": "La voiture est tombée en panne",
+      "word_pt": "O carro quebrou",
+      "example_sentence_en": "La voiture est tombée en panne sur l'autoroute.",
+      "example_sentence_pt": "O carro quebrou na rodovia."
+    },
+    {
+      "word_en": "Tu peux me déposer à la gare ?",
+      "word_pt": "Você pode me deixar na estação?",
+      "example_sentence_en": "C'est sur ta route, tu peux me déposer à la gare ?",
+      "example_sentence_pt": "É no seu caminho, você pode me deixar na estação?"
+    }
+  ]
+}

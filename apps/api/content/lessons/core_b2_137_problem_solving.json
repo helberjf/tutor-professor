@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Resolver problemas",
+  "theme": "Solução de problemas",
+  "objective": "Falar de causas, tentativas e saídas.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "get to the bottom of it",
+        "phrase_pt": "descobrir a causa disso",
+        "word_by_word": [
+          {
+            "en": "get to",
+            "pt": "chegar a"
+          },
+          {
+            "en": "the bottom",
+            "pt": "o fundo"
+          },
+          {
+            "en": "of it",
+            "pt": "disso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "think outside the box",
+        "phrase_pt": "pensar fora da caixa",
+        "word_by_word": [
+          {
+            "en": "think",
+            "pt": "pensar"
+          },
+          {
+            "en": "outside",
+            "pt": "fora de"
+          },
+          {
+            "en": "the box",
+            "pt": "a caixa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a temporary fix",
+        "phrase_pt": "uma solução provisória",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "temporary",
+            "pt": "provisória"
+          },
+          {
+            "en": "fix",
+            "pt": "solução"
+          }
+        ]
+      },
+      {
+        "phrase_en": "by trial and error",
+        "phrase_pt": "por tentativa e erro",
+        "word_by_word": [
+          {
+            "en": "by",
+            "pt": "por"
+          },
+          {
+            "en": "trial",
+            "pt": "tentativa"
+          },
+          {
+            "en": "and error",
+            "pt": "e erro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "weigh up the options",
+        "phrase_pt": "avaliar as opções",
+        "word_by_word": [
+          {
+            "en": "weigh up",
+            "pt": "pesar"
+          },
+          {
+            "en": "the options",
+            "pt": "as opções"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a stumbling block",
+        "phrase_pt": "um obstáculo",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "stumbling block",
+            "pt": "obstáculo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "back to square one",
+        "phrase_pt": "de volta à estaca zero",
+        "word_by_word": [
+          {
+            "en": "back to",
+            "pt": "de volta a"
+          },
+          {
+            "en": "square one",
+            "pt": "a casa número um"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is more to it than that",
+        "phrase_pt": "Não é só isso",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "more to it",
+            "pt": "mais nisso"
+          },
+          {
+            "en": "than that",
+            "pt": "do que isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "get to the bottom of it",
+      "word_pt": "descobrir a causa disso",
+      "example_sentence_en": "Something is wrong, and I will get to the bottom of it.",
+      "example_sentence_pt": "Tem algo errado, e eu vou descobrir a causa disso."
+    },
+    {
+      "word_en": "think outside the box",
+      "word_pt": "pensar fora da caixa",
+      "example_sentence_en": "We need people who think outside the box.",
+      "example_sentence_pt": "Precisamos de pessoas que pensem fora da caixa."
+    },
+    {
+      "word_en": "a temporary fix",
+      "word_pt": "uma solução provisória",
+      "example_sentence_en": "Tape is only a temporary fix.",
+      "example_sentence_pt": "Fita adesiva é só uma solução provisória."
+    },
+    {
+      "word_en": "by trial and error",
+      "word_pt": "por tentativa e erro",
+      "example_sentence_en": "He learned to cook by trial and error.",
+      "example_sentence_pt": "Ele aprendeu a cozinhar por tentativa e erro."
+    },
+    {
+      "word_en": "weigh up the options",
+      "word_pt": "avaliar as opções",
+      "example_sentence_en": "Take a day to weigh up the options.",
+      "example_sentence_pt": "Tire um dia para avaliar as opções."
+    },
+    {
+      "word_en": "a stumbling block",
+      "word_pt": "um obstáculo",
+      "example_sentence_en": "The price is still a stumbling block.",
+      "example_sentence_pt": "O preço ainda é um obstáculo."
+    },
+    {
+      "word_en": "back to square one",
+      "word_pt": "de volta à estaca zero",
+      "example_sentence_en": "The test failed, so we are back to square one.",
+      "example_sentence_pt": "O teste falhou, então estamos de volta à estaca zero."
+    },
+    {
+      "word_en": "There is more to it than that",
+      "word_pt": "Não é só isso",
+      "example_sentence_en": "It seems simple, but there is more to it than that.",
+      "example_sentence_pt": "Parece simples, mas não é só isso."
+    }
+  ]
+}

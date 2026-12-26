@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Gerúndio ou infinitivo?",
+  "theme": "Gerúndio e infinitivo",
+  "objective": "Ver como a forma do verbo muda o sentido.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I remember locking the door",
+        "phrase_pt": "Eu me lembro de ter trancado a porta",
+        "word_by_word": [
+          {
+            "en": "I remember",
+            "pt": "eu me lembro de"
+          },
+          {
+            "en": "locking",
+            "pt": "ter trancado"
+          },
+          {
+            "en": "the door",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Remember to lock the door",
+        "phrase_pt": "Lembre-se de trancar a porta",
+        "word_by_word": [
+          {
+            "en": "Remember",
+            "pt": "lembre-se"
+          },
+          {
+            "en": "to lock",
+            "pt": "de trancar"
+          },
+          {
+            "en": "the door",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I stopped to rest",
+        "phrase_pt": "Eu parei para descansar",
+        "word_by_word": [
+          {
+            "en": "I stopped",
+            "pt": "eu parei"
+          },
+          {
+            "en": "to rest",
+            "pt": "para descansar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I stopped eating meat",
+        "phrase_pt": "Eu parei de comer carne",
+        "word_by_word": [
+          {
+            "en": "I stopped",
+            "pt": "eu parei"
+          },
+          {
+            "en": "eating",
+            "pt": "de comer"
+          },
+          {
+            "en": "meat",
+            "pt": "carne"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Try restarting it",
+        "phrase_pt": "Tente reiniciar",
+        "word_by_word": [
+          {
+            "en": "Try",
+            "pt": "tente"
+          },
+          {
+            "en": "restarting",
+            "pt": "reiniciar"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I cannot help laughing",
+        "phrase_pt": "Não consigo segurar o riso",
+        "word_by_word": [
+          {
+            "en": "I cannot help",
+            "pt": "não consigo evitar"
+          },
+          {
+            "en": "laughing",
+            "pt": "rir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is no use crying",
+        "phrase_pt": "Não adianta chorar",
+        "word_by_word": [
+          {
+            "en": "It is no use",
+            "pt": "não adianta"
+          },
+          {
+            "en": "crying",
+            "pt": "chorar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I did not mean to hurt you",
+        "phrase_pt": "Eu não quis te magoar",
+        "word_by_word": [
+          {
+            "en": "I did not mean",
+            "pt": "eu não tive a intenção"
+          },
+          {
+            "en": "to hurt",
+            "pt": "de magoar"
+          },
+          {
+            "en": "you",
+            "pt": "você"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I remember locking the door",
+      "word_pt": "Eu me lembro de ter trancado a porta",
+      "example_sentence_en": "I remember locking the door before I left.",
+      "example_sentence_pt": "Eu me lembro de ter trancado a porta antes de sair."
+    },
+    {
+      "word_en": "Remember to lock the door",
+      "word_pt": "Lembre-se de trancar a porta",
+      "example_sentence_en": "Remember to lock the door when you go out.",
+      "example_sentence_pt": "Lembre-se de trancar a porta quando sair."
+    },
+    {
+      "word_en": "I stopped to rest",
+      "word_pt": "Eu parei para descansar",
+      "example_sentence_en": "After ten kilometres, i stopped to rest.",
+      "example_sentence_pt": "Depois de dez quilômetros, eu parei para descansar."
+    },
+    {
+      "word_en": "I stopped eating meat",
+      "word_pt": "Eu parei de comer carne",
+      "example_sentence_en": "I stopped eating meat two years ago.",
+      "example_sentence_pt": "Eu parei de comer carne há dois anos."
+    },
+    {
+      "word_en": "Try restarting it",
+      "word_pt": "Tente reiniciar",
+      "example_sentence_en": "The computer is slow? Try restarting it.",
+      "example_sentence_pt": "O computador está lento? Tente reiniciar."
+    },
+    {
+      "word_en": "I cannot help laughing",
+      "word_pt": "Não consigo segurar o riso",
+      "example_sentence_en": "I cannot help laughing when he sings.",
+      "example_sentence_pt": "Não consigo segurar o riso quando ele canta."
+    },
+    {
+      "word_en": "It is no use crying",
+      "word_pt": "Não adianta chorar",
+      "example_sentence_en": "It is no use crying about it now.",
+      "example_sentence_pt": "Não adianta chorar por isso agora."
+    },
+    {
+      "word_en": "I did not mean to hurt you",
+      "word_pt": "Eu não quis te magoar",
+      "example_sentence_en": "I am sorry, i did not mean to hurt you.",
+      "example_sentence_pt": "Me desculpe, eu não quis te magoar."
+    }
+  ]
+}

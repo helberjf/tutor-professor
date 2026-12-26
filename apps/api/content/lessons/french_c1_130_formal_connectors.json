@@ -1,0 +1,190 @@
+{
+  "title": "Francês C1 - Conectores formais",
+  "theme": "Conectores",
+  "objective": "Organizar um raciocínio longo por escrito.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "en tout état de cause",
+        "phrase_pt": "em qualquer caso",
+        "word_by_word": [
+          {
+            "en": "en tout",
+            "pt": "em todo"
+          },
+          {
+            "en": "état",
+            "pt": "estado"
+          },
+          {
+            "en": "de cause",
+            "pt": "de causa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en ce qui concerne le budget",
+        "phrase_pt": "no que diz respeito ao orçamento",
+        "word_by_word": [
+          {
+            "en": "en ce qui",
+            "pt": "no que"
+          },
+          {
+            "en": "concerne",
+            "pt": "concerne"
+          },
+          {
+            "en": "le budget",
+            "pt": "o orçamento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "de ce fait",
+        "phrase_pt": "por esse motivo",
+        "word_by_word": [
+          {
+            "en": "de",
+            "pt": "de"
+          },
+          {
+            "en": "ce fait",
+            "pt": "este fato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à défaut de mieux",
+        "phrase_pt": "na falta de coisa melhor",
+        "word_by_word": [
+          {
+            "en": "à défaut",
+            "pt": "na falta"
+          },
+          {
+            "en": "de mieux",
+            "pt": "de melhor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en dépit des critiques",
+        "phrase_pt": "a despeito das críticas",
+        "word_by_word": [
+          {
+            "en": "en dépit",
+            "pt": "a despeito"
+          },
+          {
+            "en": "des critiques",
+            "pt": "das críticas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au fur et à mesure",
+        "phrase_pt": "aos poucos, conforme avança",
+        "word_by_word": [
+          {
+            "en": "au fur",
+            "pt": "à medida"
+          },
+          {
+            "en": "et à mesure",
+            "pt": "e à proporção"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans cette optique",
+        "phrase_pt": "nessa perspectiva",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "cette",
+            "pt": "essa"
+          },
+          {
+            "en": "optique",
+            "pt": "perspectiva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'en demeure pas moins que",
+        "phrase_pt": "Ainda assim, permanece o fato de que",
+        "word_by_word": [
+          {
+            "en": "Il n'en demeure pas",
+            "pt": "não deixa de permanecer"
+          },
+          {
+            "en": "moins",
+            "pt": "menos"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "en tout état de cause",
+      "word_pt": "em qualquer caso",
+      "example_sentence_en": "En tout état de cause, nous devons avancer.",
+      "example_sentence_pt": "Em qualquer caso, precisamos avançar."
+    },
+    {
+      "word_en": "en ce qui concerne le budget",
+      "word_pt": "no que diz respeito ao orçamento",
+      "example_sentence_en": "En ce qui concerne le budget, rien n'a changé.",
+      "example_sentence_pt": "No que diz respeito ao orçamento, nada mudou."
+    },
+    {
+      "word_en": "de ce fait",
+      "word_pt": "por esse motivo",
+      "example_sentence_en": "Il était absent ; de ce fait, le vote a été reporté.",
+      "example_sentence_pt": "Ele estava ausente; por esse motivo, a votação foi adiada."
+    },
+    {
+      "word_en": "à défaut de mieux",
+      "word_pt": "na falta de coisa melhor",
+      "example_sentence_en": "À défaut de mieux, nous garderons cette solution.",
+      "example_sentence_pt": "Na falta de coisa melhor, manteremos esta solução."
+    },
+    {
+      "word_en": "en dépit des critiques",
+      "word_pt": "a despeito das críticas",
+      "example_sentence_en": "Elle a persévéré en dépit des critiques.",
+      "example_sentence_pt": "Ela perseverou a despeito das críticas."
+    },
+    {
+      "word_en": "au fur et à mesure",
+      "word_pt": "aos poucos, conforme avança",
+      "example_sentence_en": "Vous comprendrez au fur et à mesure.",
+      "example_sentence_pt": "Você vai entender aos poucos, conforme avança."
+    },
+    {
+      "word_en": "dans cette optique",
+      "word_pt": "nessa perspectiva",
+      "example_sentence_en": "Dans cette optique, chaque détail compte.",
+      "example_sentence_pt": "Nessa perspectiva, cada detalhe conta."
+    },
+    {
+      "word_en": "Il n'en demeure pas moins que",
+      "word_pt": "Ainda assim, permanece o fato de que",
+      "example_sentence_en": "Il n'en demeure pas moins que la situation s'aggrave.",
+      "example_sentence_pt": "Ainda assim, permanece o fato de que a situação está se agravando."
+    }
+  ]
+}

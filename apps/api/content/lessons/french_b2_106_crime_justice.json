@@ -1,0 +1,178 @@
+{
+  "title": "Francês B2 - Crime e justiça",
+  "theme": "Justiça",
+  "objective": "Acompanhar notícias policiais e de tribunal.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "commettre un délit",
+        "phrase_pt": "cometer um delito",
+        "word_by_word": [
+          {
+            "en": "commettre",
+            "pt": "cometer"
+          },
+          {
+            "en": "un délit",
+            "pt": "um delito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être reconnu coupable",
+        "phrase_pt": "ser considerado culpado",
+        "word_by_word": [
+          {
+            "en": "être reconnu",
+            "pt": "ser reconhecido"
+          },
+          {
+            "en": "coupable",
+            "pt": "culpado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "payer une amende",
+        "phrase_pt": "pagar uma multa",
+        "word_by_word": [
+          {
+            "en": "payer",
+            "pt": "pagar"
+          },
+          {
+            "en": "une amende",
+            "pt": "uma multa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La police mène l'enquête",
+        "phrase_pt": "A polícia está investigando",
+        "word_by_word": [
+          {
+            "en": "La police",
+            "pt": "a polícia"
+          },
+          {
+            "en": "mène",
+            "pt": "conduz"
+          },
+          {
+            "en": "l'enquête",
+            "pt": "a investigação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un témoin oculaire",
+        "phrase_pt": "uma testemunha ocular",
+        "word_by_word": [
+          {
+            "en": "un témoin",
+            "pt": "uma testemunha"
+          },
+          {
+            "en": "oculaire",
+            "pt": "ocular"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faute de preuves",
+        "phrase_pt": "por falta de provas",
+        "word_by_word": [
+          {
+            "en": "faute",
+            "pt": "por falta"
+          },
+          {
+            "en": "de preuves",
+            "pt": "de provas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le procès aura lieu",
+        "phrase_pt": "O julgamento vai acontecer",
+        "word_by_word": [
+          {
+            "en": "Le procès",
+            "pt": "o julgamento"
+          },
+          {
+            "en": "aura lieu",
+            "pt": "terá lugar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "porter atteinte à la liberté",
+        "phrase_pt": "atentar contra a liberdade",
+        "word_by_word": [
+          {
+            "en": "porter atteinte",
+            "pt": "atentar"
+          },
+          {
+            "en": "à la liberté",
+            "pt": "contra a liberdade"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "commettre un délit",
+      "word_pt": "cometer um delito",
+      "example_sentence_en": "Il nie avoir voulu commettre un délit.",
+      "example_sentence_pt": "Ele nega ter querido cometer um delito."
+    },
+    {
+      "word_en": "être reconnu coupable",
+      "word_pt": "ser considerado culpado",
+      "example_sentence_en": "Il risque d'être reconnu coupable de fraude.",
+      "example_sentence_pt": "Ele corre o risco de ser considerado culpado de fraude."
+    },
+    {
+      "word_en": "payer une amende",
+      "word_pt": "pagar uma multa",
+      "example_sentence_en": "Tu vas devoir payer une amende.",
+      "example_sentence_pt": "Você vai ter que pagar uma multa."
+    },
+    {
+      "word_en": "La police mène l'enquête",
+      "word_pt": "A polícia está investigando",
+      "example_sentence_en": "La police mène l'enquête depuis mardi.",
+      "example_sentence_pt": "A polícia está investigando desde terça."
+    },
+    {
+      "word_en": "un témoin oculaire",
+      "word_pt": "uma testemunha ocular",
+      "example_sentence_en": "Un témoin oculaire a tout raconté.",
+      "example_sentence_pt": "Uma testemunha ocular contou tudo."
+    },
+    {
+      "word_en": "faute de preuves",
+      "word_pt": "por falta de provas",
+      "example_sentence_en": "Elle a été libérée faute de preuves.",
+      "example_sentence_pt": "Ela foi solta por falta de provas."
+    },
+    {
+      "word_en": "Le procès aura lieu",
+      "word_pt": "O julgamento vai acontecer",
+      "example_sentence_en": "Le procès aura lieu en janvier.",
+      "example_sentence_pt": "O julgamento vai acontecer em janeiro."
+    },
+    {
+      "word_en": "porter atteinte à la liberté",
+      "word_pt": "atentar contra a liberdade",
+      "example_sentence_en": "Cette loi pourrait porter atteinte à la liberté.",
+      "example_sentence_pt": "Esta lei poderia atentar contra a liberdade."
+    }
+  ]
+}

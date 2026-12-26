@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C1 - Linguagem corporativa",
+  "theme": "Mundo corporativo",
+  "objective": "Entender o jargão de reuniões e negociações.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "get the ball rolling",
+        "phrase_pt": "dar o pontapé inicial",
+        "word_by_word": [
+          {
+            "en": "get",
+            "pt": "fazer"
+          },
+          {
+            "en": "the ball",
+            "pt": "a bola"
+          },
+          {
+            "en": "rolling",
+            "pt": "rolar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on the same page",
+        "phrase_pt": "em sintonia",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em"
+          },
+          {
+            "en": "the same",
+            "pt": "a mesma"
+          },
+          {
+            "en": "page",
+            "pt": "página"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the bottom line is",
+        "phrase_pt": "a questão central é",
+        "word_by_word": [
+          {
+            "en": "the bottom line",
+            "pt": "a linha final"
+          },
+          {
+            "en": "is",
+            "pt": "é"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cut corners",
+        "phrase_pt": "economizar onde não deve",
+        "word_by_word": [
+          {
+            "en": "cut",
+            "pt": "cortar"
+          },
+          {
+            "en": "corners",
+            "pt": "cantos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a ballpark figure",
+        "phrase_pt": "um valor aproximado",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "ballpark",
+            "pt": "aproximado"
+          },
+          {
+            "en": "figure",
+            "pt": "número"
+          }
+        ]
+      },
+      {
+        "phrase_en": "raise the bar",
+        "phrase_pt": "elevar o nível",
+        "word_by_word": [
+          {
+            "en": "raise",
+            "pt": "elevar"
+          },
+          {
+            "en": "the bar",
+            "pt": "a barra"
+          }
+        ]
+      },
+      {
+        "phrase_en": "think on your feet",
+        "phrase_pt": "pensar rápido",
+        "word_by_word": [
+          {
+            "en": "think",
+            "pt": "pensar"
+          },
+          {
+            "en": "on your feet",
+            "pt": "de pé"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the ball is in your court",
+        "phrase_pt": "a decisão é sua",
+        "word_by_word": [
+          {
+            "en": "the ball",
+            "pt": "a bola"
+          },
+          {
+            "en": "is",
+            "pt": "está"
+          },
+          {
+            "en": "in your court",
+            "pt": "na sua quadra"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "get the ball rolling",
+      "word_pt": "dar o pontapé inicial",
+      "example_sentence_en": "Let us get the ball rolling with a quick survey.",
+      "example_sentence_pt": "Vamos dar o pontapé inicial com uma pesquisa rápida."
+    },
+    {
+      "word_en": "on the same page",
+      "word_pt": "em sintonia",
+      "example_sentence_en": "Before we start, let us make sure we are on the same page.",
+      "example_sentence_pt": "Antes de começar, vamos garantir que estamos em sintonia."
+    },
+    {
+      "word_en": "the bottom line is",
+      "word_pt": "a questão central é",
+      "example_sentence_en": "The bottom line is that we cannot afford it.",
+      "example_sentence_pt": "A questão central é que não temos dinheiro para isso."
+    },
+    {
+      "word_en": "cut corners",
+      "word_pt": "economizar onde não deve",
+      "example_sentence_en": "If you cut corners on safety, people get hurt.",
+      "example_sentence_pt": "Se você economiza na segurança, as pessoas se machucam."
+    },
+    {
+      "word_en": "a ballpark figure",
+      "word_pt": "um valor aproximado",
+      "example_sentence_en": "Can you give me a ballpark figure?",
+      "example_sentence_pt": "Você pode me dar um valor aproximado?"
+    },
+    {
+      "word_en": "raise the bar",
+      "word_pt": "elevar o nível",
+      "example_sentence_en": "Their new design will raise the bar for everyone.",
+      "example_sentence_pt": "O novo projeto deles vai elevar o nível para todo mundo."
+    },
+    {
+      "word_en": "think on your feet",
+      "word_pt": "pensar rápido",
+      "example_sentence_en": "In this job, you have to think on your feet.",
+      "example_sentence_pt": "Neste trabalho, você tem que pensar rápido."
+    },
+    {
+      "word_en": "the ball is in your court",
+      "word_pt": "a decisão é sua",
+      "example_sentence_en": "We have made our offer; now the ball is in your court.",
+      "example_sentence_pt": "Fizemos nossa oferta; agora a decisão é sua."
+    }
+  ]
+}

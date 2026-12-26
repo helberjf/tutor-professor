@@ -37,20 +37,20 @@
     {
       "word_en": "Ciao! Come stai?",
       "word_pt": "Olá! Como você está?",
-      "example_sentence_en": "A friendly, informal greeting used with friends or peers.",
-      "example_sentence_pt": "Uma saudação amigável e informal usada com amigos ou colegas."
+      "example_sentence_en": "Ciao! Come stai? Io sto bene.",
+      "example_sentence_pt": "Olá! Como você está? Eu estou bem."
     },
     {
       "word_en": "Mi chiamo Ana.",
       "word_pt": "Meu nome é Ana.",
-      "example_sentence_en": "Use this phrase to introduce yourself.",
-      "example_sentence_pt": "Use essa frase para se apresentar."
+      "example_sentence_en": "Buongiorno, mi chiamo Ana.",
+      "example_sentence_pt": "Bom dia, meu nome é Ana."
     },
     {
       "word_en": "Grazie mille.",
       "word_pt": "Muito obrigado(a).",
-      "example_sentence_en": "Say this to thank someone warmly.",
-      "example_sentence_pt": "Diga isso para agradecer alguém calorosamente."
+      "example_sentence_en": "Grazie mille per il tuo aiuto.",
+      "example_sentence_pt": "Muito obrigado(a) pela sua ajuda."
     }
   ]
 }

@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B2 - Boatos e segredos",
+  "theme": "Boatos",
+  "objective": "Contar o que ouviu sem garantir que é verdade.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Rumour has it that",
+        "phrase_pt": "Dizem por aí que",
+        "word_by_word": [
+          {
+            "en": "Rumour",
+            "pt": "o boato"
+          },
+          {
+            "en": "has it",
+            "pt": "diz"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "between you and me",
+        "phrase_pt": "cá entre nós",
+        "word_by_word": [
+          {
+            "en": "between",
+            "pt": "entre"
+          },
+          {
+            "en": "you",
+            "pt": "você"
+          },
+          {
+            "en": "and me",
+            "pt": "e eu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "spill the beans",
+        "phrase_pt": "dar com a língua nos dentes",
+        "word_by_word": [
+          {
+            "en": "spill",
+            "pt": "derramar"
+          },
+          {
+            "en": "the beans",
+            "pt": "os feijões"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take it with a pinch of salt",
+        "phrase_pt": "não levar ao pé da letra",
+        "word_by_word": [
+          {
+            "en": "take it",
+            "pt": "receber isso"
+          },
+          {
+            "en": "with a pinch",
+            "pt": "com uma pitada"
+          },
+          {
+            "en": "of salt",
+            "pt": "de sal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I heard it through the grapevine",
+        "phrase_pt": "Eu ouvi por aí",
+        "word_by_word": [
+          {
+            "en": "I heard",
+            "pt": "eu ouvi"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          },
+          {
+            "en": "through the grapevine",
+            "pt": "pela boca dos outros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "My lips are sealed",
+        "phrase_pt": "Minha boca é um túmulo",
+        "word_by_word": [
+          {
+            "en": "My lips",
+            "pt": "meus lábios"
+          },
+          {
+            "en": "are sealed",
+            "pt": "estão selados"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Word gets around",
+        "phrase_pt": "As notícias correm",
+        "word_by_word": [
+          {
+            "en": "Word",
+            "pt": "a palavra"
+          },
+          {
+            "en": "gets around",
+            "pt": "se espalha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "behind someone's back",
+        "phrase_pt": "pelas costas de alguém",
+        "word_by_word": [
+          {
+            "en": "behind",
+            "pt": "atrás de"
+          },
+          {
+            "en": "someone's",
+            "pt": "de alguém"
+          },
+          {
+            "en": "back",
+            "pt": "costas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Rumour has it that",
+      "word_pt": "Dizem por aí que",
+      "example_sentence_en": "Rumour has it that they are moving abroad.",
+      "example_sentence_pt": "Dizem por aí que eles vão se mudar para o exterior."
+    },
+    {
+      "word_en": "between you and me",
+      "word_pt": "cá entre nós",
+      "example_sentence_en": "Between you and me, the soup was awful.",
+      "example_sentence_pt": "Cá entre nós, a sopa estava horrível."
+    },
+    {
+      "word_en": "spill the beans",
+      "word_pt": "dar com a língua nos dentes",
+      "example_sentence_en": "It is a surprise, so do not spill the beans.",
+      "example_sentence_pt": "É surpresa, então não dê com a língua nos dentes."
+    },
+    {
+      "word_en": "take it with a pinch of salt",
+      "word_pt": "não levar ao pé da letra",
+      "example_sentence_en": "He exaggerates, so take it with a pinch of salt.",
+      "example_sentence_pt": "Ele exagera, então não leve ao pé da letra."
+    },
+    {
+      "word_en": "I heard it through the grapevine",
+      "word_pt": "Eu ouvi por aí",
+      "example_sentence_en": "Who told you? I heard it through the grapevine.",
+      "example_sentence_pt": "Quem te contou? Eu ouvi por aí."
+    },
+    {
+      "word_en": "My lips are sealed",
+      "word_pt": "Minha boca é um túmulo",
+      "example_sentence_en": "Do not worry, my lips are sealed.",
+      "example_sentence_pt": "Não se preocupe, minha boca é um túmulo."
+    },
+    {
+      "word_en": "Word gets around",
+      "word_pt": "As notícias correm",
+      "example_sentence_en": "In a small town, word gets around.",
+      "example_sentence_pt": "Em uma cidade pequena, as notícias correm."
+    },
+    {
+      "word_en": "behind someone's back",
+      "word_pt": "pelas costas de alguém",
+      "example_sentence_en": "It is not nice to talk behind someone's back.",
+      "example_sentence_pt": "Não é bonito falar pelas costas de alguém."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Ir aos lugares",
+  "theme": "Lugares",
+  "objective": "Usar o verbo aller para dizer aonde você vai.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je vais à la plage",
+        "phrase_pt": "Eu vou à praia",
+        "word_by_word": [
+          {
+            "en": "Je vais",
+            "pt": "eu vou"
+          },
+          {
+            "en": "à la plage",
+            "pt": "à praia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu vas à l'école ?",
+        "phrase_pt": "Você vai à escola?",
+        "word_by_word": [
+          {
+            "en": "Tu vas",
+            "pt": "você vai"
+          },
+          {
+            "en": "à l'école",
+            "pt": "à escola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il va au cinéma",
+        "phrase_pt": "Ele vai ao cinema",
+        "word_by_word": [
+          {
+            "en": "Il va",
+            "pt": "ele vai"
+          },
+          {
+            "en": "au cinéma",
+            "pt": "ao cinema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous allons au marché",
+        "phrase_pt": "Nós vamos à feira",
+        "word_by_word": [
+          {
+            "en": "Nous allons",
+            "pt": "nós vamos"
+          },
+          {
+            "en": "au marché",
+            "pt": "à feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous allez où ?",
+        "phrase_pt": "Aonde vocês vão?",
+        "word_by_word": [
+          {
+            "en": "Vous allez",
+            "pt": "vocês vão"
+          },
+          {
+            "en": "où",
+            "pt": "aonde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elles vont chez le coiffeur",
+        "phrase_pt": "Elas vão ao cabeleireiro",
+        "word_by_word": [
+          {
+            "en": "Elles vont",
+            "pt": "elas vão"
+          },
+          {
+            "en": "chez",
+            "pt": "à casa de"
+          },
+          {
+            "en": "le coiffeur",
+            "pt": "o cabeleireiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je rentre chez moi",
+        "phrase_pt": "Eu volto para casa",
+        "word_by_word": [
+          {
+            "en": "Je rentre",
+            "pt": "eu volto"
+          },
+          {
+            "en": "chez moi",
+            "pt": "para a minha casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On y va !",
+        "phrase_pt": "Vamos!",
+        "word_by_word": [
+          {
+            "en": "On",
+            "pt": "a gente"
+          },
+          {
+            "en": "y",
+            "pt": "lá"
+          },
+          {
+            "en": "va",
+            "pt": "vai"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je vais à la plage",
+      "word_pt": "Eu vou à praia",
+      "example_sentence_en": "Je vais à la plage avec mes amis.",
+      "example_sentence_pt": "Eu vou à praia com os meus amigos."
+    },
+    {
+      "word_en": "Tu vas à l'école ?",
+      "word_pt": "Você vai à escola?",
+      "example_sentence_en": "Tu vas à l'école en bus ?",
+      "example_sentence_pt": "Você vai à escola de ônibus?"
+    },
+    {
+      "word_en": "Il va au cinéma",
+      "word_pt": "Ele vai ao cinema",
+      "example_sentence_en": "Il va au cinéma le samedi.",
+      "example_sentence_pt": "Ele vai ao cinema aos sábados."
+    },
+    {
+      "word_en": "Nous allons au marché",
+      "word_pt": "Nós vamos à feira",
+      "example_sentence_en": "Nous allons au marché ce matin.",
+      "example_sentence_pt": "Nós vamos à feira hoje de manhã."
+    },
+    {
+      "word_en": "Vous allez où ?",
+      "word_pt": "Aonde vocês vão?",
+      "example_sentence_en": "Attendez ! Vous allez où ?",
+      "example_sentence_pt": "Esperem! Aonde vocês vão?"
+    },
+    {
+      "word_en": "Elles vont chez le coiffeur",
+      "word_pt": "Elas vão ao cabeleireiro",
+      "example_sentence_en": "Elles vont chez le coiffeur demain.",
+      "example_sentence_pt": "Elas vão ao cabeleireiro amanhã."
+    },
+    {
+      "word_en": "Je rentre chez moi",
+      "word_pt": "Eu volto para casa",
+      "example_sentence_en": "Je rentre chez moi à six heures.",
+      "example_sentence_pt": "Eu volto para casa às seis horas."
+    },
+    {
+      "word_en": "On y va !",
+      "word_pt": "Vamos!",
+      "example_sentence_en": "Le film commence. On y va !",
+      "example_sentence_pt": "O filme está começando. Vamos!"
+    }
+  ]
+}

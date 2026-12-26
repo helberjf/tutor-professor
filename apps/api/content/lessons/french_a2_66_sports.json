@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Esporte",
+  "theme": "Esporte",
+  "objective": "Falar de treinos e de jogos.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire du sport",
+        "phrase_pt": "praticar esporte",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "du sport",
+            "pt": "esporte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jouer au tennis",
+        "phrase_pt": "jogar tênis",
+        "word_by_word": [
+          {
+            "en": "jouer",
+            "pt": "jogar"
+          },
+          {
+            "en": "au tennis",
+            "pt": "tênis"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire de la natation",
+        "phrase_pt": "praticar natação",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "de la natation",
+            "pt": "natação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une équipe de football",
+        "phrase_pt": "um time de futebol",
+        "word_by_word": [
+          {
+            "en": "une équipe",
+            "pt": "um time"
+          },
+          {
+            "en": "de football",
+            "pt": "de futebol"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qui a gagné ?",
+        "phrase_pt": "Quem ganhou?",
+        "word_by_word": [
+          {
+            "en": "Qui",
+            "pt": "quem"
+          },
+          {
+            "en": "a gagné",
+            "pt": "ganhou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On a perdu",
+        "phrase_pt": "A gente perdeu",
+        "word_by_word": [
+          {
+            "en": "On a",
+            "pt": "a gente tem"
+          },
+          {
+            "en": "perdu",
+            "pt": "perdido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "courir dix kilomètres",
+        "phrase_pt": "correr dez quilômetros",
+        "word_by_word": [
+          {
+            "en": "courir",
+            "pt": "correr"
+          },
+          {
+            "en": "dix",
+            "pt": "dez"
+          },
+          {
+            "en": "kilomètres",
+            "pt": "quilômetros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai mal aux jambes",
+        "phrase_pt": "Estou com dor nas pernas",
+        "word_by_word": [
+          {
+            "en": "J'ai mal",
+            "pt": "eu tenho dor"
+          },
+          {
+            "en": "aux jambes",
+            "pt": "nas pernas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire du sport",
+      "word_pt": "praticar esporte",
+      "example_sentence_en": "Il est important de faire du sport.",
+      "example_sentence_pt": "É importante praticar esporte."
+    },
+    {
+      "word_en": "jouer au tennis",
+      "word_pt": "jogar tênis",
+      "example_sentence_en": "Je voudrais jouer au tennis avec toi.",
+      "example_sentence_pt": "Eu gostaria de jogar tênis com você."
+    },
+    {
+      "word_en": "faire de la natation",
+      "word_pt": "praticar natação",
+      "example_sentence_en": "Ma fille veut faire de la natation.",
+      "example_sentence_pt": "Minha filha quer praticar natação."
+    },
+    {
+      "word_en": "une équipe de football",
+      "word_pt": "um time de futebol",
+      "example_sentence_en": "Il joue dans une équipe de football.",
+      "example_sentence_pt": "Ele joga em um time de futebol."
+    },
+    {
+      "word_en": "Qui a gagné ?",
+      "word_pt": "Quem ganhou?",
+      "example_sentence_en": "Le match est fini. Qui a gagné ?",
+      "example_sentence_pt": "O jogo acabou. Quem ganhou?"
+    },
+    {
+      "word_en": "On a perdu",
+      "word_pt": "A gente perdeu",
+      "example_sentence_en": "On a perdu deux à zéro.",
+      "example_sentence_pt": "A gente perdeu de dois a zero."
+    },
+    {
+      "word_en": "courir dix kilomètres",
+      "word_pt": "correr dez quilômetros",
+      "example_sentence_en": "Tu peux courir dix kilomètres ?",
+      "example_sentence_pt": "Você consegue correr dez quilômetros?"
+    },
+    {
+      "word_en": "J'ai mal aux jambes",
+      "word_pt": "Estou com dor nas pernas",
+      "example_sentence_en": "J'ai mal aux jambes après l'entraînement.",
+      "example_sentence_pt": "Estou com dor nas pernas depois do treino."
+    }
+  ]
+}

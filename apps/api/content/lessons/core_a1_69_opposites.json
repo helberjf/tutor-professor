@@ -1,0 +1,206 @@
+{
+  "title": "Inglês A1 - Opostos",
+  "theme": "Opostos",
+  "objective": "Aprender os adjetivos aos pares.",
+  "level": 2,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "hot and cold",
+        "phrase_pt": "quente e frio",
+        "word_by_word": [
+          {
+            "en": "hot",
+            "pt": "quente"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "cold",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "old and new",
+        "phrase_pt": "velho e novo",
+        "word_by_word": [
+          {
+            "en": "old",
+            "pt": "velho"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "new",
+            "pt": "novo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "long and short",
+        "phrase_pt": "comprido e curto",
+        "word_by_word": [
+          {
+            "en": "long",
+            "pt": "comprido"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "short",
+            "pt": "curto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "big and small",
+        "phrase_pt": "grande e pequeno",
+        "word_by_word": [
+          {
+            "en": "big",
+            "pt": "grande"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "small",
+            "pt": "pequeno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fast and slow",
+        "phrase_pt": "rápido e lento",
+        "word_by_word": [
+          {
+            "en": "fast",
+            "pt": "rápido"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "slow",
+            "pt": "lento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "open and closed",
+        "phrase_pt": "aberto e fechado",
+        "word_by_word": [
+          {
+            "en": "open",
+            "pt": "aberto"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "closed",
+            "pt": "fechado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "full and empty",
+        "phrase_pt": "cheio e vazio",
+        "word_by_word": [
+          {
+            "en": "full",
+            "pt": "cheio"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "empty",
+            "pt": "vazio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "clean and dirty",
+        "phrase_pt": "limpo e sujo",
+        "word_by_word": [
+          {
+            "en": "clean",
+            "pt": "limpo"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "dirty",
+            "pt": "sujo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "hot and cold",
+      "word_pt": "quente e frio",
+      "example_sentence_en": "This tap has hot and cold water.",
+      "example_sentence_pt": "Esta torneira tem água quente e fria."
+    },
+    {
+      "word_en": "old and new",
+      "word_pt": "velho e novo",
+      "example_sentence_en": "I like old and new books.",
+      "example_sentence_pt": "Eu gosto de livros velhos e novos."
+    },
+    {
+      "word_en": "long and short",
+      "word_pt": "comprido e curto",
+      "example_sentence_en": "She sells long and short dresses.",
+      "example_sentence_pt": "Ela vende vestidos compridos e curtos."
+    },
+    {
+      "word_en": "big and small",
+      "word_pt": "grande e pequeno",
+      "example_sentence_en": "We have big and small sizes.",
+      "example_sentence_pt": "Nós temos tamanhos grandes e pequenos."
+    },
+    {
+      "word_en": "fast and slow",
+      "word_pt": "rápido e lento",
+      "example_sentence_en": "There are fast and slow trains.",
+      "example_sentence_pt": "Há trens rápidos e lentos."
+    },
+    {
+      "word_en": "open and closed",
+      "word_pt": "aberto e fechado",
+      "example_sentence_en": "Learn the words \"open and closed\".",
+      "example_sentence_pt": "Aprenda as palavras \"aberto\" e \"fechado\"."
+    },
+    {
+      "word_en": "full and empty",
+      "word_pt": "cheio e vazio",
+      "example_sentence_en": "Separate the full and empty bottles.",
+      "example_sentence_pt": "Separe as garrafas cheias e as vazias."
+    },
+    {
+      "word_en": "clean and dirty",
+      "word_pt": "limpo e sujo",
+      "example_sentence_en": "Do not mix clean and dirty clothes.",
+      "example_sentence_pt": "Não misture roupas limpas e sujas."
+    }
+  ]
+}

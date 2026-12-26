@@ -1,0 +1,186 @@
+{
+  "title": "Francês A2 - Quando eu era criança",
+  "theme": "Imperfeito",
+  "objective": "Descrever como as coisas eram antes.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "À l'âge de dix ans",
+        "phrase_pt": "Aos dez anos",
+        "word_by_word": [
+          {
+            "en": "À l'âge",
+            "pt": "na idade"
+          },
+          {
+            "en": "de dix ans",
+            "pt": "de dez anos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je jouais dehors",
+        "phrase_pt": "Eu brincava lá fora",
+        "word_by_word": [
+          {
+            "en": "Je jouais",
+            "pt": "eu brincava"
+          },
+          {
+            "en": "dehors",
+            "pt": "lá fora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il faisait froid",
+        "phrase_pt": "Fazia frio",
+        "word_by_word": [
+          {
+            "en": "Il faisait",
+            "pt": "fazia"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Nous allions à la mer",
+        "phrase_pt": "Nós íamos à praia",
+        "word_by_word": [
+          {
+            "en": "Nous allions",
+            "pt": "nós íamos"
+          },
+          {
+            "en": "à la mer",
+            "pt": "ao mar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ma grand-mère racontait des histoires",
+        "phrase_pt": "Minha avó contava histórias",
+        "word_by_word": [
+          {
+            "en": "Ma grand-mère",
+            "pt": "minha avó"
+          },
+          {
+            "en": "racontait",
+            "pt": "contava"
+          },
+          {
+            "en": "des histoires",
+            "pt": "histórias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'y avait pas d'internet",
+        "phrase_pt": "Não havia internet",
+        "word_by_word": [
+          {
+            "en": "Il n'y avait pas",
+            "pt": "não havia"
+          },
+          {
+            "en": "d'internet",
+            "pt": "internet"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu étais comment à l'école ?",
+        "phrase_pt": "Como você era na escola?",
+        "word_by_word": [
+          {
+            "en": "Tu étais",
+            "pt": "você era"
+          },
+          {
+            "en": "comment",
+            "pt": "como"
+          },
+          {
+            "en": "à l'école",
+            "pt": "na escola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'était mieux avant",
+        "phrase_pt": "Antes era melhor",
+        "word_by_word": [
+          {
+            "en": "C'était",
+            "pt": "era"
+          },
+          {
+            "en": "mieux",
+            "pt": "melhor"
+          },
+          {
+            "en": "avant",
+            "pt": "antes"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "À l'âge de dix ans",
+      "word_pt": "Aos dez anos",
+      "example_sentence_en": "À l'âge de dix ans, j'habitais à la campagne.",
+      "example_sentence_pt": "Aos dez anos, eu morava no interior."
+    },
+    {
+      "word_en": "Je jouais dehors",
+      "word_pt": "Eu brincava lá fora",
+      "example_sentence_en": "Je jouais dehors avec mes voisins.",
+      "example_sentence_pt": "Eu brincava lá fora com os meus vizinhos."
+    },
+    {
+      "word_en": "Il faisait froid",
+      "word_pt": "Fazia frio",
+      "example_sentence_en": "Il faisait froid dans la maison.",
+      "example_sentence_pt": "Fazia frio dentro da casa."
+    },
+    {
+      "word_en": "Nous allions à la mer",
+      "word_pt": "Nós íamos à praia",
+      "example_sentence_en": "Nous allions à la mer chaque été.",
+      "example_sentence_pt": "Nós íamos à praia todo verão."
+    },
+    {
+      "word_en": "Ma grand-mère racontait des histoires",
+      "word_pt": "Minha avó contava histórias",
+      "example_sentence_en": "Le soir, ma grand-mère racontait des histoires.",
+      "example_sentence_pt": "À noite, minha avó contava histórias."
+    },
+    {
+      "word_en": "Il n'y avait pas d'internet",
+      "word_pt": "Não havia internet",
+      "example_sentence_en": "À cette époque, il n'y avait pas d'internet.",
+      "example_sentence_pt": "Naquela época, não havia internet."
+    },
+    {
+      "word_en": "Tu étais comment à l'école ?",
+      "word_pt": "Como você era na escola?",
+      "example_sentence_en": "Et toi, tu étais comment à l'école ?",
+      "example_sentence_pt": "E você, como era na escola?"
+    },
+    {
+      "word_en": "C'était mieux avant",
+      "word_pt": "Antes era melhor",
+      "example_sentence_en": "Mon oncle dit toujours : « C'était mieux avant ».",
+      "example_sentence_pt": "Meu tio sempre diz: \"Antes era melhor\"."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B1 - Na consulta médica",
+  "theme": "Consulta médica",
+  "objective": "Explicar sintomas e entender a receita.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "How long have you felt like this?",
+        "phrase_pt": "Há quanto tempo você se sente assim?",
+        "word_by_word": [
+          {
+            "en": "How long",
+            "pt": "há quanto tempo"
+          },
+          {
+            "en": "have you felt",
+            "pt": "você se sente"
+          },
+          {
+            "en": "like this",
+            "pt": "assim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have been coughing a lot",
+        "phrase_pt": "Tenho tossido muito",
+        "word_by_word": [
+          {
+            "en": "I have been coughing",
+            "pt": "eu tenho tossido"
+          },
+          {
+            "en": "a lot",
+            "pt": "muito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have a stomach ache",
+        "phrase_pt": "Estou com dor de barriga",
+        "word_by_word": [
+          {
+            "en": "I have",
+            "pt": "eu tenho"
+          },
+          {
+            "en": "a stomach ache",
+            "pt": "dor de barriga"
+          }
+        ]
+      },
+      {
+        "phrase_en": "twice a day",
+        "phrase_pt": "duas vezes por dia",
+        "word_by_word": [
+          {
+            "en": "twice",
+            "pt": "duas vezes"
+          },
+          {
+            "en": "a day",
+            "pt": "por dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "before meals",
+        "phrase_pt": "antes das refeições",
+        "word_by_word": [
+          {
+            "en": "before",
+            "pt": "antes de"
+          },
+          {
+            "en": "meals",
+            "pt": "refeições"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Are there any side effects?",
+        "phrase_pt": "Há efeitos colaterais?",
+        "word_by_word": [
+          {
+            "en": "Are there",
+            "pt": "há"
+          },
+          {
+            "en": "any",
+            "pt": "algum"
+          },
+          {
+            "en": "side effects",
+            "pt": "efeitos colaterais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You need a prescription",
+        "phrase_pt": "Você precisa de uma receita",
+        "word_by_word": [
+          {
+            "en": "You need",
+            "pt": "você precisa de"
+          },
+          {
+            "en": "a prescription",
+            "pt": "uma receita médica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have a blood test",
+        "phrase_pt": "fazer um exame de sangue",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "fazer"
+          },
+          {
+            "en": "a blood test",
+            "pt": "um exame de sangue"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "How long have you felt like this?",
+      "word_pt": "Há quanto tempo você se sente assim?",
+      "example_sentence_en": "Tell me, how long have you felt like this?",
+      "example_sentence_pt": "Me diga, há quanto tempo você se sente assim?"
+    },
+    {
+      "word_en": "I have been coughing a lot",
+      "word_pt": "Tenho tossido muito",
+      "example_sentence_en": "I have been coughing a lot at night.",
+      "example_sentence_pt": "Tenho tossido muito à noite."
+    },
+    {
+      "word_en": "I have a stomach ache",
+      "word_pt": "Estou com dor de barriga",
+      "example_sentence_en": "I have a stomach ache since lunch.",
+      "example_sentence_pt": "Estou com dor de barriga desde o almoço."
+    },
+    {
+      "word_en": "twice a day",
+      "word_pt": "duas vezes por dia",
+      "example_sentence_en": "Take one tablet twice a day.",
+      "example_sentence_pt": "Tome um comprimido duas vezes por dia."
+    },
+    {
+      "word_en": "before meals",
+      "word_pt": "antes das refeições",
+      "example_sentence_en": "You should take it before meals.",
+      "example_sentence_pt": "Você deve tomar antes das refeições."
+    },
+    {
+      "word_en": "Are there any side effects?",
+      "word_pt": "Há efeitos colaterais?",
+      "example_sentence_en": "Are there any side effects with this medicine?",
+      "example_sentence_pt": "Há efeitos colaterais com este remédio?"
+    },
+    {
+      "word_en": "You need a prescription",
+      "word_pt": "Você precisa de uma receita",
+      "example_sentence_en": "You need a prescription for this one.",
+      "example_sentence_pt": "Você precisa de uma receita para este."
+    },
+    {
+      "word_en": "have a blood test",
+      "word_pt": "fazer um exame de sangue",
+      "example_sentence_en": "The doctor told me to have a blood test.",
+      "example_sentence_pt": "O médico me mandou fazer um exame de sangue."
+    }
+  ]
+}

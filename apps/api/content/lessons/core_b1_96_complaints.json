@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - Fazer uma reclamação",
+  "theme": "Reclamações",
+  "objective": "Reclamar com educação e pedir uma solução.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I would like to make a complaint",
+        "phrase_pt": "Eu gostaria de fazer uma reclamação",
+        "word_by_word": [
+          {
+            "en": "I would like to",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "make",
+            "pt": "fazer"
+          },
+          {
+            "en": "a complaint",
+            "pt": "uma reclamação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It has stopped working",
+        "phrase_pt": "Parou de funcionar",
+        "word_by_word": [
+          {
+            "en": "It has",
+            "pt": "isso"
+          },
+          {
+            "en": "stopped",
+            "pt": "parou"
+          },
+          {
+            "en": "working",
+            "pt": "de funcionar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There is a mistake in the bill",
+        "phrase_pt": "Há um erro na conta",
+        "word_by_word": [
+          {
+            "en": "There is",
+            "pt": "há"
+          },
+          {
+            "en": "a mistake",
+            "pt": "um erro"
+          },
+          {
+            "en": "in the bill",
+            "pt": "na conta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I speak to the manager?",
+        "phrase_pt": "Posso falar com o gerente?",
+        "word_by_word": [
+          {
+            "en": "Can I",
+            "pt": "posso"
+          },
+          {
+            "en": "speak to",
+            "pt": "falar com"
+          },
+          {
+            "en": "the manager",
+            "pt": "o gerente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "This is not what I ordered",
+        "phrase_pt": "Não foi isto que eu pedi",
+        "word_by_word": [
+          {
+            "en": "This is not",
+            "pt": "isto não é"
+          },
+          {
+            "en": "what I ordered",
+            "pt": "o que eu pedi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Could you replace it?",
+        "phrase_pt": "Você poderia trocar?",
+        "word_by_word": [
+          {
+            "en": "Could you",
+            "pt": "você poderia"
+          },
+          {
+            "en": "replace",
+            "pt": "trocar"
+          },
+          {
+            "en": "it",
+            "pt": "isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Here is my receipt",
+        "phrase_pt": "Aqui está o meu recibo",
+        "word_by_word": [
+          {
+            "en": "Here is",
+            "pt": "aqui está"
+          },
+          {
+            "en": "my receipt",
+            "pt": "o meu recibo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I have been waiting for an hour",
+        "phrase_pt": "Estou esperando há uma hora",
+        "word_by_word": [
+          {
+            "en": "I have been waiting",
+            "pt": "eu estou esperando"
+          },
+          {
+            "en": "for an hour",
+            "pt": "há uma hora"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I would like to make a complaint",
+      "word_pt": "Eu gostaria de fazer uma reclamação",
+      "example_sentence_en": "Good afternoon. I would like to make a complaint about the service.",
+      "example_sentence_pt": "Boa tarde. Eu gostaria de fazer uma reclamação sobre o atendimento."
+    },
+    {
+      "word_en": "It has stopped working",
+      "word_pt": "Parou de funcionar",
+      "example_sentence_en": "I bought it last week and it has stopped working.",
+      "example_sentence_pt": "Eu comprei na semana passada e parou de funcionar."
+    },
+    {
+      "word_en": "There is a mistake in the bill",
+      "word_pt": "Há um erro na conta",
+      "example_sentence_en": "I think there is a mistake in the bill.",
+      "example_sentence_pt": "Eu acho que há um erro na conta."
+    },
+    {
+      "word_en": "Can I speak to the manager?",
+      "word_pt": "Posso falar com o gerente?",
+      "example_sentence_en": "I am sorry, but can I speak to the manager?",
+      "example_sentence_pt": "Desculpe, mas posso falar com o gerente?"
+    },
+    {
+      "word_en": "This is not what I ordered",
+      "word_pt": "Não foi isto que eu pedi",
+      "example_sentence_en": "Excuse me, this is not what I ordered.",
+      "example_sentence_pt": "Com licença, não foi isto que eu pedi."
+    },
+    {
+      "word_en": "Could you replace it?",
+      "word_pt": "Você poderia trocar?",
+      "example_sentence_en": "The screen is broken. Could you replace it?",
+      "example_sentence_pt": "A tela está quebrada. Você poderia trocar?"
+    },
+    {
+      "word_en": "Here is my receipt",
+      "word_pt": "Aqui está o meu recibo",
+      "example_sentence_en": "Here is my receipt. I bought it yesterday.",
+      "example_sentence_pt": "Aqui está o meu recibo. Eu comprei ontem."
+    },
+    {
+      "word_en": "I have been waiting for an hour",
+      "word_pt": "Estou esperando há uma hora",
+      "example_sentence_en": "I have been waiting for an hour and nobody has come.",
+      "example_sentence_pt": "Estou esperando há uma hora e ninguém veio."
+    }
+  ]
+}

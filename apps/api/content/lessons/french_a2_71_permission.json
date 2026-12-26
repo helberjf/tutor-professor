@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Pedir permissão",
+  "theme": "Permissão",
+  "objective": "Pedir licença e responder.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je peux entrer ?",
+        "phrase_pt": "Posso entrar?",
+        "word_by_word": [
+          {
+            "en": "Je peux",
+            "pt": "eu posso"
+          },
+          {
+            "en": "entrer",
+            "pt": "entrar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça vous dérange si je fume ?",
+        "phrase_pt": "Você se incomoda se eu fumar?",
+        "word_by_word": [
+          {
+            "en": "Ça vous dérange",
+            "pt": "isso incomoda você"
+          },
+          {
+            "en": "si",
+            "pt": "se"
+          },
+          {
+            "en": "je fume",
+            "pt": "eu fumo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Est-ce que cette place est libre ?",
+        "phrase_pt": "Este lugar está livre?",
+        "word_by_word": [
+          {
+            "en": "Est-ce que cette place",
+            "pt": "este lugar"
+          },
+          {
+            "en": "est libre",
+            "pt": "está livre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je t'en prie",
+        "phrase_pt": "Fique à vontade",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "t'en prie",
+            "pt": "te peço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous n'avez pas le droit",
+        "phrase_pt": "Vocês não têm permissão",
+        "word_by_word": [
+          {
+            "en": "Vous n'avez pas",
+            "pt": "vocês não têm"
+          },
+          {
+            "en": "le droit",
+            "pt": "o direito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il vaut mieux demander",
+        "phrase_pt": "É melhor perguntar",
+        "word_by_word": [
+          {
+            "en": "Il vaut mieux",
+            "pt": "é melhor"
+          },
+          {
+            "en": "demander",
+            "pt": "perguntar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vas-y !",
+        "phrase_pt": "Pode ir!",
+        "word_by_word": [
+          {
+            "en": "Vas-y",
+            "pt": "vá lá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je regrette, c'est impossible",
+        "phrase_pt": "Sinto muito, é impossível",
+        "word_by_word": [
+          {
+            "en": "Je regrette",
+            "pt": "eu lamento"
+          },
+          {
+            "en": "c'est",
+            "pt": "é"
+          },
+          {
+            "en": "impossible",
+            "pt": "impossível"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je peux entrer ?",
+      "word_pt": "Posso entrar?",
+      "example_sentence_en": "Bonjour, je peux entrer ?",
+      "example_sentence_pt": "Bom dia, posso entrar?"
+    },
+    {
+      "word_en": "Ça vous dérange si je fume ?",
+      "word_pt": "Você se incomoda se eu fumar?",
+      "example_sentence_en": "Excusez-moi, ça vous dérange si je fume ?",
+      "example_sentence_pt": "Com licença, você se incomoda se eu fumar?"
+    },
+    {
+      "word_en": "Est-ce que cette place est libre ?",
+      "word_pt": "Este lugar está livre?",
+      "example_sentence_en": "Bonsoir, est-ce que cette place est libre ?",
+      "example_sentence_pt": "Boa noite, este lugar está livre?"
+    },
+    {
+      "word_en": "Je t'en prie",
+      "word_pt": "Fique à vontade",
+      "example_sentence_en": "Je peux m'asseoir ? Je t'en prie.",
+      "example_sentence_pt": "Posso me sentar? Fique à vontade."
+    },
+    {
+      "word_en": "Vous n'avez pas le droit",
+      "word_pt": "Vocês não têm permissão",
+      "example_sentence_en": "Vous n'avez pas le droit de vous garer ici.",
+      "example_sentence_pt": "Vocês não têm permissão para estacionar aqui."
+    },
+    {
+      "word_en": "Il vaut mieux demander",
+      "word_pt": "É melhor perguntar",
+      "example_sentence_en": "Il vaut mieux demander avant d'entrer.",
+      "example_sentence_pt": "É melhor perguntar antes de entrar."
+    },
+    {
+      "word_en": "Vas-y !",
+      "word_pt": "Pode ir!",
+      "example_sentence_en": "Je commence ? Vas-y, on t'écoute !",
+      "example_sentence_pt": "Eu começo? Pode ir, estamos ouvindo!"
+    },
+    {
+      "word_en": "Je regrette, c'est impossible",
+      "word_pt": "Sinto muito, é impossível",
+      "example_sentence_en": "Je regrette, c'est impossible, nous sommes complets.",
+      "example_sentence_pt": "Sinto muito, é impossível, estamos lotados."
+    }
+  ]
+}

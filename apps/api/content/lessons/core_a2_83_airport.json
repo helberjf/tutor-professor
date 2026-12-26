@@ -1,0 +1,178 @@
+{
+  "title": "Inglês A2 - No aeroporto",
+  "theme": "Aeroporto",
+  "objective": "Passar pelo aeroporto sem se perder.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Where is the check-in desk?",
+        "phrase_pt": "Onde é o balcão de check-in?",
+        "word_by_word": [
+          {
+            "en": "Where is",
+            "pt": "onde é"
+          },
+          {
+            "en": "the check-in desk",
+            "pt": "o balcão de check-in"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a window seat",
+        "phrase_pt": "um assento na janela",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "window",
+            "pt": "janela"
+          },
+          {
+            "en": "seat",
+            "pt": "assento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my boarding pass",
+        "phrase_pt": "meu cartão de embarque",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "boarding pass",
+            "pt": "cartão de embarque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "hand luggage",
+        "phrase_pt": "bagagem de mão",
+        "word_by_word": [
+          {
+            "en": "hand",
+            "pt": "mão"
+          },
+          {
+            "en": "luggage",
+            "pt": "bagagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The flight is delayed",
+        "phrase_pt": "O voo está atrasado",
+        "word_by_word": [
+          {
+            "en": "The flight",
+            "pt": "o voo"
+          },
+          {
+            "en": "is delayed",
+            "pt": "está atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go through security",
+        "phrase_pt": "passar pela segurança",
+        "word_by_word": [
+          {
+            "en": "go through",
+            "pt": "passar por"
+          },
+          {
+            "en": "security",
+            "pt": "segurança"
+          }
+        ]
+      },
+      {
+        "phrase_en": "gate twelve",
+        "phrase_pt": "portão doze",
+        "word_by_word": [
+          {
+            "en": "gate",
+            "pt": "portão"
+          },
+          {
+            "en": "twelve",
+            "pt": "doze"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I see your passport?",
+        "phrase_pt": "Posso ver o seu passaporte?",
+        "word_by_word": [
+          {
+            "en": "Can I see",
+            "pt": "posso ver"
+          },
+          {
+            "en": "your passport",
+            "pt": "o seu passaporte"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Where is the check-in desk?",
+      "word_pt": "Onde é o balcão de check-in?",
+      "example_sentence_en": "Hello, where is the check-in desk?",
+      "example_sentence_pt": "Olá, onde é o balcão de check-in?"
+    },
+    {
+      "word_en": "a window seat",
+      "word_pt": "um assento na janela",
+      "example_sentence_en": "I would like a window seat, please.",
+      "example_sentence_pt": "Eu gostaria de um assento na janela, por favor."
+    },
+    {
+      "word_en": "my boarding pass",
+      "word_pt": "meu cartão de embarque",
+      "example_sentence_en": "Here is my boarding pass.",
+      "example_sentence_pt": "Aqui está meu cartão de embarque."
+    },
+    {
+      "word_en": "hand luggage",
+      "word_pt": "bagagem de mão",
+      "example_sentence_en": "This is only hand luggage.",
+      "example_sentence_pt": "Isto é só bagagem de mão."
+    },
+    {
+      "word_en": "The flight is delayed",
+      "word_pt": "O voo está atrasado",
+      "example_sentence_en": "The flight is delayed by an hour.",
+      "example_sentence_pt": "O voo está uma hora atrasado."
+    },
+    {
+      "word_en": "go through security",
+      "word_pt": "passar pela segurança",
+      "example_sentence_en": "First, you go through security.",
+      "example_sentence_pt": "Primeiro, você passa pela segurança."
+    },
+    {
+      "word_en": "gate twelve",
+      "word_pt": "portão doze",
+      "example_sentence_en": "Your plane leaves from gate twelve.",
+      "example_sentence_pt": "Seu avião sai do portão doze."
+    },
+    {
+      "word_en": "Can I see your passport?",
+      "word_pt": "Posso ver o seu passaporte?",
+      "example_sentence_en": "Good morning. Can I see your passport, please?",
+      "example_sentence_pt": "Bom dia. Posso ver o seu passaporte, por favor?"
+    }
+  ]
+}

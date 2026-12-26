@@ -1,0 +1,182 @@
+{
+  "title": "Francês B2 - Questões sociais",
+  "theme": "Sociedade",
+  "objective": "Discutir desigualdade, direitos e mudança.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "lutter contre les inégalités",
+        "phrase_pt": "lutar contra as desigualdades",
+        "word_by_word": [
+          {
+            "en": "lutter",
+            "pt": "lutar"
+          },
+          {
+            "en": "contre",
+            "pt": "contra"
+          },
+          {
+            "en": "les inégalités",
+            "pt": "as desigualdades"
+          }
+        ]
+      },
+      {
+        "phrase_en": "descendre dans la rue",
+        "phrase_pt": "sair às ruas",
+        "word_by_word": [
+          {
+            "en": "descendre",
+            "pt": "descer"
+          },
+          {
+            "en": "dans la rue",
+            "pt": "para a rua"
+          }
+        ]
+      },
+      {
+        "phrase_en": "défendre les droits des femmes",
+        "phrase_pt": "defender os direitos das mulheres",
+        "word_by_word": [
+          {
+            "en": "défendre",
+            "pt": "defender"
+          },
+          {
+            "en": "les droits",
+            "pt": "os direitos"
+          },
+          {
+            "en": "des femmes",
+            "pt": "das mulheres"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le seuil de pauvreté",
+        "phrase_pt": "a linha da pobreza",
+        "word_by_word": [
+          {
+            "en": "le seuil",
+            "pt": "o limiar"
+          },
+          {
+            "en": "de pauvreté",
+            "pt": "de pobreza"
+          }
+        ]
+      },
+      {
+        "phrase_en": "l'égalité des chances",
+        "phrase_pt": "a igualdade de oportunidades",
+        "word_by_word": [
+          {
+            "en": "l'égalité",
+            "pt": "a igualdade"
+          },
+          {
+            "en": "des chances",
+            "pt": "de oportunidades"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une prise de conscience",
+        "phrase_pt": "uma tomada de consciência",
+        "word_by_word": [
+          {
+            "en": "une prise",
+            "pt": "uma tomada"
+          },
+          {
+            "en": "de conscience",
+            "pt": "de consciência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le vivre-ensemble",
+        "phrase_pt": "a convivência em sociedade",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "vivre-ensemble",
+            "pt": "viver juntos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire évoluer les mentalités",
+        "phrase_pt": "mudar as mentalidades",
+        "word_by_word": [
+          {
+            "en": "faire évoluer",
+            "pt": "fazer evoluir"
+          },
+          {
+            "en": "les mentalités",
+            "pt": "as mentalidades"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "lutter contre les inégalités",
+      "word_pt": "lutar contra as desigualdades",
+      "example_sentence_en": "L'école doit lutter contre les inégalités.",
+      "example_sentence_pt": "A escola deve lutar contra as desigualdades."
+    },
+    {
+      "word_en": "descendre dans la rue",
+      "word_pt": "sair às ruas",
+      "example_sentence_en": "Les étudiants menacent de descendre dans la rue.",
+      "example_sentence_pt": "Os estudantes ameaçam sair às ruas."
+    },
+    {
+      "word_en": "défendre les droits des femmes",
+      "word_pt": "defender os direitos das mulheres",
+      "example_sentence_en": "Elle a passé sa vie à défendre les droits des femmes.",
+      "example_sentence_pt": "Ela passou a vida defendendo os direitos das mulheres."
+    },
+    {
+      "word_en": "le seuil de pauvreté",
+      "word_pt": "a linha da pobreza",
+      "example_sentence_en": "Ils vivent sous le seuil de pauvreté.",
+      "example_sentence_pt": "Eles vivem abaixo da linha da pobreza."
+    },
+    {
+      "word_en": "l'égalité des chances",
+      "word_pt": "a igualdade de oportunidades",
+      "example_sentence_en": "L'égalité des chances reste un idéal.",
+      "example_sentence_pt": "A igualdade de oportunidades continua sendo um ideal."
+    },
+    {
+      "word_en": "une prise de conscience",
+      "word_pt": "uma tomada de consciência",
+      "example_sentence_en": "Il faut une prise de conscience collective.",
+      "example_sentence_pt": "É preciso uma tomada de consciência coletiva."
+    },
+    {
+      "word_en": "le vivre-ensemble",
+      "word_pt": "a convivência em sociedade",
+      "example_sentence_en": "Ce quartier est un modèle pour le vivre-ensemble.",
+      "example_sentence_pt": "Este bairro é um modelo para a convivência em sociedade."
+    },
+    {
+      "word_en": "faire évoluer les mentalités",
+      "word_pt": "mudar as mentalidades",
+      "example_sentence_en": "Il est difficile de faire évoluer les mentalités.",
+      "example_sentence_pt": "É difícil mudar as mentalidades."
+    }
+  ]
+}

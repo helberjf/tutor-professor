@@ -1,0 +1,170 @@
+{
+  "title": "Inglês A1 - Respostas curtas",
+  "theme": "Respostas curtas",
+  "objective": "Responder sem precisar de uma frase longa.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Yes, I am",
+        "phrase_pt": "Sim, sou",
+        "word_by_word": [
+          {
+            "en": "Yes",
+            "pt": "sim"
+          },
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "No, I am not",
+        "phrase_pt": "Não, não estou",
+        "word_by_word": [
+          {
+            "en": "No",
+            "pt": "não"
+          },
+          {
+            "en": "I am not",
+            "pt": "eu não estou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Yes, please",
+        "phrase_pt": "Sim, por favor",
+        "word_by_word": [
+          {
+            "en": "Yes",
+            "pt": "sim"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "No, thank you",
+        "phrase_pt": "Não, obrigado",
+        "word_by_word": [
+          {
+            "en": "No",
+            "pt": "não"
+          },
+          {
+            "en": "thank you",
+            "pt": "obrigado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Me too",
+        "phrase_pt": "Eu também",
+        "word_by_word": [
+          {
+            "en": "Me",
+            "pt": "eu"
+          },
+          {
+            "en": "too",
+            "pt": "também"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I think so",
+        "phrase_pt": "Eu acho que sim",
+        "word_by_word": [
+          {
+            "en": "I think",
+            "pt": "eu acho"
+          },
+          {
+            "en": "so",
+            "pt": "que sim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Maybe",
+        "phrase_pt": "Talvez",
+        "word_by_word": [
+          {
+            "en": "Maybe",
+            "pt": "talvez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "No problem",
+        "phrase_pt": "Sem problema",
+        "word_by_word": [
+          {
+            "en": "No",
+            "pt": "sem"
+          },
+          {
+            "en": "problem",
+            "pt": "problema"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Yes, I am",
+      "word_pt": "Sim, sou",
+      "example_sentence_en": "Are you Ana? Yes, I am.",
+      "example_sentence_pt": "Você é a Ana? Sim, sou."
+    },
+    {
+      "word_en": "No, I am not",
+      "word_pt": "Não, não estou",
+      "example_sentence_en": "Are you tired? No, I am not.",
+      "example_sentence_pt": "Você está cansado? Não, não estou."
+    },
+    {
+      "word_en": "Yes, please",
+      "word_pt": "Sim, por favor",
+      "example_sentence_en": "Coffee? Yes, please.",
+      "example_sentence_pt": "Café? Sim, por favor."
+    },
+    {
+      "word_en": "No, thank you",
+      "word_pt": "Não, obrigado",
+      "example_sentence_en": "More rice? No, thank you.",
+      "example_sentence_pt": "Mais arroz? Não, obrigado."
+    },
+    {
+      "word_en": "Me too",
+      "word_pt": "Eu também",
+      "example_sentence_en": "You like dogs? Me too!",
+      "example_sentence_pt": "Você gosta de cachorros? Eu também!"
+    },
+    {
+      "word_en": "I think so",
+      "word_pt": "Eu acho que sim",
+      "example_sentence_en": "Is it open? I think so.",
+      "example_sentence_pt": "Está aberto? Eu acho que sim."
+    },
+    {
+      "word_en": "Maybe",
+      "word_pt": "Talvez",
+      "example_sentence_en": "Maybe, but I am not sure.",
+      "example_sentence_pt": "Talvez, mas não tenho certeza."
+    },
+    {
+      "word_en": "No problem",
+      "word_pt": "Sem problema",
+      "example_sentence_en": "You are late? No problem.",
+      "example_sentence_pt": "Você está atrasado? Sem problema."
+    }
+  ]
+}

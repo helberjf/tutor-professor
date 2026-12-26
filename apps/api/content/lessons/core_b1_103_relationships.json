@@ -1,0 +1,174 @@
+{
+  "title": "Inglês B1 - Relacionamentos",
+  "theme": "Relacionamentos",
+  "objective": "Falar de namoro, amizade e brigas.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "fall in love",
+        "phrase_pt": "apaixonar-se",
+        "word_by_word": [
+          {
+            "en": "fall",
+            "pt": "cair"
+          },
+          {
+            "en": "in love",
+            "pt": "de amor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go on a date",
+        "phrase_pt": "ir a um encontro",
+        "word_by_word": [
+          {
+            "en": "go on",
+            "pt": "ir a"
+          },
+          {
+            "en": "a date",
+            "pt": "um encontro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "break up",
+        "phrase_pt": "terminar o namoro",
+        "word_by_word": [
+          {
+            "en": "break up",
+            "pt": "terminar o namoro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get married",
+        "phrase_pt": "casar-se",
+        "word_by_word": [
+          {
+            "en": "get",
+            "pt": "ficar"
+          },
+          {
+            "en": "married",
+            "pt": "casado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "have an argument",
+        "phrase_pt": "ter uma discussão",
+        "word_by_word": [
+          {
+            "en": "have",
+            "pt": "ter"
+          },
+          {
+            "en": "an argument",
+            "pt": "uma discussão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "trust each other",
+        "phrase_pt": "confiar um no outro",
+        "word_by_word": [
+          {
+            "en": "trust",
+            "pt": "confiar"
+          },
+          {
+            "en": "each other",
+            "pt": "um no outro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stay in touch",
+        "phrase_pt": "manter contato",
+        "word_by_word": [
+          {
+            "en": "stay",
+            "pt": "ficar"
+          },
+          {
+            "en": "in touch",
+            "pt": "em contato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "We have a lot in common",
+        "phrase_pt": "Nós temos muito em comum",
+        "word_by_word": [
+          {
+            "en": "We have",
+            "pt": "nós temos"
+          },
+          {
+            "en": "a lot",
+            "pt": "muito"
+          },
+          {
+            "en": "in common",
+            "pt": "em comum"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "fall in love",
+      "word_pt": "apaixonar-se",
+      "example_sentence_en": "They fall in love at first sight.",
+      "example_sentence_pt": "Eles se apaixonaram à primeira vista."
+    },
+    {
+      "word_en": "go on a date",
+      "word_pt": "ir a um encontro",
+      "example_sentence_en": "We are going to go on a date on Friday.",
+      "example_sentence_pt": "Nós vamos a um encontro na sexta-feira."
+    },
+    {
+      "word_en": "break up",
+      "word_pt": "terminar o namoro",
+      "example_sentence_en": "Why did they break up?",
+      "example_sentence_pt": "Por que eles terminaram o namoro?"
+    },
+    {
+      "word_en": "get married",
+      "word_pt": "casar-se",
+      "example_sentence_en": "They will get married in June.",
+      "example_sentence_pt": "Eles vão se casar em junho."
+    },
+    {
+      "word_en": "have an argument",
+      "word_pt": "ter uma discussão",
+      "example_sentence_en": "Couples sometimes have an argument.",
+      "example_sentence_pt": "Casais às vezes têm uma discussão."
+    },
+    {
+      "word_en": "trust each other",
+      "word_pt": "confiar um no outro",
+      "example_sentence_en": "Good friends trust each other.",
+      "example_sentence_pt": "Bons amigos confiam um no outro."
+    },
+    {
+      "word_en": "stay in touch",
+      "word_pt": "manter contato",
+      "example_sentence_en": "Let us stay in touch after the course.",
+      "example_sentence_pt": "Vamos manter contato depois do curso."
+    },
+    {
+      "word_en": "We have a lot in common",
+      "word_pt": "Nós temos muito em comum",
+      "example_sentence_en": "We have a lot in common and we never get bored.",
+      "example_sentence_pt": "Nós temos muito em comum e nunca ficamos entediados."
+    }
+  ]
+}

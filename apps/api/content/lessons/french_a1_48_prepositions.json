@@ -1,0 +1,178 @@
+{
+  "title": "Francês A1 - Onde estão as coisas",
+  "theme": "Onde estão as coisas",
+  "objective": "Dizer onde cada coisa está.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "sur la table",
+        "phrase_pt": "em cima da mesa",
+        "word_by_word": [
+          {
+            "en": "sur",
+            "pt": "em cima de"
+          },
+          {
+            "en": "la table",
+            "pt": "a mesa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sous le lit",
+        "phrase_pt": "embaixo da cama",
+        "word_by_word": [
+          {
+            "en": "sous",
+            "pt": "embaixo de"
+          },
+          {
+            "en": "le lit",
+            "pt": "a cama"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à côté de la porte",
+        "phrase_pt": "ao lado da porta",
+        "word_by_word": [
+          {
+            "en": "à côté de",
+            "pt": "ao lado de"
+          },
+          {
+            "en": "la porte",
+            "pt": "a porta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "derrière le canapé",
+        "phrase_pt": "atrás do sofá",
+        "word_by_word": [
+          {
+            "en": "derrière",
+            "pt": "atrás de"
+          },
+          {
+            "en": "le canapé",
+            "pt": "o sofá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "devant la maison",
+        "phrase_pt": "na frente da casa",
+        "word_by_word": [
+          {
+            "en": "devant",
+            "pt": "na frente de"
+          },
+          {
+            "en": "la maison",
+            "pt": "a casa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "entre les deux chaises",
+        "phrase_pt": "entre as duas cadeiras",
+        "word_by_word": [
+          {
+            "en": "entre",
+            "pt": "entre"
+          },
+          {
+            "en": "les deux",
+            "pt": "as duas"
+          },
+          {
+            "en": "chaises",
+            "pt": "cadeiras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dans la boîte",
+        "phrase_pt": "dentro da caixa",
+        "word_by_word": [
+          {
+            "en": "dans",
+            "pt": "dentro de"
+          },
+          {
+            "en": "la boîte",
+            "pt": "a caixa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "près de la fenêtre",
+        "phrase_pt": "perto da janela",
+        "word_by_word": [
+          {
+            "en": "près de",
+            "pt": "perto de"
+          },
+          {
+            "en": "la fenêtre",
+            "pt": "a janela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "sur la table",
+      "word_pt": "em cima da mesa",
+      "example_sentence_en": "Ton livre est sur la table.",
+      "example_sentence_pt": "Seu livro está em cima da mesa."
+    },
+    {
+      "word_en": "sous le lit",
+      "word_pt": "embaixo da cama",
+      "example_sentence_en": "Le chat est sous le lit.",
+      "example_sentence_pt": "O gato está embaixo da cama."
+    },
+    {
+      "word_en": "à côté de la porte",
+      "word_pt": "ao lado da porta",
+      "example_sentence_en": "Mes chaussures sont à côté de la porte.",
+      "example_sentence_pt": "Meus sapatos estão ao lado da porta."
+    },
+    {
+      "word_en": "derrière le canapé",
+      "word_pt": "atrás do sofá",
+      "example_sentence_en": "La balle est derrière le canapé.",
+      "example_sentence_pt": "A bola está atrás do sofá."
+    },
+    {
+      "word_en": "devant la maison",
+      "word_pt": "na frente da casa",
+      "example_sentence_en": "La voiture est devant la maison.",
+      "example_sentence_pt": "O carro está na frente da casa."
+    },
+    {
+      "word_en": "entre les deux chaises",
+      "word_pt": "entre as duas cadeiras",
+      "example_sentence_en": "Pose le sac entre les deux chaises.",
+      "example_sentence_pt": "Coloque a bolsa entre as duas cadeiras."
+    },
+    {
+      "word_en": "dans la boîte",
+      "word_pt": "dentro da caixa",
+      "example_sentence_en": "Qu'est-ce qu'il y a dans la boîte ?",
+      "example_sentence_pt": "O que há dentro da caixa?"
+    },
+    {
+      "word_en": "près de la fenêtre",
+      "word_pt": "perto da janela",
+      "example_sentence_en": "J'aime m'asseoir près de la fenêtre.",
+      "example_sentence_pt": "Eu gosto de sentar perto da janela."
+    }
+  ]
+}

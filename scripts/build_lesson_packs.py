@@ -5,7 +5,7 @@
 
 The lesson data lives in the `*_pack_data.py` files listed in PACKS; this only
 turns it into the JSON shape `scripts/init_db.py` seeds. Generating rather than
-hand-writing ninety files is what keeps them all in the same shape.
+hand-writing three hundred files is what keeps them all in the same shape.
 
 The word-by-word breakdown is written next to each phrase, as
 "chunk=meaning | chunk=meaning", and one whose chunks do not add up to the
@@ -28,13 +28,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from english_advanced_pack_data import LESSONS as ENGLISH_ADVANCED_LESSONS  # noqa: E402
 from english_core_pack_data import LESSONS as ENGLISH_CORE_LESSONS  # noqa: E402
+from english_more_pack_data import LESSONS as ENGLISH_MORE_LESSONS  # noqa: E402
 from french_core_pack_data import LESSONS as FRENCH_LESSONS  # noqa: E402
+from french_more_pack_data import LESSONS as FRENCH_MORE_LESSONS  # noqa: E402
 
 LESSONS_DIR = REPO_ROOT / "apps" / "api" / "content" / "lessons"
 PACKS: list[tuple[str, list[dict]]] = [
     ("English", ENGLISH_CORE_LESSONS),
     ("English", ENGLISH_ADVANCED_LESSONS),
+    ("English", ENGLISH_MORE_LESSONS),
     ("French", FRENCH_LESSONS),
+    ("French", FRENCH_MORE_LESSONS),
 ]
 
 

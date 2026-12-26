@@ -1,0 +1,174 @@
+{
+  "title": "Francês A1 - Animais",
+  "theme": "Animais",
+  "objective": "Dar nome aos animais mais comuns.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un chien",
+        "phrase_pt": "um cachorro",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "chien",
+            "pt": "cachorro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un chat",
+        "phrase_pt": "um gato",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "chat",
+            "pt": "gato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un oiseau",
+        "phrase_pt": "um pássaro",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "oiseau",
+            "pt": "pássaro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un poisson",
+        "phrase_pt": "um peixe",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "poisson",
+            "pt": "peixe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un cheval",
+        "phrase_pt": "um cavalo",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "cheval",
+            "pt": "cavalo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une vache",
+        "phrase_pt": "uma vaca",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "vache",
+            "pt": "vaca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un lapin",
+        "phrase_pt": "um coelho",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "lapin",
+            "pt": "coelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'adore les animaux",
+        "phrase_pt": "Eu adoro animais",
+        "word_by_word": [
+          {
+            "en": "J'adore",
+            "pt": "eu adoro"
+          },
+          {
+            "en": "les animaux",
+            "pt": "os animais"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un chien",
+      "word_pt": "um cachorro",
+      "example_sentence_en": "Il a un chien noir.",
+      "example_sentence_pt": "Ele tem um cachorro preto."
+    },
+    {
+      "word_en": "un chat",
+      "word_pt": "um gato",
+      "example_sentence_en": "Un chat dort sur le lit.",
+      "example_sentence_pt": "Um gato dorme na cama."
+    },
+    {
+      "word_en": "un oiseau",
+      "word_pt": "um pássaro",
+      "example_sentence_en": "Il y a un oiseau sur l'arbre.",
+      "example_sentence_pt": "Há um pássaro na árvore."
+    },
+    {
+      "word_en": "un poisson",
+      "word_pt": "um peixe",
+      "example_sentence_en": "Elle regarde un poisson rouge.",
+      "example_sentence_pt": "Ela olha um peixe vermelho."
+    },
+    {
+      "word_en": "un cheval",
+      "word_pt": "um cavalo",
+      "example_sentence_en": "Un cheval court très vite.",
+      "example_sentence_pt": "Um cavalo corre muito rápido."
+    },
+    {
+      "word_en": "une vache",
+      "word_pt": "uma vaca",
+      "example_sentence_en": "Une vache mange de l'herbe.",
+      "example_sentence_pt": "Uma vaca come grama."
+    },
+    {
+      "word_en": "un lapin",
+      "word_pt": "um coelho",
+      "example_sentence_en": "Mon fils veut un lapin.",
+      "example_sentence_pt": "Meu filho quer um coelho."
+    },
+    {
+      "word_en": "J'adore les animaux",
+      "word_pt": "Eu adoro animais",
+      "example_sentence_en": "J'adore les animaux, surtout les chiens.",
+      "example_sentence_pt": "Eu adoro animais, principalmente cachorros."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "title": "Francês A1 - Opostos",
+  "theme": "Opostos",
+  "objective": "Aprender os adjetivos aos pares.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "chaud et froid",
+        "phrase_pt": "quente e frio",
+        "word_by_word": [
+          {
+            "en": "chaud",
+            "pt": "quente"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "grand et petit",
+        "phrase_pt": "grande e pequeno",
+        "word_by_word": [
+          {
+            "en": "grand",
+            "pt": "grande"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "petit",
+            "pt": "pequeno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vieux et neuf",
+        "phrase_pt": "velho e novo",
+        "word_by_word": [
+          {
+            "en": "vieux",
+            "pt": "velho"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "neuf",
+            "pt": "novo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "long et court",
+        "phrase_pt": "comprido e curto",
+        "word_by_word": [
+          {
+            "en": "long",
+            "pt": "comprido"
+          },
+          {
+            "en": "et",
+            "pt": "e"
+          },
+          {
+            "en": "court",
+            "pt": "curto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "plein ou vide",
+        "phrase_pt": "cheio ou vazio",
+        "word_by_word": [
+          {
+            "en": "plein",
+            "pt": "cheio"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "vide",
+            "pt": "vazio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "propre ou sale",
+        "phrase_pt": "limpo ou sujo",
+        "word_by_word": [
+          {
+            "en": "propre",
+            "pt": "limpo"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "sale",
+            "pt": "sujo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "facile ou difficile",
+        "phrase_pt": "fácil ou difícil",
+        "word_by_word": [
+          {
+            "en": "facile",
+            "pt": "fácil"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "difficile",
+            "pt": "difícil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ouvert ou fermé",
+        "phrase_pt": "aberto ou fechado",
+        "word_by_word": [
+          {
+            "en": "ouvert",
+            "pt": "aberto"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "fermé",
+            "pt": "fechado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "chaud et froid",
+      "word_pt": "quente e frio",
+      "example_sentence_en": "J'ai chaud et froid en même temps.",
+      "example_sentence_pt": "Eu sinto calor e frio ao mesmo tempo."
+    },
+    {
+      "word_en": "grand et petit",
+      "word_pt": "grande e pequeno",
+      "example_sentence_en": "Il y a deux modèles, grand et petit.",
+      "example_sentence_pt": "Há dois modelos, grande e pequeno."
+    },
+    {
+      "word_en": "vieux et neuf",
+      "word_pt": "velho e novo",
+      "example_sentence_en": "Il aime mélanger vieux et neuf.",
+      "example_sentence_pt": "Ele gosta de misturar velho e novo."
+    },
+    {
+      "word_en": "long et court",
+      "word_pt": "comprido e curto",
+      "example_sentence_en": "Apprends les mots « long et court ».",
+      "example_sentence_pt": "Aprenda as palavras \"comprido\" e \"curto\"."
+    },
+    {
+      "word_en": "plein ou vide",
+      "word_pt": "cheio ou vazio",
+      "example_sentence_en": "Le verre est plein ou vide ?",
+      "example_sentence_pt": "O copo está cheio ou vazio?"
+    },
+    {
+      "word_en": "propre ou sale",
+      "word_pt": "limpo ou sujo",
+      "example_sentence_en": "Ce t-shirt est propre ou sale ?",
+      "example_sentence_pt": "Esta camiseta está limpa ou suja?"
+    },
+    {
+      "word_en": "facile ou difficile",
+      "word_pt": "fácil ou difícil",
+      "example_sentence_en": "L'exercice est facile ou difficile ?",
+      "example_sentence_pt": "O exercício é fácil ou difícil?"
+    },
+    {
+      "word_en": "ouvert ou fermé",
+      "word_pt": "aberto ou fechado",
+      "example_sentence_en": "Le magasin est ouvert ou fermé ?",
+      "example_sentence_pt": "A loja está aberta ou fechada?"
+    }
+  ]
+}

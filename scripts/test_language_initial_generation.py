@@ -255,6 +255,77 @@ class InitialLanguageLessonGenerationTests(unittest.TestCase):
             all(question.next_review < source_questions[0].next_review for question in second_questions)
         )
 
+    def test_an_answer_in_another_language_is_asked_again(self) -> None:
+        """The French lesson of 2026-12-24 explained "I = eu, am = estou"."""
+
+        wrong_breakdown = json.loads(combined_lesson_payload())
+        wrong_breakdown["phrases"][1]["word_by_word"] = [
+            {"en": "My", "pt": "Meu"}, {"en": "name", "pt": "nome"}, {"en": "is", "pt": "é"}, {"en": "Léa", "pt": "Léa"},
+        ]
+        wrong_example = json.loads(combined_lesson_payload())
+        wrong_example["phrases"][2]["example_sentence_en"] = "Thank you so much, mom!"
+
+        for wrong in (wrong_breakdown, wrong_example):
+            answers = [json.dumps(wrong), combined_lesson_payload()]
+            prompts: list[str] = []
+
+            def provider(**kwargs) -> str:
+                prompts.append(kwargs["prompt"])
+                return answers.pop(0)
+
+            patches = self._common_patches(provider)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
+                response = main.generate_parent_lesson(
+                    object(), GenerateLessonRequestSchema(topic="Salutations", quantity=1), self.session
+                )
+            self.assertEqual(len(prompts), 2)
+            self.assertIn('ending in "_en" holds French text', prompts[0])
+            pairs = response.lesson.content["phrase_breakdowns"][1]["word_by_word"]
+            self.assertEqual([pair["en"] for pair in pairs], ["Je", "m'appelle", "Léa"])
+            self.assertEqual(response.lesson.items[2].example_sentence_en, "Merci beaucoup, maman !")
+
+    def test_a_second_answer_in_another_language_saves_nothing(self) -> None:
+        wrong = json.loads(combined_lesson_payload())
+        wrong["phrases"][0]["word_by_word"] = [{"en": "Hello", "pt": "Olá"}]
+        calls = 0
+
+        def provider(**_kwargs) -> str:
+            nonlocal calls
+            calls += 1
+            return json.dumps(wrong)
+
+        patches = self._common_patches(provider)
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
+            with self.assertRaises(main.HTTPException) as raised:
+                main.generate_parent_lesson(
+                    object(), GenerateLessonRequestSchema(topic="Salutations", quantity=1), self.session
+                )
+            self.assertEqual(calls, 2)
+            # A slow first answer leaves no time for a second one.
+            with patch("services.phrase_generator_service.WRONG_LANGUAGE_RETRY_WINDOW_SECONDS", -1):
+                with self.assertRaises(main.HTTPException):
+                    main.generate_parent_lesson(
+                        object(), GenerateLessonRequestSchema(topic="Salutations", quantity=1), self.session
+                    )
+            self.assertEqual(calls, 3)
+
+        self.assertEqual(raised.exception.status_code, 502)
+        self.assertIn("outro idioma", raised.exception.detail)
+        self.assertEqual(self.session.exec(select(Lesson)).all(), [])
+
+    def test_the_quiz_stays_in_the_language_studied(self) -> None:
+        self.session.add(Lesson(id=1, title="Dia 1", theme="t", objective="o", content={}, target_language="English"))
+        self.session.add(
+            LessonItem(lesson_id=1, word_en="Hello!", word_pt="Oi!", example_sentence_en="", example_sentence_pt="")
+        )
+        self.session.commit()
+        patches = self._common_patches(lambda **_kwargs: combined_lesson_payload())
+        with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
+            lesson = main.auto_generate_lesson_for_child(self.session, self.child)
+        for question in lesson.content["quiz_questions"]:
+            self.assertTrue(question["question"].endswith(" em francês?"), question["question"])
+            self.assertNotIn("Hello!", question["options"])
+
     def test_invalid_question_batch_rolls_back_lesson_items_and_questions(self) -> None:
         calls = 0
 

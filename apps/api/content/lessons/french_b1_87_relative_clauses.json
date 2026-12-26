@@ -1,0 +1,202 @@
+{
+  "title": "Francês B1 - Qui, que, où e dont",
+  "theme": "Orações relativas",
+  "objective": "Juntar duas frases em uma só.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "la femme qui parle",
+        "phrase_pt": "a mulher que está falando",
+        "word_by_word": [
+          {
+            "en": "la femme",
+            "pt": "a mulher"
+          },
+          {
+            "en": "qui",
+            "pt": "que"
+          },
+          {
+            "en": "parle",
+            "pt": "fala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le livre que tu m'as donné",
+        "phrase_pt": "o livro que você me deu",
+        "word_by_word": [
+          {
+            "en": "le livre",
+            "pt": "o livro"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          },
+          {
+            "en": "tu m'as donné",
+            "pt": "você me deu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la ville où je suis né",
+        "phrase_pt": "a cidade onde eu nasci",
+        "word_by_word": [
+          {
+            "en": "la ville",
+            "pt": "a cidade"
+          },
+          {
+            "en": "où",
+            "pt": "onde"
+          },
+          {
+            "en": "je suis né",
+            "pt": "eu nasci"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le film dont je t'ai parlé",
+        "phrase_pt": "o filme de que eu te falei",
+        "word_by_word": [
+          {
+            "en": "le film",
+            "pt": "o filme"
+          },
+          {
+            "en": "dont",
+            "pt": "de que"
+          },
+          {
+            "en": "je t'ai parlé",
+            "pt": "eu te falei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ce que je préfère",
+        "phrase_pt": "o que eu prefiro",
+        "word_by_word": [
+          {
+            "en": "ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "je préfère",
+            "pt": "eu prefiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le jour où tout a changé",
+        "phrase_pt": "o dia em que tudo mudou",
+        "word_by_word": [
+          {
+            "en": "le jour",
+            "pt": "o dia"
+          },
+          {
+            "en": "où",
+            "pt": "em que"
+          },
+          {
+            "en": "tout a changé",
+            "pt": "tudo mudou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un ami sur qui compter",
+        "phrase_pt": "um amigo com quem contar",
+        "word_by_word": [
+          {
+            "en": "un ami",
+            "pt": "um amigo"
+          },
+          {
+            "en": "sur qui",
+            "pt": "com quem"
+          },
+          {
+            "en": "compter",
+            "pt": "contar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tout ce dont j'ai besoin",
+        "phrase_pt": "tudo de que eu preciso",
+        "word_by_word": [
+          {
+            "en": "tout ce",
+            "pt": "tudo aquilo"
+          },
+          {
+            "en": "dont",
+            "pt": "de que"
+          },
+          {
+            "en": "j'ai besoin",
+            "pt": "eu preciso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "la femme qui parle",
+      "word_pt": "a mulher que está falando",
+      "example_sentence_en": "La femme qui parle est ma directrice.",
+      "example_sentence_pt": "A mulher que está falando é minha diretora."
+    },
+    {
+      "word_en": "le livre que tu m'as donné",
+      "word_pt": "o livro que você me deu",
+      "example_sentence_en": "J'adore le livre que tu m'as donné.",
+      "example_sentence_pt": "Eu adoro o livro que você me deu."
+    },
+    {
+      "word_en": "la ville où je suis né",
+      "word_pt": "a cidade onde eu nasci",
+      "example_sentence_en": "Je te montre la ville où je suis né.",
+      "example_sentence_pt": "Eu te mostro a cidade onde eu nasci."
+    },
+    {
+      "word_en": "le film dont je t'ai parlé",
+      "word_pt": "o filme de que eu te falei",
+      "example_sentence_en": "C'est le film dont je t'ai parlé.",
+      "example_sentence_pt": "É o filme de que eu te falei."
+    },
+    {
+      "word_en": "ce que je préfère",
+      "word_pt": "o que eu prefiro",
+      "example_sentence_en": "Voilà ce que je préfère.",
+      "example_sentence_pt": "Aí está o que eu prefiro."
+    },
+    {
+      "word_en": "le jour où tout a changé",
+      "word_pt": "o dia em que tudo mudou",
+      "example_sentence_en": "Je me souviens du bruit le jour où tout a changé.",
+      "example_sentence_pt": "Eu me lembro do barulho no dia em que tudo mudou."
+    },
+    {
+      "word_en": "un ami sur qui compter",
+      "word_pt": "um amigo com quem contar",
+      "example_sentence_en": "Elle a trouvé un ami sur qui compter.",
+      "example_sentence_pt": "Ela encontrou um amigo com quem contar."
+    },
+    {
+      "word_en": "tout ce dont j'ai besoin",
+      "word_pt": "tudo de que eu preciso",
+      "example_sentence_en": "C'est tout ce dont j'ai besoin.",
+      "example_sentence_pt": "É tudo de que eu preciso."
+    }
+  ]
+}

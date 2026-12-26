@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A2 - Celular e internet",
+  "theme": "Tecnologia",
+  "objective": "Resolver as coisas do celular em inglês.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Send me a message",
+        "phrase_pt": "Me mande uma mensagem",
+        "word_by_word": [
+          {
+            "en": "Send",
+            "pt": "mande"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "a message",
+            "pt": "uma mensagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take a selfie",
+        "phrase_pt": "tirar uma selfie",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "tirar"
+          },
+          {
+            "en": "a selfie",
+            "pt": "uma selfie"
+          }
+        ]
+      },
+      {
+        "phrase_en": "My battery is low",
+        "phrase_pt": "Minha bateria está fraca",
+        "word_by_word": [
+          {
+            "en": "My battery",
+            "pt": "minha bateria"
+          },
+          {
+            "en": "is low",
+            "pt": "está fraca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Turn it off",
+        "phrase_pt": "Desligue",
+        "word_by_word": [
+          {
+            "en": "Turn it off",
+            "pt": "desligue isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "download the app",
+        "phrase_pt": "baixar o aplicativo",
+        "word_by_word": [
+          {
+            "en": "download",
+            "pt": "baixar"
+          },
+          {
+            "en": "the app",
+            "pt": "o aplicativo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I forgot my password",
+        "phrase_pt": "Eu esqueci minha senha",
+        "word_by_word": [
+          {
+            "en": "I forgot",
+            "pt": "eu esqueci"
+          },
+          {
+            "en": "my password",
+            "pt": "minha senha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The internet is slow",
+        "phrase_pt": "A internet está lenta",
+        "word_by_word": [
+          {
+            "en": "The internet",
+            "pt": "a internet"
+          },
+          {
+            "en": "is slow",
+            "pt": "está lenta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "charge my phone",
+        "phrase_pt": "carregar meu celular",
+        "word_by_word": [
+          {
+            "en": "charge",
+            "pt": "carregar"
+          },
+          {
+            "en": "my phone",
+            "pt": "meu celular"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Send me a message",
+      "word_pt": "Me mande uma mensagem",
+      "example_sentence_en": "Send me a message when you arrive.",
+      "example_sentence_pt": "Me mande uma mensagem quando você chegar."
+    },
+    {
+      "word_en": "take a selfie",
+      "word_pt": "tirar uma selfie",
+      "example_sentence_en": "Let us take a selfie here!",
+      "example_sentence_pt": "Vamos tirar uma selfie aqui!"
+    },
+    {
+      "word_en": "My battery is low",
+      "word_pt": "Minha bateria está fraca",
+      "example_sentence_en": "My battery is low. Do you have a charger?",
+      "example_sentence_pt": "Minha bateria está fraca. Você tem um carregador?"
+    },
+    {
+      "word_en": "Turn it off",
+      "word_pt": "Desligue",
+      "example_sentence_en": "The TV is too loud. Turn it off.",
+      "example_sentence_pt": "A TV está alta demais. Desligue."
+    },
+    {
+      "word_en": "download the app",
+      "word_pt": "baixar o aplicativo",
+      "example_sentence_en": "You need to download the app first.",
+      "example_sentence_pt": "Você precisa baixar o aplicativo primeiro."
+    },
+    {
+      "word_en": "I forgot my password",
+      "word_pt": "Eu esqueci minha senha",
+      "example_sentence_en": "I forgot my password again.",
+      "example_sentence_pt": "Eu esqueci minha senha de novo."
+    },
+    {
+      "word_en": "The internet is slow",
+      "word_pt": "A internet está lenta",
+      "example_sentence_en": "The internet is slow at home today.",
+      "example_sentence_pt": "A internet está lenta em casa hoje."
+    },
+    {
+      "word_en": "charge my phone",
+      "word_pt": "carregar meu celular",
+      "example_sentence_en": "Can I charge my phone here?",
+      "example_sentence_pt": "Posso carregar meu celular aqui?"
+    }
+  ]
+}

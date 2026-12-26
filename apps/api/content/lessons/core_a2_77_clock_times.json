@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Horas e pontualidade",
+  "theme": "Horas",
+  "objective": "Dizer as horas e falar de atrasos.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "half past eight",
+        "phrase_pt": "oito e meia",
+        "word_by_word": [
+          {
+            "en": "half past",
+            "pt": "e meia"
+          },
+          {
+            "en": "eight",
+            "pt": "oito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a quarter to nine",
+        "phrase_pt": "quinze para as nove",
+        "word_by_word": [
+          {
+            "en": "a quarter",
+            "pt": "quinze minutos"
+          },
+          {
+            "en": "to nine",
+            "pt": "para as nove"
+          }
+        ]
+      },
+      {
+        "phrase_en": "at noon",
+        "phrase_pt": "ao meio-dia",
+        "word_by_word": [
+          {
+            "en": "at",
+            "pt": "a"
+          },
+          {
+            "en": "noon",
+            "pt": "meio-dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "at midnight",
+        "phrase_pt": "à meia-noite",
+        "word_by_word": [
+          {
+            "en": "at",
+            "pt": "a"
+          },
+          {
+            "en": "midnight",
+            "pt": "meia-noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am late",
+        "phrase_pt": "Estou atrasado",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "estou"
+          },
+          {
+            "en": "late",
+            "pt": "atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You are right on time",
+        "phrase_pt": "Você chegou bem na hora",
+        "word_by_word": [
+          {
+            "en": "You are",
+            "pt": "você está"
+          },
+          {
+            "en": "right",
+            "pt": "bem"
+          },
+          {
+            "en": "on time",
+            "pt": "na hora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What time do you finish?",
+        "phrase_pt": "A que horas você termina?",
+        "word_by_word": [
+          {
+            "en": "What time",
+            "pt": "a que horas"
+          },
+          {
+            "en": "do you finish",
+            "pt": "você termina"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in ten minutes",
+        "phrase_pt": "em dez minutos",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "ten",
+            "pt": "dez"
+          },
+          {
+            "en": "minutes",
+            "pt": "minutos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "half past eight",
+      "word_pt": "oito e meia",
+      "example_sentence_en": "The film starts at half past eight.",
+      "example_sentence_pt": "O filme começa às oito e meia."
+    },
+    {
+      "word_en": "a quarter to nine",
+      "word_pt": "quinze para as nove",
+      "example_sentence_en": "It is already a quarter to nine.",
+      "example_sentence_pt": "Já são quinze para as nove."
+    },
+    {
+      "word_en": "at noon",
+      "word_pt": "ao meio-dia",
+      "example_sentence_en": "We have lunch at noon.",
+      "example_sentence_pt": "Nós almoçamos ao meio-dia."
+    },
+    {
+      "word_en": "at midnight",
+      "word_pt": "à meia-noite",
+      "example_sentence_en": "The party ends at midnight.",
+      "example_sentence_pt": "A festa termina à meia-noite."
+    },
+    {
+      "word_en": "I am late",
+      "word_pt": "Estou atrasado",
+      "example_sentence_en": "Sorry, I am late again.",
+      "example_sentence_pt": "Desculpe, estou atrasado de novo."
+    },
+    {
+      "word_en": "You are right on time",
+      "word_pt": "Você chegou bem na hora",
+      "example_sentence_en": "You are right on time. Come in!",
+      "example_sentence_pt": "Você chegou bem na hora. Entre!"
+    },
+    {
+      "word_en": "What time do you finish?",
+      "word_pt": "A que horas você termina?",
+      "example_sentence_en": "What time do you finish work today?",
+      "example_sentence_pt": "A que horas você termina o trabalho hoje?"
+    },
+    {
+      "word_en": "in ten minutes",
+      "word_pt": "em dez minutos",
+      "example_sentence_en": "The bus leaves in ten minutes.",
+      "example_sentence_pt": "O ônibus sai em dez minutos."
+    }
+  ]
+}

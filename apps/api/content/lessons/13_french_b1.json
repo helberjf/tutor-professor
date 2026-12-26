@@ -42,20 +42,20 @@
     {
       "word_en": "Je pense que nous devrions partir plus tôt la prochaine fois.",
       "word_pt": "Eu acho que deveríamos sair mais cedo da próxima vez.",
-      "example_sentence_en": "\"Devrions\" (conditional of \"devoir\") softens a suggestion.",
-      "example_sentence_pt": "\"Devrions\" (condicional de \"devoir\") suaviza uma sugestão."
+      "example_sentence_en": "Nous sommes arrivés en retard. Je pense que nous devrions partir plus tôt la prochaine fois.",
+      "example_sentence_pt": "Nós chegamos atrasados. Eu acho que deveríamos sair mais cedo da próxima vez."
     },
     {
       "word_en": "S'il pleut demain, nous resterons à la maison.",
       "word_pt": "Se chover amanhã, vamos ficar em casa.",
-      "example_sentence_en": "A real future condition: \"si\" + present, main clause in the future.",
-      "example_sentence_pt": "Uma condição real no futuro: \"si\" + presente, oração principal no futuro."
+      "example_sentence_en": "S'il pleut demain, nous resterons à la maison et nous regarderons un film.",
+      "example_sentence_pt": "Se chover amanhã, vamos ficar em casa e assistir a um filme."
     },
     {
       "word_en": "J'apprends cette langue depuis deux ans.",
       "word_pt": "Eu aprendo esse idioma há dois anos.",
-      "example_sentence_en": "French uses the present tense with \"depuis\" for an action still happening.",
-      "example_sentence_pt": "O francês usa o presente com \"depuis\" para uma ação que ainda está acontecendo."
+      "example_sentence_en": "J'apprends cette langue depuis deux ans et je l'adore.",
+      "example_sentence_pt": "Eu aprendo esse idioma há dois anos e adoro."
     }
   ]
 }

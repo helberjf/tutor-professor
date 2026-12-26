@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - Transporte público",
+  "theme": "Transporte",
+  "objective": "Usar ônibus, metrô e trem.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Which line do I take?",
+        "phrase_pt": "Que linha eu pego?",
+        "word_by_word": [
+          {
+            "en": "Which line",
+            "pt": "que linha"
+          },
+          {
+            "en": "do I take",
+            "pt": "eu pego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Does this bus go downtown?",
+        "phrase_pt": "Este ônibus vai para o centro?",
+        "word_by_word": [
+          {
+            "en": "Does this bus go",
+            "pt": "este ônibus vai"
+          },
+          {
+            "en": "downtown",
+            "pt": "para o centro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Where do I get off?",
+        "phrase_pt": "Onde eu desço?",
+        "word_by_word": [
+          {
+            "en": "Where",
+            "pt": "onde"
+          },
+          {
+            "en": "do I get off",
+            "pt": "eu desço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the next stop",
+        "phrase_pt": "a próxima parada",
+        "word_by_word": [
+          {
+            "en": "the next",
+            "pt": "a próxima"
+          },
+          {
+            "en": "stop",
+            "pt": "parada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a return ticket",
+        "phrase_pt": "uma passagem de ida e volta",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "return",
+            "pt": "de ida e volta"
+          },
+          {
+            "en": "ticket",
+            "pt": "passagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The train is full",
+        "phrase_pt": "O trem está cheio",
+        "word_by_word": [
+          {
+            "en": "The train",
+            "pt": "o trem"
+          },
+          {
+            "en": "is",
+            "pt": "está"
+          },
+          {
+            "en": "full",
+            "pt": "cheio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the underground",
+        "phrase_pt": "o metrô",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "underground",
+            "pt": "metrô"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get on the bus",
+        "phrase_pt": "entrar no ônibus",
+        "word_by_word": [
+          {
+            "en": "get on",
+            "pt": "entrar em"
+          },
+          {
+            "en": "the bus",
+            "pt": "o ônibus"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Which line do I take?",
+      "word_pt": "Que linha eu pego?",
+      "example_sentence_en": "Hi, which line do I take for the airport?",
+      "example_sentence_pt": "Oi, que linha eu pego para o aeroporto?"
+    },
+    {
+      "word_en": "Does this bus go downtown?",
+      "word_pt": "Este ônibus vai para o centro?",
+      "example_sentence_en": "Excuse me, does this bus go downtown?",
+      "example_sentence_pt": "Com licença, este ônibus vai para o centro?"
+    },
+    {
+      "word_en": "Where do I get off?",
+      "word_pt": "Onde eu desço?",
+      "example_sentence_en": "Where do I get off for the museum?",
+      "example_sentence_pt": "Onde eu desço para o museu?"
+    },
+    {
+      "word_en": "the next stop",
+      "word_pt": "a próxima parada",
+      "example_sentence_en": "We get off at the next stop.",
+      "example_sentence_pt": "Nós descemos na próxima parada."
+    },
+    {
+      "word_en": "a return ticket",
+      "word_pt": "uma passagem de ida e volta",
+      "example_sentence_en": "I would like a return ticket to Oxford.",
+      "example_sentence_pt": "Eu gostaria de uma passagem de ida e volta para Oxford."
+    },
+    {
+      "word_en": "The train is full",
+      "word_pt": "O trem está cheio",
+      "example_sentence_en": "The train is full. Let us wait.",
+      "example_sentence_pt": "O trem está cheio. Vamos esperar."
+    },
+    {
+      "word_en": "the underground",
+      "word_pt": "o metrô",
+      "example_sentence_en": "I take the underground every day.",
+      "example_sentence_pt": "Eu pego o metrô todo dia."
+    },
+    {
+      "word_en": "get on the bus",
+      "word_pt": "entrar no ônibus",
+      "example_sentence_en": "You pay when you get on the bus.",
+      "example_sentence_pt": "Você paga quando entra no ônibus."
+    }
+  ]
+}

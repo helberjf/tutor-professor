@@ -1,0 +1,194 @@
+{
+  "title": "Inglês C2 - Vocabulário refinado",
+  "theme": "Vocabulário refinado",
+  "objective": "Trocar palavras comuns por outras mais exatas.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "an insatiable curiosity",
+        "phrase_pt": "uma curiosidade insaciável",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "insatiable",
+            "pt": "insaciável"
+          },
+          {
+            "en": "curiosity",
+            "pt": "curiosidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a fleeting moment",
+        "phrase_pt": "um momento passageiro",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "fleeting",
+            "pt": "passageiro"
+          },
+          {
+            "en": "moment",
+            "pt": "momento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a meticulous eye for detail",
+        "phrase_pt": "um olhar minucioso para os detalhes",
+        "word_by_word": [
+          {
+            "en": "a meticulous",
+            "pt": "um minucioso"
+          },
+          {
+            "en": "eye",
+            "pt": "olhar"
+          },
+          {
+            "en": "for detail",
+            "pt": "para o detalhe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an ambivalent attitude",
+        "phrase_pt": "uma atitude ambivalente",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "ambivalent",
+            "pt": "ambivalente"
+          },
+          {
+            "en": "attitude",
+            "pt": "atitude"
+          }
+        ]
+      },
+      {
+        "phrase_en": "exacerbate the problem",
+        "phrase_pt": "agravar o problema",
+        "word_by_word": [
+          {
+            "en": "exacerbate",
+            "pt": "agravar"
+          },
+          {
+            "en": "the problem",
+            "pt": "o problema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a plethora of options",
+        "phrase_pt": "uma infinidade de opções",
+        "word_by_word": [
+          {
+            "en": "a plethora",
+            "pt": "uma infinidade"
+          },
+          {
+            "en": "of options",
+            "pt": "de opções"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a candid conversation",
+        "phrase_pt": "uma conversa franca",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "candid",
+            "pt": "franca"
+          },
+          {
+            "en": "conversation",
+            "pt": "conversa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fall into oblivion",
+        "phrase_pt": "cair no esquecimento",
+        "word_by_word": [
+          {
+            "en": "fall into",
+            "pt": "cair em"
+          },
+          {
+            "en": "oblivion",
+            "pt": "esquecimento"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "an insatiable curiosity",
+      "word_pt": "uma curiosidade insaciável",
+      "example_sentence_en": "She has an insatiable curiosity about people.",
+      "example_sentence_pt": "Ela tem uma curiosidade insaciável pelas pessoas."
+    },
+    {
+      "word_en": "a fleeting moment",
+      "word_pt": "um momento passageiro",
+      "example_sentence_en": "For a fleeting moment, I believed him.",
+      "example_sentence_pt": "Por um momento passageiro, eu acreditei nele."
+    },
+    {
+      "word_en": "a meticulous eye for detail",
+      "word_pt": "um olhar minucioso para os detalhes",
+      "example_sentence_en": "The editor has a meticulous eye for detail.",
+      "example_sentence_pt": "A editora tem um olhar minucioso para os detalhes."
+    },
+    {
+      "word_en": "an ambivalent attitude",
+      "word_pt": "uma atitude ambivalente",
+      "example_sentence_en": "He has an ambivalent attitude towards success.",
+      "example_sentence_pt": "Ele tem uma atitude ambivalente em relação ao sucesso."
+    },
+    {
+      "word_en": "exacerbate the problem",
+      "word_pt": "agravar o problema",
+      "example_sentence_en": "Higher taxes could exacerbate the problem.",
+      "example_sentence_pt": "Impostos mais altos poderiam agravar o problema."
+    },
+    {
+      "word_en": "a plethora of options",
+      "word_pt": "uma infinidade de opções",
+      "example_sentence_en": "Travellers have a plethora of options.",
+      "example_sentence_pt": "Os viajantes têm uma infinidade de opções."
+    },
+    {
+      "word_en": "a candid conversation",
+      "word_pt": "uma conversa franca",
+      "example_sentence_en": "We finally had a candid conversation.",
+      "example_sentence_pt": "Finalmente tivemos uma conversa franca."
+    },
+    {
+      "word_en": "fall into oblivion",
+      "word_pt": "cair no esquecimento",
+      "example_sentence_en": "Many bestsellers soon fall into oblivion.",
+      "example_sentence_pt": "Muitos sucessos de venda logo caem no esquecimento."
+    }
+  ]
+}

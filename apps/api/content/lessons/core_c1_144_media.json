@@ -1,0 +1,182 @@
+{
+  "title": "Inglês C1 - Imprensa e opinião pública",
+  "theme": "Mídia",
+  "objective": "Analisar como uma notícia é contada.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a biased report",
+        "phrase_pt": "uma reportagem tendenciosa",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "biased",
+            "pt": "tendenciosa"
+          },
+          {
+            "en": "report",
+            "pt": "reportagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "off the record",
+        "phrase_pt": "em off",
+        "word_by_word": [
+          {
+            "en": "off",
+            "pt": "fora de"
+          },
+          {
+            "en": "the record",
+            "pt": "o registro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "spark controversy",
+        "phrase_pt": "gerar polêmica",
+        "word_by_word": [
+          {
+            "en": "spark",
+            "pt": "provocar"
+          },
+          {
+            "en": "controversy",
+            "pt": "polêmica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in-depth coverage",
+        "phrase_pt": "cobertura aprofundada",
+        "word_by_word": [
+          {
+            "en": "in-depth",
+            "pt": "aprofundada"
+          },
+          {
+            "en": "coverage",
+            "pt": "cobertura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go viral",
+        "phrase_pt": "viralizar",
+        "word_by_word": [
+          {
+            "en": "go",
+            "pt": "tornar-se"
+          },
+          {
+            "en": "viral",
+            "pt": "viral"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a smear campaign",
+        "phrase_pt": "uma campanha de difamação",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "smear",
+            "pt": "de difamação"
+          },
+          {
+            "en": "campaign",
+            "pt": "campanha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "freedom of the press",
+        "phrase_pt": "liberdade de imprensa",
+        "word_by_word": [
+          {
+            "en": "freedom",
+            "pt": "liberdade"
+          },
+          {
+            "en": "of the press",
+            "pt": "da imprensa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "blow it out of proportion",
+        "phrase_pt": "exagerar a importância disso",
+        "word_by_word": [
+          {
+            "en": "blow it",
+            "pt": "inflar isso"
+          },
+          {
+            "en": "out of proportion",
+            "pt": "fora de proporção"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a biased report",
+      "word_pt": "uma reportagem tendenciosa",
+      "example_sentence_en": "The channel aired a biased report.",
+      "example_sentence_pt": "O canal exibiu uma reportagem tendenciosa."
+    },
+    {
+      "word_en": "off the record",
+      "word_pt": "em off",
+      "example_sentence_en": "She told the journalist off the record.",
+      "example_sentence_pt": "Ela contou ao jornalista em off."
+    },
+    {
+      "word_en": "spark controversy",
+      "word_pt": "gerar polêmica",
+      "example_sentence_en": "His remarks are bound to spark controversy.",
+      "example_sentence_pt": "Os comentários dele certamente vão gerar polêmica."
+    },
+    {
+      "word_en": "in-depth coverage",
+      "word_pt": "cobertura aprofundada",
+      "example_sentence_en": "The magazine is known for its in-depth coverage.",
+      "example_sentence_pt": "A revista é conhecida pela cobertura aprofundada."
+    },
+    {
+      "word_en": "go viral",
+      "word_pt": "viralizar",
+      "example_sentence_en": "Nobody expected the video to go viral.",
+      "example_sentence_pt": "Ninguém esperava que o vídeo viralizasse."
+    },
+    {
+      "word_en": "a smear campaign",
+      "word_pt": "uma campanha de difamação",
+      "example_sentence_en": "He was the victim of a smear campaign.",
+      "example_sentence_pt": "Ele foi vítima de uma campanha de difamação."
+    },
+    {
+      "word_en": "freedom of the press",
+      "word_pt": "liberdade de imprensa",
+      "example_sentence_en": "The constitution protects freedom of the press.",
+      "example_sentence_pt": "A constituição protege a liberdade de imprensa."
+    },
+    {
+      "word_en": "blow it out of proportion",
+      "word_pt": "exagerar a importância disso",
+      "example_sentence_en": "It was a small mistake; do not blow it out of proportion.",
+      "example_sentence_pt": "Foi um erro pequeno; não exagere a importância disso."
+    }
+  ]
+}

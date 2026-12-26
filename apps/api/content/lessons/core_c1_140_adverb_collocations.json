@@ -1,0 +1,174 @@
+{
+  "title": "Inglês C1 - Advérbios que combinam",
+  "theme": "Colocações",
+  "objective": "Reforçar uma ideia com o advérbio natural.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "deeply concerned",
+        "phrase_pt": "profundamente preocupado",
+        "word_by_word": [
+          {
+            "en": "deeply",
+            "pt": "profundamente"
+          },
+          {
+            "en": "concerned",
+            "pt": "preocupado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "highly unlikely",
+        "phrase_pt": "altamente improvável",
+        "word_by_word": [
+          {
+            "en": "highly",
+            "pt": "altamente"
+          },
+          {
+            "en": "unlikely",
+            "pt": "improvável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "utterly ridiculous",
+        "phrase_pt": "totalmente ridículo",
+        "word_by_word": [
+          {
+            "en": "utterly",
+            "pt": "totalmente"
+          },
+          {
+            "en": "ridiculous",
+            "pt": "ridículo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "painfully slow",
+        "phrase_pt": "lento de doer",
+        "word_by_word": [
+          {
+            "en": "painfully",
+            "pt": "dolorosamente"
+          },
+          {
+            "en": "slow",
+            "pt": "lento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "bitterly disappointed",
+        "phrase_pt": "amargamente decepcionado",
+        "word_by_word": [
+          {
+            "en": "bitterly",
+            "pt": "amargamente"
+          },
+          {
+            "en": "disappointed",
+            "pt": "decepcionado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "widely regarded as",
+        "phrase_pt": "amplamente considerado",
+        "word_by_word": [
+          {
+            "en": "widely",
+            "pt": "amplamente"
+          },
+          {
+            "en": "regarded as",
+            "pt": "considerado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I strongly advise you",
+        "phrase_pt": "Eu recomendo fortemente a você",
+        "word_by_word": [
+          {
+            "en": "I strongly",
+            "pt": "eu fortemente"
+          },
+          {
+            "en": "advise you",
+            "pt": "aconselho você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I vaguely remember",
+        "phrase_pt": "Eu me lembro vagamente",
+        "word_by_word": [
+          {
+            "en": "I vaguely",
+            "pt": "eu vagamente"
+          },
+          {
+            "en": "remember",
+            "pt": "me lembro"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "deeply concerned",
+      "word_pt": "profundamente preocupado",
+      "example_sentence_en": "We are deeply concerned about the delay.",
+      "example_sentence_pt": "Estamos profundamente preocupados com o atraso."
+    },
+    {
+      "word_en": "highly unlikely",
+      "word_pt": "altamente improvável",
+      "example_sentence_en": "It is highly unlikely that he will resign.",
+      "example_sentence_pt": "É altamente improvável que ele peça demissão."
+    },
+    {
+      "word_en": "utterly ridiculous",
+      "word_pt": "totalmente ridículo",
+      "example_sentence_en": "The price is utterly ridiculous.",
+      "example_sentence_pt": "O preço é totalmente ridículo."
+    },
+    {
+      "word_en": "painfully slow",
+      "word_pt": "lento de doer",
+      "example_sentence_en": "The process has been painfully slow.",
+      "example_sentence_pt": "O processo tem sido lento de doer."
+    },
+    {
+      "word_en": "bitterly disappointed",
+      "word_pt": "amargamente decepcionado",
+      "example_sentence_en": "The fans were bitterly disappointed.",
+      "example_sentence_pt": "Os torcedores ficaram amargamente decepcionados."
+    },
+    {
+      "word_en": "widely regarded as",
+      "word_pt": "amplamente considerado",
+      "example_sentence_en": "She is widely regarded as the best in her field.",
+      "example_sentence_pt": "Ela é amplamente considerada a melhor da área."
+    },
+    {
+      "word_en": "I strongly advise you",
+      "word_pt": "Eu recomendo fortemente a você",
+      "example_sentence_en": "I strongly advise you to read the contract.",
+      "example_sentence_pt": "Eu recomendo fortemente a você que leia o contrato."
+    },
+    {
+      "word_en": "I vaguely remember",
+      "word_pt": "Eu me lembro vagamente",
+      "example_sentence_en": "I vaguely remember meeting him once.",
+      "example_sentence_pt": "Eu me lembro vagamente de tê-lo conhecido uma vez."
+    }
+  ]
+}

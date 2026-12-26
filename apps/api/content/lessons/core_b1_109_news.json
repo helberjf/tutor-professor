@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B1 - Notícias",
+  "theme": "Notícias",
+  "objective": "Ler e comentar o que saiu no jornal.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "the headlines",
+        "phrase_pt": "as manchetes",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "as"
+          },
+          {
+            "en": "headlines",
+            "pt": "manchetes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a reliable source",
+        "phrase_pt": "uma fonte confiável",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "reliable",
+            "pt": "confiável"
+          },
+          {
+            "en": "source",
+            "pt": "fonte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fake news",
+        "phrase_pt": "notícia falsa",
+        "word_by_word": [
+          {
+            "en": "fake",
+            "pt": "falsa"
+          },
+          {
+            "en": "news",
+            "pt": "notícia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "keep up with the news",
+        "phrase_pt": "acompanhar as notícias",
+        "word_by_word": [
+          {
+            "en": "keep up with",
+            "pt": "acompanhar"
+          },
+          {
+            "en": "the news",
+            "pt": "as notícias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It was on the front page",
+        "phrase_pt": "Estava na primeira página",
+        "word_by_word": [
+          {
+            "en": "It was",
+            "pt": "estava"
+          },
+          {
+            "en": "on the front page",
+            "pt": "na primeira página"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The government announced",
+        "phrase_pt": "O governo anunciou",
+        "word_by_word": [
+          {
+            "en": "The government",
+            "pt": "o governo"
+          },
+          {
+            "en": "announced",
+            "pt": "anunciou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What happened next?",
+        "phrase_pt": "O que aconteceu depois?",
+        "word_by_word": [
+          {
+            "en": "What",
+            "pt": "o que"
+          },
+          {
+            "en": "happened",
+            "pt": "aconteceu"
+          },
+          {
+            "en": "next",
+            "pt": "depois"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It has not been confirmed",
+        "phrase_pt": "Ainda não foi confirmado",
+        "word_by_word": [
+          {
+            "en": "It has not been",
+            "pt": "isso não foi"
+          },
+          {
+            "en": "confirmed",
+            "pt": "confirmado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "the headlines",
+      "word_pt": "as manchetes",
+      "example_sentence_en": "I only read the headlines today.",
+      "example_sentence_pt": "Hoje eu só li as manchetes."
+    },
+    {
+      "word_en": "a reliable source",
+      "word_pt": "uma fonte confiável",
+      "example_sentence_en": "Is this website a reliable source?",
+      "example_sentence_pt": "Este site é uma fonte confiável?"
+    },
+    {
+      "word_en": "fake news",
+      "word_pt": "notícia falsa",
+      "example_sentence_en": "Be careful, that is fake news.",
+      "example_sentence_pt": "Cuidado, isso é notícia falsa."
+    },
+    {
+      "word_en": "keep up with the news",
+      "word_pt": "acompanhar as notícias",
+      "example_sentence_en": "It is hard to keep up with the news every day.",
+      "example_sentence_pt": "É difícil acompanhar as notícias todo dia."
+    },
+    {
+      "word_en": "It was on the front page",
+      "word_pt": "Estava na primeira página",
+      "example_sentence_en": "Did you see the story? It was on the front page.",
+      "example_sentence_pt": "Você viu a matéria? Estava na primeira página."
+    },
+    {
+      "word_en": "The government announced",
+      "word_pt": "O governo anunciou",
+      "example_sentence_en": "The government announced new taxes yesterday.",
+      "example_sentence_pt": "O governo anunciou novos impostos ontem."
+    },
+    {
+      "word_en": "What happened next?",
+      "word_pt": "O que aconteceu depois?",
+      "example_sentence_en": "And then? What happened next?",
+      "example_sentence_pt": "E aí? O que aconteceu depois?"
+    },
+    {
+      "word_en": "It has not been confirmed",
+      "word_pt": "Ainda não foi confirmado",
+      "example_sentence_en": "They say he resigned, but it has not been confirmed.",
+      "example_sentence_pt": "Dizem que ele pediu demissão, mas ainda não foi confirmado."
+    }
+  ]
+}

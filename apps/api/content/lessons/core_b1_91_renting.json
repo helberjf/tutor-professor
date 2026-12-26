@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Alugar um apartamento",
+  "theme": "Moradia",
+  "objective": "Procurar um lugar para morar e entender o contrato.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I am looking for a flat",
+        "phrase_pt": "Estou procurando um apartamento",
+        "word_by_word": [
+          {
+            "en": "I am looking for",
+            "pt": "estou procurando"
+          },
+          {
+            "en": "a flat",
+            "pt": "um apartamento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "How much is the rent?",
+        "phrase_pt": "Quanto é o aluguel?",
+        "word_by_word": [
+          {
+            "en": "How much is",
+            "pt": "quanto é"
+          },
+          {
+            "en": "the rent",
+            "pt": "o aluguel"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Are the bills included?",
+        "phrase_pt": "As contas estão incluídas?",
+        "word_by_word": [
+          {
+            "en": "Are",
+            "pt": "estão"
+          },
+          {
+            "en": "the bills",
+            "pt": "as contas"
+          },
+          {
+            "en": "included",
+            "pt": "incluídas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sign the contract",
+        "phrase_pt": "assinar o contrato",
+        "word_by_word": [
+          {
+            "en": "sign",
+            "pt": "assinar"
+          },
+          {
+            "en": "the contract",
+            "pt": "o contrato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pay a deposit",
+        "phrase_pt": "pagar um depósito",
+        "word_by_word": [
+          {
+            "en": "pay",
+            "pt": "pagar"
+          },
+          {
+            "en": "a deposit",
+            "pt": "um depósito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a furnished room",
+        "phrase_pt": "um quarto mobiliado",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "furnished",
+            "pt": "mobiliado"
+          },
+          {
+            "en": "room",
+            "pt": "quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "move in",
+        "phrase_pt": "mudar-se para lá",
+        "word_by_word": [
+          {
+            "en": "move in",
+            "pt": "mudar-se para dentro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "share a flat",
+        "phrase_pt": "dividir um apartamento",
+        "word_by_word": [
+          {
+            "en": "share",
+            "pt": "dividir"
+          },
+          {
+            "en": "a flat",
+            "pt": "um apartamento"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I am looking for a flat",
+      "word_pt": "Estou procurando um apartamento",
+      "example_sentence_en": "I am looking for a flat near the university.",
+      "example_sentence_pt": "Estou procurando um apartamento perto da universidade."
+    },
+    {
+      "word_en": "How much is the rent?",
+      "word_pt": "Quanto é o aluguel?",
+      "example_sentence_en": "I like it. How much is the rent?",
+      "example_sentence_pt": "Gostei. Quanto é o aluguel?"
+    },
+    {
+      "word_en": "Are the bills included?",
+      "word_pt": "As contas estão incluídas?",
+      "example_sentence_en": "Are the bills included in the rent?",
+      "example_sentence_pt": "As contas estão incluídas no aluguel?"
+    },
+    {
+      "word_en": "sign the contract",
+      "word_pt": "assinar o contrato",
+      "example_sentence_en": "Read everything before you sign the contract.",
+      "example_sentence_pt": "Leia tudo antes de assinar o contrato."
+    },
+    {
+      "word_en": "pay a deposit",
+      "word_pt": "pagar um depósito",
+      "example_sentence_en": "You have to pay a deposit of one month.",
+      "example_sentence_pt": "Você tem que pagar um depósito de um mês."
+    },
+    {
+      "word_en": "a furnished room",
+      "word_pt": "um quarto mobiliado",
+      "example_sentence_en": "She rented a furnished room downtown.",
+      "example_sentence_pt": "Ela alugou um quarto mobiliado no centro."
+    },
+    {
+      "word_en": "move in",
+      "word_pt": "mudar-se para lá",
+      "example_sentence_en": "When can we move in?",
+      "example_sentence_pt": "Quando podemos nos mudar para lá?"
+    },
+    {
+      "word_en": "share a flat",
+      "word_pt": "dividir um apartamento",
+      "example_sentence_en": "I share a flat with two friends.",
+      "example_sentence_pt": "Eu divido um apartamento com dois amigos."
+    }
+  ]
+}

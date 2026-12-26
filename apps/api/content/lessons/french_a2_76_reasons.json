@@ -1,0 +1,190 @@
+{
+  "title": "Francês A2 - Explicar por quê",
+  "theme": "Motivos",
+  "objective": "Ligar um fato ao seu motivo.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "parce que je suis malade",
+        "phrase_pt": "porque estou doente",
+        "word_by_word": [
+          {
+            "en": "parce que",
+            "pt": "porque"
+          },
+          {
+            "en": "je suis",
+            "pt": "eu estou"
+          },
+          {
+            "en": "malade",
+            "pt": "doente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à cause du froid",
+        "phrase_pt": "por causa do frio",
+        "word_by_word": [
+          {
+            "en": "à cause",
+            "pt": "por causa"
+          },
+          {
+            "en": "du froid",
+            "pt": "do frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "grâce à toi",
+        "phrase_pt": "graças a você",
+        "word_by_word": [
+          {
+            "en": "grâce à",
+            "pt": "graças a"
+          },
+          {
+            "en": "toi",
+            "pt": "você"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est pour ça que",
+        "phrase_pt": "É por isso que",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "pour ça",
+            "pt": "por isso"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pour apprendre le français",
+        "phrase_pt": "para aprender francês",
+        "word_by_word": [
+          {
+            "en": "pour",
+            "pt": "para"
+          },
+          {
+            "en": "apprendre",
+            "pt": "aprender"
+          },
+          {
+            "en": "le français",
+            "pt": "o francês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "comme il pleut",
+        "phrase_pt": "como está chovendo",
+        "word_by_word": [
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "il pleut",
+            "pt": "chove"
+          }
+        ]
+      },
+      {
+        "phrase_en": "donc je suis parti",
+        "phrase_pt": "então eu fui embora",
+        "word_by_word": [
+          {
+            "en": "donc",
+            "pt": "então"
+          },
+          {
+            "en": "je suis parti",
+            "pt": "eu fui embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pour quelle raison ?",
+        "phrase_pt": "Por qual motivo?",
+        "word_by_word": [
+          {
+            "en": "Pour",
+            "pt": "por"
+          },
+          {
+            "en": "quelle",
+            "pt": "qual"
+          },
+          {
+            "en": "raison",
+            "pt": "motivo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "parce que je suis malade",
+      "word_pt": "porque estou doente",
+      "example_sentence_en": "Je reste ici parce que je suis malade.",
+      "example_sentence_pt": "Eu fico aqui porque estou doente."
+    },
+    {
+      "word_en": "à cause du froid",
+      "word_pt": "por causa do frio",
+      "example_sentence_en": "Je reste à l'intérieur à cause du froid.",
+      "example_sentence_pt": "Eu fico do lado de dentro por causa do frio."
+    },
+    {
+      "word_en": "grâce à toi",
+      "word_pt": "graças a você",
+      "example_sentence_en": "J'ai réussi grâce à toi.",
+      "example_sentence_pt": "Eu consegui graças a você."
+    },
+    {
+      "word_en": "C'est pour ça que",
+      "word_pt": "É por isso que",
+      "example_sentence_en": "C'est pour ça que je t'appelle.",
+      "example_sentence_pt": "É por isso que estou te ligando."
+    },
+    {
+      "word_en": "pour apprendre le français",
+      "word_pt": "para aprender francês",
+      "example_sentence_en": "Je suis venu ici pour apprendre le français.",
+      "example_sentence_pt": "Eu vim aqui para aprender francês."
+    },
+    {
+      "word_en": "comme il pleut",
+      "word_pt": "como está chovendo",
+      "example_sentence_en": "Comme il pleut, on reste à la maison.",
+      "example_sentence_pt": "Como está chovendo, a gente fica em casa."
+    },
+    {
+      "word_en": "donc je suis parti",
+      "word_pt": "então eu fui embora",
+      "example_sentence_en": "Personne n'est venu, donc je suis parti.",
+      "example_sentence_pt": "Ninguém veio, então eu fui embora."
+    },
+    {
+      "word_en": "Pour quelle raison ?",
+      "word_pt": "Por qual motivo?",
+      "example_sentence_en": "Il a dit non ? Pour quelle raison ?",
+      "example_sentence_pt": "Ele disse não? Por qual motivo?"
+    }
+  ]
+}

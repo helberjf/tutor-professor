@@ -1,0 +1,198 @@
+{
+  "title": "Francês B2 - Expressões com o corpo",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender expressões que usam partes do corpo.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "donner un coup de main",
+        "phrase_pt": "dar uma mãozinha",
+        "word_by_word": [
+          {
+            "en": "donner",
+            "pt": "dar"
+          },
+          {
+            "en": "un coup",
+            "pt": "um golpe"
+          },
+          {
+            "en": "de main",
+            "pt": "de mão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "casser les pieds à quelqu'un",
+        "phrase_pt": "encher a paciência de alguém",
+        "word_by_word": [
+          {
+            "en": "casser",
+            "pt": "quebrar"
+          },
+          {
+            "en": "les pieds",
+            "pt": "os pés"
+          },
+          {
+            "en": "à quelqu'un",
+            "pt": "de alguém"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoir la tête dans les nuages",
+        "phrase_pt": "viver com a cabeça nas nuvens",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "la tête",
+            "pt": "a cabeça"
+          },
+          {
+            "en": "dans les nuages",
+            "pt": "nas nuvens"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se mettre le doigt dans l'œil",
+        "phrase_pt": "enganar-se redondamente",
+        "word_by_word": [
+          {
+            "en": "se mettre",
+            "pt": "enfiar-se"
+          },
+          {
+            "en": "le doigt",
+            "pt": "o dedo"
+          },
+          {
+            "en": "dans l'œil",
+            "pt": "no olho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "garder son sang-froid",
+        "phrase_pt": "manter a calma",
+        "word_by_word": [
+          {
+            "en": "garder",
+            "pt": "guardar"
+          },
+          {
+            "en": "son sang-froid",
+            "pt": "o seu sangue-frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avoir le cœur sur la main",
+        "phrase_pt": "ter um coração de ouro",
+        "word_by_word": [
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "le cœur",
+            "pt": "o coração"
+          },
+          {
+            "en": "sur la main",
+            "pt": "na mão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en avoir plein le dos",
+        "phrase_pt": "estar farto de tudo",
+        "word_by_word": [
+          {
+            "en": "en avoir",
+            "pt": "ter disso"
+          },
+          {
+            "en": "plein le dos",
+            "pt": "as costas cheias"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mettre l'eau à la bouche",
+        "phrase_pt": "dar água na boca",
+        "word_by_word": [
+          {
+            "en": "mettre",
+            "pt": "colocar"
+          },
+          {
+            "en": "l'eau",
+            "pt": "a água"
+          },
+          {
+            "en": "à la bouche",
+            "pt": "na boca"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "donner un coup de main",
+      "word_pt": "dar uma mãozinha",
+      "example_sentence_en": "Tu peux me donner un coup de main ?",
+      "example_sentence_pt": "Você pode me dar uma mãozinha?"
+    },
+    {
+      "word_en": "casser les pieds à quelqu'un",
+      "word_pt": "encher a paciência de alguém",
+      "example_sentence_en": "Il passe son temps à casser les pieds à quelqu'un.",
+      "example_sentence_pt": "Ele passa o tempo enchendo a paciência de alguém."
+    },
+    {
+      "word_en": "avoir la tête dans les nuages",
+      "word_pt": "viver com a cabeça nas nuvens",
+      "example_sentence_en": "Il a tendance à avoir la tête dans les nuages.",
+      "example_sentence_pt": "Ele tem a tendência de viver com a cabeça nas nuvens."
+    },
+    {
+      "word_en": "se mettre le doigt dans l'œil",
+      "word_pt": "enganar-se redondamente",
+      "example_sentence_en": "Si tu crois ça, tu vas se mettre le doigt dans l'œil.",
+      "example_sentence_pt": "Se você acredita nisso, vai se enganar redondamente."
+    },
+    {
+      "word_en": "garder son sang-froid",
+      "word_pt": "manter a calma",
+      "example_sentence_en": "Un pilote doit garder son sang-froid.",
+      "example_sentence_pt": "Um piloto deve manter a calma."
+    },
+    {
+      "word_en": "avoir le cœur sur la main",
+      "word_pt": "ter um coração de ouro",
+      "example_sentence_en": "On dit que les gens d'ici ont l'air froids, mais ils semblent avoir le cœur sur la main.",
+      "example_sentence_pt": "Dizem que as pessoas daqui parecem frias, mas elas parecem ter um coração de ouro."
+    },
+    {
+      "word_en": "en avoir plein le dos",
+      "word_pt": "estar farto de tudo",
+      "example_sentence_en": "Je commence à en avoir plein le dos.",
+      "example_sentence_pt": "Estou começando a ficar farto de tudo."
+    },
+    {
+      "word_en": "mettre l'eau à la bouche",
+      "word_pt": "dar água na boca",
+      "example_sentence_en": "Ces photos vont te mettre l'eau à la bouche.",
+      "example_sentence_pt": "Estas fotos vão te dar água na boca."
+    }
+  ]
+}

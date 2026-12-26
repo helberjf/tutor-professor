@@ -1,0 +1,186 @@
+{
+  "title": "Inglês C1 - Expressões com cores",
+  "theme": "Expressões idiomáticas",
+  "objective": "Entender o que as cores querem dizer.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "out of the blue",
+        "phrase_pt": "do nada",
+        "word_by_word": [
+          {
+            "en": "out of",
+            "pt": "de dentro de"
+          },
+          {
+            "en": "the blue",
+            "pt": "o azul"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a grey area",
+        "phrase_pt": "uma zona cinzenta",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "grey",
+            "pt": "cinzenta"
+          },
+          {
+            "en": "area",
+            "pt": "área"
+          }
+        ]
+      },
+      {
+        "phrase_en": "catch him red-handed",
+        "phrase_pt": "pegá-lo com a mão na massa",
+        "word_by_word": [
+          {
+            "en": "catch him",
+            "pt": "pegá-lo"
+          },
+          {
+            "en": "red-handed",
+            "pt": "com a mão vermelha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "green with envy",
+        "phrase_pt": "morrendo de inveja",
+        "word_by_word": [
+          {
+            "en": "green",
+            "pt": "verde"
+          },
+          {
+            "en": "with envy",
+            "pt": "de inveja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a white lie",
+        "phrase_pt": "uma mentirinha inocente",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "white",
+            "pt": "branca"
+          },
+          {
+            "en": "lie",
+            "pt": "mentira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in the red",
+        "phrase_pt": "no vermelho",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "the red",
+            "pt": "o vermelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give the green light",
+        "phrase_pt": "dar sinal verde",
+        "word_by_word": [
+          {
+            "en": "give",
+            "pt": "dar"
+          },
+          {
+            "en": "the green light",
+            "pt": "o sinal verde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in black and white",
+        "phrase_pt": "preto no branco",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "black",
+            "pt": "preto"
+          },
+          {
+            "en": "and white",
+            "pt": "e branco"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "out of the blue",
+      "word_pt": "do nada",
+      "example_sentence_en": "She called me out of the blue.",
+      "example_sentence_pt": "Ela me ligou do nada."
+    },
+    {
+      "word_en": "a grey area",
+      "word_pt": "uma zona cinzenta",
+      "example_sentence_en": "The law is a grey area, so be careful.",
+      "example_sentence_pt": "A lei é uma zona cinzenta, então tome cuidado."
+    },
+    {
+      "word_en": "catch him red-handed",
+      "word_pt": "pegá-lo com a mão na massa",
+      "example_sentence_en": "The cameras helped to catch him red-handed.",
+      "example_sentence_pt": "As câmeras ajudaram a pegá-lo com a mão na massa."
+    },
+    {
+      "word_en": "green with envy",
+      "word_pt": "morrendo de inveja",
+      "example_sentence_en": "Your new bike made him green with envy.",
+      "example_sentence_pt": "Sua bicicleta nova o deixou morrendo de inveja."
+    },
+    {
+      "word_en": "a white lie",
+      "word_pt": "uma mentirinha inocente",
+      "example_sentence_en": "It was only a white lie.",
+      "example_sentence_pt": "Foi só uma mentirinha inocente."
+    },
+    {
+      "word_en": "in the red",
+      "word_pt": "no vermelho",
+      "example_sentence_en": "The club has been in the red for years.",
+      "example_sentence_pt": "O clube está no vermelho há anos."
+    },
+    {
+      "word_en": "give the green light",
+      "word_pt": "dar sinal verde",
+      "example_sentence_en": "When will they give the green light to the project?",
+      "example_sentence_pt": "Quando eles vão dar sinal verde ao projeto?"
+    },
+    {
+      "word_en": "in black and white",
+      "word_pt": "preto no branco",
+      "example_sentence_en": "I want the promise in black and white.",
+      "example_sentence_pt": "Eu quero a promessa preto no branco."
+    }
+  ]
+}

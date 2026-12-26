@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Dinheiro",
+  "theme": "Dinheiro",
+  "objective": "Falar de gastos, economias e empréstimos.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "économiser de l'argent",
+        "phrase_pt": "economizar dinheiro",
+        "word_by_word": [
+          {
+            "en": "économiser",
+            "pt": "economizar"
+          },
+          {
+            "en": "de l'argent",
+            "pt": "dinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça coûte les yeux de la tête",
+        "phrase_pt": "Custa os olhos da cara",
+        "word_by_word": [
+          {
+            "en": "Ça coûte",
+            "pt": "isso custa"
+          },
+          {
+            "en": "les yeux",
+            "pt": "os olhos"
+          },
+          {
+            "en": "de la tête",
+            "pt": "da cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu peux me prêter vingt euros ?",
+        "phrase_pt": "Você pode me emprestar vinte euros?",
+        "word_by_word": [
+          {
+            "en": "Tu peux",
+            "pt": "você pode"
+          },
+          {
+            "en": "me prêter",
+            "pt": "me emprestar"
+          },
+          {
+            "en": "vingt euros",
+            "pt": "vinte euros"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rembourser une dette",
+        "phrase_pt": "pagar uma dívida",
+        "word_by_word": [
+          {
+            "en": "rembourser",
+            "pt": "reembolsar"
+          },
+          {
+            "en": "une dette",
+            "pt": "uma dívida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "payer en plusieurs fois",
+        "phrase_pt": "parcelar o pagamento",
+        "word_by_word": [
+          {
+            "en": "payer",
+            "pt": "pagar"
+          },
+          {
+            "en": "en plusieurs fois",
+            "pt": "em várias vezes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai pas les moyens",
+        "phrase_pt": "Eu não tenho condições",
+        "word_by_word": [
+          {
+            "en": "Je n'ai pas",
+            "pt": "eu não tenho"
+          },
+          {
+            "en": "les moyens",
+            "pt": "os meios"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jeter l'argent par les fenêtres",
+        "phrase_pt": "jogar dinheiro fora",
+        "word_by_word": [
+          {
+            "en": "jeter",
+            "pt": "jogar"
+          },
+          {
+            "en": "l'argent",
+            "pt": "o dinheiro"
+          },
+          {
+            "en": "par les fenêtres",
+            "pt": "pelas janelas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est une bonne affaire",
+        "phrase_pt": "É um bom negócio",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "une bonne",
+            "pt": "um bom"
+          },
+          {
+            "en": "affaire",
+            "pt": "negócio"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "économiser de l'argent",
+      "word_pt": "economizar dinheiro",
+      "example_sentence_en": "On essaie d'économiser de l'argent pour voyager.",
+      "example_sentence_pt": "A gente tenta economizar dinheiro para viajar."
+    },
+    {
+      "word_en": "Ça coûte les yeux de la tête",
+      "word_pt": "Custa os olhos da cara",
+      "example_sentence_en": "Ce manteau est beau, mais ça coûte les yeux de la tête.",
+      "example_sentence_pt": "Este casaco é bonito, mas custa os olhos da cara."
+    },
+    {
+      "word_en": "Tu peux me prêter vingt euros ?",
+      "word_pt": "Você pode me emprestar vinte euros?",
+      "example_sentence_en": "Tu peux me prêter vingt euros jusqu'à lundi ?",
+      "example_sentence_pt": "Você pode me emprestar vinte euros até segunda?"
+    },
+    {
+      "word_en": "rembourser une dette",
+      "word_pt": "pagar uma dívida",
+      "example_sentence_en": "Il travaille le soir pour rembourser une dette.",
+      "example_sentence_pt": "Ele trabalha à noite para pagar uma dívida."
+    },
+    {
+      "word_en": "payer en plusieurs fois",
+      "word_pt": "parcelar o pagamento",
+      "example_sentence_en": "Est-ce qu'on peut payer en plusieurs fois ?",
+      "example_sentence_pt": "Dá para parcelar o pagamento?"
+    },
+    {
+      "word_en": "Je n'ai pas les moyens",
+      "word_pt": "Eu não tenho condições",
+      "example_sentence_en": "Je n'ai pas les moyens d'acheter une voiture.",
+      "example_sentence_pt": "Eu não tenho condições de comprar um carro."
+    },
+    {
+      "word_en": "jeter l'argent par les fenêtres",
+      "word_pt": "jogar dinheiro fora",
+      "example_sentence_en": "Arrête de jeter l'argent par les fenêtres !",
+      "example_sentence_pt": "Pare de jogar dinheiro fora!"
+    },
+    {
+      "word_en": "C'est une bonne affaire",
+      "word_pt": "É um bom negócio",
+      "example_sentence_en": "À ce prix-là, c'est une bonne affaire.",
+      "example_sentence_pt": "Por esse preço, é um bom negócio."
+    }
+  ]
+}

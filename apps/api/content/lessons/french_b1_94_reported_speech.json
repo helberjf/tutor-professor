@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Contar o que alguém disse",
+  "theme": "Discurso indireto",
+  "objective": "Repassar uma conversa com as suas palavras.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il a dit qu'il viendrait",
+        "phrase_pt": "Ele disse que viria",
+        "word_by_word": [
+          {
+            "en": "Il a dit",
+            "pt": "ele disse"
+          },
+          {
+            "en": "qu'il viendrait",
+            "pt": "que viria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle m'a demandé si j'étais prêt",
+        "phrase_pt": "Ela me perguntou se eu estava pronto",
+        "word_by_word": [
+          {
+            "en": "Elle m'a demandé",
+            "pt": "ela me perguntou"
+          },
+          {
+            "en": "si",
+            "pt": "se"
+          },
+          {
+            "en": "j'étais prêt",
+            "pt": "eu estava pronto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il veut savoir ce que tu fais",
+        "phrase_pt": "Ele quer saber o que você está fazendo",
+        "word_by_word": [
+          {
+            "en": "Il veut savoir",
+            "pt": "ele quer saber"
+          },
+          {
+            "en": "ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "tu fais",
+            "pt": "você faz"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On m'a dit de patienter",
+        "phrase_pt": "Me disseram para aguardar",
+        "word_by_word": [
+          {
+            "en": "On m'a dit",
+            "pt": "me disseram"
+          },
+          {
+            "en": "de patienter",
+            "pt": "para aguardar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle a répondu que non",
+        "phrase_pt": "Ela respondeu que não",
+        "word_by_word": [
+          {
+            "en": "Elle a répondu",
+            "pt": "ela respondeu"
+          },
+          {
+            "en": "que non",
+            "pt": "que não"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il a ajouté qu'il avait peur",
+        "phrase_pt": "Ele acrescentou que estava com medo",
+        "word_by_word": [
+          {
+            "en": "Il a ajouté",
+            "pt": "ele acrescentou"
+          },
+          {
+            "en": "qu'il avait",
+            "pt": "que tinha"
+          },
+          {
+            "en": "peur",
+            "pt": "medo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je lui ai promis de revenir",
+        "phrase_pt": "Eu prometi a ela que voltaria",
+        "word_by_word": [
+          {
+            "en": "Je lui ai promis",
+            "pt": "eu lhe prometi"
+          },
+          {
+            "en": "de revenir",
+            "pt": "voltar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ils prétendent avoir raison",
+        "phrase_pt": "Eles afirmam ter razão",
+        "word_by_word": [
+          {
+            "en": "Ils prétendent",
+            "pt": "eles afirmam"
+          },
+          {
+            "en": "avoir",
+            "pt": "ter"
+          },
+          {
+            "en": "raison",
+            "pt": "razão"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il a dit qu'il viendrait",
+      "word_pt": "Ele disse que viria",
+      "example_sentence_en": "Il a dit qu'il viendrait à midi.",
+      "example_sentence_pt": "Ele disse que viria ao meio-dia."
+    },
+    {
+      "word_en": "Elle m'a demandé si j'étais prêt",
+      "word_pt": "Ela me perguntou se eu estava pronto",
+      "example_sentence_en": "Elle m'a demandé si j'étais prêt à partir.",
+      "example_sentence_pt": "Ela me perguntou se eu estava pronto para sair."
+    },
+    {
+      "word_en": "Il veut savoir ce que tu fais",
+      "word_pt": "Ele quer saber o que você está fazendo",
+      "example_sentence_en": "Il veut savoir ce que tu fais ce soir.",
+      "example_sentence_pt": "Ele quer saber o que você vai fazer hoje à noite."
+    },
+    {
+      "word_en": "On m'a dit de patienter",
+      "word_pt": "Me disseram para aguardar",
+      "example_sentence_en": "On m'a dit de patienter ici.",
+      "example_sentence_pt": "Me disseram para aguardar aqui."
+    },
+    {
+      "word_en": "Elle a répondu que non",
+      "word_pt": "Ela respondeu que não",
+      "example_sentence_en": "J'ai demandé, mais elle a répondu que non.",
+      "example_sentence_pt": "Eu perguntei, mas ela respondeu que não."
+    },
+    {
+      "word_en": "Il a ajouté qu'il avait peur",
+      "word_pt": "Ele acrescentou que estava com medo",
+      "example_sentence_en": "Il a ajouté qu'il avait peur du noir.",
+      "example_sentence_pt": "Ele acrescentou que estava com medo do escuro."
+    },
+    {
+      "word_en": "Je lui ai promis de revenir",
+      "word_pt": "Eu prometi a ela que voltaria",
+      "example_sentence_en": "Je lui ai promis de revenir bientôt.",
+      "example_sentence_pt": "Eu prometi a ela que voltaria logo."
+    },
+    {
+      "word_en": "Ils prétendent avoir raison",
+      "word_pt": "Eles afirmam ter razão",
+      "example_sentence_en": "Ils prétendent avoir raison sur ce point.",
+      "example_sentence_pt": "Eles afirmam ter razão nesse ponto."
+    }
+  ]
+}

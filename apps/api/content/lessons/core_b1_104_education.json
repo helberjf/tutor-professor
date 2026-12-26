@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Faculdade e formação",
+  "theme": "Estudos",
+  "objective": "Falar do seu percurso de estudos.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "apply for a scholarship",
+        "phrase_pt": "candidatar-se a uma bolsa de estudos",
+        "word_by_word": [
+          {
+            "en": "apply for",
+            "pt": "candidatar-se a"
+          },
+          {
+            "en": "a scholarship",
+            "pt": "uma bolsa de estudos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "drop out of college",
+        "phrase_pt": "largar a faculdade",
+        "word_by_word": [
+          {
+            "en": "drop out of",
+            "pt": "largar"
+          },
+          {
+            "en": "college",
+            "pt": "a faculdade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a degree in law",
+        "phrase_pt": "um diploma em direito",
+        "word_by_word": [
+          {
+            "en": "a degree",
+            "pt": "um diploma"
+          },
+          {
+            "en": "in law",
+            "pt": "em direito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take a gap year",
+        "phrase_pt": "tirar um ano sabático",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "tirar"
+          },
+          {
+            "en": "a gap year",
+            "pt": "um ano de pausa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pass the exam",
+        "phrase_pt": "passar na prova",
+        "word_by_word": [
+          {
+            "en": "pass",
+            "pt": "passar em"
+          },
+          {
+            "en": "the exam",
+            "pt": "a prova"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fail a subject",
+        "phrase_pt": "ser reprovado em uma matéria",
+        "word_by_word": [
+          {
+            "en": "fail",
+            "pt": "ser reprovado em"
+          },
+          {
+            "en": "a subject",
+            "pt": "uma matéria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a part-time job",
+        "phrase_pt": "um emprego de meio período",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "part-time",
+            "pt": "de meio período"
+          },
+          {
+            "en": "job",
+            "pt": "emprego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "change careers",
+        "phrase_pt": "mudar de carreira",
+        "word_by_word": [
+          {
+            "en": "change",
+            "pt": "mudar de"
+          },
+          {
+            "en": "careers",
+            "pt": "carreira"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "apply for a scholarship",
+      "word_pt": "candidatar-se a uma bolsa de estudos",
+      "example_sentence_en": "I am going to apply for a scholarship abroad.",
+      "example_sentence_pt": "Vou me candidatar a uma bolsa de estudos no exterior."
+    },
+    {
+      "word_en": "drop out of college",
+      "word_pt": "largar a faculdade",
+      "example_sentence_en": "He decided to drop out of college.",
+      "example_sentence_pt": "Ele decidiu largar a faculdade."
+    },
+    {
+      "word_en": "a degree in law",
+      "word_pt": "um diploma em direito",
+      "example_sentence_en": "She has a degree in law from Lisbon.",
+      "example_sentence_pt": "Ela tem um diploma em direito de Lisboa."
+    },
+    {
+      "word_en": "take a gap year",
+      "word_pt": "tirar um ano sabático",
+      "example_sentence_en": "Many students take a gap year before university.",
+      "example_sentence_pt": "Muitos estudantes tiram um ano sabático antes da universidade."
+    },
+    {
+      "word_en": "pass the exam",
+      "word_pt": "passar na prova",
+      "example_sentence_en": "I hope you pass the exam.",
+      "example_sentence_pt": "Espero que você passe na prova."
+    },
+    {
+      "word_en": "fail a subject",
+      "word_pt": "ser reprovado em uma matéria",
+      "example_sentence_en": "I do not want to fail a subject.",
+      "example_sentence_pt": "Eu não quero ser reprovado em uma matéria."
+    },
+    {
+      "word_en": "a part-time job",
+      "word_pt": "um emprego de meio período",
+      "example_sentence_en": "I have a part-time job at a bookshop.",
+      "example_sentence_pt": "Eu tenho um emprego de meio período em uma livraria."
+    },
+    {
+      "word_en": "change careers",
+      "word_pt": "mudar de carreira",
+      "example_sentence_en": "At forty, she decided to change careers.",
+      "example_sentence_pt": "Aos quarenta, ela decidiu mudar de carreira."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Na cozinha",
+  "theme": "Cozinha",
+  "objective": "Preparar uma refeição simples.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire la cuisine",
+        "phrase_pt": "cozinhar em casa",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la cuisine",
+            "pt": "a cozinha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "couper les légumes",
+        "phrase_pt": "cortar os legumes",
+        "word_by_word": [
+          {
+            "en": "couper",
+            "pt": "cortar"
+          },
+          {
+            "en": "les légumes",
+            "pt": "os legumes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mélanger les œufs",
+        "phrase_pt": "misturar os ovos",
+        "word_by_word": [
+          {
+            "en": "mélanger",
+            "pt": "misturar"
+          },
+          {
+            "en": "les œufs",
+            "pt": "os ovos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une poêle",
+        "phrase_pt": "uma frigideira",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "poêle",
+            "pt": "frigideira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une casserole",
+        "phrase_pt": "uma panela",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "casserole",
+            "pt": "panela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "goûter la sauce",
+        "phrase_pt": "provar o molho",
+        "word_by_word": [
+          {
+            "en": "goûter",
+            "pt": "provar"
+          },
+          {
+            "en": "la sauce",
+            "pt": "o molho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "C'est trop salé",
+        "phrase_pt": "Está salgado demais",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "está"
+          },
+          {
+            "en": "trop",
+            "pt": "demais"
+          },
+          {
+            "en": "salé",
+            "pt": "salgado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À table !",
+        "phrase_pt": "Venham comer!",
+        "word_by_word": [
+          {
+            "en": "À",
+            "pt": "a"
+          },
+          {
+            "en": "table",
+            "pt": "mesa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire la cuisine",
+      "word_pt": "cozinhar em casa",
+      "example_sentence_en": "J'aime faire la cuisine le dimanche.",
+      "example_sentence_pt": "Eu gosto de cozinhar em casa aos domingos."
+    },
+    {
+      "word_en": "couper les légumes",
+      "word_pt": "cortar os legumes",
+      "example_sentence_en": "Tu peux couper les légumes ?",
+      "example_sentence_pt": "Você pode cortar os legumes?"
+    },
+    {
+      "word_en": "mélanger les œufs",
+      "word_pt": "misturar os ovos",
+      "example_sentence_en": "Il faut mélanger les œufs et le sucre.",
+      "example_sentence_pt": "É preciso misturar os ovos e o açúcar."
+    },
+    {
+      "word_en": "une poêle",
+      "word_pt": "uma frigideira",
+      "example_sentence_en": "Mets du beurre dans une poêle.",
+      "example_sentence_pt": "Coloque manteiga em uma frigideira."
+    },
+    {
+      "word_en": "une casserole",
+      "word_pt": "uma panela",
+      "example_sentence_en": "Fais chauffer l'eau dans une casserole.",
+      "example_sentence_pt": "Esquente a água em uma panela."
+    },
+    {
+      "word_en": "goûter la sauce",
+      "word_pt": "provar o molho",
+      "example_sentence_en": "Tu veux goûter la sauce ?",
+      "example_sentence_pt": "Você quer provar o molho?"
+    },
+    {
+      "word_en": "C'est trop salé",
+      "word_pt": "Está salgado demais",
+      "example_sentence_en": "Je n'aime pas, c'est trop salé.",
+      "example_sentence_pt": "Não gosto, está salgado demais."
+    },
+    {
+      "word_en": "À table !",
+      "word_pt": "Venham comer!",
+      "example_sentence_en": "À table, c'est prêt !",
+      "example_sentence_pt": "Venham comer, está pronto!"
+    }
+  ]
+}

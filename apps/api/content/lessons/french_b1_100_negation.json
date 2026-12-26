@@ -1,0 +1,186 @@
+{
+  "title": "Francês B1 - Não só, não mais, nenhum",
+  "theme": "Negação",
+  "objective": "Usar as negações além de \"ne... pas\".",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je n'habite plus ici",
+        "phrase_pt": "Eu não moro mais aqui",
+        "word_by_word": [
+          {
+            "en": "Je n'habite",
+            "pt": "eu não moro"
+          },
+          {
+            "en": "plus",
+            "pt": "mais"
+          },
+          {
+            "en": "ici",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il ne reste que deux places",
+        "phrase_pt": "Só restam dois lugares",
+        "word_by_word": [
+          {
+            "en": "Il ne reste que",
+            "pt": "só restam"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          },
+          {
+            "en": "places",
+            "pt": "lugares"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai rien mangé",
+        "phrase_pt": "Eu não comi nada",
+        "word_by_word": [
+          {
+            "en": "Je n'ai rien",
+            "pt": "eu não tenho nada"
+          },
+          {
+            "en": "mangé",
+            "pt": "comido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Personne ne m'a prévenu",
+        "phrase_pt": "Ninguém me avisou",
+        "word_by_word": [
+          {
+            "en": "Personne",
+            "pt": "ninguém"
+          },
+          {
+            "en": "ne m'a prévenu",
+            "pt": "me avisou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'a aucun ami",
+        "phrase_pt": "Ele não tem nenhum amigo",
+        "word_by_word": [
+          {
+            "en": "Il n'a",
+            "pt": "ele não tem"
+          },
+          {
+            "en": "aucun",
+            "pt": "nenhum"
+          },
+          {
+            "en": "ami",
+            "pt": "amigo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ni sucre ni lait",
+        "phrase_pt": "nem açúcar nem leite",
+        "word_by_word": [
+          {
+            "en": "ni sucre",
+            "pt": "nem açúcar"
+          },
+          {
+            "en": "ni lait",
+            "pt": "nem leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "nulle part",
+        "phrase_pt": "em lugar nenhum",
+        "word_by_word": [
+          {
+            "en": "nulle",
+            "pt": "nenhuma"
+          },
+          {
+            "en": "part",
+            "pt": "parte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pas du tout",
+        "phrase_pt": "de jeito nenhum",
+        "word_by_word": [
+          {
+            "en": "pas",
+            "pt": "não"
+          },
+          {
+            "en": "du tout",
+            "pt": "de todo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je n'habite plus ici",
+      "word_pt": "Eu não moro mais aqui",
+      "example_sentence_en": "Je n'habite plus ici depuis mars.",
+      "example_sentence_pt": "Eu não moro mais aqui desde março."
+    },
+    {
+      "word_en": "Il ne reste que deux places",
+      "word_pt": "Só restam dois lugares",
+      "example_sentence_en": "Dépêche-toi, il ne reste que deux places.",
+      "example_sentence_pt": "Ande logo, só restam dois lugares."
+    },
+    {
+      "word_en": "Je n'ai rien mangé",
+      "word_pt": "Eu não comi nada",
+      "example_sentence_en": "Je n'ai rien mangé depuis ce matin.",
+      "example_sentence_pt": "Eu não comi nada desde hoje de manhã."
+    },
+    {
+      "word_en": "Personne ne m'a prévenu",
+      "word_pt": "Ninguém me avisou",
+      "example_sentence_en": "Personne ne m'a prévenu du changement.",
+      "example_sentence_pt": "Ninguém me avisou da mudança."
+    },
+    {
+      "word_en": "Il n'a aucun ami",
+      "word_pt": "Ele não tem nenhum amigo",
+      "example_sentence_en": "Il n'a aucun ami dans cette ville.",
+      "example_sentence_pt": "Ele não tem nenhum amigo nesta cidade."
+    },
+    {
+      "word_en": "ni sucre ni lait",
+      "word_pt": "nem açúcar nem leite",
+      "example_sentence_en": "Je ne mets ni sucre ni lait dans mon thé.",
+      "example_sentence_pt": "Eu não coloco nem açúcar nem leite no meu chá."
+    },
+    {
+      "word_en": "nulle part",
+      "word_pt": "em lugar nenhum",
+      "example_sentence_en": "Je ne trouve mes clés nulle part.",
+      "example_sentence_pt": "Eu não acho as minhas chaves em lugar nenhum."
+    },
+    {
+      "word_en": "pas du tout",
+      "word_pt": "de jeito nenhum",
+      "example_sentence_en": "Tu es fâché ? Non, pas du tout.",
+      "example_sentence_pt": "Você está zangado? Não, de jeito nenhum."
+    }
+  ]
+}

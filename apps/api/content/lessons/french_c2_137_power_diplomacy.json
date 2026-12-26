@@ -1,0 +1,186 @@
+{
+  "title": "Francês C2 - Poder e bastidores",
+  "theme": "Poder",
+  "objective": "Descrever disputas e acordos com sutileza.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un accord tacite",
+        "phrase_pt": "um acordo tácito",
+        "word_by_word": [
+          {
+            "en": "un accord",
+            "pt": "um acordo"
+          },
+          {
+            "en": "tacite",
+            "pt": "tácito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sauver les apparences",
+        "phrase_pt": "salvar as aparências",
+        "word_by_word": [
+          {
+            "en": "sauver",
+            "pt": "salvar"
+          },
+          {
+            "en": "les apparences",
+            "pt": "as aparências"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tirer les ficelles",
+        "phrase_pt": "mexer os pauzinhos",
+        "word_by_word": [
+          {
+            "en": "tirer",
+            "pt": "puxar"
+          },
+          {
+            "en": "les ficelles",
+            "pt": "os barbantes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pomme de discorde",
+        "phrase_pt": "um motivo de discórdia",
+        "word_by_word": [
+          {
+            "en": "une pomme",
+            "pt": "uma maçã"
+          },
+          {
+            "en": "de discorde",
+            "pt": "de discórdia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ménager la chèvre et le chou",
+        "phrase_pt": "agradar a gregos e troianos",
+        "word_by_word": [
+          {
+            "en": "ménager",
+            "pt": "poupar"
+          },
+          {
+            "en": "la chèvre",
+            "pt": "a cabra"
+          },
+          {
+            "en": "et le chou",
+            "pt": "e o repolho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jeter de l'huile sur le feu",
+        "phrase_pt": "colocar lenha na fogueira",
+        "word_by_word": [
+          {
+            "en": "jeter",
+            "pt": "jogar"
+          },
+          {
+            "en": "de l'huile",
+            "pt": "óleo"
+          },
+          {
+            "en": "sur le feu",
+            "pt": "no fogo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une menace à peine voilée",
+        "phrase_pt": "uma ameaça mal disfarçada",
+        "word_by_word": [
+          {
+            "en": "une menace",
+            "pt": "uma ameaça"
+          },
+          {
+            "en": "à peine",
+            "pt": "mal"
+          },
+          {
+            "en": "voilée",
+            "pt": "velada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la langue de bois",
+        "phrase_pt": "o discurso vazio dos políticos",
+        "word_by_word": [
+          {
+            "en": "la langue",
+            "pt": "a língua"
+          },
+          {
+            "en": "de bois",
+            "pt": "de madeira"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un accord tacite",
+      "word_pt": "um acordo tácito",
+      "example_sentence_en": "Il existait un accord tacite entre eux.",
+      "example_sentence_pt": "Existia um acordo tácito entre eles."
+    },
+    {
+      "word_en": "sauver les apparences",
+      "word_pt": "salvar as aparências",
+      "example_sentence_en": "Il a démissionné pour sauver les apparences.",
+      "example_sentence_pt": "Ele se demitiu para salvar as aparências."
+    },
+    {
+      "word_en": "tirer les ficelles",
+      "word_pt": "mexer os pauzinhos",
+      "example_sentence_en": "C'est elle qui continue de tirer les ficelles.",
+      "example_sentence_pt": "É ela quem continua a mexer os pauzinhos."
+    },
+    {
+      "word_en": "une pomme de discorde",
+      "word_pt": "um motivo de discórdia",
+      "example_sentence_en": "La frontière reste une pomme de discorde.",
+      "example_sentence_pt": "A fronteira continua sendo um motivo de discórdia."
+    },
+    {
+      "word_en": "ménager la chèvre et le chou",
+      "word_pt": "agradar a gregos e troianos",
+      "example_sentence_en": "Le ministre tente de ménager la chèvre et le chou.",
+      "example_sentence_pt": "O ministro tenta agradar a gregos e troianos."
+    },
+    {
+      "word_en": "jeter de l'huile sur le feu",
+      "word_pt": "colocar lenha na fogueira",
+      "example_sentence_en": "Son discours n'a fait que jeter de l'huile sur le feu.",
+      "example_sentence_pt": "O discurso dele só fez colocar lenha na fogueira."
+    },
+    {
+      "word_en": "une menace à peine voilée",
+      "word_pt": "uma ameaça mal disfarçada",
+      "example_sentence_en": "Sa lettre contenait une menace à peine voilée.",
+      "example_sentence_pt": "A carta dele continha uma ameaça mal disfarçada."
+    },
+    {
+      "word_en": "la langue de bois",
+      "word_pt": "o discurso vazio dos políticos",
+      "example_sentence_en": "Les électeurs sont las d'entendre la langue de bois.",
+      "example_sentence_pt": "Os eleitores estão cansados de ouvir o discurso vazio dos políticos."
+    }
+  ]
+}

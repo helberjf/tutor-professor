@@ -1,0 +1,170 @@
+{
+  "title": "Francês A1 - Móveis e cômodos",
+  "theme": "Móveis e cômodos",
+  "objective": "Descrever o que há em casa.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "le salon",
+        "phrase_pt": "a sala de estar",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "a"
+          },
+          {
+            "en": "salon",
+            "pt": "sala de estar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un fauteuil",
+        "phrase_pt": "uma poltrona",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "fauteuil",
+            "pt": "poltrona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une lampe",
+        "phrase_pt": "um abajur",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "um"
+          },
+          {
+            "en": "lampe",
+            "pt": "abajur"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le frigo",
+        "phrase_pt": "a geladeira",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "a"
+          },
+          {
+            "en": "frigo",
+            "pt": "geladeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le four",
+        "phrase_pt": "o forno",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "four",
+            "pt": "forno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un miroir",
+        "phrase_pt": "um espelho",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "miroir",
+            "pt": "espelho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "l'escalier",
+        "phrase_pt": "a escada",
+        "word_by_word": [
+          {
+            "en": "l'escalier",
+            "pt": "a escada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ouvre la fenêtre",
+        "phrase_pt": "Abra a janela",
+        "word_by_word": [
+          {
+            "en": "Ouvre",
+            "pt": "abra"
+          },
+          {
+            "en": "la fenêtre",
+            "pt": "a janela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "le salon",
+      "word_pt": "a sala de estar",
+      "example_sentence_en": "Le canapé est dans le salon.",
+      "example_sentence_pt": "O sofá fica na sala de estar."
+    },
+    {
+      "word_en": "un fauteuil",
+      "word_pt": "uma poltrona",
+      "example_sentence_en": "Mon grand-père dort dans un fauteuil.",
+      "example_sentence_pt": "Meu avô dorme em uma poltrona."
+    },
+    {
+      "word_en": "une lampe",
+      "word_pt": "um abajur",
+      "example_sentence_en": "Il y a une lampe sur mon bureau.",
+      "example_sentence_pt": "Há um abajur na minha escrivaninha."
+    },
+    {
+      "word_en": "le frigo",
+      "word_pt": "a geladeira",
+      "example_sentence_en": "Le jus est dans le frigo.",
+      "example_sentence_pt": "O suco está na geladeira."
+    },
+    {
+      "word_en": "le four",
+      "word_pt": "o forno",
+      "example_sentence_en": "Attention, le four est chaud.",
+      "example_sentence_pt": "Cuidado, o forno está quente."
+    },
+    {
+      "word_en": "un miroir",
+      "word_pt": "um espelho",
+      "example_sentence_en": "Il y a un miroir dans la salle de bains.",
+      "example_sentence_pt": "Há um espelho no banheiro."
+    },
+    {
+      "word_en": "l'escalier",
+      "word_pt": "a escada",
+      "example_sentence_en": "Montez l'escalier et tournez à droite.",
+      "example_sentence_pt": "Suba a escada e vire à direita."
+    },
+    {
+      "word_en": "Ouvre la fenêtre",
+      "word_pt": "Abra a janela",
+      "example_sentence_en": "Il fait chaud. Ouvre la fenêtre, s'il te plaît.",
+      "example_sentence_pt": "Está calor. Abra a janela, por favor."
+    }
+  ]
+}

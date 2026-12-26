@@ -1,0 +1,186 @@
+{
+  "title": "Inglês C2 - Humor britânico",
+  "theme": "Humor britânico",
+  "objective": "Perceber quando alguém diz menos do que pensa.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "not half bad",
+        "phrase_pt": "nada mau",
+        "word_by_word": [
+          {
+            "en": "not",
+            "pt": "não"
+          },
+          {
+            "en": "half",
+            "pt": "meio"
+          },
+          {
+            "en": "bad",
+            "pt": "ruim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a tad expensive",
+        "phrase_pt": "um tantinho caro",
+        "word_by_word": [
+          {
+            "en": "a tad",
+            "pt": "um tantinho"
+          },
+          {
+            "en": "expensive",
+            "pt": "caro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It is not my cup of tea",
+        "phrase_pt": "Não faz o meu gênero",
+        "word_by_word": [
+          {
+            "en": "It is not",
+            "pt": "não é"
+          },
+          {
+            "en": "my cup",
+            "pt": "a minha xícara"
+          },
+          {
+            "en": "of tea",
+            "pt": "de chá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a storm in a teacup",
+        "phrase_pt": "uma tempestade em copo d'água",
+        "word_by_word": [
+          {
+            "en": "a storm",
+            "pt": "uma tempestade"
+          },
+          {
+            "en": "in a teacup",
+            "pt": "em uma xícara"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I cannot complain",
+        "phrase_pt": "Não posso reclamar",
+        "word_by_word": [
+          {
+            "en": "I cannot",
+            "pt": "eu não posso"
+          },
+          {
+            "en": "complain",
+            "pt": "reclamar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is not the sharpest tool in the shed",
+        "phrase_pt": "Ele não é dos mais espertos",
+        "word_by_word": [
+          {
+            "en": "He is not",
+            "pt": "ele não é"
+          },
+          {
+            "en": "the sharpest tool",
+            "pt": "a ferramenta mais afiada"
+          },
+          {
+            "en": "in the shed",
+            "pt": "do galpão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You are pulling my leg",
+        "phrase_pt": "Você está tirando uma com a minha cara",
+        "word_by_word": [
+          {
+            "en": "You are pulling",
+            "pt": "você está puxando"
+          },
+          {
+            "en": "my leg",
+            "pt": "a minha perna"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tell me about it!",
+        "phrase_pt": "Nem me fale!",
+        "word_by_word": [
+          {
+            "en": "Tell me",
+            "pt": "me conte"
+          },
+          {
+            "en": "about it",
+            "pt": "sobre isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "not half bad",
+      "word_pt": "nada mau",
+      "example_sentence_en": "Your cooking is not half bad!",
+      "example_sentence_pt": "A sua comida não está nada má!"
+    },
+    {
+      "word_en": "a tad expensive",
+      "word_pt": "um tantinho caro",
+      "example_sentence_en": "Fifty pounds for a sandwich is a tad expensive.",
+      "example_sentence_pt": "Cinquenta libras por um sanduíche é um tantinho caro."
+    },
+    {
+      "word_en": "It is not my cup of tea",
+      "word_pt": "Não faz o meu gênero",
+      "example_sentence_en": "Opera is fine, but it is not my cup of tea.",
+      "example_sentence_pt": "Ópera é legal, mas não faz o meu gênero."
+    },
+    {
+      "word_en": "a storm in a teacup",
+      "word_pt": "uma tempestade em copo d'água",
+      "example_sentence_en": "The whole scandal was a storm in a teacup.",
+      "example_sentence_pt": "O escândalo todo foi uma tempestade em copo d'água."
+    },
+    {
+      "word_en": "I cannot complain",
+      "word_pt": "Não posso reclamar",
+      "example_sentence_en": "How is life? I cannot complain.",
+      "example_sentence_pt": "Como vai a vida? Não posso reclamar."
+    },
+    {
+      "word_en": "He is not the sharpest tool in the shed",
+      "word_pt": "Ele não é dos mais espertos",
+      "example_sentence_en": "He means well, but he is not the sharpest tool in the shed.",
+      "example_sentence_pt": "Ele tem boa intenção, mas não é dos mais espertos."
+    },
+    {
+      "word_en": "You are pulling my leg",
+      "word_pt": "Você está tirando uma com a minha cara",
+      "example_sentence_en": "A lion in the garden? You are pulling my leg!",
+      "example_sentence_pt": "Um leão no jardim? Você está tirando uma com a minha cara!"
+    },
+    {
+      "word_en": "Tell me about it!",
+      "word_pt": "Nem me fale!",
+      "example_sentence_en": "The rent went up again? Tell me about it!",
+      "example_sentence_pt": "O aluguel subiu de novo? Nem me fale!"
+    }
+  ]
+}

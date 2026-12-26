@@ -39,20 +39,20 @@
     {
       "word_en": "Sono andato al mercato ieri.",
       "word_pt": "Eu fui ao mercado ontem.",
-      "example_sentence_en": "Verbs of movement like \"andare\" use \"essere\" in the \"passato prossimo\".",
-      "example_sentence_pt": "Verbos de movimento como \"andare\" usam \"essere\" no \"passato prossimo\"."
+      "example_sentence_en": "Sono andato al mercato ieri. Ho comprato della frutta.",
+      "example_sentence_pt": "Eu fui ao mercado ontem. Comprei frutas."
     },
     {
       "word_en": "Ti chiamerà più tardi.",
       "word_pt": "Ela vai te ligar mais tarde.",
-      "example_sentence_en": "The simple future in Italian can also express a near-future plan.",
-      "example_sentence_pt": "O futuro simples em italiano também pode expressar um plano próximo."
+      "example_sentence_en": "Non preoccuparti, ti chiamerà più tardi.",
+      "example_sentence_pt": "Não se preocupe, ela vai te ligar mais tarde."
     },
     {
       "word_en": "Puoi aiutarmi con questo, per favore?",
       "word_pt": "Você pode me ajudar com isso, por favor?",
-      "example_sentence_en": "A polite way to ask someone for help.",
-      "example_sentence_pt": "Uma forma educada de pedir ajuda a alguém."
+      "example_sentence_en": "La borsa è pesante. Puoi aiutarmi con questo, per favore?",
+      "example_sentence_pt": "A bolsa está pesada. Você pode me ajudar com isso, por favor?"
     }
   ]
 }

@@ -1,0 +1,174 @@
+{
+  "title": "Inglês B2 - Phrasal verbs sobre pessoas",
+  "theme": "Phrasal verbs",
+  "objective": "Falar de amizades e decepções com phrasal verbs.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "hang out with friends",
+        "phrase_pt": "passar o tempo com amigos",
+        "word_by_word": [
+          {
+            "en": "hang out",
+            "pt": "passar o tempo"
+          },
+          {
+            "en": "with friends",
+            "pt": "com amigos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "let someone down",
+        "phrase_pt": "decepcionar alguém",
+        "word_by_word": [
+          {
+            "en": "let",
+            "pt": "deixar"
+          },
+          {
+            "en": "someone",
+            "pt": "alguém"
+          },
+          {
+            "en": "down",
+            "pt": "para baixo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fall out with a friend",
+        "phrase_pt": "brigar com um amigo",
+        "word_by_word": [
+          {
+            "en": "fall out with",
+            "pt": "brigar com"
+          },
+          {
+            "en": "a friend",
+            "pt": "um amigo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "look after the children",
+        "phrase_pt": "cuidar das crianças",
+        "word_by_word": [
+          {
+            "en": "look after",
+            "pt": "cuidar de"
+          },
+          {
+            "en": "the children",
+            "pt": "as crianças"
+          }
+        ]
+      },
+      {
+        "phrase_en": "look up to my teacher",
+        "phrase_pt": "admirar meu professor",
+        "word_by_word": [
+          {
+            "en": "look up to",
+            "pt": "admirar"
+          },
+          {
+            "en": "my teacher",
+            "pt": "meu professor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cheer him up",
+        "phrase_pt": "animá-lo",
+        "word_by_word": [
+          {
+            "en": "cheer him up",
+            "pt": "deixá-lo mais alegre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stand up for yourself",
+        "phrase_pt": "defender-se",
+        "word_by_word": [
+          {
+            "en": "stand up for",
+            "pt": "defender"
+          },
+          {
+            "en": "yourself",
+            "pt": "você mesmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take after her mother",
+        "phrase_pt": "puxar à mãe",
+        "word_by_word": [
+          {
+            "en": "take after",
+            "pt": "puxar a"
+          },
+          {
+            "en": "her mother",
+            "pt": "a mãe dela"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "hang out with friends",
+      "word_pt": "passar o tempo com amigos",
+      "example_sentence_en": "I like to hang out with friends on Saturdays.",
+      "example_sentence_pt": "Eu gosto de passar o tempo com amigos aos sábados."
+    },
+    {
+      "word_en": "let someone down",
+      "word_pt": "decepcionar alguém",
+      "example_sentence_en": "I hate to let someone down.",
+      "example_sentence_pt": "Eu odeio decepcionar alguém."
+    },
+    {
+      "word_en": "fall out with a friend",
+      "word_pt": "brigar com um amigo",
+      "example_sentence_en": "It is sad to fall out with a friend over money.",
+      "example_sentence_pt": "É triste brigar com um amigo por causa de dinheiro."
+    },
+    {
+      "word_en": "look after the children",
+      "word_pt": "cuidar das crianças",
+      "example_sentence_en": "Who will look after the children tonight?",
+      "example_sentence_pt": "Quem vai cuidar das crianças hoje à noite?"
+    },
+    {
+      "word_en": "look up to my teacher",
+      "word_pt": "admirar meu professor",
+      "example_sentence_en": "I really look up to my teacher.",
+      "example_sentence_pt": "Eu admiro muito meu professor."
+    },
+    {
+      "word_en": "cheer him up",
+      "word_pt": "animá-lo",
+      "example_sentence_en": "We bought a cake to cheer him up.",
+      "example_sentence_pt": "Compramos um bolo para animá-lo."
+    },
+    {
+      "word_en": "stand up for yourself",
+      "word_pt": "defender-se",
+      "example_sentence_en": "You have to learn to stand up for yourself.",
+      "example_sentence_pt": "Você tem que aprender a se defender."
+    },
+    {
+      "word_en": "take after her mother",
+      "word_pt": "puxar à mãe",
+      "example_sentence_en": "All three girls take after her mother.",
+      "example_sentence_pt": "As três meninas puxaram à mãe."
+    }
+  ]
+}

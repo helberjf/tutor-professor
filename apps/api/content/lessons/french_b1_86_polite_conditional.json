@@ -1,0 +1,186 @@
+{
+  "title": "Francês B1 - Pedidos bem educados",
+  "theme": "Condicional",
+  "objective": "Usar o condicional para pedir e desejar.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Vous pourriez m'aider ?",
+        "phrase_pt": "O senhor poderia me ajudar?",
+        "word_by_word": [
+          {
+            "en": "Vous pourriez",
+            "pt": "o senhor poderia"
+          },
+          {
+            "en": "m'aider",
+            "pt": "me ajudar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Auriez-vous un stylo ?",
+        "phrase_pt": "A senhora teria uma caneta?",
+        "word_by_word": [
+          {
+            "en": "Auriez-vous",
+            "pt": "a senhora teria"
+          },
+          {
+            "en": "un stylo",
+            "pt": "uma caneta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'aimerais vous parler",
+        "phrase_pt": "Eu gostaria de falar com o senhor",
+        "word_by_word": [
+          {
+            "en": "J'aimerais",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "vous parler",
+            "pt": "falar com o senhor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça te dirait d'aller danser ?",
+        "phrase_pt": "Você toparia ir dançar?",
+        "word_by_word": [
+          {
+            "en": "Ça te dirait",
+            "pt": "isso te diria algo"
+          },
+          {
+            "en": "d'aller",
+            "pt": "ir"
+          },
+          {
+            "en": "danser",
+            "pt": "dançar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je préférerais rester ici",
+        "phrase_pt": "Eu preferiria ficar aqui",
+        "word_by_word": [
+          {
+            "en": "Je préférerais",
+            "pt": "eu preferiria"
+          },
+          {
+            "en": "rester",
+            "pt": "ficar"
+          },
+          {
+            "en": "ici",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il faudrait réserver",
+        "phrase_pt": "Seria preciso reservar",
+        "word_by_word": [
+          {
+            "en": "Il faudrait",
+            "pt": "seria preciso"
+          },
+          {
+            "en": "réserver",
+            "pt": "reservar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On pourrait se retrouver là-bas",
+        "phrase_pt": "A gente poderia se encontrar lá",
+        "word_by_word": [
+          {
+            "en": "On pourrait",
+            "pt": "a gente poderia"
+          },
+          {
+            "en": "se retrouver",
+            "pt": "se encontrar"
+          },
+          {
+            "en": "là-bas",
+            "pt": "lá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ce serait formidable",
+        "phrase_pt": "Seria maravilhoso",
+        "word_by_word": [
+          {
+            "en": "Ce serait",
+            "pt": "seria"
+          },
+          {
+            "en": "formidable",
+            "pt": "maravilhoso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Vous pourriez m'aider ?",
+      "word_pt": "O senhor poderia me ajudar?",
+      "example_sentence_en": "Excusez-moi, vous pourriez m'aider ?",
+      "example_sentence_pt": "Com licença, o senhor poderia me ajudar?"
+    },
+    {
+      "word_en": "Auriez-vous un stylo ?",
+      "word_pt": "A senhora teria uma caneta?",
+      "example_sentence_en": "Pardon, auriez-vous un stylo ?",
+      "example_sentence_pt": "Desculpe, a senhora teria uma caneta?"
+    },
+    {
+      "word_en": "J'aimerais vous parler",
+      "word_pt": "Eu gostaria de falar com o senhor",
+      "example_sentence_en": "J'aimerais vous parler cinq minutes.",
+      "example_sentence_pt": "Eu gostaria de falar com o senhor por cinco minutos."
+    },
+    {
+      "word_en": "Ça te dirait d'aller danser ?",
+      "word_pt": "Você toparia ir dançar?",
+      "example_sentence_en": "Ça te dirait d'aller danser ce soir ?",
+      "example_sentence_pt": "Você toparia ir dançar hoje à noite?"
+    },
+    {
+      "word_en": "Je préférerais rester ici",
+      "word_pt": "Eu preferiria ficar aqui",
+      "example_sentence_en": "Je préférerais rester ici, je suis fatiguée.",
+      "example_sentence_pt": "Eu preferiria ficar aqui, estou cansada."
+    },
+    {
+      "word_en": "Il faudrait réserver",
+      "word_pt": "Seria preciso reservar",
+      "example_sentence_en": "Il faudrait réserver à l'avance.",
+      "example_sentence_pt": "Seria preciso reservar com antecedência."
+    },
+    {
+      "word_en": "On pourrait se retrouver là-bas",
+      "word_pt": "A gente poderia se encontrar lá",
+      "example_sentence_en": "On pourrait se retrouver là-bas vers huit heures.",
+      "example_sentence_pt": "A gente poderia se encontrar lá por volta das oito."
+    },
+    {
+      "word_en": "Ce serait formidable",
+      "word_pt": "Seria maravilhoso",
+      "example_sentence_en": "Tu viendrais ? Ce serait formidable !",
+      "example_sentence_pt": "Você viria? Seria maravilhoso!"
+    }
+  ]
+}

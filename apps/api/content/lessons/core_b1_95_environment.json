@@ -1,0 +1,178 @@
+{
+  "title": "Inglês B1 - Meio ambiente",
+  "theme": "Meio ambiente",
+  "objective": "Falar do planeta e do que podemos fazer.",
+  "level": 5,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "climate change",
+        "phrase_pt": "mudança climática",
+        "word_by_word": [
+          {
+            "en": "climate",
+            "pt": "climática"
+          },
+          {
+            "en": "change",
+            "pt": "mudança"
+          }
+        ]
+      },
+      {
+        "phrase_en": "reduce waste",
+        "phrase_pt": "reduzir o desperdício",
+        "word_by_word": [
+          {
+            "en": "reduce",
+            "pt": "reduzir"
+          },
+          {
+            "en": "waste",
+            "pt": "o desperdício"
+          }
+        ]
+      },
+      {
+        "phrase_en": "recycle plastic",
+        "phrase_pt": "reciclar plástico",
+        "word_by_word": [
+          {
+            "en": "recycle",
+            "pt": "reciclar"
+          },
+          {
+            "en": "plastic",
+            "pt": "plástico"
+          }
+        ]
+      },
+      {
+        "phrase_en": "save water",
+        "phrase_pt": "poupar água",
+        "word_by_word": [
+          {
+            "en": "save",
+            "pt": "poupar"
+          },
+          {
+            "en": "water",
+            "pt": "água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "protect the environment",
+        "phrase_pt": "proteger o meio ambiente",
+        "word_by_word": [
+          {
+            "en": "protect",
+            "pt": "proteger"
+          },
+          {
+            "en": "the environment",
+            "pt": "o meio ambiente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "renewable energy",
+        "phrase_pt": "energia renovável",
+        "word_by_word": [
+          {
+            "en": "renewable",
+            "pt": "renovável"
+          },
+          {
+            "en": "energy",
+            "pt": "energia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "air pollution",
+        "phrase_pt": "poluição do ar",
+        "word_by_word": [
+          {
+            "en": "air",
+            "pt": "do ar"
+          },
+          {
+            "en": "pollution",
+            "pt": "poluição"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an endangered species",
+        "phrase_pt": "uma espécie ameaçada de extinção",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "endangered",
+            "pt": "ameaçada de extinção"
+          },
+          {
+            "en": "species",
+            "pt": "espécie"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "climate change",
+      "word_pt": "mudança climática",
+      "example_sentence_en": "Climate change affects everyone.",
+      "example_sentence_pt": "A mudança climática afeta todo mundo."
+    },
+    {
+      "word_en": "reduce waste",
+      "word_pt": "reduzir o desperdício",
+      "example_sentence_en": "We can reduce waste by buying less.",
+      "example_sentence_pt": "Podemos reduzir o desperdício comprando menos."
+    },
+    {
+      "word_en": "recycle plastic",
+      "word_pt": "reciclar plástico",
+      "example_sentence_en": "In my city, we recycle plastic.",
+      "example_sentence_pt": "Na minha cidade, nós reciclamos plástico."
+    },
+    {
+      "word_en": "save water",
+      "word_pt": "poupar água",
+      "example_sentence_en": "Take a short shower to save water.",
+      "example_sentence_pt": "Tome um banho curto para poupar água."
+    },
+    {
+      "word_en": "protect the environment",
+      "word_pt": "proteger o meio ambiente",
+      "example_sentence_en": "Everybody should help to protect the environment.",
+      "example_sentence_pt": "Todos deveriam ajudar a proteger o meio ambiente."
+    },
+    {
+      "word_en": "renewable energy",
+      "word_pt": "energia renovável",
+      "example_sentence_en": "The country invests in renewable energy.",
+      "example_sentence_pt": "O país investe em energia renovável."
+    },
+    {
+      "word_en": "air pollution",
+      "word_pt": "poluição do ar",
+      "example_sentence_en": "Air pollution is a problem in big cities.",
+      "example_sentence_pt": "A poluição do ar é um problema nas cidades grandes."
+    },
+    {
+      "word_en": "an endangered species",
+      "word_pt": "uma espécie ameaçada de extinção",
+      "example_sentence_en": "This turtle is an endangered species.",
+      "example_sentence_pt": "Esta tartaruga é uma espécie ameaçada de extinção."
+    }
+  ]
+}

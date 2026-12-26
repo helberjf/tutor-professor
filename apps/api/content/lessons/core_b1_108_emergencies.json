@@ -1,0 +1,194 @@
+{
+  "title": "Inglês B1 - Emergências",
+  "theme": "Emergências",
+  "objective": "Pedir socorro e explicar o que aconteceu.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Call an ambulance!",
+        "phrase_pt": "Chame uma ambulância!",
+        "word_by_word": [
+          {
+            "en": "Call",
+            "pt": "chame"
+          },
+          {
+            "en": "an ambulance",
+            "pt": "uma ambulância"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Someone stole my wallet",
+        "phrase_pt": "Alguém roubou minha carteira",
+        "word_by_word": [
+          {
+            "en": "Someone",
+            "pt": "alguém"
+          },
+          {
+            "en": "stole",
+            "pt": "roubou"
+          },
+          {
+            "en": "my wallet",
+            "pt": "minha carteira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I need to report a theft",
+        "phrase_pt": "Preciso registrar um roubo",
+        "word_by_word": [
+          {
+            "en": "I need to",
+            "pt": "eu preciso"
+          },
+          {
+            "en": "report",
+            "pt": "registrar"
+          },
+          {
+            "en": "a theft",
+            "pt": "um roubo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Is anyone hurt?",
+        "phrase_pt": "Alguém se machucou?",
+        "word_by_word": [
+          {
+            "en": "Is",
+            "pt": "está"
+          },
+          {
+            "en": "anyone",
+            "pt": "alguém"
+          },
+          {
+            "en": "hurt",
+            "pt": "machucado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There has been an accident",
+        "phrase_pt": "Houve um acidente",
+        "word_by_word": [
+          {
+            "en": "There has been",
+            "pt": "houve"
+          },
+          {
+            "en": "an accident",
+            "pt": "um acidente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Stay calm",
+        "phrase_pt": "Fique calmo",
+        "word_by_word": [
+          {
+            "en": "Stay",
+            "pt": "fique"
+          },
+          {
+            "en": "calm",
+            "pt": "calmo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the emergency exit",
+        "phrase_pt": "a saída de emergência",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "emergency",
+            "pt": "de emergência"
+          },
+          {
+            "en": "exit",
+            "pt": "saída"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Where is the nearest hospital?",
+        "phrase_pt": "Onde fica o hospital mais próximo?",
+        "word_by_word": [
+          {
+            "en": "Where is",
+            "pt": "onde fica"
+          },
+          {
+            "en": "the nearest",
+            "pt": "o mais próximo"
+          },
+          {
+            "en": "hospital",
+            "pt": "hospital"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Call an ambulance!",
+      "word_pt": "Chame uma ambulância!",
+      "example_sentence_en": "Call an ambulance! He is not breathing.",
+      "example_sentence_pt": "Chame uma ambulância! Ele não está respirando."
+    },
+    {
+      "word_en": "Someone stole my wallet",
+      "word_pt": "Alguém roubou minha carteira",
+      "example_sentence_en": "Someone stole my wallet on the train.",
+      "example_sentence_pt": "Alguém roubou minha carteira no trem."
+    },
+    {
+      "word_en": "I need to report a theft",
+      "word_pt": "Preciso registrar um roubo",
+      "example_sentence_en": "Good evening. I need to report a theft.",
+      "example_sentence_pt": "Boa noite. Preciso registrar um roubo."
+    },
+    {
+      "word_en": "Is anyone hurt?",
+      "word_pt": "Alguém se machucou?",
+      "example_sentence_en": "There was a crash. Is anyone hurt?",
+      "example_sentence_pt": "Houve uma batida. Alguém se machucou?"
+    },
+    {
+      "word_en": "There has been an accident",
+      "word_pt": "Houve um acidente",
+      "example_sentence_en": "There has been an accident on the main road.",
+      "example_sentence_pt": "Houve um acidente na estrada principal."
+    },
+    {
+      "word_en": "Stay calm",
+      "word_pt": "Fique calmo",
+      "example_sentence_en": "Stay calm and tell me your address.",
+      "example_sentence_pt": "Fique calmo e me diga o seu endereço."
+    },
+    {
+      "word_en": "the emergency exit",
+      "word_pt": "a saída de emergência",
+      "example_sentence_en": "Leave through the emergency exit.",
+      "example_sentence_pt": "Saia pela saída de emergência."
+    },
+    {
+      "word_en": "Where is the nearest hospital?",
+      "word_pt": "Onde fica o hospital mais próximo?",
+      "example_sentence_en": "Please, where is the nearest hospital?",
+      "example_sentence_pt": "Por favor, onde fica o hospital mais próximo?"
+    }
+  ]
+}

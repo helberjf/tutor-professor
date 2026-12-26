@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Pequenos problemas",
+  "theme": "Problemas do dia a dia",
+  "objective": "Contar um contratempo e pedir ajuda.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je me suis enfermé dehors",
+        "phrase_pt": "Eu me tranquei do lado de fora",
+        "word_by_word": [
+          {
+            "en": "Je me suis enfermé",
+            "pt": "eu me tranquei"
+          },
+          {
+            "en": "dehors",
+            "pt": "do lado de fora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "L'ascenseur est en panne",
+        "phrase_pt": "O elevador está quebrado",
+        "word_by_word": [
+          {
+            "en": "L'ascenseur",
+            "pt": "o elevador"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "en panne",
+            "pt": "com defeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai renversé mon café",
+        "phrase_pt": "Eu derramei o meu café",
+        "word_by_word": [
+          {
+            "en": "J'ai renversé",
+            "pt": "eu derramei"
+          },
+          {
+            "en": "mon café",
+            "pt": "meu café"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a une coupure de courant",
+        "phrase_pt": "Está faltando luz",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "une coupure",
+            "pt": "um corte"
+          },
+          {
+            "en": "de courant",
+            "pt": "de energia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le robinet fuit",
+        "phrase_pt": "A torneira está vazando",
+        "word_by_word": [
+          {
+            "en": "Le robinet",
+            "pt": "a torneira"
+          },
+          {
+            "en": "fuit",
+            "pt": "vaza"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai dû l'oublier au bureau",
+        "phrase_pt": "Devo ter esquecido no escritório",
+        "word_by_word": [
+          {
+            "en": "J'ai dû",
+            "pt": "eu devo ter"
+          },
+          {
+            "en": "l'oublier",
+            "pt": "esquecido isso"
+          },
+          {
+            "en": "au bureau",
+            "pt": "no escritório"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu pourrais le réparer ?",
+        "phrase_pt": "Você poderia consertar?",
+        "word_by_word": [
+          {
+            "en": "Tu pourrais",
+            "pt": "você poderia"
+          },
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "réparer",
+            "pt": "consertar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça m'énerve",
+        "phrase_pt": "Isso me irrita",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "m'énerve",
+            "pt": "me irrita"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je me suis enfermé dehors",
+      "word_pt": "Eu me tranquei do lado de fora",
+      "example_sentence_en": "Aidez-moi, je me suis enfermé dehors !",
+      "example_sentence_pt": "Me ajudem, eu me tranquei do lado de fora!"
+    },
+    {
+      "word_en": "L'ascenseur est en panne",
+      "word_pt": "O elevador está quebrado",
+      "example_sentence_en": "L'ascenseur est en panne depuis lundi.",
+      "example_sentence_pt": "O elevador está quebrado desde segunda."
+    },
+    {
+      "word_en": "J'ai renversé mon café",
+      "word_pt": "Eu derramei o meu café",
+      "example_sentence_en": "J'ai renversé mon café sur le clavier.",
+      "example_sentence_pt": "Eu derramei o meu café no teclado."
+    },
+    {
+      "word_en": "Il y a une coupure de courant",
+      "word_pt": "Está faltando luz",
+      "example_sentence_en": "Il y a une coupure de courant dans tout le quartier.",
+      "example_sentence_pt": "Está faltando luz no bairro inteiro."
+    },
+    {
+      "word_en": "Le robinet fuit",
+      "word_pt": "A torneira está vazando",
+      "example_sentence_en": "Le robinet fuit dans la cuisine.",
+      "example_sentence_pt": "A torneira está vazando na cozinha."
+    },
+    {
+      "word_en": "J'ai dû l'oublier au bureau",
+      "word_pt": "Devo ter esquecido no escritório",
+      "example_sentence_en": "Mon écharpe ? J'ai dû l'oublier au bureau.",
+      "example_sentence_pt": "Meu cachecol? Devo ter esquecido no escritório."
+    },
+    {
+      "word_en": "Tu pourrais le réparer ?",
+      "word_pt": "Você poderia consertar?",
+      "example_sentence_en": "Mon vélo est cassé. Tu pourrais le réparer ?",
+      "example_sentence_pt": "Minha bicicleta está quebrada. Você poderia consertar?"
+    },
+    {
+      "word_en": "Ça m'énerve",
+      "word_pt": "Isso me irrita",
+      "example_sentence_en": "Ce bruit, ça m'énerve !",
+      "example_sentence_pt": "Esse barulho, isso me irrita!"
+    }
+  ]
+}

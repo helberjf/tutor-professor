@@ -1,0 +1,186 @@
+{
+  "title": "Francês A1 - Bebidas",
+  "theme": "Bebidas",
+  "objective": "Pedir e oferecer uma bebida.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un café au lait",
+        "phrase_pt": "um café com leite",
+        "word_by_word": [
+          {
+            "en": "un café",
+            "pt": "um café"
+          },
+          {
+            "en": "au lait",
+            "pt": "com leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un thé vert",
+        "phrase_pt": "um chá verde",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "thé",
+            "pt": "chá"
+          },
+          {
+            "en": "vert",
+            "pt": "verde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un jus d'orange",
+        "phrase_pt": "um suco de laranja",
+        "word_by_word": [
+          {
+            "en": "un jus",
+            "pt": "um suco"
+          },
+          {
+            "en": "d'orange",
+            "pt": "de laranja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un chocolat chaud",
+        "phrase_pt": "um chocolate quente",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "chocolat",
+            "pt": "chocolate"
+          },
+          {
+            "en": "chaud",
+            "pt": "quente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une bouteille d'eau",
+        "phrase_pt": "uma garrafa de água",
+        "word_by_word": [
+          {
+            "en": "une bouteille",
+            "pt": "uma garrafa"
+          },
+          {
+            "en": "d'eau",
+            "pt": "de água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "du vin rouge",
+        "phrase_pt": "vinho tinto",
+        "word_by_word": [
+          {
+            "en": "du vin",
+            "pt": "vinho"
+          },
+          {
+            "en": "rouge",
+            "pt": "tinto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "avec des glaçons",
+        "phrase_pt": "com gelo",
+        "word_by_word": [
+          {
+            "en": "avec",
+            "pt": "com"
+          },
+          {
+            "en": "des glaçons",
+            "pt": "cubos de gelo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu veux boire quelque chose ?",
+        "phrase_pt": "Você quer beber alguma coisa?",
+        "word_by_word": [
+          {
+            "en": "Tu veux",
+            "pt": "você quer"
+          },
+          {
+            "en": "boire",
+            "pt": "beber"
+          },
+          {
+            "en": "quelque chose",
+            "pt": "alguma coisa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un café au lait",
+      "word_pt": "um café com leite",
+      "example_sentence_en": "Je prends un café au lait.",
+      "example_sentence_pt": "Eu vou tomar um café com leite."
+    },
+    {
+      "word_en": "un thé vert",
+      "word_pt": "um chá verde",
+      "example_sentence_en": "Tu veux un thé vert ?",
+      "example_sentence_pt": "Você quer um chá verde?"
+    },
+    {
+      "word_en": "un jus d'orange",
+      "word_pt": "um suco de laranja",
+      "example_sentence_en": "Je bois un jus d'orange au petit déjeuner.",
+      "example_sentence_pt": "Eu bebo um suco de laranja no café da manhã."
+    },
+    {
+      "word_en": "un chocolat chaud",
+      "word_pt": "um chocolate quente",
+      "example_sentence_en": "Les enfants veulent un chocolat chaud.",
+      "example_sentence_pt": "As crianças querem um chocolate quente."
+    },
+    {
+      "word_en": "une bouteille d'eau",
+      "word_pt": "uma garrafa de água",
+      "example_sentence_en": "J'ai une bouteille d'eau dans mon sac.",
+      "example_sentence_pt": "Eu tenho uma garrafa de água na minha bolsa."
+    },
+    {
+      "word_en": "du vin rouge",
+      "word_pt": "vinho tinto",
+      "example_sentence_en": "Ils boivent du vin rouge.",
+      "example_sentence_pt": "Eles bebem vinho tinto."
+    },
+    {
+      "word_en": "avec des glaçons",
+      "word_pt": "com gelo",
+      "example_sentence_en": "Un jus avec des glaçons, s'il vous plaît.",
+      "example_sentence_pt": "Um suco com gelo, por favor."
+    },
+    {
+      "word_en": "Tu veux boire quelque chose ?",
+      "word_pt": "Você quer beber alguma coisa?",
+      "example_sentence_en": "Il fait chaud. Tu veux boire quelque chose ?",
+      "example_sentence_pt": "Está calor. Você quer beber alguma coisa?"
+    }
+  ]
+}

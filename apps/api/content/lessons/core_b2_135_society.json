@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Questões sociais",
+  "theme": "Sociedade",
+  "objective": "Discutir desigualdade, direitos e mudança.",
+  "level": 8,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "raise awareness",
+        "phrase_pt": "conscientizar as pessoas",
+        "word_by_word": [
+          {
+            "en": "raise",
+            "pt": "elevar"
+          },
+          {
+            "en": "awareness",
+            "pt": "a consciência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the gap between rich and poor",
+        "phrase_pt": "a desigualdade entre ricos e pobres",
+        "word_by_word": [
+          {
+            "en": "the gap",
+            "pt": "a distância"
+          },
+          {
+            "en": "between",
+            "pt": "entre"
+          },
+          {
+            "en": "rich and poor",
+            "pt": "ricos e pobres"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stand up for human rights",
+        "phrase_pt": "defender os direitos humanos",
+        "word_by_word": [
+          {
+            "en": "stand up for",
+            "pt": "defender"
+          },
+          {
+            "en": "human rights",
+            "pt": "os direitos humanos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tackle poverty",
+        "phrase_pt": "combater a pobreza",
+        "word_by_word": [
+          {
+            "en": "tackle",
+            "pt": "combater"
+          },
+          {
+            "en": "poverty",
+            "pt": "a pobreza"
+          }
+        ]
+      },
+      {
+        "phrase_en": "equal opportunities",
+        "phrase_pt": "igualdade de oportunidades",
+        "word_by_word": [
+          {
+            "en": "equal",
+            "pt": "iguais"
+          },
+          {
+            "en": "opportunities",
+            "pt": "oportunidades"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an ageing population",
+        "phrase_pt": "uma população que está envelhecendo",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "ageing",
+            "pt": "que envelhece"
+          },
+          {
+            "en": "population",
+            "pt": "população"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take to the streets",
+        "phrase_pt": "sair às ruas",
+        "word_by_word": [
+          {
+            "en": "take to",
+            "pt": "ir para"
+          },
+          {
+            "en": "the streets",
+            "pt": "as ruas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make a difference",
+        "phrase_pt": "fazer a diferença",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "fazer"
+          },
+          {
+            "en": "a difference",
+            "pt": "uma diferença"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "raise awareness",
+      "word_pt": "conscientizar as pessoas",
+      "example_sentence_en": "The campaign aims to raise awareness.",
+      "example_sentence_pt": "A campanha pretende conscientizar as pessoas."
+    },
+    {
+      "word_en": "the gap between rich and poor",
+      "word_pt": "a desigualdade entre ricos e pobres",
+      "example_sentence_en": "The gap between rich and poor keeps growing.",
+      "example_sentence_pt": "A desigualdade entre ricos e pobres não para de crescer."
+    },
+    {
+      "word_en": "stand up for human rights",
+      "word_pt": "defender os direitos humanos",
+      "example_sentence_en": "They risked their lives to stand up for human rights.",
+      "example_sentence_pt": "Eles arriscaram a vida para defender os direitos humanos."
+    },
+    {
+      "word_en": "tackle poverty",
+      "word_pt": "combater a pobreza",
+      "example_sentence_en": "The mayor promised to tackle poverty.",
+      "example_sentence_pt": "O prefeito prometeu combater a pobreza."
+    },
+    {
+      "word_en": "equal opportunities",
+      "word_pt": "igualdade de oportunidades",
+      "example_sentence_en": "Everyone deserves equal opportunities.",
+      "example_sentence_pt": "Todos merecem igualdade de oportunidades."
+    },
+    {
+      "word_en": "an ageing population",
+      "word_pt": "uma população que está envelhecendo",
+      "example_sentence_en": "Japan has an ageing population.",
+      "example_sentence_pt": "O Japão tem uma população que está envelhecendo."
+    },
+    {
+      "word_en": "take to the streets",
+      "word_pt": "sair às ruas",
+      "example_sentence_en": "Thousands are ready to take to the streets.",
+      "example_sentence_pt": "Milhares estão prontos para sair às ruas."
+    },
+    {
+      "word_en": "make a difference",
+      "word_pt": "fazer a diferença",
+      "example_sentence_en": "Small actions can make a difference.",
+      "example_sentence_pt": "Pequenas ações podem fazer a diferença."
+    }
+  ]
+}

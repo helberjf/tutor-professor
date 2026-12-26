@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Existe, há",
+  "theme": "Existe, há",
+  "objective": "Dizer o que existe em um lugar.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il y a un parc",
+        "phrase_pt": "Há um parque",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "un parc",
+            "pt": "um parque"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a deux chambres",
+        "phrase_pt": "Há dois quartos",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "deux",
+            "pt": "dois"
+          },
+          {
+            "en": "chambres",
+            "pt": "quartos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'y a pas de lait",
+        "phrase_pt": "Não há leite",
+        "word_by_word": [
+          {
+            "en": "Il n'y a pas",
+            "pt": "não há"
+          },
+          {
+            "en": "de lait",
+            "pt": "leite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'y a personne",
+        "phrase_pt": "Não há ninguém",
+        "word_by_word": [
+          {
+            "en": "Il n'y a",
+            "pt": "não há"
+          },
+          {
+            "en": "personne",
+            "pt": "ninguém"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Est-ce qu'il y a un ascenseur ?",
+        "phrase_pt": "Há um elevador?",
+        "word_by_word": [
+          {
+            "en": "Est-ce qu'il y a",
+            "pt": "há"
+          },
+          {
+            "en": "un ascenseur",
+            "pt": "um elevador"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a une pharmacie ici ?",
+        "phrase_pt": "Há uma farmácia aqui?",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "une pharmacie",
+            "pt": "uma farmácia"
+          },
+          {
+            "en": "ici",
+            "pt": "aqui"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Voici la salle",
+        "phrase_pt": "Aqui está a sala",
+        "word_by_word": [
+          {
+            "en": "Voici",
+            "pt": "aqui está"
+          },
+          {
+            "en": "la salle",
+            "pt": "a sala"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Voilà ton café",
+        "phrase_pt": "Aqui está o seu café",
+        "word_by_word": [
+          {
+            "en": "Voilà",
+            "pt": "aqui está"
+          },
+          {
+            "en": "ton café",
+            "pt": "o seu café"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il y a un parc",
+      "word_pt": "Há um parque",
+      "example_sentence_en": "Il y a un parc près de chez moi.",
+      "example_sentence_pt": "Há um parque perto da minha casa."
+    },
+    {
+      "word_en": "Il y a deux chambres",
+      "word_pt": "Há dois quartos",
+      "example_sentence_en": "Il y a deux chambres dans l'appartement.",
+      "example_sentence_pt": "Há dois quartos no apartamento."
+    },
+    {
+      "word_en": "Il n'y a pas de lait",
+      "word_pt": "Não há leite",
+      "example_sentence_en": "Il n'y a pas de lait dans le frigo.",
+      "example_sentence_pt": "Não há leite na geladeira."
+    },
+    {
+      "word_en": "Il n'y a personne",
+      "word_pt": "Não há ninguém",
+      "example_sentence_en": "Il n'y a personne dans la salle.",
+      "example_sentence_pt": "Não há ninguém na sala."
+    },
+    {
+      "word_en": "Est-ce qu'il y a un ascenseur ?",
+      "word_pt": "Há um elevador?",
+      "example_sentence_en": "Pardon, est-ce qu'il y a un ascenseur ?",
+      "example_sentence_pt": "Com licença, há um elevador?"
+    },
+    {
+      "word_en": "Il y a une pharmacie ici ?",
+      "word_pt": "Há uma farmácia aqui?",
+      "example_sentence_en": "Excusez-moi, il y a une pharmacie ici ?",
+      "example_sentence_pt": "Com licença, há uma farmácia aqui?"
+    },
+    {
+      "word_en": "Voici la salle",
+      "word_pt": "Aqui está a sala",
+      "example_sentence_en": "Voici la salle de réunion.",
+      "example_sentence_pt": "Aqui está a sala de reunião."
+    },
+    {
+      "word_en": "Voilà ton café",
+      "word_pt": "Aqui está o seu café",
+      "example_sentence_en": "Voilà ton café, sans sucre.",
+      "example_sentence_pt": "Aqui está o seu café, sem açúcar."
+    }
+  ]
+}

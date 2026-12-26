@@ -1,0 +1,174 @@
+{
+  "title": "Francês A1 - O corpo",
+  "theme": "Corpo",
+  "objective": "Dar nome às partes do corpo.",
+  "level": 2,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "la tête",
+        "phrase_pt": "a cabeça",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "tête",
+            "pt": "cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les yeux",
+        "phrase_pt": "os olhos",
+        "word_by_word": [
+          {
+            "en": "les",
+            "pt": "os"
+          },
+          {
+            "en": "yeux",
+            "pt": "olhos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la bouche",
+        "phrase_pt": "a boca",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "bouche",
+            "pt": "boca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les cheveux",
+        "phrase_pt": "os cabelos",
+        "word_by_word": [
+          {
+            "en": "les",
+            "pt": "os"
+          },
+          {
+            "en": "cheveux",
+            "pt": "cabelos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la main",
+        "phrase_pt": "a mão",
+        "word_by_word": [
+          {
+            "en": "la",
+            "pt": "a"
+          },
+          {
+            "en": "main",
+            "pt": "mão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le pied",
+        "phrase_pt": "o pé",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "pied",
+            "pt": "pé"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le dos",
+        "phrase_pt": "as costas",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "as"
+          },
+          {
+            "en": "dos",
+            "pt": "costas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Lave-toi les mains",
+        "phrase_pt": "Lave as mãos",
+        "word_by_word": [
+          {
+            "en": "Lave-toi",
+            "pt": "lave"
+          },
+          {
+            "en": "les mains",
+            "pt": "as mãos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "la tête",
+      "word_pt": "a cabeça",
+      "example_sentence_en": "Tourne la tête à droite.",
+      "example_sentence_pt": "Vire a cabeça para a direita."
+    },
+    {
+      "word_en": "les yeux",
+      "word_pt": "os olhos",
+      "example_sentence_en": "Ferme les yeux et dors.",
+      "example_sentence_pt": "Feche os olhos e durma."
+    },
+    {
+      "word_en": "la bouche",
+      "word_pt": "a boca",
+      "example_sentence_en": "Ouvre la bouche.",
+      "example_sentence_pt": "Abra a boca."
+    },
+    {
+      "word_en": "les cheveux",
+      "word_pt": "os cabelos",
+      "example_sentence_en": "Je me lave les cheveux.",
+      "example_sentence_pt": "Eu lavo os cabelos."
+    },
+    {
+      "word_en": "la main",
+      "word_pt": "a mão",
+      "example_sentence_en": "Donne-moi la main.",
+      "example_sentence_pt": "Me dê a mão."
+    },
+    {
+      "word_en": "le pied",
+      "word_pt": "o pé",
+      "example_sentence_en": "J'ai mal au genou et sous le pied.",
+      "example_sentence_pt": "Meu joelho dói, e embaixo do pé também."
+    },
+    {
+      "word_en": "le dos",
+      "word_pt": "as costas",
+      "example_sentence_en": "Je dors sur le dos.",
+      "example_sentence_pt": "Eu durmo de costas."
+    },
+    {
+      "word_en": "Lave-toi les mains",
+      "word_pt": "Lave as mãos",
+      "example_sentence_en": "Lave-toi les mains avant de manger.",
+      "example_sentence_pt": "Lave as mãos antes de comer."
+    }
+  ]
+}

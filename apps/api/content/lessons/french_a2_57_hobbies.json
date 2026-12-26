@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Tempo livre",
+  "theme": "Tempo livre",
+  "objective": "Falar do que você faz nas horas livres.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire du vélo",
+        "phrase_pt": "andar de bicicleta",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "du vélo",
+            "pt": "bicicleta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "lire un roman",
+        "phrase_pt": "ler um romance",
+        "word_by_word": [
+          {
+            "en": "lire",
+            "pt": "ler"
+          },
+          {
+            "en": "un roman",
+            "pt": "um romance"
+          }
+        ]
+      },
+      {
+        "phrase_en": "écouter de la musique",
+        "phrase_pt": "ouvir música",
+        "word_by_word": [
+          {
+            "en": "écouter",
+            "pt": "ouvir"
+          },
+          {
+            "en": "de la musique",
+            "pt": "música"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre des photos",
+        "phrase_pt": "tirar fotos",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tirar"
+          },
+          {
+            "en": "des photos",
+            "pt": "fotos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jouer aux échecs",
+        "phrase_pt": "jogar xadrez",
+        "word_by_word": [
+          {
+            "en": "jouer",
+            "pt": "jogar"
+          },
+          {
+            "en": "aux échecs",
+            "pt": "xadrez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sortir avec des amis",
+        "phrase_pt": "sair com amigos",
+        "word_by_word": [
+          {
+            "en": "sortir",
+            "pt": "sair"
+          },
+          {
+            "en": "avec",
+            "pt": "com"
+          },
+          {
+            "en": "des amis",
+            "pt": "amigos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Qu'est-ce que tu fais le week-end ?",
+        "phrase_pt": "O que você faz no fim de semana?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "tu fais",
+            "pt": "você faz"
+          },
+          {
+            "en": "le week-end",
+            "pt": "no fim de semana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'ai pas le temps",
+        "phrase_pt": "Eu não tenho tempo",
+        "word_by_word": [
+          {
+            "en": "Je n'ai pas",
+            "pt": "eu não tenho"
+          },
+          {
+            "en": "le temps",
+            "pt": "o tempo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire du vélo",
+      "word_pt": "andar de bicicleta",
+      "example_sentence_en": "J'aime faire du vélo au bord de la rivière.",
+      "example_sentence_pt": "Eu gosto de andar de bicicleta à beira do rio."
+    },
+    {
+      "word_en": "lire un roman",
+      "word_pt": "ler um romance",
+      "example_sentence_en": "Je veux lire un roman pendant les vacances.",
+      "example_sentence_pt": "Eu quero ler um romance durante as férias."
+    },
+    {
+      "word_en": "écouter de la musique",
+      "word_pt": "ouvir música",
+      "example_sentence_en": "Elle aime écouter de la musique le soir.",
+      "example_sentence_pt": "Ela gosta de ouvir música à noite."
+    },
+    {
+      "word_en": "prendre des photos",
+      "word_pt": "tirar fotos",
+      "example_sentence_en": "Il adore prendre des photos de la nature.",
+      "example_sentence_pt": "Ele adora tirar fotos da natureza."
+    },
+    {
+      "word_en": "jouer aux échecs",
+      "word_pt": "jogar xadrez",
+      "example_sentence_en": "Mon grand-père m'apprend à jouer aux échecs.",
+      "example_sentence_pt": "Meu avô está me ensinando a jogar xadrez."
+    },
+    {
+      "word_en": "sortir avec des amis",
+      "word_pt": "sair com amigos",
+      "example_sentence_en": "Le vendredi, j'aime sortir avec des amis.",
+      "example_sentence_pt": "Às sextas, eu gosto de sair com amigos."
+    },
+    {
+      "word_en": "Qu'est-ce que tu fais le week-end ?",
+      "word_pt": "O que você faz no fim de semana?",
+      "example_sentence_en": "Et toi, qu'est-ce que tu fais le week-end ?",
+      "example_sentence_pt": "E você, o que faz no fim de semana?"
+    },
+    {
+      "word_en": "Je n'ai pas le temps",
+      "word_pt": "Eu não tenho tempo",
+      "example_sentence_en": "Je n'ai pas le temps, j'ai trop de travail.",
+      "example_sentence_pt": "Eu não tenho tempo, tenho trabalho demais."
+    }
+  ]
+}

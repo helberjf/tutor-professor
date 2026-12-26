@@ -1,0 +1,186 @@
+{
+  "title": "Francês B1 - O futuro",
+  "theme": "Futuro",
+  "objective": "Falar de promessas, previsões e sonhos.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Tu verras",
+        "phrase_pt": "Você vai ver",
+        "word_by_word": [
+          {
+            "en": "Tu",
+            "pt": "você"
+          },
+          {
+            "en": "verras",
+            "pt": "verá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quand je serai grand",
+        "phrase_pt": "Quando eu crescer",
+        "word_by_word": [
+          {
+            "en": "Quand",
+            "pt": "quando"
+          },
+          {
+            "en": "je serai",
+            "pt": "eu for"
+          },
+          {
+            "en": "grand",
+            "pt": "grande"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je t'appellerai demain",
+        "phrase_pt": "Eu te ligo amanhã",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "t'appellerai",
+            "pt": "te ligarei"
+          },
+          {
+            "en": "demain",
+            "pt": "amanhã"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y aura du monde",
+        "phrase_pt": "Vai ter muita gente",
+        "word_by_word": [
+          {
+            "en": "Il y aura",
+            "pt": "haverá"
+          },
+          {
+            "en": "du monde",
+            "pt": "gente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "d'ici dix ans",
+        "phrase_pt": "daqui a dez anos",
+        "word_by_word": [
+          {
+            "en": "d'ici",
+            "pt": "daqui a"
+          },
+          {
+            "en": "dix ans",
+            "pt": "dez anos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça m'étonnerait",
+        "phrase_pt": "Eu acharia estranho",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "m'étonnerait",
+            "pt": "me surpreenderia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tôt ou tard",
+        "phrase_pt": "mais cedo ou mais tarde",
+        "word_by_word": [
+          {
+            "en": "tôt",
+            "pt": "cedo"
+          },
+          {
+            "en": "ou",
+            "pt": "ou"
+          },
+          {
+            "en": "tard",
+            "pt": "tarde"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On verra bien",
+        "phrase_pt": "Vamos ver no que dá",
+        "word_by_word": [
+          {
+            "en": "On verra",
+            "pt": "a gente verá"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Tu verras",
+      "word_pt": "Você vai ver",
+      "example_sentence_en": "Tu verras, tout ira bien.",
+      "example_sentence_pt": "Você vai ver, tudo vai dar certo."
+    },
+    {
+      "word_en": "Quand je serai grand",
+      "word_pt": "Quando eu crescer",
+      "example_sentence_en": "Quand je serai grand, je serai pilote.",
+      "example_sentence_pt": "Quando eu crescer, vou ser piloto."
+    },
+    {
+      "word_en": "Je t'appellerai demain",
+      "word_pt": "Eu te ligo amanhã",
+      "example_sentence_en": "Je t'appellerai demain sans faute.",
+      "example_sentence_pt": "Eu te ligo amanhã sem falta."
+    },
+    {
+      "word_en": "Il y aura du monde",
+      "word_pt": "Vai ter muita gente",
+      "example_sentence_en": "Il y aura du monde au concert.",
+      "example_sentence_pt": "Vai ter muita gente no show."
+    },
+    {
+      "word_en": "d'ici dix ans",
+      "word_pt": "daqui a dez anos",
+      "example_sentence_en": "D'ici dix ans, tout sera différent.",
+      "example_sentence_pt": "Daqui a dez anos, tudo vai ser diferente."
+    },
+    {
+      "word_en": "Ça m'étonnerait",
+      "word_pt": "Eu acharia estranho",
+      "example_sentence_en": "Lui, en retard ? Ça m'étonnerait.",
+      "example_sentence_pt": "Ele, atrasado? Eu acharia estranho."
+    },
+    {
+      "word_en": "tôt ou tard",
+      "word_pt": "mais cedo ou mais tarde",
+      "example_sentence_en": "Elle l'apprendra tôt ou tard.",
+      "example_sentence_pt": "Ela vai ficar sabendo mais cedo ou mais tarde."
+    },
+    {
+      "word_en": "On verra bien",
+      "word_pt": "Vamos ver no que dá",
+      "example_sentence_en": "Je ne sais pas encore, on verra bien.",
+      "example_sentence_pt": "Ainda não sei, vamos ver no que dá."
+    }
+  ]
+}

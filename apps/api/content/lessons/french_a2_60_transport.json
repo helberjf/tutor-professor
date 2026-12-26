@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Ônibus, metrô e trem",
+  "theme": "Transporte",
+  "objective": "Usar o transporte público sem se perder.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "prendre le métro",
+        "phrase_pt": "pegar o metrô",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "pegar"
+          },
+          {
+            "en": "le métro",
+            "pt": "o metrô"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un arrêt de bus",
+        "phrase_pt": "um ponto de ônibus",
+        "word_by_word": [
+          {
+            "en": "un arrêt",
+            "pt": "um ponto"
+          },
+          {
+            "en": "de bus",
+            "pt": "de ônibus"
+          }
+        ]
+      },
+      {
+        "phrase_en": "changer de ligne",
+        "phrase_pt": "trocar de linha",
+        "word_by_word": [
+          {
+            "en": "changer",
+            "pt": "trocar"
+          },
+          {
+            "en": "de ligne",
+            "pt": "de linha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "descendre du bus",
+        "phrase_pt": "descer do ônibus",
+        "word_by_word": [
+          {
+            "en": "descendre",
+            "pt": "descer"
+          },
+          {
+            "en": "du bus",
+            "pt": "do ônibus"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un billet simple",
+        "phrase_pt": "uma passagem só de ida",
+        "word_by_word": [
+          {
+            "en": "un billet",
+            "pt": "uma passagem"
+          },
+          {
+            "en": "simple",
+            "pt": "simples"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le train est en retard",
+        "phrase_pt": "O trem está atrasado",
+        "word_by_word": [
+          {
+            "en": "Le train",
+            "pt": "o trem"
+          },
+          {
+            "en": "est",
+            "pt": "está"
+          },
+          {
+            "en": "en retard",
+            "pt": "atrasado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quel est le prochain arrêt ?",
+        "phrase_pt": "Qual é a próxima parada?",
+        "word_by_word": [
+          {
+            "en": "Quel est",
+            "pt": "qual é"
+          },
+          {
+            "en": "le prochain",
+            "pt": "a próxima"
+          },
+          {
+            "en": "arrêt",
+            "pt": "parada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai raté le bus",
+        "phrase_pt": "Perdi o ônibus",
+        "word_by_word": [
+          {
+            "en": "J'ai raté",
+            "pt": "eu perdi"
+          },
+          {
+            "en": "le bus",
+            "pt": "o ônibus"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "prendre le métro",
+      "word_pt": "pegar o metrô",
+      "example_sentence_en": "Je préfère prendre le métro le matin.",
+      "example_sentence_pt": "Eu prefiro pegar o metrô de manhã."
+    },
+    {
+      "word_en": "un arrêt de bus",
+      "word_pt": "um ponto de ônibus",
+      "example_sentence_en": "Il y a un arrêt de bus devant l'école.",
+      "example_sentence_pt": "Há um ponto de ônibus na frente da escola."
+    },
+    {
+      "word_en": "changer de ligne",
+      "word_pt": "trocar de linha",
+      "example_sentence_en": "Il faut changer de ligne à Bastille.",
+      "example_sentence_pt": "É preciso trocar de linha em Bastille."
+    },
+    {
+      "word_en": "descendre du bus",
+      "word_pt": "descer do ônibus",
+      "example_sentence_en": "Tu dois descendre du bus ici.",
+      "example_sentence_pt": "Você tem que descer do ônibus aqui."
+    },
+    {
+      "word_en": "un billet simple",
+      "word_pt": "uma passagem só de ida",
+      "example_sentence_en": "Un billet simple pour Lyon, s'il vous plaît.",
+      "example_sentence_pt": "Uma passagem só de ida para Lyon, por favor."
+    },
+    {
+      "word_en": "Le train est en retard",
+      "word_pt": "O trem está atrasado",
+      "example_sentence_en": "Le train est en retard de vingt minutes.",
+      "example_sentence_pt": "O trem está vinte minutos atrasado."
+    },
+    {
+      "word_en": "Quel est le prochain arrêt ?",
+      "word_pt": "Qual é a próxima parada?",
+      "example_sentence_en": "Pardon, quel est le prochain arrêt ?",
+      "example_sentence_pt": "Com licença, qual é a próxima parada?"
+    },
+    {
+      "word_en": "J'ai raté le bus",
+      "word_pt": "Perdi o ônibus",
+      "example_sentence_en": "Désolé, j'ai raté le bus.",
+      "example_sentence_pt": "Desculpe, perdi o ônibus."
+    }
+  ]
+}

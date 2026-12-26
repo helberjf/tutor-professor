@@ -1,0 +1,182 @@
+{
+  "title": "Francês B1 - Vizinhos e convivência",
+  "theme": "Vizinhança",
+  "objective": "Conversar com os vizinhos e resolver incômodos.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je viens d'emménager",
+        "phrase_pt": "Acabei de me mudar para cá",
+        "word_by_word": [
+          {
+            "en": "Je viens",
+            "pt": "eu acabo"
+          },
+          {
+            "en": "d'emménager",
+            "pt": "de me mudar para cá"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous pouvez baisser la musique ?",
+        "phrase_pt": "Vocês podem abaixar a música?",
+        "word_by_word": [
+          {
+            "en": "Vous pouvez",
+            "pt": "vocês podem"
+          },
+          {
+            "en": "baisser",
+            "pt": "abaixar"
+          },
+          {
+            "en": "la musique",
+            "pt": "a música"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire connaissance",
+        "phrase_pt": "se conhecer melhor",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "connaissance",
+            "pt": "conhecimento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "arroser mes plantes",
+        "phrase_pt": "regar as minhas plantas",
+        "word_by_word": [
+          {
+            "en": "arroser",
+            "pt": "regar"
+          },
+          {
+            "en": "mes plantes",
+            "pt": "minhas plantas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "garder les enfants",
+        "phrase_pt": "tomar conta das crianças",
+        "word_by_word": [
+          {
+            "en": "garder",
+            "pt": "cuidar de"
+          },
+          {
+            "en": "les enfants",
+            "pt": "as crianças"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se rendre service",
+        "phrase_pt": "ajudar um ao outro",
+        "word_by_word": [
+          {
+            "en": "se rendre",
+            "pt": "prestar-se"
+          },
+          {
+            "en": "service",
+            "pt": "serviço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Les murs sont très fins",
+        "phrase_pt": "As paredes são muito finas",
+        "word_by_word": [
+          {
+            "en": "Les murs",
+            "pt": "as paredes"
+          },
+          {
+            "en": "sont",
+            "pt": "são"
+          },
+          {
+            "en": "très fins",
+            "pt": "muito finas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sortir la poubelle",
+        "phrase_pt": "levar o lixo para fora",
+        "word_by_word": [
+          {
+            "en": "sortir",
+            "pt": "levar para fora"
+          },
+          {
+            "en": "la poubelle",
+            "pt": "o lixo"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je viens d'emménager",
+      "word_pt": "Acabei de me mudar para cá",
+      "example_sentence_en": "Bonjour, je viens d'emménager au deuxième étage.",
+      "example_sentence_pt": "Olá, acabei de me mudar para cá, no segundo andar."
+    },
+    {
+      "word_en": "Vous pouvez baisser la musique ?",
+      "word_pt": "Vocês podem abaixar a música?",
+      "example_sentence_en": "Il est minuit, vous pouvez baisser la musique ?",
+      "example_sentence_pt": "É meia-noite, vocês podem abaixar a música?"
+    },
+    {
+      "word_en": "faire connaissance",
+      "word_pt": "se conhecer melhor",
+      "example_sentence_en": "Venez prendre un café pour faire connaissance.",
+      "example_sentence_pt": "Venham tomar um café para a gente se conhecer melhor."
+    },
+    {
+      "word_en": "arroser mes plantes",
+      "word_pt": "regar as minhas plantas",
+      "example_sentence_en": "Tu pourrais arroser mes plantes cette semaine ?",
+      "example_sentence_pt": "Você poderia regar as minhas plantas esta semana?"
+    },
+    {
+      "word_en": "garder les enfants",
+      "word_pt": "tomar conta das crianças",
+      "example_sentence_en": "La voisine peut garder les enfants ce soir.",
+      "example_sentence_pt": "A vizinha pode tomar conta das crianças hoje à noite."
+    },
+    {
+      "word_en": "se rendre service",
+      "word_pt": "ajudar um ao outro",
+      "example_sentence_en": "Entre voisins, il faut se rendre service.",
+      "example_sentence_pt": "Entre vizinhos, é preciso ajudar um ao outro."
+    },
+    {
+      "word_en": "Les murs sont très fins",
+      "word_pt": "As paredes são muito finas",
+      "example_sentence_en": "On entend tout, les murs sont très fins.",
+      "example_sentence_pt": "Dá para ouvir tudo, as paredes são muito finas."
+    },
+    {
+      "word_en": "sortir la poubelle",
+      "word_pt": "levar o lixo para fora",
+      "example_sentence_en": "C'est ton tour de sortir la poubelle.",
+      "example_sentence_pt": "É a sua vez de levar o lixo para fora."
+    }
+  ]
+}

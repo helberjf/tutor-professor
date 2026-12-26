@@ -1,0 +1,166 @@
+{
+  "title": "Inglês A1 - Meses e estações",
+  "theme": "Meses e estações",
+  "objective": "Falar dos meses e das estações do ano.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "in January",
+        "phrase_pt": "em janeiro",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "January",
+            "pt": "janeiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in July",
+        "phrase_pt": "em julho",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "July",
+            "pt": "julho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "in December",
+        "phrase_pt": "em dezembro",
+        "word_by_word": [
+          {
+            "en": "in",
+            "pt": "em"
+          },
+          {
+            "en": "December",
+            "pt": "dezembro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "spring",
+        "phrase_pt": "primavera",
+        "word_by_word": [
+          {
+            "en": "spring",
+            "pt": "primavera"
+          }
+        ]
+      },
+      {
+        "phrase_en": "summer",
+        "phrase_pt": "verão",
+        "word_by_word": [
+          {
+            "en": "summer",
+            "pt": "verão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "autumn",
+        "phrase_pt": "outono",
+        "word_by_word": [
+          {
+            "en": "autumn",
+            "pt": "outono"
+          }
+        ]
+      },
+      {
+        "phrase_en": "winter",
+        "phrase_pt": "inverno",
+        "word_by_word": [
+          {
+            "en": "winter",
+            "pt": "inverno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "My birthday is in May",
+        "phrase_pt": "Meu aniversário é em maio",
+        "word_by_word": [
+          {
+            "en": "My",
+            "pt": "meu"
+          },
+          {
+            "en": "birthday",
+            "pt": "aniversário"
+          },
+          {
+            "en": "is",
+            "pt": "é"
+          },
+          {
+            "en": "in May",
+            "pt": "em maio"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "in January",
+      "word_pt": "em janeiro",
+      "example_sentence_en": "It is hot in Brazil in January.",
+      "example_sentence_pt": "Faz calor no Brasil em janeiro."
+    },
+    {
+      "word_en": "in July",
+      "word_pt": "em julho",
+      "example_sentence_en": "We travel in July.",
+      "example_sentence_pt": "Nós viajamos em julho."
+    },
+    {
+      "word_en": "in December",
+      "word_pt": "em dezembro",
+      "example_sentence_en": "The year ends in December.",
+      "example_sentence_pt": "O ano termina em dezembro."
+    },
+    {
+      "word_en": "spring",
+      "word_pt": "primavera",
+      "example_sentence_en": "I like the flowers in spring.",
+      "example_sentence_pt": "Eu gosto das flores na primavera."
+    },
+    {
+      "word_en": "summer",
+      "word_pt": "verão",
+      "example_sentence_en": "We go to the beach in summer.",
+      "example_sentence_pt": "Nós vamos à praia no verão."
+    },
+    {
+      "word_en": "autumn",
+      "word_pt": "outono",
+      "example_sentence_en": "The trees are orange in autumn.",
+      "example_sentence_pt": "As árvores ficam alaranjadas no outono."
+    },
+    {
+      "word_en": "winter",
+      "word_pt": "inverno",
+      "example_sentence_en": "It snows here in winter.",
+      "example_sentence_pt": "Aqui neva no inverno."
+    },
+    {
+      "word_en": "My birthday is in May",
+      "word_pt": "Meu aniversário é em maio",
+      "example_sentence_en": "My birthday is in May. And yours?",
+      "example_sentence_pt": "Meu aniversário é em maio. E o seu?"
+    }
+  ]
+}

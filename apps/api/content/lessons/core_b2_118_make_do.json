@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Make ou do?",
+  "theme": "Make e do",
+  "objective": "Escolher o verbo certo em combinações fixas.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "make a decision",
+        "phrase_pt": "tomar uma decisão",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "tomar"
+          },
+          {
+            "en": "a decision",
+            "pt": "uma decisão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make progress",
+        "phrase_pt": "progredir",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "fazer"
+          },
+          {
+            "en": "progress",
+            "pt": "progresso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make an effort",
+        "phrase_pt": "fazer um esforço",
+        "word_by_word": [
+          {
+            "en": "make",
+            "pt": "fazer"
+          },
+          {
+            "en": "an effort",
+            "pt": "um esforço"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make up your mind",
+        "phrase_pt": "decidir-se",
+        "word_by_word": [
+          {
+            "en": "make up",
+            "pt": "definir"
+          },
+          {
+            "en": "your mind",
+            "pt": "a sua cabeça"
+          }
+        ]
+      },
+      {
+        "phrase_en": "do me a favour",
+        "phrase_pt": "me fazer um favor",
+        "word_by_word": [
+          {
+            "en": "do",
+            "pt": "fazer"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "a favour",
+            "pt": "um favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "do your best",
+        "phrase_pt": "dar o seu melhor",
+        "word_by_word": [
+          {
+            "en": "do",
+            "pt": "dar"
+          },
+          {
+            "en": "your best",
+            "pt": "o seu melhor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "do business with them",
+        "phrase_pt": "fazer negócios com eles",
+        "word_by_word": [
+          {
+            "en": "do",
+            "pt": "fazer"
+          },
+          {
+            "en": "business",
+            "pt": "negócios"
+          },
+          {
+            "en": "with them",
+            "pt": "com eles"
+          }
+        ]
+      },
+      {
+        "phrase_en": "make fun of me",
+        "phrase_pt": "zombar de mim",
+        "word_by_word": [
+          {
+            "en": "make fun",
+            "pt": "zombar"
+          },
+          {
+            "en": "of me",
+            "pt": "de mim"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "make a decision",
+      "word_pt": "tomar uma decisão",
+      "example_sentence_en": "We have to make a decision today.",
+      "example_sentence_pt": "Nós temos que tomar uma decisão hoje."
+    },
+    {
+      "word_en": "make progress",
+      "word_pt": "progredir",
+      "example_sentence_en": "You are starting to make progress.",
+      "example_sentence_pt": "Você está começando a progredir."
+    },
+    {
+      "word_en": "make an effort",
+      "word_pt": "fazer um esforço",
+      "example_sentence_en": "Please make an effort to be on time.",
+      "example_sentence_pt": "Por favor, faça um esforço para ser pontual."
+    },
+    {
+      "word_en": "make up your mind",
+      "word_pt": "decidir-se",
+      "example_sentence_en": "Come on, make up your mind!",
+      "example_sentence_pt": "Vamos, decida-se!"
+    },
+    {
+      "word_en": "do me a favour",
+      "word_pt": "me fazer um favor",
+      "example_sentence_en": "Could you do me a favour?",
+      "example_sentence_pt": "Você poderia me fazer um favor?"
+    },
+    {
+      "word_en": "do your best",
+      "word_pt": "dar o seu melhor",
+      "example_sentence_en": "Just do your best and do not worry.",
+      "example_sentence_pt": "Apenas dê o seu melhor e não se preocupe."
+    },
+    {
+      "word_en": "do business with them",
+      "word_pt": "fazer negócios com eles",
+      "example_sentence_en": "We have decided to do business with them.",
+      "example_sentence_pt": "Decidimos fazer negócios com eles."
+    },
+    {
+      "word_en": "make fun of me",
+      "word_pt": "zombar de mim",
+      "example_sentence_en": "Do not make fun of me!",
+      "example_sentence_pt": "Não zombe de mim!"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "title": "Francês B1 - Seguir uma receita",
+  "theme": "Receitas",
+  "objective": "Entender e explicar como se faz um prato.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "éplucher les pommes",
+        "phrase_pt": "descascar as maçãs",
+        "word_by_word": [
+          {
+            "en": "éplucher",
+            "pt": "descascar"
+          },
+          {
+            "en": "les pommes",
+            "pt": "as maçãs"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire bouillir l'eau",
+        "phrase_pt": "ferver a água",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "bouillir",
+            "pt": "ferver"
+          },
+          {
+            "en": "l'eau",
+            "pt": "a água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pincée de sel",
+        "phrase_pt": "uma pitada de sal",
+        "word_by_word": [
+          {
+            "en": "une pincée",
+            "pt": "uma pitada"
+          },
+          {
+            "en": "de sel",
+            "pt": "de sal"
+          }
+        ]
+      },
+      {
+        "phrase_en": "remuer doucement",
+        "phrase_pt": "mexer devagar",
+        "word_by_word": [
+          {
+            "en": "remuer",
+            "pt": "mexer"
+          },
+          {
+            "en": "doucement",
+            "pt": "devagar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "préchauffer le four",
+        "phrase_pt": "preaquecer o forno",
+        "word_by_word": [
+          {
+            "en": "préchauffer",
+            "pt": "preaquecer"
+          },
+          {
+            "en": "le four",
+            "pt": "o forno"
+          }
+        ]
+      },
+      {
+        "phrase_en": "laisser reposer la pâte",
+        "phrase_pt": "deixar a massa descansar",
+        "word_by_word": [
+          {
+            "en": "laisser",
+            "pt": "deixar"
+          },
+          {
+            "en": "reposer",
+            "pt": "descansar"
+          },
+          {
+            "en": "la pâte",
+            "pt": "a massa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une cuillère à soupe d'huile",
+        "phrase_pt": "uma colher de sopa de óleo",
+        "word_by_word": [
+          {
+            "en": "une cuillère",
+            "pt": "uma colher"
+          },
+          {
+            "en": "à soupe",
+            "pt": "de sopa"
+          },
+          {
+            "en": "d'huile",
+            "pt": "de óleo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "servir bien frais",
+        "phrase_pt": "servir bem gelado",
+        "word_by_word": [
+          {
+            "en": "servir",
+            "pt": "servir"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          },
+          {
+            "en": "frais",
+            "pt": "gelado"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "éplucher les pommes",
+      "word_pt": "descascar as maçãs",
+      "example_sentence_en": "Commencez par éplucher les pommes.",
+      "example_sentence_pt": "Comece por descascar as maçãs."
+    },
+    {
+      "word_en": "faire bouillir l'eau",
+      "word_pt": "ferver a água",
+      "example_sentence_en": "D'abord, il faut faire bouillir l'eau.",
+      "example_sentence_pt": "Primeiro, é preciso ferver a água."
+    },
+    {
+      "word_en": "une pincée de sel",
+      "word_pt": "uma pitada de sal",
+      "example_sentence_en": "Ajoutez une pincée de sel à la pâte.",
+      "example_sentence_pt": "Acrescente uma pitada de sal à massa."
+    },
+    {
+      "word_en": "remuer doucement",
+      "word_pt": "mexer devagar",
+      "example_sentence_en": "Il faut remuer doucement la crème.",
+      "example_sentence_pt": "É preciso mexer devagar o creme."
+    },
+    {
+      "word_en": "préchauffer le four",
+      "word_pt": "preaquecer o forno",
+      "example_sentence_en": "Pensez à préchauffer le four à 180 degrés.",
+      "example_sentence_pt": "Lembre-se de preaquecer o forno a 180 graus."
+    },
+    {
+      "word_en": "laisser reposer la pâte",
+      "word_pt": "deixar a massa descansar",
+      "example_sentence_en": "Il faut laisser reposer la pâte une heure.",
+      "example_sentence_pt": "É preciso deixar a massa descansar uma hora."
+    },
+    {
+      "word_en": "une cuillère à soupe d'huile",
+      "word_pt": "uma colher de sopa de óleo",
+      "example_sentence_en": "Versez une cuillère à soupe d'huile dans la poêle.",
+      "example_sentence_pt": "Despeje uma colher de sopa de óleo na frigideira."
+    },
+    {
+      "word_en": "servir bien frais",
+      "word_pt": "servir bem gelado",
+      "example_sentence_en": "C'est un dessert à servir bien frais.",
+      "example_sentence_pt": "É uma sobremesa para servir bem gelada."
+    }
+  ]
+}

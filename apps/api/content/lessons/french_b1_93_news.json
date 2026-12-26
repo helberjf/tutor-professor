@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Notícias",
+  "theme": "Notícias",
+  "objective": "Ler e comentar o que saiu no jornal.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "les gros titres",
+        "phrase_pt": "as manchetes",
+        "word_by_word": [
+          {
+            "en": "les gros",
+            "pt": "os grandes"
+          },
+          {
+            "en": "titres",
+            "pt": "títulos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une source fiable",
+        "phrase_pt": "uma fonte confiável",
+        "word_by_word": [
+          {
+            "en": "une source",
+            "pt": "uma fonte"
+          },
+          {
+            "en": "fiable",
+            "pt": "confiável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une fausse nouvelle",
+        "phrase_pt": "uma notícia falsa",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "fausse",
+            "pt": "falsa"
+          },
+          {
+            "en": "nouvelle",
+            "pt": "notícia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "suivre l'actualité",
+        "phrase_pt": "acompanhar as notícias",
+        "word_by_word": [
+          {
+            "en": "suivre",
+            "pt": "seguir"
+          },
+          {
+            "en": "l'actualité",
+            "pt": "a atualidade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire la une",
+        "phrase_pt": "ser manchete",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la une",
+            "pt": "a primeira página"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Le ministre a annoncé",
+        "phrase_pt": "O ministro anunciou",
+        "word_by_word": [
+          {
+            "en": "Le ministre",
+            "pt": "o ministro"
+          },
+          {
+            "en": "a annoncé",
+            "pt": "anunciou"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tu es au courant ?",
+        "phrase_pt": "Você está sabendo?",
+        "word_by_word": [
+          {
+            "en": "Tu es",
+            "pt": "você está"
+          },
+          {
+            "en": "au courant",
+            "pt": "a par"
+          }
+        ]
+      },
+      {
+        "phrase_en": "selon les témoins",
+        "phrase_pt": "segundo as testemunhas",
+        "word_by_word": [
+          {
+            "en": "selon",
+            "pt": "segundo"
+          },
+          {
+            "en": "les témoins",
+            "pt": "as testemunhas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "les gros titres",
+      "word_pt": "as manchetes",
+      "example_sentence_en": "Je lis juste les gros titres le matin.",
+      "example_sentence_pt": "Eu só leio as manchetes de manhã."
+    },
+    {
+      "word_en": "une source fiable",
+      "word_pt": "uma fonte confiável",
+      "example_sentence_en": "Ce site n'est pas une source fiable.",
+      "example_sentence_pt": "Este site não é uma fonte confiável."
+    },
+    {
+      "word_en": "une fausse nouvelle",
+      "word_pt": "uma notícia falsa",
+      "example_sentence_en": "Attention, c'est une fausse nouvelle.",
+      "example_sentence_pt": "Cuidado, é uma notícia falsa."
+    },
+    {
+      "word_en": "suivre l'actualité",
+      "word_pt": "acompanhar as notícias",
+      "example_sentence_en": "J'essaie de suivre l'actualité.",
+      "example_sentence_pt": "Eu tento acompanhar as notícias."
+    },
+    {
+      "word_en": "faire la une",
+      "word_pt": "ser manchete",
+      "example_sentence_en": "Cette affaire va faire la une.",
+      "example_sentence_pt": "Este caso vai ser manchete."
+    },
+    {
+      "word_en": "Le ministre a annoncé",
+      "word_pt": "O ministro anunciou",
+      "example_sentence_en": "Le ministre a annoncé une réforme.",
+      "example_sentence_pt": "O ministro anunciou uma reforma."
+    },
+    {
+      "word_en": "Tu es au courant ?",
+      "word_pt": "Você está sabendo?",
+      "example_sentence_en": "Il y a une grève demain, tu es au courant ?",
+      "example_sentence_pt": "Tem greve amanhã, você está sabendo?"
+    },
+    {
+      "word_en": "selon les témoins",
+      "word_pt": "segundo as testemunhas",
+      "example_sentence_en": "Selon les témoins, la voiture roulait trop vite.",
+      "example_sentence_pt": "Segundo as testemunhas, o carro ia rápido demais."
+    }
+  ]
+}

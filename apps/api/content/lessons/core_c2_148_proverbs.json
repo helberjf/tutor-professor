@@ -1,0 +1,206 @@
+{
+  "title": "Inglês C2 - Provérbios",
+  "theme": "Provérbios",
+  "objective": "Reconhecer ditados e seus equivalentes em português.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Actions speak louder than words",
+        "phrase_pt": "Falar é fácil, fazer é que são elas",
+        "word_by_word": [
+          {
+            "en": "Actions",
+            "pt": "ações"
+          },
+          {
+            "en": "speak louder",
+            "pt": "falam mais alto"
+          },
+          {
+            "en": "than words",
+            "pt": "do que palavras"
+          }
+        ]
+      },
+      {
+        "phrase_en": "A stitch in time saves nine",
+        "phrase_pt": "É melhor prevenir do que remediar",
+        "word_by_word": [
+          {
+            "en": "A stitch",
+            "pt": "um ponto"
+          },
+          {
+            "en": "in time",
+            "pt": "a tempo"
+          },
+          {
+            "en": "saves nine",
+            "pt": "poupa nove"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Do not count your chickens before they hatch",
+        "phrase_pt": "Não conte com o ovo antes da hora",
+        "word_by_word": [
+          {
+            "en": "Do not count",
+            "pt": "não conte"
+          },
+          {
+            "en": "your chickens",
+            "pt": "os seus pintinhos"
+          },
+          {
+            "en": "before they hatch",
+            "pt": "antes de saírem do ovo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The early bird catches the worm",
+        "phrase_pt": "Deus ajuda quem cedo madruga",
+        "word_by_word": [
+          {
+            "en": "The early bird",
+            "pt": "o pássaro madrugador"
+          },
+          {
+            "en": "catches",
+            "pt": "pega"
+          },
+          {
+            "en": "the worm",
+            "pt": "a minhoca"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Rome was not built in a day",
+        "phrase_pt": "Roma não foi feita em um dia",
+        "word_by_word": [
+          {
+            "en": "Rome",
+            "pt": "Roma"
+          },
+          {
+            "en": "was not built",
+            "pt": "não foi construída"
+          },
+          {
+            "en": "in a day",
+            "pt": "em um dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Beggars cannot be choosers",
+        "phrase_pt": "A cavalo dado não se olham os dentes",
+        "word_by_word": [
+          {
+            "en": "Beggars",
+            "pt": "pedintes"
+          },
+          {
+            "en": "cannot be",
+            "pt": "não podem ser"
+          },
+          {
+            "en": "choosers",
+            "pt": "exigentes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Every cloud has a silver lining",
+        "phrase_pt": "Há males que vêm para o bem",
+        "word_by_word": [
+          {
+            "en": "Every cloud",
+            "pt": "toda nuvem"
+          },
+          {
+            "en": "has",
+            "pt": "tem"
+          },
+          {
+            "en": "a silver lining",
+            "pt": "um contorno prateado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Birds of a feather flock together",
+        "phrase_pt": "Cada qual com seu igual",
+        "word_by_word": [
+          {
+            "en": "Birds",
+            "pt": "pássaros"
+          },
+          {
+            "en": "of a feather",
+            "pt": "da mesma pena"
+          },
+          {
+            "en": "flock together",
+            "pt": "voam juntos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Actions speak louder than words",
+      "word_pt": "Falar é fácil, fazer é que são elas",
+      "example_sentence_en": "Show me, do not tell me. Actions speak louder than words.",
+      "example_sentence_pt": "Mostre, não conte. Falar é fácil, fazer é que são elas."
+    },
+    {
+      "word_en": "A stitch in time saves nine",
+      "word_pt": "É melhor prevenir do que remediar",
+      "example_sentence_en": "Fix the roof now. A stitch in time saves nine.",
+      "example_sentence_pt": "Conserte o telhado agora. É melhor prevenir do que remediar."
+    },
+    {
+      "word_en": "Do not count your chickens before they hatch",
+      "word_pt": "Não conte com o ovo antes da hora",
+      "example_sentence_en": "You have not got the job yet. Do not count your chickens before they hatch.",
+      "example_sentence_pt": "Você ainda não conseguiu o emprego. Não conte com o ovo antes da hora."
+    },
+    {
+      "word_en": "The early bird catches the worm",
+      "word_pt": "Deus ajuda quem cedo madruga",
+      "example_sentence_en": "We leave at five. The early bird catches the worm!",
+      "example_sentence_pt": "Saímos às cinco. Deus ajuda quem cedo madruga!"
+    },
+    {
+      "word_en": "Rome was not built in a day",
+      "word_pt": "Roma não foi feita em um dia",
+      "example_sentence_en": "Be patient with your studies. Rome was not built in a day.",
+      "example_sentence_pt": "Tenha paciência com os estudos. Roma não foi feita em um dia."
+    },
+    {
+      "word_en": "Beggars cannot be choosers",
+      "word_pt": "A cavalo dado não se olham os dentes",
+      "example_sentence_en": "It is an old car, but beggars cannot be choosers.",
+      "example_sentence_pt": "É um carro velho, mas a cavalo dado não se olham os dentes."
+    },
+    {
+      "word_en": "Every cloud has a silver lining",
+      "word_pt": "Há males que vêm para o bem",
+      "example_sentence_en": "I lost the job, but every cloud has a silver lining.",
+      "example_sentence_pt": "Eu perdi o emprego, mas há males que vêm para o bem."
+    },
+    {
+      "word_en": "Birds of a feather flock together",
+      "word_pt": "Cada qual com seu igual",
+      "example_sentence_en": "Look at those two. Birds of a feather flock together.",
+      "example_sentence_pt": "Olhe aqueles dois. Cada qual com seu igual."
+    }
+  ]
+}

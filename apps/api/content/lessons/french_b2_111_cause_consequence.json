@@ -1,0 +1,186 @@
+{
+  "title": "Francês B2 - Causa e consequência",
+  "theme": "Causa e consequência",
+  "objective": "Explicar de onde vem um fato e no que ele dá.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "C'est la raison pour laquelle",
+        "phrase_pt": "É o motivo pelo qual",
+        "word_by_word": [
+          {
+            "en": "C'est",
+            "pt": "é"
+          },
+          {
+            "en": "la raison",
+            "pt": "o motivo"
+          },
+          {
+            "en": "pour laquelle",
+            "pt": "pelo qual"
+          }
+        ]
+      },
+      {
+        "phrase_en": "puisque tu insistes",
+        "phrase_pt": "já que você insiste",
+        "word_by_word": [
+          {
+            "en": "puisque",
+            "pt": "já que"
+          },
+          {
+            "en": "tu insistes",
+            "pt": "você insiste"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cela entraîne des problèmes",
+        "phrase_pt": "Isso acarreta problemas",
+        "word_by_word": [
+          {
+            "en": "Cela",
+            "pt": "isso"
+          },
+          {
+            "en": "entraîne",
+            "pt": "acarreta"
+          },
+          {
+            "en": "des problèmes",
+            "pt": "problemas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "d'où ma surprise",
+        "phrase_pt": "daí a minha surpresa",
+        "word_by_word": [
+          {
+            "en": "d'où",
+            "pt": "de onde"
+          },
+          {
+            "en": "ma surprise",
+            "pt": "minha surpresa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à force de répéter",
+        "phrase_pt": "de tanto repetir",
+        "word_by_word": [
+          {
+            "en": "à force",
+            "pt": "à força"
+          },
+          {
+            "en": "de répéter",
+            "pt": "de repetir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "si bien que",
+        "phrase_pt": "de tal forma que",
+        "word_by_word": [
+          {
+            "en": "si bien",
+            "pt": "tão bem"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cela vient du fait que",
+        "phrase_pt": "Isso vem do fato de que",
+        "word_by_word": [
+          {
+            "en": "Cela vient",
+            "pt": "isso vem"
+          },
+          {
+            "en": "du fait",
+            "pt": "do fato"
+          },
+          {
+            "en": "que",
+            "pt": "de que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "de peur de se tromper",
+        "phrase_pt": "com medo de errar",
+        "word_by_word": [
+          {
+            "en": "de peur",
+            "pt": "com medo"
+          },
+          {
+            "en": "de se tromper",
+            "pt": "de se enganar"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "C'est la raison pour laquelle",
+      "word_pt": "É o motivo pelo qual",
+      "example_sentence_en": "C'est la raison pour laquelle je refuse.",
+      "example_sentence_pt": "É o motivo pelo qual eu recuso."
+    },
+    {
+      "word_en": "puisque tu insistes",
+      "word_pt": "já que você insiste",
+      "example_sentence_en": "Je viendrai, puisque tu insistes.",
+      "example_sentence_pt": "Eu vou, já que você insiste."
+    },
+    {
+      "word_en": "Cela entraîne des problèmes",
+      "word_pt": "Isso acarreta problemas",
+      "example_sentence_en": "Cela entraîne des problèmes de santé.",
+      "example_sentence_pt": "Isso acarreta problemas de saúde."
+    },
+    {
+      "word_en": "d'où ma surprise",
+      "word_pt": "daí a minha surpresa",
+      "example_sentence_en": "Personne ne m'avait rien dit, d'où ma surprise.",
+      "example_sentence_pt": "Ninguém tinha me dito nada, daí a minha surpresa."
+    },
+    {
+      "word_en": "à force de répéter",
+      "word_pt": "de tanto repetir",
+      "example_sentence_en": "J'ai appris la chanson à force de répéter.",
+      "example_sentence_pt": "Eu aprendi a música de tanto repetir."
+    },
+    {
+      "word_en": "si bien que",
+      "word_pt": "de tal forma que",
+      "example_sentence_en": "Il a plu, si bien que le match a été annulé.",
+      "example_sentence_pt": "Choveu, de tal forma que o jogo foi cancelado."
+    },
+    {
+      "word_en": "Cela vient du fait que",
+      "word_pt": "Isso vem do fato de que",
+      "example_sentence_en": "Cela vient du fait que personne ne communique.",
+      "example_sentence_pt": "Isso vem do fato de que ninguém se comunica."
+    },
+    {
+      "word_en": "de peur de se tromper",
+      "word_pt": "com medo de errar",
+      "example_sentence_en": "Elle se tait de peur de se tromper.",
+      "example_sentence_pt": "Ela se cala com medo de errar."
+    }
+  ]
+}

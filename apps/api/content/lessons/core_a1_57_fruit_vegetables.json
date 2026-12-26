@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Frutas e legumes",
+  "theme": "Frutas e legumes",
+  "objective": "Dar nome às frutas e aos legumes.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "a banana",
+        "phrase_pt": "uma banana",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "banana",
+            "pt": "banana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an orange",
+        "phrase_pt": "uma laranja",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "orange",
+            "pt": "laranja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "some grapes",
+        "phrase_pt": "algumas uvas",
+        "word_by_word": [
+          {
+            "en": "some",
+            "pt": "algumas"
+          },
+          {
+            "en": "grapes",
+            "pt": "uvas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a tomato",
+        "phrase_pt": "um tomate",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "tomato",
+            "pt": "tomate"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a carrot",
+        "phrase_pt": "uma cenoura",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "carrot",
+            "pt": "cenoura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a potato",
+        "phrase_pt": "uma batata",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "potato",
+            "pt": "batata"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an onion",
+        "phrase_pt": "uma cebola",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "onion",
+            "pt": "cebola"
+          }
+        ]
+      },
+      {
+        "phrase_en": "fresh fruit",
+        "phrase_pt": "frutas frescas",
+        "word_by_word": [
+          {
+            "en": "fresh",
+            "pt": "frescas"
+          },
+          {
+            "en": "fruit",
+            "pt": "frutas"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "a banana",
+      "word_pt": "uma banana",
+      "example_sentence_en": "I eat a banana every day.",
+      "example_sentence_pt": "Eu como uma banana todo dia."
+    },
+    {
+      "word_en": "an orange",
+      "word_pt": "uma laranja",
+      "example_sentence_en": "Do you want an orange?",
+      "example_sentence_pt": "Você quer uma laranja?"
+    },
+    {
+      "word_en": "some grapes",
+      "word_pt": "algumas uvas",
+      "example_sentence_en": "I bought some grapes.",
+      "example_sentence_pt": "Eu comprei algumas uvas."
+    },
+    {
+      "word_en": "a tomato",
+      "word_pt": "um tomate",
+      "example_sentence_en": "Put a tomato in the salad.",
+      "example_sentence_pt": "Coloque um tomate na salada."
+    },
+    {
+      "word_en": "a carrot",
+      "word_pt": "uma cenoura",
+      "example_sentence_en": "The rabbit eats a carrot.",
+      "example_sentence_pt": "O coelho come uma cenoura."
+    },
+    {
+      "word_en": "a potato",
+      "word_pt": "uma batata",
+      "example_sentence_en": "This is a potato, not an onion.",
+      "example_sentence_pt": "Isto é uma batata, não uma cebola."
+    },
+    {
+      "word_en": "an onion",
+      "word_pt": "uma cebola",
+      "example_sentence_en": "I need an onion for the soup.",
+      "example_sentence_pt": "Eu preciso de uma cebola para a sopa."
+    },
+    {
+      "word_en": "fresh fruit",
+      "word_pt": "frutas frescas",
+      "example_sentence_en": "I like fresh fruit in the morning.",
+      "example_sentence_pt": "Eu gosto de frutas frescas de manhã."
+    }
+  ]
+}

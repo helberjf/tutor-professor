@@ -1,0 +1,190 @@
+{
+  "title": "Inglês B1 - Saúde e bem-estar",
+  "theme": "Bem-estar",
+  "objective": "Falar de hábitos saudáveis.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "get enough sleep",
+        "phrase_pt": "dormir o suficiente",
+        "word_by_word": [
+          {
+            "en": "get",
+            "pt": "ter"
+          },
+          {
+            "en": "enough",
+            "pt": "suficiente"
+          },
+          {
+            "en": "sleep",
+            "pt": "sono"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cut down on sugar",
+        "phrase_pt": "diminuir o açúcar",
+        "word_by_word": [
+          {
+            "en": "cut down on",
+            "pt": "diminuir"
+          },
+          {
+            "en": "sugar",
+            "pt": "o açúcar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a balanced diet",
+        "phrase_pt": "uma alimentação equilibrada",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "balanced",
+            "pt": "equilibrada"
+          },
+          {
+            "en": "diet",
+            "pt": "alimentação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "stay in shape",
+        "phrase_pt": "manter a forma",
+        "word_by_word": [
+          {
+            "en": "stay",
+            "pt": "ficar"
+          },
+          {
+            "en": "in shape",
+            "pt": "em forma"
+          }
+        ]
+      },
+      {
+        "phrase_en": "give up smoking",
+        "phrase_pt": "parar de fumar",
+        "word_by_word": [
+          {
+            "en": "give up",
+            "pt": "abandonar"
+          },
+          {
+            "en": "smoking",
+            "pt": "o hábito de fumar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "take a deep breath",
+        "phrase_pt": "respirar fundo",
+        "word_by_word": [
+          {
+            "en": "take",
+            "pt": "tomar"
+          },
+          {
+            "en": "a deep",
+            "pt": "um profundo"
+          },
+          {
+            "en": "breath",
+            "pt": "fôlego"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I feel under pressure",
+        "phrase_pt": "Eu me sinto pressionado",
+        "word_by_word": [
+          {
+            "en": "I feel",
+            "pt": "eu me sinto"
+          },
+          {
+            "en": "under pressure",
+            "pt": "sob pressão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It does me good",
+        "phrase_pt": "Isso me faz bem",
+        "word_by_word": [
+          {
+            "en": "It does",
+            "pt": "isso faz"
+          },
+          {
+            "en": "me",
+            "pt": "me"
+          },
+          {
+            "en": "good",
+            "pt": "bem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "get enough sleep",
+      "word_pt": "dormir o suficiente",
+      "example_sentence_en": "Teenagers rarely get enough sleep.",
+      "example_sentence_pt": "Adolescentes raramente dormem o suficiente."
+    },
+    {
+      "word_en": "cut down on sugar",
+      "word_pt": "diminuir o açúcar",
+      "example_sentence_en": "My doctor told me to cut down on sugar.",
+      "example_sentence_pt": "Meu médico me disse para diminuir o açúcar."
+    },
+    {
+      "word_en": "a balanced diet",
+      "word_pt": "uma alimentação equilibrada",
+      "example_sentence_en": "She has a balanced diet.",
+      "example_sentence_pt": "Ela tem uma alimentação equilibrada."
+    },
+    {
+      "word_en": "stay in shape",
+      "word_pt": "manter a forma",
+      "example_sentence_en": "I swim to stay in shape.",
+      "example_sentence_pt": "Eu nado para manter a forma."
+    },
+    {
+      "word_en": "give up smoking",
+      "word_pt": "parar de fumar",
+      "example_sentence_en": "It took him years to give up smoking.",
+      "example_sentence_pt": "Ele levou anos para parar de fumar."
+    },
+    {
+      "word_en": "take a deep breath",
+      "word_pt": "respirar fundo",
+      "example_sentence_en": "Take a deep breath before you answer.",
+      "example_sentence_pt": "Respire fundo antes de responder."
+    },
+    {
+      "word_en": "I feel under pressure",
+      "word_pt": "Eu me sinto pressionado",
+      "example_sentence_en": "I feel under pressure at work.",
+      "example_sentence_pt": "Eu me sinto pressionado no trabalho."
+    },
+    {
+      "word_en": "It does me good",
+      "word_pt": "Isso me faz bem",
+      "example_sentence_en": "I walk every morning. It does me good.",
+      "example_sentence_pt": "Eu caminho toda manhã. Isso me faz bem."
+    }
+  ]
+}

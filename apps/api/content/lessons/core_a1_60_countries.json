@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Países e nacionalidades",
+  "theme": "Países",
+  "objective": "Dizer de onde são as pessoas.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I am Brazilian",
+        "phrase_pt": "Eu sou brasileiro",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          },
+          {
+            "en": "Brazilian",
+            "pt": "brasileiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She is American",
+        "phrase_pt": "Ela é americana",
+        "word_by_word": [
+          {
+            "en": "She is",
+            "pt": "ela é"
+          },
+          {
+            "en": "American",
+            "pt": "americana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He is French",
+        "phrase_pt": "Ele é francês",
+        "word_by_word": [
+          {
+            "en": "He is",
+            "pt": "ele é"
+          },
+          {
+            "en": "French",
+            "pt": "francês"
+          }
+        ]
+      },
+      {
+        "phrase_en": "They are Japanese",
+        "phrase_pt": "Eles são japoneses",
+        "word_by_word": [
+          {
+            "en": "They are",
+            "pt": "eles são"
+          },
+          {
+            "en": "Japanese",
+            "pt": "japoneses"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I live in Brazil",
+        "phrase_pt": "Eu moro no Brasil",
+        "word_by_word": [
+          {
+            "en": "I live",
+            "pt": "eu moro"
+          },
+          {
+            "en": "in Brazil",
+            "pt": "no Brasil"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the United States",
+        "phrase_pt": "os Estados Unidos",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "os"
+          },
+          {
+            "en": "United States",
+            "pt": "Estados Unidos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the United Kingdom",
+        "phrase_pt": "o Reino Unido",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "United Kingdom",
+            "pt": "Reino Unido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She speaks Spanish",
+        "phrase_pt": "Ela fala espanhol",
+        "word_by_word": [
+          {
+            "en": "She speaks",
+            "pt": "ela fala"
+          },
+          {
+            "en": "Spanish",
+            "pt": "espanhol"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I am Brazilian",
+      "word_pt": "Eu sou brasileiro",
+      "example_sentence_en": "I am Brazilian, from Recife.",
+      "example_sentence_pt": "Eu sou brasileiro, de Recife."
+    },
+    {
+      "word_en": "She is American",
+      "word_pt": "Ela é americana",
+      "example_sentence_en": "She is American, but she lives in Brazil.",
+      "example_sentence_pt": "Ela é americana, mas mora no Brasil."
+    },
+    {
+      "word_en": "He is French",
+      "word_pt": "Ele é francês",
+      "example_sentence_en": "He is French, from Paris.",
+      "example_sentence_pt": "Ele é francês, de Paris."
+    },
+    {
+      "word_en": "They are Japanese",
+      "word_pt": "Eles são japoneses",
+      "example_sentence_en": "They are Japanese and they speak English.",
+      "example_sentence_pt": "Eles são japoneses e falam inglês."
+    },
+    {
+      "word_en": "I live in Brazil",
+      "word_pt": "Eu moro no Brasil",
+      "example_sentence_en": "I live in Brazil with my family.",
+      "example_sentence_pt": "Eu moro no Brasil com a minha família."
+    },
+    {
+      "word_en": "the United States",
+      "word_pt": "os Estados Unidos",
+      "example_sentence_en": "I want to visit the United States.",
+      "example_sentence_pt": "Eu quero visitar os Estados Unidos."
+    },
+    {
+      "word_en": "the United Kingdom",
+      "word_pt": "o Reino Unido",
+      "example_sentence_en": "London is in the United Kingdom.",
+      "example_sentence_pt": "Londres fica no Reino Unido."
+    },
+    {
+      "word_en": "She speaks Spanish",
+      "word_pt": "Ela fala espanhol",
+      "example_sentence_en": "She speaks Spanish at home.",
+      "example_sentence_pt": "Ela fala espanhol em casa."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "title": "Inglês B1 - Ligar uma frase na outra",
+  "theme": "Orações relativas",
+  "objective": "Dar mais detalhes com who, that, where e whose.",
+  "level": 6,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "the man who lives next door",
+        "phrase_pt": "o homem que mora ao lado",
+        "word_by_word": [
+          {
+            "en": "the man",
+            "pt": "o homem"
+          },
+          {
+            "en": "who",
+            "pt": "que"
+          },
+          {
+            "en": "lives",
+            "pt": "mora"
+          },
+          {
+            "en": "next door",
+            "pt": "ao lado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the book that I told you about",
+        "phrase_pt": "o livro de que eu te falei",
+        "word_by_word": [
+          {
+            "en": "the book",
+            "pt": "o livro"
+          },
+          {
+            "en": "that",
+            "pt": "que"
+          },
+          {
+            "en": "I told you",
+            "pt": "eu te falei"
+          },
+          {
+            "en": "about",
+            "pt": "sobre"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the place where we met",
+        "phrase_pt": "o lugar onde nos conhecemos",
+        "word_by_word": [
+          {
+            "en": "the place",
+            "pt": "o lugar"
+          },
+          {
+            "en": "where",
+            "pt": "onde"
+          },
+          {
+            "en": "we met",
+            "pt": "nos conhecemos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the reason why I called",
+        "phrase_pt": "o motivo pelo qual eu liguei",
+        "word_by_word": [
+          {
+            "en": "the reason",
+            "pt": "o motivo"
+          },
+          {
+            "en": "why",
+            "pt": "por que"
+          },
+          {
+            "en": "I called",
+            "pt": "eu liguei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a friend whose father is a pilot",
+        "phrase_pt": "um amigo cujo pai é piloto",
+        "word_by_word": [
+          {
+            "en": "a friend",
+            "pt": "um amigo"
+          },
+          {
+            "en": "whose",
+            "pt": "cujo"
+          },
+          {
+            "en": "father",
+            "pt": "pai"
+          },
+          {
+            "en": "is a pilot",
+            "pt": "é piloto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "someone I can trust",
+        "phrase_pt": "alguém em quem eu possa confiar",
+        "word_by_word": [
+          {
+            "en": "someone",
+            "pt": "alguém"
+          },
+          {
+            "en": "I can",
+            "pt": "eu posso"
+          },
+          {
+            "en": "trust",
+            "pt": "confiar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "everything you need",
+        "phrase_pt": "tudo de que você precisa",
+        "word_by_word": [
+          {
+            "en": "everything",
+            "pt": "tudo"
+          },
+          {
+            "en": "you need",
+            "pt": "você precisa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the day when it happened",
+        "phrase_pt": "o dia em que aconteceu",
+        "word_by_word": [
+          {
+            "en": "the day",
+            "pt": "o dia"
+          },
+          {
+            "en": "when",
+            "pt": "em que"
+          },
+          {
+            "en": "it happened",
+            "pt": "aconteceu"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "the man who lives next door",
+      "word_pt": "o homem que mora ao lado",
+      "example_sentence_en": "I spoke to the man who lives next door.",
+      "example_sentence_pt": "Eu falei com o homem que mora ao lado."
+    },
+    {
+      "word_en": "the book that I told you about",
+      "word_pt": "o livro de que eu te falei",
+      "example_sentence_en": "This is the book that I told you about.",
+      "example_sentence_pt": "Este é o livro de que eu te falei."
+    },
+    {
+      "word_en": "the place where we met",
+      "word_pt": "o lugar onde nos conhecemos",
+      "example_sentence_en": "Let us go back to the place where we met.",
+      "example_sentence_pt": "Vamos voltar ao lugar onde nos conhecemos."
+    },
+    {
+      "word_en": "the reason why I called",
+      "word_pt": "o motivo pelo qual eu liguei",
+      "example_sentence_en": "That is the reason why I called.",
+      "example_sentence_pt": "Esse é o motivo pelo qual eu liguei."
+    },
+    {
+      "word_en": "a friend whose father is a pilot",
+      "word_pt": "um amigo cujo pai é piloto",
+      "example_sentence_en": "I have a friend whose father is a pilot.",
+      "example_sentence_pt": "Eu tenho um amigo cujo pai é piloto."
+    },
+    {
+      "word_en": "someone I can trust",
+      "word_pt": "alguém em quem eu possa confiar",
+      "example_sentence_en": "I need someone I can trust.",
+      "example_sentence_pt": "Eu preciso de alguém em quem eu possa confiar."
+    },
+    {
+      "word_en": "everything you need",
+      "word_pt": "tudo de que você precisa",
+      "example_sentence_en": "You will find everything you need in the box.",
+      "example_sentence_pt": "Você vai encontrar tudo de que precisa na caixa."
+    },
+    {
+      "word_en": "the day when it happened",
+      "word_pt": "o dia em que aconteceu",
+      "example_sentence_en": "I remember the day when it happened.",
+      "example_sentence_pt": "Eu me lembro do dia em que aconteceu."
+    }
+  ]
+}

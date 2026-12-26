@@ -1,0 +1,174 @@
+{
+  "title": "Inglês B2 - Deduzir e supor",
+  "theme": "Deduções",
+  "objective": "Usar must, might e can't para tirar conclusões.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "He must be tired",
+        "phrase_pt": "Ele deve estar cansado",
+        "word_by_word": [
+          {
+            "en": "He must be",
+            "pt": "ele deve estar"
+          },
+          {
+            "en": "tired",
+            "pt": "cansado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It might be true",
+        "phrase_pt": "Pode ser verdade",
+        "word_by_word": [
+          {
+            "en": "It might be",
+            "pt": "pode ser"
+          },
+          {
+            "en": "true",
+            "pt": "verdade"
+          }
+        ]
+      },
+      {
+        "phrase_en": "She can't be serious",
+        "phrase_pt": "Ela não pode estar falando sério",
+        "word_by_word": [
+          {
+            "en": "She can't be",
+            "pt": "ela não pode estar"
+          },
+          {
+            "en": "serious",
+            "pt": "séria"
+          }
+        ]
+      },
+      {
+        "phrase_en": "They must have forgotten",
+        "phrase_pt": "Eles devem ter esquecido",
+        "word_by_word": [
+          {
+            "en": "They must have",
+            "pt": "eles devem ter"
+          },
+          {
+            "en": "forgotten",
+            "pt": "esquecido"
+          }
+        ]
+      },
+      {
+        "phrase_en": "He may have left",
+        "phrase_pt": "Talvez ele já tenha ido embora",
+        "word_by_word": [
+          {
+            "en": "He may have",
+            "pt": "ele pode ter"
+          },
+          {
+            "en": "left",
+            "pt": "ido embora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "You must be joking",
+        "phrase_pt": "Você deve estar brincando",
+        "word_by_word": [
+          {
+            "en": "You must be",
+            "pt": "você deve estar"
+          },
+          {
+            "en": "joking",
+            "pt": "brincando"
+          }
+        ]
+      },
+      {
+        "phrase_en": "There must be a mistake",
+        "phrase_pt": "Deve haver um engano",
+        "word_by_word": [
+          {
+            "en": "There must be",
+            "pt": "deve haver"
+          },
+          {
+            "en": "a mistake",
+            "pt": "um engano"
+          }
+        ]
+      },
+      {
+        "phrase_en": "It could have been worse",
+        "phrase_pt": "Poderia ter sido pior",
+        "word_by_word": [
+          {
+            "en": "It could have been",
+            "pt": "poderia ter sido"
+          },
+          {
+            "en": "worse",
+            "pt": "pior"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "He must be tired",
+      "word_pt": "Ele deve estar cansado",
+      "example_sentence_en": "He must be tired after that flight.",
+      "example_sentence_pt": "Ele deve estar cansado depois daquele voo."
+    },
+    {
+      "word_en": "It might be true",
+      "word_pt": "Pode ser verdade",
+      "example_sentence_en": "I know it sounds odd, but it might be true.",
+      "example_sentence_pt": "Eu sei que parece estranho, mas pode ser verdade."
+    },
+    {
+      "word_en": "She can't be serious",
+      "word_pt": "Ela não pode estar falando sério",
+      "example_sentence_en": "Quit now? She can't be serious.",
+      "example_sentence_pt": "Desistir agora? Ela não pode estar falando sério."
+    },
+    {
+      "word_en": "They must have forgotten",
+      "word_pt": "Eles devem ter esquecido",
+      "example_sentence_en": "Nobody is here. They must have forgotten.",
+      "example_sentence_pt": "Não tem ninguém aqui. Eles devem ter esquecido."
+    },
+    {
+      "word_en": "He may have left",
+      "word_pt": "Talvez ele já tenha ido embora",
+      "example_sentence_en": "The lights are off. He may have left.",
+      "example_sentence_pt": "As luzes estão apagadas. Talvez ele já tenha ido embora."
+    },
+    {
+      "word_en": "You must be joking",
+      "word_pt": "Você deve estar brincando",
+      "example_sentence_en": "Two hundred dollars? You must be joking!",
+      "example_sentence_pt": "Duzentos dólares? Você deve estar brincando!"
+    },
+    {
+      "word_en": "There must be a mistake",
+      "word_pt": "Deve haver um engano",
+      "example_sentence_en": "There must be a mistake. I paid yesterday.",
+      "example_sentence_pt": "Deve haver um engano. Eu paguei ontem."
+    },
+    {
+      "word_en": "It could have been worse",
+      "word_pt": "Poderia ter sido pior",
+      "example_sentence_en": "We lost our bags, but it could have been worse.",
+      "example_sentence_pt": "Perdemos as malas, mas poderia ter sido pior."
+    }
+  ]
+}

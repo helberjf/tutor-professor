@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Crime e justiça",
+  "theme": "Justiça",
+  "objective": "Acompanhar notícias policiais e de tribunal.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "commit a crime",
+        "phrase_pt": "cometer um crime",
+        "word_by_word": [
+          {
+            "en": "commit",
+            "pt": "cometer"
+          },
+          {
+            "en": "a crime",
+            "pt": "um crime"
+          }
+        ]
+      },
+      {
+        "phrase_en": "be found guilty",
+        "phrase_pt": "ser considerado culpado",
+        "word_by_word": [
+          {
+            "en": "be found",
+            "pt": "ser considerado"
+          },
+          {
+            "en": "guilty",
+            "pt": "culpado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "break the law",
+        "phrase_pt": "infringir a lei",
+        "word_by_word": [
+          {
+            "en": "break",
+            "pt": "quebrar"
+          },
+          {
+            "en": "the law",
+            "pt": "a lei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "under arrest",
+        "phrase_pt": "preso",
+        "word_by_word": [
+          {
+            "en": "under",
+            "pt": "sob"
+          },
+          {
+            "en": "arrest",
+            "pt": "prisão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pay a fine",
+        "phrase_pt": "pagar uma multa",
+        "word_by_word": [
+          {
+            "en": "pay",
+            "pt": "pagar"
+          },
+          {
+            "en": "a fine",
+            "pt": "uma multa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an eyewitness",
+        "phrase_pt": "uma testemunha ocular",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "eyewitness",
+            "pt": "testemunha ocular"
+          }
+        ]
+      },
+      {
+        "phrase_en": "innocent until proven guilty",
+        "phrase_pt": "inocente até que se prove o contrário",
+        "word_by_word": [
+          {
+            "en": "innocent",
+            "pt": "inocente"
+          },
+          {
+            "en": "until",
+            "pt": "até"
+          },
+          {
+            "en": "proven",
+            "pt": "provado"
+          },
+          {
+            "en": "guilty",
+            "pt": "culpado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "get away with it",
+        "phrase_pt": "sair impune",
+        "word_by_word": [
+          {
+            "en": "get away",
+            "pt": "escapar"
+          },
+          {
+            "en": "with it",
+            "pt": "com isso"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "commit a crime",
+      "word_pt": "cometer um crime",
+      "example_sentence_en": "He did not commit a crime.",
+      "example_sentence_pt": "Ele não cometeu um crime."
+    },
+    {
+      "word_en": "be found guilty",
+      "word_pt": "ser considerado culpado",
+      "example_sentence_en": "She could be found guilty of fraud.",
+      "example_sentence_pt": "Ela pode ser considerada culpada de fraude."
+    },
+    {
+      "word_en": "break the law",
+      "word_pt": "infringir a lei",
+      "example_sentence_en": "Companies that break the law pay fines.",
+      "example_sentence_pt": "Empresas que infringem a lei pagam multas."
+    },
+    {
+      "word_en": "under arrest",
+      "word_pt": "preso",
+      "example_sentence_en": "You are under arrest.",
+      "example_sentence_pt": "Você está preso."
+    },
+    {
+      "word_en": "pay a fine",
+      "word_pt": "pagar uma multa",
+      "example_sentence_en": "You will pay a fine if you park there.",
+      "example_sentence_pt": "Você vai pagar uma multa se estacionar ali."
+    },
+    {
+      "word_en": "an eyewitness",
+      "word_pt": "uma testemunha ocular",
+      "example_sentence_en": "The police spoke to an eyewitness.",
+      "example_sentence_pt": "A polícia falou com uma testemunha ocular."
+    },
+    {
+      "word_en": "innocent until proven guilty",
+      "word_pt": "inocente até que se prove o contrário",
+      "example_sentence_en": "Everyone is innocent until proven guilty.",
+      "example_sentence_pt": "Todos são inocentes até que se prove o contrário."
+    },
+    {
+      "word_en": "get away with it",
+      "word_pt": "sair impune",
+      "example_sentence_en": "They thought they would get away with it.",
+      "example_sentence_pt": "Eles achavam que iam sair impunes."
+    }
+  ]
+}

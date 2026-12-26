@@ -1,0 +1,146 @@
+{
+  "title": "Francês A1 - Dias da semana",
+  "theme": "Dias da semana",
+  "objective": "Dizer em que dia as coisas acontecem.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "lundi",
+        "phrase_pt": "segunda-feira",
+        "word_by_word": [
+          {
+            "en": "lundi",
+            "pt": "segunda-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mardi",
+        "phrase_pt": "terça-feira",
+        "word_by_word": [
+          {
+            "en": "mardi",
+            "pt": "terça-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mercredi",
+        "phrase_pt": "quarta-feira",
+        "word_by_word": [
+          {
+            "en": "mercredi",
+            "pt": "quarta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jeudi",
+        "phrase_pt": "quinta-feira",
+        "word_by_word": [
+          {
+            "en": "jeudi",
+            "pt": "quinta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "vendredi",
+        "phrase_pt": "sexta-feira",
+        "word_by_word": [
+          {
+            "en": "vendredi",
+            "pt": "sexta-feira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "samedi",
+        "phrase_pt": "sábado",
+        "word_by_word": [
+          {
+            "en": "samedi",
+            "pt": "sábado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dimanche",
+        "phrase_pt": "domingo",
+        "word_by_word": [
+          {
+            "en": "dimanche",
+            "pt": "domingo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Quel jour sommes-nous ?",
+        "phrase_pt": "Que dia é hoje?",
+        "word_by_word": [
+          {
+            "en": "Quel jour",
+            "pt": "que dia"
+          },
+          {
+            "en": "sommes-nous",
+            "pt": "estamos"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "lundi",
+      "word_pt": "segunda-feira",
+      "example_sentence_en": "Le cours est lundi.",
+      "example_sentence_pt": "A aula é na segunda-feira."
+    },
+    {
+      "word_en": "mardi",
+      "word_pt": "terça-feira",
+      "example_sentence_en": "Je travaille mardi.",
+      "example_sentence_pt": "Eu trabalho na terça-feira."
+    },
+    {
+      "word_en": "mercredi",
+      "word_pt": "quarta-feira",
+      "example_sentence_en": "On se voit mercredi.",
+      "example_sentence_pt": "A gente se vê na quarta-feira."
+    },
+    {
+      "word_en": "jeudi",
+      "word_pt": "quinta-feira",
+      "example_sentence_en": "Le musée est fermé jeudi.",
+      "example_sentence_pt": "O museu fica fechado na quinta-feira."
+    },
+    {
+      "word_en": "vendredi",
+      "word_pt": "sexta-feira",
+      "example_sentence_en": "Vendredi soir, je sors.",
+      "example_sentence_pt": "Sexta-feira à noite, eu saio."
+    },
+    {
+      "word_en": "samedi",
+      "word_pt": "sábado",
+      "example_sentence_en": "Ils jouent au football samedi.",
+      "example_sentence_pt": "Eles jogam futebol no sábado."
+    },
+    {
+      "word_en": "dimanche",
+      "word_pt": "domingo",
+      "example_sentence_en": "Le dimanche, je me repose.",
+      "example_sentence_pt": "Aos domingos, eu descanso."
+    },
+    {
+      "word_en": "Quel jour sommes-nous ?",
+      "word_pt": "Que dia é hoje?",
+      "example_sentence_en": "Pardon, quel jour sommes-nous ?",
+      "example_sentence_pt": "Desculpe, que dia é hoje?"
+    }
+  ]
+}

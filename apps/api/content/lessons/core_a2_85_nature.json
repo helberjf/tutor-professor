@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A2 - Na natureza",
+  "theme": "Natureza",
+  "objective": "Descrever paisagens e passeios.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "the beach",
+        "phrase_pt": "a praia",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "beach",
+            "pt": "praia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the forest",
+        "phrase_pt": "a floresta",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "a"
+          },
+          {
+            "en": "forest",
+            "pt": "floresta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the river",
+        "phrase_pt": "o rio",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "river",
+            "pt": "rio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the mountains",
+        "phrase_pt": "as montanhas",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "as"
+          },
+          {
+            "en": "mountains",
+            "pt": "montanhas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a waterfall",
+        "phrase_pt": "uma cachoeira",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "waterfall",
+            "pt": "cachoeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "watch the sunset",
+        "phrase_pt": "ver o pôr do sol",
+        "word_by_word": [
+          {
+            "en": "watch",
+            "pt": "ver"
+          },
+          {
+            "en": "the sunset",
+            "pt": "o pôr do sol"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the stars",
+        "phrase_pt": "as estrelas",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "as"
+          },
+          {
+            "en": "stars",
+            "pt": "estrelas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "wild animals",
+        "phrase_pt": "animais selvagens",
+        "word_by_word": [
+          {
+            "en": "wild",
+            "pt": "selvagens"
+          },
+          {
+            "en": "animals",
+            "pt": "animais"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "the beach",
+      "word_pt": "a praia",
+      "example_sentence_en": "We walked along the beach.",
+      "example_sentence_pt": "Nós caminhamos pela praia."
+    },
+    {
+      "word_en": "the forest",
+      "word_pt": "a floresta",
+      "example_sentence_en": "There are many birds in the forest.",
+      "example_sentence_pt": "Há muitos pássaros na floresta."
+    },
+    {
+      "word_en": "the river",
+      "word_pt": "o rio",
+      "example_sentence_en": "Do not swim in the river.",
+      "example_sentence_pt": "Não nade no rio."
+    },
+    {
+      "word_en": "the mountains",
+      "word_pt": "as montanhas",
+      "example_sentence_en": "The air is clean in the mountains.",
+      "example_sentence_pt": "O ar é limpo nas montanhas."
+    },
+    {
+      "word_en": "a waterfall",
+      "word_pt": "uma cachoeira",
+      "example_sentence_en": "We found a waterfall on the way.",
+      "example_sentence_pt": "Nós achamos uma cachoeira no caminho."
+    },
+    {
+      "word_en": "watch the sunset",
+      "word_pt": "ver o pôr do sol",
+      "example_sentence_en": "Let us watch the sunset from here.",
+      "example_sentence_pt": "Vamos ver o pôr do sol daqui."
+    },
+    {
+      "word_en": "the stars",
+      "word_pt": "as estrelas",
+      "example_sentence_en": "You can see the stars at night.",
+      "example_sentence_pt": "Você consegue ver as estrelas à noite."
+    },
+    {
+      "word_en": "wild animals",
+      "word_pt": "animais selvagens",
+      "example_sentence_en": "Be quiet, there are wild animals here.",
+      "example_sentence_pt": "Faça silêncio, há animais selvagens aqui."
+    }
+  ]
+}

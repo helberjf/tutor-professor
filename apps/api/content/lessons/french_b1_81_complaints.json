@@ -1,0 +1,194 @@
+{
+  "title": "Francês B1 - Fazer uma reclamação",
+  "theme": "Reclamações",
+  "objective": "Reclamar com educação e pedir uma solução.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je voudrais faire une réclamation",
+        "phrase_pt": "Eu gostaria de fazer uma reclamação",
+        "word_by_word": [
+          {
+            "en": "Je voudrais",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "une réclamation",
+            "pt": "uma reclamação"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça ne fonctionne plus",
+        "phrase_pt": "Não funciona mais",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "ne fonctionne plus",
+            "pt": "não funciona mais"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il y a une erreur dans l'addition",
+        "phrase_pt": "Há um erro na conta",
+        "word_by_word": [
+          {
+            "en": "Il y a",
+            "pt": "há"
+          },
+          {
+            "en": "une erreur",
+            "pt": "um erro"
+          },
+          {
+            "en": "dans l'addition",
+            "pt": "na conta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je peux parler au responsable ?",
+        "phrase_pt": "Posso falar com o responsável?",
+        "word_by_word": [
+          {
+            "en": "Je peux",
+            "pt": "eu posso"
+          },
+          {
+            "en": "parler",
+            "pt": "falar"
+          },
+          {
+            "en": "au responsable",
+            "pt": "com o responsável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ce n'est pas ce que j'ai commandé",
+        "phrase_pt": "Não foi isto que eu pedi",
+        "word_by_word": [
+          {
+            "en": "Ce n'est pas",
+            "pt": "isto não é"
+          },
+          {
+            "en": "ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "j'ai commandé",
+            "pt": "eu pedi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vous pouvez me rembourser ?",
+        "phrase_pt": "Vocês podem me devolver o dinheiro?",
+        "word_by_word": [
+          {
+            "en": "Vous pouvez",
+            "pt": "vocês podem"
+          },
+          {
+            "en": "me rembourser",
+            "pt": "me reembolsar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'ai gardé le ticket",
+        "phrase_pt": "Eu guardei o recibo",
+        "word_by_word": [
+          {
+            "en": "J'ai gardé",
+            "pt": "eu guardei"
+          },
+          {
+            "en": "le ticket",
+            "pt": "o recibo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'attends depuis une heure",
+        "phrase_pt": "Estou esperando há uma hora",
+        "word_by_word": [
+          {
+            "en": "J'attends",
+            "pt": "eu espero"
+          },
+          {
+            "en": "depuis",
+            "pt": "há"
+          },
+          {
+            "en": "une heure",
+            "pt": "uma hora"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je voudrais faire une réclamation",
+      "word_pt": "Eu gostaria de fazer uma reclamação",
+      "example_sentence_en": "Bonjour, je voudrais faire une réclamation.",
+      "example_sentence_pt": "Olá, eu gostaria de fazer uma reclamação."
+    },
+    {
+      "word_en": "Ça ne fonctionne plus",
+      "word_pt": "Não funciona mais",
+      "example_sentence_en": "Je l'ai acheté hier et ça ne fonctionne plus.",
+      "example_sentence_pt": "Eu comprei ontem e não funciona mais."
+    },
+    {
+      "word_en": "Il y a une erreur dans l'addition",
+      "word_pt": "Há um erro na conta",
+      "example_sentence_en": "Excusez-moi, il y a une erreur dans l'addition.",
+      "example_sentence_pt": "Com licença, há um erro na conta."
+    },
+    {
+      "word_en": "Je peux parler au responsable ?",
+      "word_pt": "Posso falar com o responsável?",
+      "example_sentence_en": "S'il vous plaît, je peux parler au responsable ?",
+      "example_sentence_pt": "Por favor, posso falar com o responsável?"
+    },
+    {
+      "word_en": "Ce n'est pas ce que j'ai commandé",
+      "word_pt": "Não foi isto que eu pedi",
+      "example_sentence_en": "Pardon, ce n'est pas ce que j'ai commandé.",
+      "example_sentence_pt": "Desculpe, não foi isto que eu pedi."
+    },
+    {
+      "word_en": "Vous pouvez me rembourser ?",
+      "word_pt": "Vocês podem me devolver o dinheiro?",
+      "example_sentence_en": "Il est cassé. Vous pouvez me rembourser ?",
+      "example_sentence_pt": "Está quebrado. Vocês podem me devolver o dinheiro?"
+    },
+    {
+      "word_en": "J'ai gardé le ticket",
+      "word_pt": "Eu guardei o recibo",
+      "example_sentence_en": "J'ai gardé le ticket, le voici.",
+      "example_sentence_pt": "Eu guardei o recibo, aqui está."
+    },
+    {
+      "word_en": "J'attends depuis une heure",
+      "word_pt": "Estou esperando há uma hora",
+      "example_sentence_en": "J'attends depuis une heure, c'est inadmissible !",
+      "example_sentence_pt": "Estou esperando há uma hora, é inadmissível!"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Meio ambiente",
+  "theme": "Meio ambiente",
+  "objective": "Falar do planeta e de hábitos sustentáveis.",
+  "level": 5,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "le changement climatique",
+        "phrase_pt": "a mudança climática",
+        "word_by_word": [
+          {
+            "en": "le changement",
+            "pt": "a mudança"
+          },
+          {
+            "en": "climatique",
+            "pt": "climática"
+          }
+        ]
+      },
+      {
+        "phrase_en": "trier les déchets",
+        "phrase_pt": "separar o lixo",
+        "word_by_word": [
+          {
+            "en": "trier",
+            "pt": "separar"
+          },
+          {
+            "en": "les déchets",
+            "pt": "os resíduos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "protéger la planète",
+        "phrase_pt": "proteger o planeta",
+        "word_by_word": [
+          {
+            "en": "protéger",
+            "pt": "proteger"
+          },
+          {
+            "en": "la planète",
+            "pt": "o planeta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "gaspiller l'eau",
+        "phrase_pt": "desperdiçar água",
+        "word_by_word": [
+          {
+            "en": "gaspiller",
+            "pt": "desperdiçar"
+          },
+          {
+            "en": "l'eau",
+            "pt": "a água"
+          }
+        ]
+      },
+      {
+        "phrase_en": "les énergies renouvelables",
+        "phrase_pt": "as energias renováveis",
+        "word_by_word": [
+          {
+            "en": "les énergies",
+            "pt": "as energias"
+          },
+          {
+            "en": "renouvelables",
+            "pt": "renováveis"
+          }
+        ]
+      },
+      {
+        "phrase_en": "la pollution de l'air",
+        "phrase_pt": "a poluição do ar",
+        "word_by_word": [
+          {
+            "en": "la pollution",
+            "pt": "a poluição"
+          },
+          {
+            "en": "de l'air",
+            "pt": "do ar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une espèce en danger",
+        "phrase_pt": "uma espécie em perigo",
+        "word_by_word": [
+          {
+            "en": "une espèce",
+            "pt": "uma espécie"
+          },
+          {
+            "en": "en danger",
+            "pt": "em perigo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "acheter des produits locaux",
+        "phrase_pt": "comprar produtos locais",
+        "word_by_word": [
+          {
+            "en": "acheter",
+            "pt": "comprar"
+          },
+          {
+            "en": "des produits",
+            "pt": "produtos"
+          },
+          {
+            "en": "locaux",
+            "pt": "locais"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "le changement climatique",
+      "word_pt": "a mudança climática",
+      "example_sentence_en": "Le changement climatique touche tous les pays.",
+      "example_sentence_pt": "A mudança climática atinge todos os países."
+    },
+    {
+      "word_en": "trier les déchets",
+      "word_pt": "separar o lixo",
+      "example_sentence_en": "Il faut trier les déchets à la maison.",
+      "example_sentence_pt": "É preciso separar o lixo em casa."
+    },
+    {
+      "word_en": "protéger la planète",
+      "word_pt": "proteger o planeta",
+      "example_sentence_en": "Que faire pour protéger la planète ?",
+      "example_sentence_pt": "O que fazer para proteger o planeta?"
+    },
+    {
+      "word_en": "gaspiller l'eau",
+      "word_pt": "desperdiçar água",
+      "example_sentence_en": "Ferme le robinet, il ne faut pas gaspiller l'eau.",
+      "example_sentence_pt": "Feche a torneira, não se deve desperdiçar água."
+    },
+    {
+      "word_en": "les énergies renouvelables",
+      "word_pt": "as energias renováveis",
+      "example_sentence_en": "La région investit dans les énergies renouvelables.",
+      "example_sentence_pt": "A região investe em energias renováveis."
+    },
+    {
+      "word_en": "la pollution de l'air",
+      "word_pt": "a poluição do ar",
+      "example_sentence_en": "La pollution de l'air est un vrai problème.",
+      "example_sentence_pt": "A poluição do ar é um problema sério."
+    },
+    {
+      "word_en": "une espèce en danger",
+      "word_pt": "uma espécie em perigo",
+      "example_sentence_en": "Le tigre est une espèce en danger.",
+      "example_sentence_pt": "O tigre é uma espécie em perigo."
+    },
+    {
+      "word_en": "acheter des produits locaux",
+      "word_pt": "comprar produtos locais",
+      "example_sentence_en": "J'essaie d'acheter des produits locaux.",
+      "example_sentence_pt": "Eu tento comprar produtos locais."
+    }
+  ]
+}

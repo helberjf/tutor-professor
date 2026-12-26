@@ -1,0 +1,178 @@
+{
+  "title": "Francês B2 - Arte e cultura",
+  "theme": "Arte",
+  "objective": "Comentar um quadro, um livro ou uma peça.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "un chef-d'œuvre",
+        "phrase_pt": "uma obra-prima",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "chef-d'œuvre",
+            "pt": "obra-prima"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en avance sur son temps",
+        "phrase_pt": "à frente do seu tempo",
+        "word_by_word": [
+          {
+            "en": "en avance",
+            "pt": "adiantado"
+          },
+          {
+            "en": "sur",
+            "pt": "em relação a"
+          },
+          {
+            "en": "son temps",
+            "pt": "seu tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "salué par la critique",
+        "phrase_pt": "elogiado pela crítica",
+        "word_by_word": [
+          {
+            "en": "salué",
+            "pt": "saudado"
+          },
+          {
+            "en": "par la critique",
+            "pt": "pela crítica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça m'a laissé froid",
+        "phrase_pt": "Não me emocionou",
+        "word_by_word": [
+          {
+            "en": "Ça m'a laissé",
+            "pt": "isso me deixou"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une œuvre bouleversante",
+        "phrase_pt": "uma obra comovente",
+        "word_by_word": [
+          {
+            "en": "une œuvre",
+            "pt": "uma obra"
+          },
+          {
+            "en": "bouleversante",
+            "pt": "comovente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je n'accroche pas",
+        "phrase_pt": "Não me envolve",
+        "word_by_word": [
+          {
+            "en": "Je",
+            "pt": "eu"
+          },
+          {
+            "en": "n'accroche pas",
+            "pt": "não engancho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le bouche à oreille",
+        "phrase_pt": "o boca a boca",
+        "word_by_word": [
+          {
+            "en": "le bouche",
+            "pt": "a boca"
+          },
+          {
+            "en": "à oreille",
+            "pt": "à orelha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tenir en haleine",
+        "phrase_pt": "prender a atenção",
+        "word_by_word": [
+          {
+            "en": "tenir",
+            "pt": "manter"
+          },
+          {
+            "en": "en haleine",
+            "pt": "em suspense"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "un chef-d'œuvre",
+      "word_pt": "uma obra-prima",
+      "example_sentence_en": "Ce tableau est un chef-d'œuvre.",
+      "example_sentence_pt": "Este quadro é uma obra-prima."
+    },
+    {
+      "word_en": "en avance sur son temps",
+      "word_pt": "à frente do seu tempo",
+      "example_sentence_en": "Cette artiste était en avance sur son temps.",
+      "example_sentence_pt": "Esta artista estava à frente do seu tempo."
+    },
+    {
+      "word_en": "salué par la critique",
+      "word_pt": "elogiado pela crítica",
+      "example_sentence_en": "Son roman a été salué par la critique.",
+      "example_sentence_pt": "O romance dele foi elogiado pela crítica."
+    },
+    {
+      "word_en": "Ça m'a laissé froid",
+      "word_pt": "Não me emocionou",
+      "example_sentence_en": "La pièce ? Ça m'a laissé froid.",
+      "example_sentence_pt": "A peça? Não me emocionou."
+    },
+    {
+      "word_en": "une œuvre bouleversante",
+      "word_pt": "uma obra comovente",
+      "example_sentence_en": "C'est une œuvre bouleversante, à voir absolument.",
+      "example_sentence_pt": "É uma obra comovente, imperdível."
+    },
+    {
+      "word_en": "Je n'accroche pas",
+      "word_pt": "Não me envolve",
+      "example_sentence_en": "Tout le monde adore cette série, mais moi, je n'accroche pas.",
+      "example_sentence_pt": "Todo mundo adora esta série, mas a mim ela não me envolve."
+    },
+    {
+      "word_en": "le bouche à oreille",
+      "word_pt": "o boca a boca",
+      "example_sentence_en": "Rien ne vaut le bouche à oreille.",
+      "example_sentence_pt": "Nada supera o boca a boca."
+    },
+    {
+      "word_en": "tenir en haleine",
+      "word_pt": "prender a atenção",
+      "example_sentence_en": "Ce récit sait tenir en haleine ses lecteurs.",
+      "example_sentence_pt": "Este relato sabe prender a atenção dos leitores."
+    }
+  ]
+}

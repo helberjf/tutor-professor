@@ -1,0 +1,202 @@
+{
+  "title": "Francês C1 - Suavizar uma afirmação",
+  "theme": "Cautela ao afirmar",
+  "objective": "Afirmar algo sem parecer categórico.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Il semblerait que",
+        "phrase_pt": "Ao que parece",
+        "word_by_word": [
+          {
+            "en": "Il semblerait",
+            "pt": "pareceria"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "jusqu'à un certain point",
+        "phrase_pt": "até certo ponto",
+        "word_by_word": [
+          {
+            "en": "jusqu'à",
+            "pt": "até"
+          },
+          {
+            "en": "un certain",
+            "pt": "um certo"
+          },
+          {
+            "en": "point",
+            "pt": "ponto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sauf erreur de ma part",
+        "phrase_pt": "salvo engano meu",
+        "word_by_word": [
+          {
+            "en": "sauf",
+            "pt": "salvo"
+          },
+          {
+            "en": "erreur",
+            "pt": "erro"
+          },
+          {
+            "en": "de ma part",
+            "pt": "da minha parte"
+          }
+        ]
+      },
+      {
+        "phrase_en": "pour autant que je sache",
+        "phrase_pt": "que eu saiba",
+        "word_by_word": [
+          {
+            "en": "pour autant",
+            "pt": "tanto quanto"
+          },
+          {
+            "en": "que je sache",
+            "pt": "que eu saiba"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il n'est pas exclu que",
+        "phrase_pt": "Não está descartado que",
+        "word_by_word": [
+          {
+            "en": "Il n'est pas",
+            "pt": "não está"
+          },
+          {
+            "en": "exclu",
+            "pt": "excluído"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      },
+      {
+        "phrase_en": "en quelque sorte",
+        "phrase_pt": "de certa forma",
+        "word_by_word": [
+          {
+            "en": "en",
+            "pt": "em"
+          },
+          {
+            "en": "quelque",
+            "pt": "alguma"
+          },
+          {
+            "en": "sorte",
+            "pt": "forma"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à première vue",
+        "phrase_pt": "à primeira vista",
+        "word_by_word": [
+          {
+            "en": "à",
+            "pt": "à"
+          },
+          {
+            "en": "première",
+            "pt": "primeira"
+          },
+          {
+            "en": "vue",
+            "pt": "vista"
+          }
+        ]
+      },
+      {
+        "phrase_en": "J'aurais tendance à croire que",
+        "phrase_pt": "Eu tenderia a acreditar que",
+        "word_by_word": [
+          {
+            "en": "J'aurais",
+            "pt": "eu teria"
+          },
+          {
+            "en": "tendance",
+            "pt": "tendência"
+          },
+          {
+            "en": "à croire",
+            "pt": "a acreditar"
+          },
+          {
+            "en": "que",
+            "pt": "que"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Il semblerait que",
+      "word_pt": "Ao que parece",
+      "example_sentence_en": "Il semblerait que le dossier soit incomplet.",
+      "example_sentence_pt": "Ao que parece, o dossiê está incompleto."
+    },
+    {
+      "word_en": "jusqu'à un certain point",
+      "word_pt": "até certo ponto",
+      "example_sentence_en": "Je partage votre avis, jusqu'à un certain point.",
+      "example_sentence_pt": "Eu compartilho da sua opinião, até certo ponto."
+    },
+    {
+      "word_en": "sauf erreur de ma part",
+      "word_pt": "salvo engano meu",
+      "example_sentence_en": "Sauf erreur de ma part, la réunion est à dix heures.",
+      "example_sentence_pt": "Salvo engano meu, a reunião é às dez horas."
+    },
+    {
+      "word_en": "pour autant que je sache",
+      "word_pt": "que eu saiba",
+      "example_sentence_en": "Pour autant que je sache, rien n'est décidé.",
+      "example_sentence_pt": "Que eu saiba, nada está decidido."
+    },
+    {
+      "word_en": "Il n'est pas exclu que",
+      "word_pt": "Não está descartado que",
+      "example_sentence_en": "Il n'est pas exclu que nous changions d'avis.",
+      "example_sentence_pt": "Não está descartado que mudemos de opinião."
+    },
+    {
+      "word_en": "en quelque sorte",
+      "word_pt": "de certa forma",
+      "example_sentence_en": "C'est, en quelque sorte, un nouveau départ.",
+      "example_sentence_pt": "É, de certa forma, um novo começo."
+    },
+    {
+      "word_en": "à première vue",
+      "word_pt": "à primeira vista",
+      "example_sentence_en": "À première vue, le projet paraît solide.",
+      "example_sentence_pt": "À primeira vista, o projeto parece sólido."
+    },
+    {
+      "word_en": "J'aurais tendance à croire que",
+      "word_pt": "Eu tenderia a acreditar que",
+      "example_sentence_en": "J'aurais tendance à croire que c'est faux.",
+      "example_sentence_pt": "Eu tenderia a acreditar que é falso."
+    }
+  ]
+}

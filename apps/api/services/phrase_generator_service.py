@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import time
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -108,6 +110,31 @@ def format_provider_request_error(provider_label: str, exc: requests.RequestExce
     return f"{summary} Detalhe: {detail}" if detail else summary
 
 
+WRONG_LANGUAGE_RETRY_WINDOW_SECONDS = 10
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[^\W\d_]+", text.casefold()))
+
+
+def text_in_another_language(draft: GeneratedLessonDraftSchema) -> bool:
+    """Whether the breakdown or the example left the language of the phrase.
+
+    The JSON fields are called "en" whatever the student studies, and a model
+    took that literally: a French lesson was saved explaining "I = eu, am =
+    estou" under "Je suis en train de...". Comparing words needs no language
+    detection, because both fields are built from the words of the phrase.
+    """
+
+    for phrase in draft.phrases:
+        words = _words(phrase.phrase_en)
+        if any(not _words(pair.en) <= words for pair in phrase.word_by_word):
+            return True
+        if not words & _words(phrase.example_sentence_en):
+            return True
+    return False
+
+
 class PhraseGenerationService:
     def __init__(self) -> None:
         self.api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -149,20 +176,28 @@ class PhraseGenerationService:
             base_language=base_language,
         )
 
-        response_text = self.generate_json_text(
-            system_text=system_text,
-            prompt=prompt,
-            temperature=0.8,
-            ai_config=config,
-        )
-        try:
-            draft_payload = json.loads(self._strip_code_fences(response_text))
-        except json.JSONDecodeError as exc:
-            raise RuntimeError(f"{provider_label} returned invalid JSON for the lesson draft.") from exc
+        started = time.monotonic()
+        for _attempt in range(2):
+            response_text = self.generate_json_text(
+                system_text=system_text,
+                prompt=prompt,
+                temperature=0.8,
+                ai_config=config,
+            )
+            try:
+                draft_payload = json.loads(self._strip_code_fences(response_text))
+            except json.JSONDecodeError as exc:
+                raise RuntimeError(f"{provider_label} returned invalid JSON for the lesson draft.") from exc
 
-        draft = GeneratedLessonDraftSchema.model_validate(draft_payload)
-        self._validate_draft(draft)
-        return draft
+            draft = GeneratedLessonDraftSchema.model_validate(draft_payload)
+            self._validate_draft(draft)
+            if not text_in_another_language(draft):
+                return draft
+            # One more try, and only when the first answer was quick: the host
+            # ends the request at 60 seconds and a call may take 45 of them.
+            if time.monotonic() - started > WRONG_LANGUAGE_RETRY_WINDOW_SECONDS:
+                break
+        raise RuntimeError("A IA respondeu em outro idioma. Tente gerar a lição de novo.")
 
     def generate_json_text(
         self,
@@ -447,9 +482,13 @@ class PhraseGenerationService:
             "- Do not reuse or closely paraphrase any existing phrase listed below.\n"
             f"- Keep the output suitable for a {safe_base_language} speaker.\n"
             f"- Each phrase must include a natural {safe_base_language} translation of the {safe_target_language} phrase.\n"
-            "- Each phrase must include a word_by_word array in the same order as the target-language phrase.\n"
-            "- Each phrase must include short teaching notes in example_sentence_en and example_sentence_pt.\n"
-            "- Keep example sentences descriptive, simple, and under 18 words when possible.\n"
+            f"- The field names are fixed: every field called \"en\" or ending in \"_en\" holds {safe_target_language} text "
+            f"and every field called \"pt\" or ending in \"_pt\" holds {safe_base_language} text, whatever the name suggests.\n"
+            f"- Each phrase must include a word_by_word array in the same order as the phrase: \"en\" is a word or chunk "
+            f"copied from phrase_en exactly as written there, \"pt\" is its meaning in {safe_base_language}.\n"
+            f"- example_sentence_en must be a new {safe_target_language} sentence that uses the words of phrase_en, and "
+            f"example_sentence_pt its {safe_base_language} translation.\n"
+            "- Keep example sentences simple and under 18 words when possible.\n"
             "- Generate exactly 5 unique study questions about these same phrases in the same response.\n"
             "- Every question front must end with a question mark and must not repeat another front.\n"
             "- Use at least 3 different question types from: "

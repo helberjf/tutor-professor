@@ -1,0 +1,174 @@
+{
+  "title": "Francês A1 - Objetos do dia a dia",
+  "theme": "Objetos",
+  "objective": "Dar nome às coisas que você usa todo dia.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "mon téléphone",
+        "phrase_pt": "meu celular",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "meu"
+          },
+          {
+            "en": "téléphone",
+            "pt": "telefone"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mes clés",
+        "phrase_pt": "minhas chaves",
+        "word_by_word": [
+          {
+            "en": "mes",
+            "pt": "minhas"
+          },
+          {
+            "en": "clés",
+            "pt": "chaves"
+          }
+        ]
+      },
+      {
+        "phrase_en": "mon portefeuille",
+        "phrase_pt": "minha carteira",
+        "word_by_word": [
+          {
+            "en": "mon",
+            "pt": "minha"
+          },
+          {
+            "en": "portefeuille",
+            "pt": "carteira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un parapluie",
+        "phrase_pt": "um guarda-chuva",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "parapluie",
+            "pt": "guarda-chuva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un sac",
+        "phrase_pt": "uma bolsa",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "sac",
+            "pt": "bolsa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "des lunettes",
+        "phrase_pt": "óculos",
+        "word_by_word": [
+          {
+            "en": "des",
+            "pt": "uns"
+          },
+          {
+            "en": "lunettes",
+            "pt": "óculos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une montre",
+        "phrase_pt": "um relógio de pulso",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "um"
+          },
+          {
+            "en": "montre",
+            "pt": "relógio de pulso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un ordinateur",
+        "phrase_pt": "um computador",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "ordinateur",
+            "pt": "computador"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "mon téléphone",
+      "word_pt": "meu celular",
+      "example_sentence_en": "Où est mon téléphone ?",
+      "example_sentence_pt": "Onde está o meu celular?"
+    },
+    {
+      "word_en": "mes clés",
+      "word_pt": "minhas chaves",
+      "example_sentence_en": "Je cherche mes clés.",
+      "example_sentence_pt": "Estou procurando as minhas chaves."
+    },
+    {
+      "word_en": "mon portefeuille",
+      "word_pt": "minha carteira",
+      "example_sentence_en": "Mon portefeuille est dans la voiture.",
+      "example_sentence_pt": "Minha carteira está no carro."
+    },
+    {
+      "word_en": "un parapluie",
+      "word_pt": "um guarda-chuva",
+      "example_sentence_en": "Tu as un parapluie ?",
+      "example_sentence_pt": "Você tem um guarda-chuva?"
+    },
+    {
+      "word_en": "un sac",
+      "word_pt": "uma bolsa",
+      "example_sentence_en": "Elle porte un sac.",
+      "example_sentence_pt": "Ela está carregando uma bolsa."
+    },
+    {
+      "word_en": "des lunettes",
+      "word_pt": "óculos",
+      "example_sentence_en": "Je porte des lunettes pour lire.",
+      "example_sentence_pt": "Eu uso óculos para ler."
+    },
+    {
+      "word_en": "une montre",
+      "word_pt": "um relógio de pulso",
+      "example_sentence_en": "Il regarde l'heure sur une montre.",
+      "example_sentence_pt": "Ele olha a hora em um relógio de pulso."
+    },
+    {
+      "word_en": "un ordinateur",
+      "word_pt": "um computador",
+      "example_sentence_en": "Je travaille sur un ordinateur.",
+      "example_sentence_pt": "Eu trabalho em um computador."
+    }
+  ]
+}

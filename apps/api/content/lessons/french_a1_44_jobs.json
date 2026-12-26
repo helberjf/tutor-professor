@@ -1,0 +1,182 @@
+{
+  "title": "Francês A1 - Profissões",
+  "theme": "Profissões",
+  "objective": "Dizer o que as pessoas fazem.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Qu'est-ce que vous faites dans la vie ?",
+        "phrase_pt": "O que você faz da vida?",
+        "word_by_word": [
+          {
+            "en": "Qu'est-ce que",
+            "pt": "o que"
+          },
+          {
+            "en": "vous faites",
+            "pt": "você faz"
+          },
+          {
+            "en": "dans la vie",
+            "pt": "na vida"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je suis étudiant",
+        "phrase_pt": "Eu sou estudante",
+        "word_by_word": [
+          {
+            "en": "Je suis",
+            "pt": "eu sou"
+          },
+          {
+            "en": "étudiant",
+            "pt": "estudante"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle est médecin",
+        "phrase_pt": "Ela é médica",
+        "word_by_word": [
+          {
+            "en": "Elle est",
+            "pt": "ela é"
+          },
+          {
+            "en": "médecin",
+            "pt": "médica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est cuisinier",
+        "phrase_pt": "Ele é cozinheiro",
+        "word_by_word": [
+          {
+            "en": "Il est",
+            "pt": "ele é"
+          },
+          {
+            "en": "cuisinier",
+            "pt": "cozinheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une infirmière",
+        "phrase_pt": "uma enfermeira",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "infirmière",
+            "pt": "enfermeira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un ingénieur",
+        "phrase_pt": "um engenheiro",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "um"
+          },
+          {
+            "en": "ingénieur",
+            "pt": "engenheiro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une vendeuse",
+        "phrase_pt": "uma vendedora",
+        "word_by_word": [
+          {
+            "en": "une",
+            "pt": "uma"
+          },
+          {
+            "en": "vendeuse",
+            "pt": "vendedora"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je travaille dans un bureau",
+        "phrase_pt": "Eu trabalho em um escritório",
+        "word_by_word": [
+          {
+            "en": "Je travaille",
+            "pt": "eu trabalho"
+          },
+          {
+            "en": "dans",
+            "pt": "em"
+          },
+          {
+            "en": "un bureau",
+            "pt": "um escritório"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Qu'est-ce que vous faites dans la vie ?",
+      "word_pt": "O que você faz da vida?",
+      "example_sentence_en": "Enchanté ! Qu'est-ce que vous faites dans la vie ?",
+      "example_sentence_pt": "Prazer! O que você faz da vida?"
+    },
+    {
+      "word_en": "Je suis étudiant",
+      "word_pt": "Eu sou estudante",
+      "example_sentence_en": "Je suis étudiant en médecine.",
+      "example_sentence_pt": "Eu sou estudante de medicina."
+    },
+    {
+      "word_en": "Elle est médecin",
+      "word_pt": "Ela é médica",
+      "example_sentence_en": "Elle est médecin à l'hôpital.",
+      "example_sentence_pt": "Ela é médica no hospital."
+    },
+    {
+      "word_en": "Il est cuisinier",
+      "word_pt": "Ele é cozinheiro",
+      "example_sentence_en": "Il est cuisinier dans un restaurant.",
+      "example_sentence_pt": "Ele é cozinheiro em um restaurante."
+    },
+    {
+      "word_en": "une infirmière",
+      "word_pt": "uma enfermeira",
+      "example_sentence_en": "Ma tante est une infirmière.",
+      "example_sentence_pt": "Minha tia é enfermeira."
+    },
+    {
+      "word_en": "un ingénieur",
+      "word_pt": "um engenheiro",
+      "example_sentence_en": "Nous cherchons un ingénieur.",
+      "example_sentence_pt": "Nós procuramos um engenheiro."
+    },
+    {
+      "word_en": "une vendeuse",
+      "word_pt": "uma vendedora",
+      "example_sentence_en": "Demandez à une vendeuse.",
+      "example_sentence_pt": "Pergunte a uma vendedora."
+    },
+    {
+      "word_en": "Je travaille dans un bureau",
+      "word_pt": "Eu trabalho em um escritório",
+      "example_sentence_en": "Je travaille dans un bureau en centre-ville.",
+      "example_sentence_pt": "Eu trabalho em um escritório no centro."
+    }
+  ]
+}

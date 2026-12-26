@@ -1,0 +1,174 @@
+{
+  "title": "Francês B2 - Combinações com faire e prendre",
+  "theme": "Faire e prendre",
+  "objective": "Usar combinações fixas muito comuns.",
+  "level": 7,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire semblant de dormir",
+        "phrase_pt": "fingir que está dormindo",
+        "word_by_word": [
+          {
+            "en": "faire semblant",
+            "pt": "fingir"
+          },
+          {
+            "en": "de dormir",
+            "pt": "dormir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire la tête",
+        "phrase_pt": "fazer cara feia",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la tête",
+            "pt": "a cara"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire le ménage",
+        "phrase_pt": "fazer a faxina",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "le ménage",
+            "pt": "a faxina"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire partie du groupe",
+        "phrase_pt": "fazer parte do grupo",
+        "word_by_word": [
+          {
+            "en": "faire partie",
+            "pt": "fazer parte"
+          },
+          {
+            "en": "du groupe",
+            "pt": "do grupo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre une décision",
+        "phrase_pt": "tomar uma decisão",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "une décision",
+            "pt": "uma decisão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre du recul",
+        "phrase_pt": "olhar com distanciamento",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "du recul",
+            "pt": "distância"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre au sérieux",
+        "phrase_pt": "levar a sério",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "au sérieux",
+            "pt": "a sério"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre des nouvelles",
+        "phrase_pt": "perguntar como alguém está",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "pegar"
+          },
+          {
+            "en": "des nouvelles",
+            "pt": "notícias"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire semblant de dormir",
+      "word_pt": "fingir que está dormindo",
+      "example_sentence_en": "Il aime faire semblant de dormir.",
+      "example_sentence_pt": "Ele gosta de fingir que está dormindo."
+    },
+    {
+      "word_en": "faire la tête",
+      "word_pt": "fazer cara feia",
+      "example_sentence_en": "Arrête de faire la tête !",
+      "example_sentence_pt": "Pare de fazer cara feia!"
+    },
+    {
+      "word_en": "faire le ménage",
+      "word_pt": "fazer a faxina",
+      "example_sentence_en": "On doit faire le ménage avant la fête.",
+      "example_sentence_pt": "A gente tem que fazer a faxina antes da festa."
+    },
+    {
+      "word_en": "faire partie du groupe",
+      "word_pt": "fazer parte do grupo",
+      "example_sentence_en": "Elle est fière de faire partie du groupe.",
+      "example_sentence_pt": "Ela tem orgulho de fazer parte do grupo."
+    },
+    {
+      "word_en": "prendre une décision",
+      "word_pt": "tomar uma decisão",
+      "example_sentence_en": "Il est temps de prendre une décision.",
+      "example_sentence_pt": "Está na hora de tomar uma decisão."
+    },
+    {
+      "word_en": "prendre du recul",
+      "word_pt": "olhar com distanciamento",
+      "example_sentence_en": "J'ai besoin de prendre du recul.",
+      "example_sentence_pt": "Eu preciso olhar com distanciamento."
+    },
+    {
+      "word_en": "prendre au sérieux",
+      "word_pt": "levar a sério",
+      "example_sentence_en": "Il faut prendre au sérieux cette menace.",
+      "example_sentence_pt": "É preciso levar a sério esta ameaça."
+    },
+    {
+      "word_en": "prendre des nouvelles",
+      "word_pt": "perguntar como alguém está",
+      "example_sentence_en": "Je t'appelle pour prendre des nouvelles.",
+      "example_sentence_pt": "Estou ligando para perguntar como você está."
+    }
+  ]
+}

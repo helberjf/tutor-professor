@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Costumes franceses",
+  "theme": "Costumes",
+  "objective": "Entender o que é educado na França.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "faire la bise",
+        "phrase_pt": "cumprimentar com beijinhos",
+        "word_by_word": [
+          {
+            "en": "faire",
+            "pt": "fazer"
+          },
+          {
+            "en": "la bise",
+            "pt": "o beijinho"
+          }
+        ]
+      },
+      {
+        "phrase_en": "serrer la main",
+        "phrase_pt": "apertar a mão",
+        "word_by_word": [
+          {
+            "en": "serrer",
+            "pt": "apertar"
+          },
+          {
+            "en": "la main",
+            "pt": "a mão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "se tutoyer",
+        "phrase_pt": "tratar-se por \"tu\"",
+        "word_by_word": [
+          {
+            "en": "se",
+            "pt": "se"
+          },
+          {
+            "en": "tutoyer",
+            "pt": "tratar por tu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "apporter une bouteille",
+        "phrase_pt": "levar uma garrafa",
+        "word_by_word": [
+          {
+            "en": "apporter",
+            "pt": "levar"
+          },
+          {
+            "en": "une bouteille",
+            "pt": "uma garrafa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "laisser un pourboire",
+        "phrase_pt": "deixar uma gorjeta",
+        "word_by_word": [
+          {
+            "en": "laisser",
+            "pt": "deixar"
+          },
+          {
+            "en": "un pourboire",
+            "pt": "uma gorjeta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "À vos souhaits !",
+        "phrase_pt": "Saúde!",
+        "word_by_word": [
+          {
+            "en": "À",
+            "pt": "a"
+          },
+          {
+            "en": "vos souhaits",
+            "pt": "os seus desejos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre l'apéritif",
+        "phrase_pt": "tomar um aperitivo",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "tomar"
+          },
+          {
+            "en": "l'apéritif",
+            "pt": "o aperitivo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Fais comme chez toi",
+        "phrase_pt": "Sinta-se em casa",
+        "word_by_word": [
+          {
+            "en": "Fais",
+            "pt": "faça"
+          },
+          {
+            "en": "comme",
+            "pt": "como"
+          },
+          {
+            "en": "chez toi",
+            "pt": "na sua casa"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "faire la bise",
+      "word_pt": "cumprimentar com beijinhos",
+      "example_sentence_en": "En France, on peut faire la bise à ses amis.",
+      "example_sentence_pt": "Na França, a gente pode cumprimentar os amigos com beijinhos."
+    },
+    {
+      "word_en": "serrer la main",
+      "word_pt": "apertar a mão",
+      "example_sentence_en": "Il est poli de serrer la main au directeur.",
+      "example_sentence_pt": "É educado apertar a mão do diretor."
+    },
+    {
+      "word_en": "se tutoyer",
+      "word_pt": "tratar-se por \"tu\"",
+      "example_sentence_en": "On peut se tutoyer ?",
+      "example_sentence_pt": "A gente pode se tratar por \"tu\"?"
+    },
+    {
+      "word_en": "apporter une bouteille",
+      "word_pt": "levar uma garrafa",
+      "example_sentence_en": "C'est gentil d'apporter une bouteille quand on est invité.",
+      "example_sentence_pt": "É gentil levar uma garrafa quando a gente é convidado."
+    },
+    {
+      "word_en": "laisser un pourboire",
+      "word_pt": "deixar uma gorjeta",
+      "example_sentence_en": "Ce n'est pas obligatoire de laisser un pourboire.",
+      "example_sentence_pt": "Não é obrigatório deixar uma gorjeta."
+    },
+    {
+      "word_en": "À vos souhaits !",
+      "word_pt": "Saúde!",
+      "example_sentence_en": "Atchoum ! À vos souhaits, madame !",
+      "example_sentence_pt": "Atchim! Saúde, senhora!"
+    },
+    {
+      "word_en": "prendre l'apéritif",
+      "word_pt": "tomar um aperitivo",
+      "example_sentence_en": "Venez prendre l'apéritif chez nous vendredi.",
+      "example_sentence_pt": "Venham tomar um aperitivo na nossa casa na sexta."
+    },
+    {
+      "word_en": "Fais comme chez toi",
+      "word_pt": "Sinta-se em casa",
+      "example_sentence_en": "Entre, fais comme chez toi !",
+      "example_sentence_pt": "Entre, sinta-se em casa!"
+    }
+  ]
+}

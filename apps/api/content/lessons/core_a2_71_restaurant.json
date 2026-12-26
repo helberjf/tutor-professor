@@ -1,0 +1,182 @@
+{
+  "title": "Inglês A2 - No restaurante",
+  "theme": "Restaurante",
+  "objective": "Pedir uma refeição do começo ao fim.",
+  "level": 3,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "A table for two, please",
+        "phrase_pt": "Uma mesa para dois, por favor",
+        "word_by_word": [
+          {
+            "en": "A table",
+            "pt": "uma mesa"
+          },
+          {
+            "en": "for two",
+            "pt": "para dois"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I see the menu?",
+        "phrase_pt": "Posso ver o cardápio?",
+        "word_by_word": [
+          {
+            "en": "Can I",
+            "pt": "posso"
+          },
+          {
+            "en": "see",
+            "pt": "ver"
+          },
+          {
+            "en": "the menu",
+            "pt": "o cardápio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I will have the chicken",
+        "phrase_pt": "Eu vou querer o frango",
+        "word_by_word": [
+          {
+            "en": "I will have",
+            "pt": "eu vou querer"
+          },
+          {
+            "en": "the chicken",
+            "pt": "o frango"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Anything to drink?",
+        "phrase_pt": "Algo para beber?",
+        "word_by_word": [
+          {
+            "en": "Anything",
+            "pt": "algo"
+          },
+          {
+            "en": "to drink",
+            "pt": "para beber"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The bill, please",
+        "phrase_pt": "A conta, por favor",
+        "word_by_word": [
+          {
+            "en": "The bill",
+            "pt": "a conta"
+          },
+          {
+            "en": "please",
+            "pt": "por favor"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Is service included?",
+        "phrase_pt": "O serviço está incluído?",
+        "word_by_word": [
+          {
+            "en": "Is",
+            "pt": "está"
+          },
+          {
+            "en": "service",
+            "pt": "o serviço"
+          },
+          {
+            "en": "included",
+            "pt": "incluído"
+          }
+        ]
+      },
+      {
+        "phrase_en": "to take away",
+        "phrase_pt": "para viagem",
+        "word_by_word": [
+          {
+            "en": "to take away",
+            "pt": "para viagem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I am a vegetarian",
+        "phrase_pt": "Eu sou vegetariano",
+        "word_by_word": [
+          {
+            "en": "I am",
+            "pt": "eu sou"
+          },
+          {
+            "en": "a vegetarian",
+            "pt": "vegetariano"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "A table for two, please",
+      "word_pt": "Uma mesa para dois, por favor",
+      "example_sentence_en": "Good evening. A table for two, please.",
+      "example_sentence_pt": "Boa noite. Uma mesa para dois, por favor."
+    },
+    {
+      "word_en": "Can I see the menu?",
+      "word_pt": "Posso ver o cardápio?",
+      "example_sentence_en": "Excuse me, can I see the menu?",
+      "example_sentence_pt": "Com licença, posso ver o cardápio?"
+    },
+    {
+      "word_en": "I will have the chicken",
+      "word_pt": "Eu vou querer o frango",
+      "example_sentence_en": "I will have the chicken, please.",
+      "example_sentence_pt": "Eu vou querer o frango, por favor."
+    },
+    {
+      "word_en": "Anything to drink?",
+      "word_pt": "Algo para beber?",
+      "example_sentence_en": "One soup. Anything to drink?",
+      "example_sentence_pt": "Uma sopa. Algo para beber?"
+    },
+    {
+      "word_en": "The bill, please",
+      "word_pt": "A conta, por favor",
+      "example_sentence_en": "We are finished. The bill, please.",
+      "example_sentence_pt": "Terminamos. A conta, por favor."
+    },
+    {
+      "word_en": "Is service included?",
+      "word_pt": "O serviço está incluído?",
+      "example_sentence_en": "Thank you. Is service included in the price?",
+      "example_sentence_pt": "Obrigado. O serviço está incluído no preço?"
+    },
+    {
+      "word_en": "to take away",
+      "word_pt": "para viagem",
+      "example_sentence_en": "Two sandwiches to take away, please.",
+      "example_sentence_pt": "Dois sanduíches para viagem, por favor."
+    },
+    {
+      "word_en": "I am a vegetarian",
+      "word_pt": "Eu sou vegetariano",
+      "example_sentence_en": "I am a vegetarian. What can I eat?",
+      "example_sentence_pt": "Eu sou vegetariano. O que eu posso comer?"
+    }
+  ]
+}

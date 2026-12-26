@@ -1,0 +1,178 @@
+{
+  "title": "Francês B2 - Viajar sem roteiro",
+  "theme": "Viagens",
+  "objective": "Contar viagens fora do comum.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "sortir des sentiers battus",
+        "phrase_pt": "sair dos roteiros turísticos",
+        "word_by_word": [
+          {
+            "en": "sortir",
+            "pt": "sair"
+          },
+          {
+            "en": "des sentiers",
+            "pt": "das trilhas"
+          },
+          {
+            "en": "battus",
+            "pt": "batidas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "voyager léger",
+        "phrase_pt": "viajar com pouca bagagem",
+        "word_by_word": [
+          {
+            "en": "voyager",
+            "pt": "viajar"
+          },
+          {
+            "en": "léger",
+            "pt": "leve"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le mal du pays",
+        "phrase_pt": "a saudade da terra natal",
+        "word_by_word": [
+          {
+            "en": "le mal",
+            "pt": "a dor"
+          },
+          {
+            "en": "du pays",
+            "pt": "do país"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un piège à touristes",
+        "phrase_pt": "uma armadilha para turistas",
+        "word_by_word": [
+          {
+            "en": "un piège",
+            "pt": "uma armadilha"
+          },
+          {
+            "en": "à touristes",
+            "pt": "para turistas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "partir à l'aventure",
+        "phrase_pt": "sair sem destino",
+        "word_by_word": [
+          {
+            "en": "partir",
+            "pt": "partir"
+          },
+          {
+            "en": "à l'aventure",
+            "pt": "à aventura"
+          }
+        ]
+      },
+      {
+        "phrase_en": "dormir à la belle étoile",
+        "phrase_pt": "dormir ao relento",
+        "word_by_word": [
+          {
+            "en": "dormir",
+            "pt": "dormir"
+          },
+          {
+            "en": "à la belle étoile",
+            "pt": "sob a bela estrela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le décalage horaire",
+        "phrase_pt": "a diferença de fuso horário",
+        "word_by_word": [
+          {
+            "en": "le décalage",
+            "pt": "a defasagem"
+          },
+          {
+            "en": "horaire",
+            "pt": "de horário"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On improvisera sur place",
+        "phrase_pt": "A gente improvisa quando chegar lá",
+        "word_by_word": [
+          {
+            "en": "On improvisera",
+            "pt": "a gente vai improvisar"
+          },
+          {
+            "en": "sur place",
+            "pt": "no local"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "sortir des sentiers battus",
+      "word_pt": "sair dos roteiros turísticos",
+      "example_sentence_en": "Nous aimons sortir des sentiers battus.",
+      "example_sentence_pt": "Nós gostamos de sair dos roteiros turísticos."
+    },
+    {
+      "word_en": "voyager léger",
+      "word_pt": "viajar com pouca bagagem",
+      "example_sentence_en": "J'ai appris à voyager léger.",
+      "example_sentence_pt": "Eu aprendi a viajar com pouca bagagem."
+    },
+    {
+      "word_en": "le mal du pays",
+      "word_pt": "a saudade da terra natal",
+      "example_sentence_en": "Au bout d'un mois, elle a eu le mal du pays.",
+      "example_sentence_pt": "Depois de um mês, ela sentiu a saudade da terra natal."
+    },
+    {
+      "word_en": "un piège à touristes",
+      "word_pt": "uma armadilha para turistas",
+      "example_sentence_en": "Ce restaurant est un piège à touristes.",
+      "example_sentence_pt": "Este restaurante é uma armadilha para turistas."
+    },
+    {
+      "word_en": "partir à l'aventure",
+      "word_pt": "sair sem destino",
+      "example_sentence_en": "Elle a tout vendu pour partir à l'aventure.",
+      "example_sentence_pt": "Ela vendeu tudo para sair sem destino."
+    },
+    {
+      "word_en": "dormir à la belle étoile",
+      "word_pt": "dormir ao relento",
+      "example_sentence_en": "En été, on peut dormir à la belle étoile.",
+      "example_sentence_pt": "No verão, dá para dormir ao relento."
+    },
+    {
+      "word_en": "le décalage horaire",
+      "word_pt": "a diferença de fuso horário",
+      "example_sentence_en": "Je suis fatigué par le décalage horaire.",
+      "example_sentence_pt": "Estou cansado pela diferença de fuso horário."
+    },
+    {
+      "word_en": "On improvisera sur place",
+      "word_pt": "A gente improvisa quando chegar lá",
+      "example_sentence_en": "Pas de programme : on improvisera sur place.",
+      "example_sentence_pt": "Sem programação: a gente improvisa quando chegar lá."
+    }
+  ]
+}

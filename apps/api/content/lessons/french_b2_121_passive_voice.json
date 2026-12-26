@@ -1,0 +1,194 @@
+{
+  "title": "Francês B2 - Voz passiva",
+  "theme": "Voz passiva",
+  "objective": "Dar destaque ao que sofreu a ação.",
+  "level": 8,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Le pont a été construit",
+        "phrase_pt": "A ponte foi construída",
+        "word_by_word": [
+          {
+            "en": "Le pont",
+            "pt": "a ponte"
+          },
+          {
+            "en": "a été",
+            "pt": "foi"
+          },
+          {
+            "en": "construit",
+            "pt": "construída"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il est connu de tous",
+        "phrase_pt": "Ele é conhecido por todos",
+        "word_by_word": [
+          {
+            "en": "Il est connu",
+            "pt": "ele é conhecido"
+          },
+          {
+            "en": "de tous",
+            "pt": "por todos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La loi sera votée",
+        "phrase_pt": "A lei será votada",
+        "word_by_word": [
+          {
+            "en": "La loi",
+            "pt": "a lei"
+          },
+          {
+            "en": "sera",
+            "pt": "será"
+          },
+          {
+            "en": "votée",
+            "pt": "votada"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça se mange froid",
+        "phrase_pt": "Come-se frio",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "se mange",
+            "pt": "se come"
+          },
+          {
+            "en": "froid",
+            "pt": "frio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ce livre se vend bien",
+        "phrase_pt": "Este livro vende bem",
+        "word_by_word": [
+          {
+            "en": "Ce livre",
+            "pt": "este livro"
+          },
+          {
+            "en": "se vend",
+            "pt": "se vende"
+          },
+          {
+            "en": "bien",
+            "pt": "bem"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Elle s'est fait voler sa montre",
+        "phrase_pt": "Ela teve o relógio roubado",
+        "word_by_word": [
+          {
+            "en": "Elle s'est fait",
+            "pt": "ela teve"
+          },
+          {
+            "en": "voler",
+            "pt": "roubado"
+          },
+          {
+            "en": "sa montre",
+            "pt": "o relógio dela"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être entouré d'amis",
+        "phrase_pt": "estar rodeado de amigos",
+        "word_by_word": [
+          {
+            "en": "être entouré",
+            "pt": "estar rodeado"
+          },
+          {
+            "en": "d'amis",
+            "pt": "de amigos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "On nous a trompés",
+        "phrase_pt": "Fomos enganados",
+        "word_by_word": [
+          {
+            "en": "On nous a",
+            "pt": "nos"
+          },
+          {
+            "en": "trompés",
+            "pt": "enganaram"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Le pont a été construit",
+      "word_pt": "A ponte foi construída",
+      "example_sentence_en": "Le pont a été construit en 1900.",
+      "example_sentence_pt": "A ponte foi construída em 1900."
+    },
+    {
+      "word_en": "Il est connu de tous",
+      "word_pt": "Ele é conhecido por todos",
+      "example_sentence_en": "Il est connu de tous dans le village.",
+      "example_sentence_pt": "Ele é conhecido por todos na vila."
+    },
+    {
+      "word_en": "La loi sera votée",
+      "word_pt": "A lei será votada",
+      "example_sentence_en": "La loi sera votée jeudi.",
+      "example_sentence_pt": "A lei será votada na quinta."
+    },
+    {
+      "word_en": "Ça se mange froid",
+      "word_pt": "Come-se frio",
+      "example_sentence_en": "Cette soupe ? Ça se mange froid.",
+      "example_sentence_pt": "Esta sopa? Come-se fria."
+    },
+    {
+      "word_en": "Ce livre se vend bien",
+      "word_pt": "Este livro vende bem",
+      "example_sentence_en": "Ce livre se vend bien partout en Europe.",
+      "example_sentence_pt": "Este livro vende bem em toda a Europa."
+    },
+    {
+      "word_en": "Elle s'est fait voler sa montre",
+      "word_pt": "Ela teve o relógio roubado",
+      "example_sentence_en": "Elle s'est fait voler sa montre sur le quai.",
+      "example_sentence_pt": "Ela teve o relógio roubado na plataforma."
+    },
+    {
+      "word_en": "être entouré d'amis",
+      "word_pt": "estar rodeado de amigos",
+      "example_sentence_en": "Quel bonheur d'être entouré d'amis !",
+      "example_sentence_pt": "Que felicidade estar rodeado de amigos!"
+    },
+    {
+      "word_en": "On nous a trompés",
+      "word_pt": "Fomos enganados",
+      "example_sentence_en": "C'est faux, on nous a trompés !",
+      "example_sentence_pt": "É mentira, fomos enganados!"
+    }
+  ]
+}

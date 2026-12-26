@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C2 - Palavras emprestadas",
+  "theme": "Estrangeirismos",
+  "objective": "Usar expressões do latim e do francês em inglês.",
+  "level": 10,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "an ad hoc committee",
+        "phrase_pt": "uma comissão criada para um fim específico",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "uma"
+          },
+          {
+            "en": "ad hoc",
+            "pt": "para um fim específico"
+          },
+          {
+            "en": "committee",
+            "pt": "comissão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the status quo",
+        "phrase_pt": "a situação atual",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "status quo",
+            "pt": "estado atual das coisas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a fait accompli",
+        "phrase_pt": "um fato consumado",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "fait accompli",
+            "pt": "fato consumado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a social faux pas",
+        "phrase_pt": "uma gafe social",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "social",
+            "pt": "social"
+          },
+          {
+            "en": "faux pas",
+            "pt": "gafe"
+          }
+        ]
+      },
+      {
+        "phrase_en": "not bad per se",
+        "phrase_pt": "não é ruim em si",
+        "word_by_word": [
+          {
+            "en": "not bad",
+            "pt": "não ruim"
+          },
+          {
+            "en": "per se",
+            "pt": "em si"
+          }
+        ]
+      },
+      {
+        "phrase_en": "the de facto leader",
+        "phrase_pt": "o líder na prática",
+        "word_by_word": [
+          {
+            "en": "the",
+            "pt": "o"
+          },
+          {
+            "en": "de facto",
+            "pt": "de fato"
+          },
+          {
+            "en": "leader",
+            "pt": "líder"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a bona fide offer",
+        "phrase_pt": "uma oferta legítima",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "bona fide",
+            "pt": "de boa-fé"
+          },
+          {
+            "en": "offer",
+            "pt": "oferta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a sense of déjà vu",
+        "phrase_pt": "uma sensação de já ter vivido aquilo",
+        "word_by_word": [
+          {
+            "en": "a sense",
+            "pt": "uma sensação"
+          },
+          {
+            "en": "of déjà vu",
+            "pt": "de já visto"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "an ad hoc committee",
+      "word_pt": "uma comissão criada para um fim específico",
+      "example_sentence_en": "They formed an ad hoc committee to study the case.",
+      "example_sentence_pt": "Eles formaram uma comissão criada para esse fim específico."
+    },
+    {
+      "word_en": "the status quo",
+      "word_pt": "a situação atual",
+      "example_sentence_en": "Few people dare to challenge the status quo.",
+      "example_sentence_pt": "Poucas pessoas ousam contestar a situação atual."
+    },
+    {
+      "word_en": "a fait accompli",
+      "word_pt": "um fato consumado",
+      "example_sentence_en": "The merger was presented as a fait accompli.",
+      "example_sentence_pt": "A fusão foi apresentada como um fato consumado."
+    },
+    {
+      "word_en": "a social faux pas",
+      "word_pt": "uma gafe social",
+      "example_sentence_en": "Arriving empty-handed is a social faux pas.",
+      "example_sentence_pt": "Chegar de mãos vazias é uma gafe social."
+    },
+    {
+      "word_en": "not bad per se",
+      "word_pt": "não é ruim em si",
+      "example_sentence_en": "The idea is not bad per se, just badly timed.",
+      "example_sentence_pt": "A ideia não é ruim em si, só veio na hora errada."
+    },
+    {
+      "word_en": "the de facto leader",
+      "word_pt": "o líder na prática",
+      "example_sentence_en": "She became the de facto leader of the group.",
+      "example_sentence_pt": "Ela se tornou a líder do grupo na prática."
+    },
+    {
+      "word_en": "a bona fide offer",
+      "word_pt": "uma oferta legítima",
+      "example_sentence_en": "We will only consider a bona fide offer.",
+      "example_sentence_pt": "Só vamos considerar uma oferta legítima."
+    },
+    {
+      "word_en": "a sense of déjà vu",
+      "word_pt": "uma sensação de já ter vivido aquilo",
+      "example_sentence_en": "Walking in, I had a sense of déjà vu.",
+      "example_sentence_pt": "Ao entrar, tive uma sensação de já ter vivido aquilo."
+    }
+  ]
+}

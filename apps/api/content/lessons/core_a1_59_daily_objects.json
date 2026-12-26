@@ -1,0 +1,174 @@
+{
+  "title": "Inglês A1 - Objetos do dia a dia",
+  "theme": "Objetos",
+  "objective": "Dar nome às coisas que você usa todo dia.",
+  "level": 1,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "my phone",
+        "phrase_pt": "meu celular",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "meu"
+          },
+          {
+            "en": "phone",
+            "pt": "celular"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my keys",
+        "phrase_pt": "minhas chaves",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "minhas"
+          },
+          {
+            "en": "keys",
+            "pt": "chaves"
+          }
+        ]
+      },
+      {
+        "phrase_en": "my wallet",
+        "phrase_pt": "minha carteira",
+        "word_by_word": [
+          {
+            "en": "my",
+            "pt": "minha"
+          },
+          {
+            "en": "wallet",
+            "pt": "carteira"
+          }
+        ]
+      },
+      {
+        "phrase_en": "an umbrella",
+        "phrase_pt": "um guarda-chuva",
+        "word_by_word": [
+          {
+            "en": "an",
+            "pt": "um"
+          },
+          {
+            "en": "umbrella",
+            "pt": "guarda-chuva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a pen",
+        "phrase_pt": "uma caneta",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "pen",
+            "pt": "caneta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a bag",
+        "phrase_pt": "uma bolsa",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "uma"
+          },
+          {
+            "en": "bag",
+            "pt": "bolsa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a watch",
+        "phrase_pt": "um relógio de pulso",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "watch",
+            "pt": "relógio de pulso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a computer",
+        "phrase_pt": "um computador",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "computer",
+            "pt": "computador"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "my phone",
+      "word_pt": "meu celular",
+      "example_sentence_en": "Where is my phone?",
+      "example_sentence_pt": "Onde está o meu celular?"
+    },
+    {
+      "word_en": "my keys",
+      "word_pt": "minhas chaves",
+      "example_sentence_en": "I cannot find my keys.",
+      "example_sentence_pt": "Não consigo achar as minhas chaves."
+    },
+    {
+      "word_en": "my wallet",
+      "word_pt": "minha carteira",
+      "example_sentence_en": "My wallet is in the car.",
+      "example_sentence_pt": "Minha carteira está no carro."
+    },
+    {
+      "word_en": "an umbrella",
+      "word_pt": "um guarda-chuva",
+      "example_sentence_en": "Do you have an umbrella?",
+      "example_sentence_pt": "Você tem um guarda-chuva?"
+    },
+    {
+      "word_en": "a pen",
+      "word_pt": "uma caneta",
+      "example_sentence_en": "Can I use a pen, please?",
+      "example_sentence_pt": "Posso usar uma caneta, por favor?"
+    },
+    {
+      "word_en": "a bag",
+      "word_pt": "uma bolsa",
+      "example_sentence_en": "She has a bag in her hand.",
+      "example_sentence_pt": "Ela está com uma bolsa na mão."
+    },
+    {
+      "word_en": "a watch",
+      "word_pt": "um relógio de pulso",
+      "example_sentence_en": "He wears a watch every day.",
+      "example_sentence_pt": "Ele usa um relógio de pulso todo dia."
+    },
+    {
+      "word_en": "a computer",
+      "word_pt": "um computador",
+      "example_sentence_en": "I work on a computer.",
+      "example_sentence_pt": "Eu trabalho em um computador."
+    }
+  ]
+}

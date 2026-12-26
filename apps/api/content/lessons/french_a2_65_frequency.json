@@ -1,0 +1,178 @@
+{
+  "title": "Francês A2 - Sempre, às vezes, nunca",
+  "theme": "Frequência",
+  "objective": "Dizer com que frequência você faz algo.",
+  "level": 3,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Je mange toujours à midi",
+        "phrase_pt": "Eu sempre como ao meio-dia",
+        "word_by_word": [
+          {
+            "en": "Je mange",
+            "pt": "eu como"
+          },
+          {
+            "en": "toujours",
+            "pt": "sempre"
+          },
+          {
+            "en": "à midi",
+            "pt": "ao meio-dia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Il oublie souvent",
+        "phrase_pt": "Ele esquece muitas vezes",
+        "word_by_word": [
+          {
+            "en": "Il oublie",
+            "pt": "ele esquece"
+          },
+          {
+            "en": "souvent",
+            "pt": "muitas vezes"
+          }
+        ]
+      },
+      {
+        "phrase_en": "parfois le soir",
+        "phrase_pt": "às vezes à noite",
+        "word_by_word": [
+          {
+            "en": "parfois",
+            "pt": "às vezes"
+          },
+          {
+            "en": "le soir",
+            "pt": "à noite"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je ne bois jamais de café",
+        "phrase_pt": "Eu nunca tomo café",
+        "word_by_word": [
+          {
+            "en": "Je ne bois jamais",
+            "pt": "eu nunca bebo"
+          },
+          {
+            "en": "de café",
+            "pt": "café"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une fois par semaine",
+        "phrase_pt": "uma vez por semana",
+        "word_by_word": [
+          {
+            "en": "une fois",
+            "pt": "uma vez"
+          },
+          {
+            "en": "par semaine",
+            "pt": "por semana"
+          }
+        ]
+      },
+      {
+        "phrase_en": "tous les matins",
+        "phrase_pt": "todas as manhãs",
+        "word_by_word": [
+          {
+            "en": "tous",
+            "pt": "todas"
+          },
+          {
+            "en": "les matins",
+            "pt": "as manhãs"
+          }
+        ]
+      },
+      {
+        "phrase_en": "de temps en temps",
+        "phrase_pt": "de vez em quando",
+        "word_by_word": [
+          {
+            "en": "de temps",
+            "pt": "de tempo"
+          },
+          {
+            "en": "en temps",
+            "pt": "em tempo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "presque jamais",
+        "phrase_pt": "quase nunca",
+        "word_by_word": [
+          {
+            "en": "presque",
+            "pt": "quase"
+          },
+          {
+            "en": "jamais",
+            "pt": "nunca"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Je mange toujours à midi",
+      "word_pt": "Eu sempre como ao meio-dia",
+      "example_sentence_en": "Je mange toujours à midi avec mes collègues.",
+      "example_sentence_pt": "Eu sempre como ao meio-dia com os meus colegas."
+    },
+    {
+      "word_en": "Il oublie souvent",
+      "word_pt": "Ele esquece muitas vezes",
+      "example_sentence_en": "Il oublie souvent son téléphone.",
+      "example_sentence_pt": "Ele esquece muitas vezes o celular."
+    },
+    {
+      "word_en": "parfois le soir",
+      "word_pt": "às vezes à noite",
+      "example_sentence_en": "Nous sortons parfois le soir.",
+      "example_sentence_pt": "Nós saímos às vezes à noite."
+    },
+    {
+      "word_en": "Je ne bois jamais de café",
+      "word_pt": "Eu nunca tomo café",
+      "example_sentence_en": "Je ne bois jamais de café après midi.",
+      "example_sentence_pt": "Eu nunca tomo café depois do meio-dia."
+    },
+    {
+      "word_en": "une fois par semaine",
+      "word_pt": "uma vez por semana",
+      "example_sentence_en": "Je nage une fois par semaine.",
+      "example_sentence_pt": "Eu nado uma vez por semana."
+    },
+    {
+      "word_en": "tous les matins",
+      "word_pt": "todas as manhãs",
+      "example_sentence_en": "Elle court tous les matins.",
+      "example_sentence_pt": "Ela corre todas as manhãs."
+    },
+    {
+      "word_en": "de temps en temps",
+      "word_pt": "de vez em quando",
+      "example_sentence_en": "On mange au restaurant de temps en temps.",
+      "example_sentence_pt": "A gente come no restaurante de vez em quando."
+    },
+    {
+      "word_en": "presque jamais",
+      "word_pt": "quase nunca",
+      "example_sentence_en": "Je ne regarde presque jamais la télé.",
+      "example_sentence_pt": "Eu quase nunca vejo televisão."
+    }
+  ]
+}

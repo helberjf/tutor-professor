@@ -1,0 +1,170 @@
+{
+  "title": "Francês A1 - Respostas curtas",
+  "theme": "Respostas curtas",
+  "objective": "Responder sem precisar de uma frase longa.",
+  "level": 1,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Oui, bien sûr",
+        "phrase_pt": "Sim, claro",
+        "word_by_word": [
+          {
+            "en": "Oui",
+            "pt": "sim"
+          },
+          {
+            "en": "bien sûr",
+            "pt": "claro"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Non, merci",
+        "phrase_pt": "Não, obrigado",
+        "word_by_word": [
+          {
+            "en": "Non",
+            "pt": "não"
+          },
+          {
+            "en": "merci",
+            "pt": "obrigado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Peut-être",
+        "phrase_pt": "Talvez",
+        "word_by_word": [
+          {
+            "en": "Peut-être",
+            "pt": "talvez"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pas de problème",
+        "phrase_pt": "Sem problema",
+        "word_by_word": [
+          {
+            "en": "Pas de",
+            "pt": "sem"
+          },
+          {
+            "en": "problème",
+            "pt": "problema"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Je crois que oui",
+        "phrase_pt": "Eu acho que sim",
+        "word_by_word": [
+          {
+            "en": "Je crois",
+            "pt": "eu acho"
+          },
+          {
+            "en": "que oui",
+            "pt": "que sim"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Pas encore",
+        "phrase_pt": "Ainda não",
+        "word_by_word": [
+          {
+            "en": "Pas",
+            "pt": "não"
+          },
+          {
+            "en": "encore",
+            "pt": "ainda"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Avec du sucre ?",
+        "phrase_pt": "Com açúcar?",
+        "word_by_word": [
+          {
+            "en": "Avec",
+            "pt": "com"
+          },
+          {
+            "en": "du sucre",
+            "pt": "açúcar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Tout de suite",
+        "phrase_pt": "Agora mesmo",
+        "word_by_word": [
+          {
+            "en": "Tout",
+            "pt": "tudo"
+          },
+          {
+            "en": "de suite",
+            "pt": "em seguida"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Oui, bien sûr",
+      "word_pt": "Sim, claro",
+      "example_sentence_en": "Tu viens ? Oui, bien sûr.",
+      "example_sentence_pt": "Você vem? Sim, claro."
+    },
+    {
+      "word_en": "Non, merci",
+      "word_pt": "Não, obrigado",
+      "example_sentence_en": "Encore du riz ? Non, merci.",
+      "example_sentence_pt": "Mais arroz? Não, obrigado."
+    },
+    {
+      "word_en": "Peut-être",
+      "word_pt": "Talvez",
+      "example_sentence_en": "Peut-être, je ne suis pas sûr.",
+      "example_sentence_pt": "Talvez, não tenho certeza."
+    },
+    {
+      "word_en": "Pas de problème",
+      "word_pt": "Sem problema",
+      "example_sentence_en": "Tu es en retard ? Pas de problème.",
+      "example_sentence_pt": "Você está atrasado? Sem problema."
+    },
+    {
+      "word_en": "Je crois que oui",
+      "word_pt": "Eu acho que sim",
+      "example_sentence_en": "C'est ouvert ? Je crois que oui.",
+      "example_sentence_pt": "Está aberto? Eu acho que sim."
+    },
+    {
+      "word_en": "Pas encore",
+      "word_pt": "Ainda não",
+      "example_sentence_en": "Tu as fini ? Pas encore.",
+      "example_sentence_pt": "Você terminou? Ainda não."
+    },
+    {
+      "word_en": "Avec du sucre ?",
+      "word_pt": "Com açúcar?",
+      "example_sentence_en": "Un café ? Avec du sucre ?",
+      "example_sentence_pt": "Um café? Com açúcar?"
+    },
+    {
+      "word_en": "Tout de suite",
+      "word_pt": "Agora mesmo",
+      "example_sentence_en": "J'arrive tout de suite.",
+      "example_sentence_pt": "Estou indo agora mesmo."
+    }
+  ]
+}

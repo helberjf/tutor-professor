@@ -1,0 +1,186 @@
+{
+  "title": "Francês C2 - Fórmulas fixas",
+  "theme": "Fórmulas fixas",
+  "objective": "Dominar expressões que guardam formas antigas do francês.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "Advienne que pourra",
+        "phrase_pt": "Aconteça o que acontecer",
+        "word_by_word": [
+          {
+            "en": "Advienne",
+            "pt": "aconteça"
+          },
+          {
+            "en": "que pourra",
+            "pt": "o que puder"
+          }
+        ]
+      },
+      {
+        "phrase_en": "coûte que coûte",
+        "phrase_pt": "custe o que custar",
+        "word_by_word": [
+          {
+            "en": "coûte",
+            "pt": "custe"
+          },
+          {
+            "en": "que coûte",
+            "pt": "o que custar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ainsi soit-il",
+        "phrase_pt": "Assim seja",
+        "word_by_word": [
+          {
+            "en": "Ainsi",
+            "pt": "assim"
+          },
+          {
+            "en": "soit-il",
+            "pt": "seja"
+          }
+        ]
+      },
+      {
+        "phrase_en": "ne vous en déplaise",
+        "phrase_pt": "queira você ou não",
+        "word_by_word": [
+          {
+            "en": "ne vous",
+            "pt": "não lhe"
+          },
+          {
+            "en": "en déplaise",
+            "pt": "desagrade isso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Loin de moi l'idée de critiquer",
+        "phrase_pt": "Longe de mim criticar",
+        "word_by_word": [
+          {
+            "en": "Loin de moi",
+            "pt": "longe de mim"
+          },
+          {
+            "en": "l'idée",
+            "pt": "a ideia"
+          },
+          {
+            "en": "de critiquer",
+            "pt": "de criticar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "à mon corps défendant",
+        "phrase_pt": "contra a minha vontade",
+        "word_by_word": [
+          {
+            "en": "à mon",
+            "pt": "a meu"
+          },
+          {
+            "en": "corps",
+            "pt": "corpo"
+          },
+          {
+            "en": "défendant",
+            "pt": "defendendo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "sans coup férir",
+        "phrase_pt": "sem a menor dificuldade",
+        "word_by_word": [
+          {
+            "en": "sans",
+            "pt": "sem"
+          },
+          {
+            "en": "coup",
+            "pt": "golpe"
+          },
+          {
+            "en": "férir",
+            "pt": "desferir"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Vaille que vaille",
+        "phrase_pt": "Aos trancos e barrancos",
+        "word_by_word": [
+          {
+            "en": "Vaille",
+            "pt": "valha"
+          },
+          {
+            "en": "que vaille",
+            "pt": "o que valer"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "Advienne que pourra",
+      "word_pt": "Aconteça o que acontecer",
+      "example_sentence_en": "J'ai fait de mon mieux, advienne que pourra.",
+      "example_sentence_pt": "Eu fiz o melhor que pude, aconteça o que acontecer."
+    },
+    {
+      "word_en": "coûte que coûte",
+      "word_pt": "custe o que custar",
+      "example_sentence_en": "Il veut gagner coûte que coûte.",
+      "example_sentence_pt": "Ele quer ganhar custe o que custar."
+    },
+    {
+      "word_en": "Ainsi soit-il",
+      "word_pt": "Assim seja",
+      "example_sentence_en": "Puisque tout est décidé, ainsi soit-il.",
+      "example_sentence_pt": "Já que tudo está decidido, assim seja."
+    },
+    {
+      "word_en": "ne vous en déplaise",
+      "word_pt": "queira você ou não",
+      "example_sentence_en": "Il a raison, ne vous en déplaise.",
+      "example_sentence_pt": "Ele tem razão, queira você ou não."
+    },
+    {
+      "word_en": "Loin de moi l'idée de critiquer",
+      "word_pt": "Longe de mim criticar",
+      "example_sentence_en": "Loin de moi l'idée de critiquer, mais il manque une source.",
+      "example_sentence_pt": "Longe de mim criticar, mas falta uma fonte."
+    },
+    {
+      "word_en": "à mon corps défendant",
+      "word_pt": "contra a minha vontade",
+      "example_sentence_en": "J'ai signé à mon corps défendant.",
+      "example_sentence_pt": "Eu assinei contra a minha vontade."
+    },
+    {
+      "word_en": "sans coup férir",
+      "word_pt": "sem a menor dificuldade",
+      "example_sentence_en": "Ils ont remporté le marché sans coup férir.",
+      "example_sentence_pt": "Eles ganharam a licitação sem a menor dificuldade."
+    },
+    {
+      "word_en": "Vaille que vaille",
+      "word_pt": "Aos trancos e barrancos",
+      "example_sentence_en": "Vaille que vaille, l'atelier a survécu.",
+      "example_sentence_pt": "Aos trancos e barrancos, a oficina sobreviveu."
+    }
+  ]
+}

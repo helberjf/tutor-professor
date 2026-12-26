@@ -1,0 +1,178 @@
+{
+  "title": "Francês B1 - Saúde e bem-estar",
+  "theme": "Bem-estar",
+  "objective": "Falar de hábitos saudáveis.",
+  "level": 6,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "dormir suffisamment",
+        "phrase_pt": "dormir o suficiente",
+        "word_by_word": [
+          {
+            "en": "dormir",
+            "pt": "dormir"
+          },
+          {
+            "en": "suffisamment",
+            "pt": "suficientemente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "manger équilibré",
+        "phrase_pt": "comer de forma equilibrada",
+        "word_by_word": [
+          {
+            "en": "manger",
+            "pt": "comer"
+          },
+          {
+            "en": "équilibré",
+            "pt": "equilibrado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "rester en forme",
+        "phrase_pt": "manter a forma",
+        "word_by_word": [
+          {
+            "en": "rester",
+            "pt": "ficar"
+          },
+          {
+            "en": "en forme",
+            "pt": "em forma"
+          }
+        ]
+      },
+      {
+        "phrase_en": "arrêter de fumer",
+        "phrase_pt": "parar de fumar",
+        "word_by_word": [
+          {
+            "en": "arrêter",
+            "pt": "parar"
+          },
+          {
+            "en": "de fumer",
+            "pt": "de fumar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "respirer profondément",
+        "phrase_pt": "respirar fundo",
+        "word_by_word": [
+          {
+            "en": "respirer",
+            "pt": "respirar"
+          },
+          {
+            "en": "profondément",
+            "pt": "profundamente"
+          }
+        ]
+      },
+      {
+        "phrase_en": "être sous pression",
+        "phrase_pt": "estar sob pressão",
+        "word_by_word": [
+          {
+            "en": "être",
+            "pt": "estar"
+          },
+          {
+            "en": "sous pression",
+            "pt": "sob pressão"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre soin de soi",
+        "phrase_pt": "cuidar de si mesmo",
+        "word_by_word": [
+          {
+            "en": "prendre soin",
+            "pt": "tomar cuidado"
+          },
+          {
+            "en": "de soi",
+            "pt": "de si"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Ça me fait du bien",
+        "phrase_pt": "Isso me faz bem",
+        "word_by_word": [
+          {
+            "en": "Ça",
+            "pt": "isso"
+          },
+          {
+            "en": "me fait",
+            "pt": "me faz"
+          },
+          {
+            "en": "du bien",
+            "pt": "bem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "dormir suffisamment",
+      "word_pt": "dormir o suficiente",
+      "example_sentence_en": "Il est essentiel de dormir suffisamment.",
+      "example_sentence_pt": "É essencial dormir o suficiente."
+    },
+    {
+      "word_en": "manger équilibré",
+      "word_pt": "comer de forma equilibrada",
+      "example_sentence_en": "J'essaie de manger équilibré la semaine.",
+      "example_sentence_pt": "Eu tento comer de forma equilibrada durante a semana."
+    },
+    {
+      "word_en": "rester en forme",
+      "word_pt": "manter a forma",
+      "example_sentence_en": "Il marche beaucoup pour rester en forme.",
+      "example_sentence_pt": "Ele anda muito para manter a forma."
+    },
+    {
+      "word_en": "arrêter de fumer",
+      "word_pt": "parar de fumar",
+      "example_sentence_en": "Mon père a réussi à arrêter de fumer.",
+      "example_sentence_pt": "Meu pai conseguiu parar de fumar."
+    },
+    {
+      "word_en": "respirer profondément",
+      "word_pt": "respirar fundo",
+      "example_sentence_en": "Fermez les yeux pour respirer profondément.",
+      "example_sentence_pt": "Feche os olhos para respirar fundo."
+    },
+    {
+      "word_en": "être sous pression",
+      "word_pt": "estar sob pressão",
+      "example_sentence_en": "C'est fatigant d'être sous pression tout le temps.",
+      "example_sentence_pt": "É cansativo estar sob pressão o tempo todo."
+    },
+    {
+      "word_en": "prendre soin de soi",
+      "word_pt": "cuidar de si mesmo",
+      "example_sentence_en": "C'est important de prendre soin de soi.",
+      "example_sentence_pt": "É importante cuidar de si mesmo."
+    },
+    {
+      "word_en": "Ça me fait du bien",
+      "word_pt": "Isso me faz bem",
+      "example_sentence_en": "Je nage le matin, ça me fait du bien.",
+      "example_sentence_pt": "Eu nado de manhã, isso me faz bem."
+    }
+  ]
+}

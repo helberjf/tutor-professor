@@ -1,0 +1,194 @@
+{
+  "title": "Inglês A2 - No hotel",
+  "theme": "Hotel",
+  "objective": "Resolver a sua estadia em um hotel.",
+  "level": 4,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "I booked a room",
+        "phrase_pt": "Eu reservei um quarto",
+        "word_by_word": [
+          {
+            "en": "I booked",
+            "pt": "eu reservei"
+          },
+          {
+            "en": "a room",
+            "pt": "um quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a double room",
+        "phrase_pt": "um quarto de casal",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "double",
+            "pt": "duplo"
+          },
+          {
+            "en": "room",
+            "pt": "quarto"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Is breakfast included?",
+        "phrase_pt": "O café da manhã está incluído?",
+        "word_by_word": [
+          {
+            "en": "Is",
+            "pt": "está"
+          },
+          {
+            "en": "breakfast",
+            "pt": "o café da manhã"
+          },
+          {
+            "en": "included",
+            "pt": "incluído"
+          }
+        ]
+      },
+      {
+        "phrase_en": "My key does not work",
+        "phrase_pt": "Minha chave não funciona",
+        "word_by_word": [
+          {
+            "en": "My key",
+            "pt": "minha chave"
+          },
+          {
+            "en": "does not work",
+            "pt": "não funciona"
+          }
+        ]
+      },
+      {
+        "phrase_en": "What is the wifi password?",
+        "phrase_pt": "Qual é a senha do wi-fi?",
+        "word_by_word": [
+          {
+            "en": "What is",
+            "pt": "qual é"
+          },
+          {
+            "en": "the wifi password",
+            "pt": "a senha do wi-fi"
+          }
+        ]
+      },
+      {
+        "phrase_en": "on the third floor",
+        "phrase_pt": "no terceiro andar",
+        "word_by_word": [
+          {
+            "en": "on",
+            "pt": "em"
+          },
+          {
+            "en": "the third",
+            "pt": "o terceiro"
+          },
+          {
+            "en": "floor",
+            "pt": "andar"
+          }
+        ]
+      },
+      {
+        "phrase_en": "I would like to check out",
+        "phrase_pt": "Eu gostaria de fazer o check-out",
+        "word_by_word": [
+          {
+            "en": "I would like to",
+            "pt": "eu gostaria de"
+          },
+          {
+            "en": "check out",
+            "pt": "fazer o check-out"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Can I leave my bags here?",
+        "phrase_pt": "Posso deixar minhas malas aqui?",
+        "word_by_word": [
+          {
+            "en": "Can I",
+            "pt": "posso"
+          },
+          {
+            "en": "leave",
+            "pt": "deixar"
+          },
+          {
+            "en": "my bags",
+            "pt": "minhas malas"
+          },
+          {
+            "en": "here",
+            "pt": "aqui"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "I booked a room",
+      "word_pt": "Eu reservei um quarto",
+      "example_sentence_en": "Good evening. I booked a room for two nights.",
+      "example_sentence_pt": "Boa noite. Eu reservei um quarto para duas noites."
+    },
+    {
+      "word_en": "a double room",
+      "word_pt": "um quarto de casal",
+      "example_sentence_en": "We would like a double room.",
+      "example_sentence_pt": "Nós gostaríamos de um quarto de casal."
+    },
+    {
+      "word_en": "Is breakfast included?",
+      "word_pt": "O café da manhã está incluído?",
+      "example_sentence_en": "Is breakfast included in the price?",
+      "example_sentence_pt": "O café da manhã está incluído no preço?"
+    },
+    {
+      "word_en": "My key does not work",
+      "word_pt": "Minha chave não funciona",
+      "example_sentence_en": "Sorry, my key does not work.",
+      "example_sentence_pt": "Desculpe, minha chave não funciona."
+    },
+    {
+      "word_en": "What is the wifi password?",
+      "word_pt": "Qual é a senha do wi-fi?",
+      "example_sentence_en": "Excuse me, what is the wifi password?",
+      "example_sentence_pt": "Com licença, qual é a senha do wi-fi?"
+    },
+    {
+      "word_en": "on the third floor",
+      "word_pt": "no terceiro andar",
+      "example_sentence_en": "Your room is on the third floor.",
+      "example_sentence_pt": "Seu quarto fica no terceiro andar."
+    },
+    {
+      "word_en": "I would like to check out",
+      "word_pt": "Eu gostaria de fazer o check-out",
+      "example_sentence_en": "Good morning, I would like to check out.",
+      "example_sentence_pt": "Bom dia, eu gostaria de fazer o check-out."
+    },
+    {
+      "word_en": "Can I leave my bags here?",
+      "word_pt": "Posso deixar minhas malas aqui?",
+      "example_sentence_en": "Can I leave my bags here until noon?",
+      "example_sentence_pt": "Posso deixar minhas malas aqui até o meio-dia?"
+    }
+  ]
+}

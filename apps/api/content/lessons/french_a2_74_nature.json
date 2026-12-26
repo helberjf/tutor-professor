@@ -1,0 +1,182 @@
+{
+  "title": "Francês A2 - Natureza e passeios",
+  "theme": "Natureza",
+  "objective": "Descrever paisagens e passeios.",
+  "level": 4,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "se promener en forêt",
+        "phrase_pt": "passear na floresta",
+        "word_by_word": [
+          {
+            "en": "se promener",
+            "pt": "passear"
+          },
+          {
+            "en": "en forêt",
+            "pt": "na floresta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "au bord du lac",
+        "phrase_pt": "à beira do lago",
+        "word_by_word": [
+          {
+            "en": "au bord",
+            "pt": "à beira"
+          },
+          {
+            "en": "du lac",
+            "pt": "do lago"
+          }
+        ]
+      },
+      {
+        "phrase_en": "monter en haut de la montagne",
+        "phrase_pt": "subir ao topo da montanha",
+        "word_by_word": [
+          {
+            "en": "monter",
+            "pt": "subir"
+          },
+          {
+            "en": "en haut",
+            "pt": "ao alto"
+          },
+          {
+            "en": "de la montagne",
+            "pt": "da montanha"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un coucher de soleil",
+        "phrase_pt": "um pôr do sol",
+        "word_by_word": [
+          {
+            "en": "un coucher",
+            "pt": "um pôr"
+          },
+          {
+            "en": "de soleil",
+            "pt": "do sol"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le long de la rivière",
+        "phrase_pt": "ao longo do rio",
+        "word_by_word": [
+          {
+            "en": "le long",
+            "pt": "ao longo"
+          },
+          {
+            "en": "de la rivière",
+            "pt": "do rio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Regarde les étoiles !",
+        "phrase_pt": "Olhe as estrelas!",
+        "word_by_word": [
+          {
+            "en": "Regarde",
+            "pt": "olhe"
+          },
+          {
+            "en": "les étoiles",
+            "pt": "as estrelas"
+          }
+        ]
+      },
+      {
+        "phrase_en": "planter des arbres",
+        "phrase_pt": "plantar árvores",
+        "word_by_word": [
+          {
+            "en": "planter",
+            "pt": "plantar"
+          },
+          {
+            "en": "des arbres",
+            "pt": "árvores"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un beau paysage",
+        "phrase_pt": "uma bela paisagem",
+        "word_by_word": [
+          {
+            "en": "un",
+            "pt": "uma"
+          },
+          {
+            "en": "beau",
+            "pt": "bela"
+          },
+          {
+            "en": "paysage",
+            "pt": "paisagem"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "se promener en forêt",
+      "word_pt": "passear na floresta",
+      "example_sentence_en": "C'est agréable de se promener en forêt.",
+      "example_sentence_pt": "É gostoso passear na floresta."
+    },
+    {
+      "word_en": "au bord du lac",
+      "word_pt": "à beira do lago",
+      "example_sentence_en": "Nous avons mangé au bord du lac.",
+      "example_sentence_pt": "Nós comemos à beira do lago."
+    },
+    {
+      "word_en": "monter en haut de la montagne",
+      "word_pt": "subir ao topo da montanha",
+      "example_sentence_en": "Il faut trois heures pour monter en haut de la montagne.",
+      "example_sentence_pt": "São precisas três horas para subir ao topo da montanha."
+    },
+    {
+      "word_en": "un coucher de soleil",
+      "word_pt": "um pôr do sol",
+      "example_sentence_en": "On a vu un coucher de soleil magnifique.",
+      "example_sentence_pt": "A gente viu um pôr do sol magnífico."
+    },
+    {
+      "word_en": "le long de la rivière",
+      "word_pt": "ao longo do rio",
+      "example_sentence_en": "Je cours le long de la rivière le matin.",
+      "example_sentence_pt": "Eu corro ao longo do rio de manhã."
+    },
+    {
+      "word_en": "Regarde les étoiles !",
+      "word_pt": "Olhe as estrelas!",
+      "example_sentence_en": "Il n'y a pas de nuages. Regarde les étoiles !",
+      "example_sentence_pt": "Não há nuvens. Olhe as estrelas!"
+    },
+    {
+      "word_en": "planter des arbres",
+      "word_pt": "plantar árvores",
+      "example_sentence_en": "L'école va planter des arbres.",
+      "example_sentence_pt": "A escola vai plantar árvores."
+    },
+    {
+      "word_en": "un beau paysage",
+      "word_pt": "uma bela paisagem",
+      "example_sentence_en": "C'est vraiment un beau paysage.",
+      "example_sentence_pt": "É realmente uma bela paisagem."
+    }
+  ]
+}

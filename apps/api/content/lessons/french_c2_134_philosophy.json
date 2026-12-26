@@ -1,0 +1,190 @@
+{
+  "title": "Francês C2 - Ética e argumentação",
+  "theme": "Filosofia",
+  "objective": "Sustentar um raciocínio abstrato.",
+  "level": 10,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "une question de principe",
+        "phrase_pt": "uma questão de princípio",
+        "word_by_word": [
+          {
+            "en": "une question",
+            "pt": "uma questão"
+          },
+          {
+            "en": "de principe",
+            "pt": "de princípio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "La fin justifie les moyens",
+        "phrase_pt": "O fim justifica os meios",
+        "word_by_word": [
+          {
+            "en": "La fin",
+            "pt": "o fim"
+          },
+          {
+            "en": "justifie",
+            "pt": "justifica"
+          },
+          {
+            "en": "les moyens",
+            "pt": "os meios"
+          }
+        ]
+      },
+      {
+        "phrase_en": "le libre arbitre",
+        "phrase_pt": "o livre-arbítrio",
+        "word_by_word": [
+          {
+            "en": "le",
+            "pt": "o"
+          },
+          {
+            "en": "libre",
+            "pt": "livre"
+          },
+          {
+            "en": "arbitre",
+            "pt": "arbítrio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une pente glissante",
+        "phrase_pt": "um caminho perigoso",
+        "word_by_word": [
+          {
+            "en": "une pente",
+            "pt": "uma ladeira"
+          },
+          {
+            "en": "glissante",
+            "pt": "escorregadia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "Cela va de soi",
+        "phrase_pt": "Isso é evidente",
+        "word_by_word": [
+          {
+            "en": "Cela",
+            "pt": "isso"
+          },
+          {
+            "en": "va",
+            "pt": "vai"
+          },
+          {
+            "en": "de soi",
+            "pt": "por si"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un raisonnement par l'absurde",
+        "phrase_pt": "um raciocínio por absurdo",
+        "word_by_word": [
+          {
+            "en": "un raisonnement",
+            "pt": "um raciocínio"
+          },
+          {
+            "en": "par l'absurde",
+            "pt": "pelo absurdo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "une arme à double tranchant",
+        "phrase_pt": "uma arma de dois gumes",
+        "word_by_word": [
+          {
+            "en": "une arme",
+            "pt": "uma arma"
+          },
+          {
+            "en": "à double",
+            "pt": "de duplo"
+          },
+          {
+            "en": "tranchant",
+            "pt": "gume"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un cas de conscience",
+        "phrase_pt": "um dilema de consciência",
+        "word_by_word": [
+          {
+            "en": "un cas",
+            "pt": "um caso"
+          },
+          {
+            "en": "de conscience",
+            "pt": "de consciência"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "une question de principe",
+      "word_pt": "uma questão de princípio",
+      "example_sentence_en": "Pour elle, c'est une question de principe.",
+      "example_sentence_pt": "Para ela, é uma questão de princípio."
+    },
+    {
+      "word_en": "La fin justifie les moyens",
+      "word_pt": "O fim justifica os meios",
+      "example_sentence_en": "Certains pensent que la fin justifie les moyens.",
+      "example_sentence_pt": "Alguns pensam que o fim justifica os meios."
+    },
+    {
+      "word_en": "le libre arbitre",
+      "word_pt": "o livre-arbítrio",
+      "example_sentence_en": "Croyez-vous que le libre arbitre existe ?",
+      "example_sentence_pt": "Vocês acreditam que o livre-arbítrio existe?"
+    },
+    {
+      "word_en": "une pente glissante",
+      "word_pt": "um caminho perigoso",
+      "example_sentence_en": "Interdire ce mot, c'est une pente glissante.",
+      "example_sentence_pt": "Proibir esta palavra é um caminho perigoso."
+    },
+    {
+      "word_en": "Cela va de soi",
+      "word_pt": "Isso é evidente",
+      "example_sentence_en": "Faut-il le remercier ? Cela va de soi.",
+      "example_sentence_pt": "É preciso agradecer a ele? Isso é evidente."
+    },
+    {
+      "word_en": "un raisonnement par l'absurde",
+      "word_pt": "um raciocínio por absurdo",
+      "example_sentence_en": "Il propose un raisonnement par l'absurde.",
+      "example_sentence_pt": "Ele propõe um raciocínio por absurdo."
+    },
+    {
+      "word_en": "une arme à double tranchant",
+      "word_pt": "uma arma de dois gumes",
+      "example_sentence_en": "La célébrité est une arme à double tranchant.",
+      "example_sentence_pt": "A fama é uma arma de dois gumes."
+    },
+    {
+      "word_en": "un cas de conscience",
+      "word_pt": "um dilema de consciência",
+      "example_sentence_en": "Refuser d'obéir lui pose un cas de conscience.",
+      "example_sentence_pt": "Recusar-se a obedecer lhe traz um dilema de consciência."
+    }
+  ]
+}

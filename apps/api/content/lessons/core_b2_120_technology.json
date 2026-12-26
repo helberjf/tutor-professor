@@ -1,0 +1,182 @@
+{
+  "title": "Inglês B2 - Tecnologia no dia a dia",
+  "theme": "Tecnologia",
+  "objective": "Conversar sobre sistemas, dados e inovação.",
+  "level": 7,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "artificial intelligence",
+        "phrase_pt": "inteligência artificial",
+        "word_by_word": [
+          {
+            "en": "artificial",
+            "pt": "artificial"
+          },
+          {
+            "en": "intelligence",
+            "pt": "inteligência"
+          }
+        ]
+      },
+      {
+        "phrase_en": "back up your files",
+        "phrase_pt": "fazer backup dos seus arquivos",
+        "word_by_word": [
+          {
+            "en": "back up",
+            "pt": "fazer cópia de segurança"
+          },
+          {
+            "en": "your files",
+            "pt": "dos seus arquivos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a data breach",
+        "phrase_pt": "um vazamento de dados",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "data",
+            "pt": "de dados"
+          },
+          {
+            "en": "breach",
+            "pt": "vazamento"
+          }
+        ]
+      },
+      {
+        "phrase_en": "The system crashed",
+        "phrase_pt": "O sistema caiu",
+        "word_by_word": [
+          {
+            "en": "The system",
+            "pt": "o sistema"
+          },
+          {
+            "en": "crashed",
+            "pt": "caiu"
+          }
+        ]
+      },
+      {
+        "phrase_en": "user-friendly",
+        "phrase_pt": "fácil de usar",
+        "word_by_word": [
+          {
+            "en": "user",
+            "pt": "usuário"
+          },
+          {
+            "en": "friendly",
+            "pt": "amigável"
+          }
+        ]
+      },
+      {
+        "phrase_en": "cutting-edge technology",
+        "phrase_pt": "tecnologia de ponta",
+        "word_by_word": [
+          {
+            "en": "cutting-edge",
+            "pt": "de ponta"
+          },
+          {
+            "en": "technology",
+            "pt": "tecnologia"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a steep learning curve",
+        "phrase_pt": "um aprendizado difícil no começo",
+        "word_by_word": [
+          {
+            "en": "a steep",
+            "pt": "uma íngreme"
+          },
+          {
+            "en": "learning",
+            "pt": "de aprendizado"
+          },
+          {
+            "en": "curve",
+            "pt": "curva"
+          }
+        ]
+      },
+      {
+        "phrase_en": "go off the grid",
+        "phrase_pt": "desconectar-se de tudo",
+        "word_by_word": [
+          {
+            "en": "go off",
+            "pt": "sair de"
+          },
+          {
+            "en": "the grid",
+            "pt": "a rede"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "artificial intelligence",
+      "word_pt": "inteligência artificial",
+      "example_sentence_en": "Artificial intelligence is changing many jobs.",
+      "example_sentence_pt": "A inteligência artificial está mudando muitos empregos."
+    },
+    {
+      "word_en": "back up your files",
+      "word_pt": "fazer backup dos seus arquivos",
+      "example_sentence_en": "Remember to back up your files every week.",
+      "example_sentence_pt": "Lembre-se de fazer backup dos seus arquivos toda semana."
+    },
+    {
+      "word_en": "a data breach",
+      "word_pt": "um vazamento de dados",
+      "example_sentence_en": "The bank suffered a data breach.",
+      "example_sentence_pt": "O banco sofreu um vazamento de dados."
+    },
+    {
+      "word_en": "The system crashed",
+      "word_pt": "O sistema caiu",
+      "example_sentence_en": "The system crashed during the sale.",
+      "example_sentence_pt": "O sistema caiu durante a promoção."
+    },
+    {
+      "word_en": "user-friendly",
+      "word_pt": "fácil de usar",
+      "example_sentence_en": "The new version is much more user-friendly.",
+      "example_sentence_pt": "A nova versão é muito mais fácil de usar."
+    },
+    {
+      "word_en": "cutting-edge technology",
+      "word_pt": "tecnologia de ponta",
+      "example_sentence_en": "The hospital uses cutting-edge technology.",
+      "example_sentence_pt": "O hospital usa tecnologia de ponta."
+    },
+    {
+      "word_en": "a steep learning curve",
+      "word_pt": "um aprendizado difícil no começo",
+      "example_sentence_en": "This program has a steep learning curve.",
+      "example_sentence_pt": "Este programa tem um aprendizado difícil no começo."
+    },
+    {
+      "word_en": "go off the grid",
+      "word_pt": "desconectar-se de tudo",
+      "example_sentence_en": "Every summer they go off the grid for a week.",
+      "example_sentence_pt": "Todo verão eles se desconectam de tudo por uma semana."
+    }
+  ]
+}

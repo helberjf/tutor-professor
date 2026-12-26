@@ -1,0 +1,190 @@
+{
+  "title": "Inglês C1 - Contratos e termos jurídicos",
+  "theme": "Linguagem jurídica",
+  "objective": "Reconhecer as fórmulas de um contrato.",
+  "level": 9,
+  "target_language": "English",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "in accordance with the law",
+        "phrase_pt": "de acordo com a lei",
+        "word_by_word": [
+          {
+            "en": "in accordance with",
+            "pt": "de acordo com"
+          },
+          {
+            "en": "the law",
+            "pt": "a lei"
+          }
+        ]
+      },
+      {
+        "phrase_en": "null and void",
+        "phrase_pt": "nulo e sem efeito",
+        "word_by_word": [
+          {
+            "en": "null",
+            "pt": "nulo"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "void",
+            "pt": "sem efeito"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a breach of contract",
+        "phrase_pt": "uma quebra de contrato",
+        "word_by_word": [
+          {
+            "en": "a breach",
+            "pt": "uma quebra"
+          },
+          {
+            "en": "of contract",
+            "pt": "de contrato"
+          }
+        ]
+      },
+      {
+        "phrase_en": "without prior notice",
+        "phrase_pt": "sem aviso prévio",
+        "word_by_word": [
+          {
+            "en": "without",
+            "pt": "sem"
+          },
+          {
+            "en": "prior",
+            "pt": "prévio"
+          },
+          {
+            "en": "notice",
+            "pt": "aviso"
+          }
+        ]
+      },
+      {
+        "phrase_en": "be liable for damages",
+        "phrase_pt": "responder por danos",
+        "word_by_word": [
+          {
+            "en": "be liable for",
+            "pt": "ser responsável por"
+          },
+          {
+            "en": "damages",
+            "pt": "danos"
+          }
+        ]
+      },
+      {
+        "phrase_en": "a binding agreement",
+        "phrase_pt": "um acordo com força legal",
+        "word_by_word": [
+          {
+            "en": "a",
+            "pt": "um"
+          },
+          {
+            "en": "binding",
+            "pt": "que obriga"
+          },
+          {
+            "en": "agreement",
+            "pt": "acordo"
+          }
+        ]
+      },
+      {
+        "phrase_en": "terms and conditions",
+        "phrase_pt": "termos e condições",
+        "word_by_word": [
+          {
+            "en": "terms",
+            "pt": "termos"
+          },
+          {
+            "en": "and",
+            "pt": "e"
+          },
+          {
+            "en": "conditions",
+            "pt": "condições"
+          }
+        ]
+      },
+      {
+        "phrase_en": "settle out of court",
+        "phrase_pt": "fazer um acordo extrajudicial",
+        "word_by_word": [
+          {
+            "en": "settle",
+            "pt": "chegar a um acordo"
+          },
+          {
+            "en": "out of court",
+            "pt": "fora do tribunal"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "in accordance with the law",
+      "word_pt": "de acordo com a lei",
+      "example_sentence_en": "Data is stored in accordance with the law.",
+      "example_sentence_pt": "Os dados são armazenados de acordo com a lei."
+    },
+    {
+      "word_en": "null and void",
+      "word_pt": "nulo e sem efeito",
+      "example_sentence_en": "The agreement was declared null and void.",
+      "example_sentence_pt": "O acordo foi declarado nulo e sem efeito."
+    },
+    {
+      "word_en": "a breach of contract",
+      "word_pt": "uma quebra de contrato",
+      "example_sentence_en": "Late payment is a breach of contract.",
+      "example_sentence_pt": "Pagar com atraso é uma quebra de contrato."
+    },
+    {
+      "word_en": "without prior notice",
+      "word_pt": "sem aviso prévio",
+      "example_sentence_en": "Prices may change without prior notice.",
+      "example_sentence_pt": "Os preços podem mudar sem aviso prévio."
+    },
+    {
+      "word_en": "be liable for damages",
+      "word_pt": "responder por danos",
+      "example_sentence_en": "The tenant shall be liable for damages.",
+      "example_sentence_pt": "O inquilino responderá por danos."
+    },
+    {
+      "word_en": "a binding agreement",
+      "word_pt": "um acordo com força legal",
+      "example_sentence_en": "An email can be a binding agreement.",
+      "example_sentence_pt": "Um e-mail pode ser um acordo com força legal."
+    },
+    {
+      "word_en": "terms and conditions",
+      "word_pt": "termos e condições",
+      "example_sentence_en": "Tick here to accept the terms and conditions.",
+      "example_sentence_pt": "Marque aqui para aceitar os termos e condições."
+    },
+    {
+      "word_en": "settle out of court",
+      "word_pt": "fazer um acordo extrajudicial",
+      "example_sentence_en": "Both sides chose to settle out of court.",
+      "example_sentence_pt": "Os dois lados preferiram fazer um acordo extrajudicial."
+    }
+  ]
+}

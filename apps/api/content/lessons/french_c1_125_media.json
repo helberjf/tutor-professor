@@ -1,0 +1,182 @@
+{
+  "title": "Francês C1 - Imprensa e opinião pública",
+  "theme": "Mídia",
+  "objective": "Analisar como uma notícia é contada.",
+  "level": 9,
+  "target_language": "French",
+  "content": {
+    "daily_goal": "8 frases para praticar",
+    "phrase_breakdowns": [
+      {
+        "phrase_en": "la liberté de la presse",
+        "phrase_pt": "a liberdade de imprensa",
+        "word_by_word": [
+          {
+            "en": "la liberté",
+            "pt": "a liberdade"
+          },
+          {
+            "en": "de la presse",
+            "pt": "da imprensa"
+          }
+        ]
+      },
+      {
+        "phrase_en": "un article orienté",
+        "phrase_pt": "um artigo tendencioso",
+        "word_by_word": [
+          {
+            "en": "un article",
+            "pt": "um artigo"
+          },
+          {
+            "en": "orienté",
+            "pt": "orientado"
+          }
+        ]
+      },
+      {
+        "phrase_en": "susciter la polémique",
+        "phrase_pt": "gerar polêmica",
+        "word_by_word": [
+          {
+            "en": "susciter",
+            "pt": "suscitar"
+          },
+          {
+            "en": "la polémique",
+            "pt": "a polêmica"
+          }
+        ]
+      },
+      {
+        "phrase_en": "faire couler beaucoup d'encre",
+        "phrase_pt": "dar muito o que falar",
+        "word_by_word": [
+          {
+            "en": "faire couler",
+            "pt": "fazer correr"
+          },
+          {
+            "en": "beaucoup",
+            "pt": "muita"
+          },
+          {
+            "en": "d'encre",
+            "pt": "tinta"
+          }
+        ]
+      },
+      {
+        "phrase_en": "prendre avec des pincettes",
+        "phrase_pt": "receber com cautela",
+        "word_by_word": [
+          {
+            "en": "prendre",
+            "pt": "pegar"
+          },
+          {
+            "en": "avec",
+            "pt": "com"
+          },
+          {
+            "en": "des pincettes",
+            "pt": "pinças"
+          }
+        ]
+      },
+      {
+        "phrase_en": "monter en épingle",
+        "phrase_pt": "exagerar a importância",
+        "word_by_word": [
+          {
+            "en": "monter",
+            "pt": "montar"
+          },
+          {
+            "en": "en épingle",
+            "pt": "em alfinete"
+          }
+        ]
+      },
+      {
+        "phrase_en": "passer sous silence",
+        "phrase_pt": "omitir de propósito",
+        "word_by_word": [
+          {
+            "en": "passer",
+            "pt": "passar"
+          },
+          {
+            "en": "sous silence",
+            "pt": "sob silêncio"
+          }
+        ]
+      },
+      {
+        "phrase_en": "l'opinion publique",
+        "phrase_pt": "a opinião pública",
+        "word_by_word": [
+          {
+            "en": "l'opinion",
+            "pt": "a opinião"
+          },
+          {
+            "en": "publique",
+            "pt": "pública"
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "word_en": "la liberté de la presse",
+      "word_pt": "a liberdade de imprensa",
+      "example_sentence_en": "La liberté de la presse n'est jamais acquise.",
+      "example_sentence_pt": "A liberdade de imprensa nunca está garantida."
+    },
+    {
+      "word_en": "un article orienté",
+      "word_pt": "um artigo tendencioso",
+      "example_sentence_en": "À mon sens, c'est un article orienté.",
+      "example_sentence_pt": "A meu ver, é um artigo tendencioso."
+    },
+    {
+      "word_en": "susciter la polémique",
+      "word_pt": "gerar polêmica",
+      "example_sentence_en": "Ses propos ne cessent de susciter la polémique.",
+      "example_sentence_pt": "As declarações dele não param de gerar polêmica."
+    },
+    {
+      "word_en": "faire couler beaucoup d'encre",
+      "word_pt": "dar muito o que falar",
+      "example_sentence_en": "L'affaire va faire couler beaucoup d'encre.",
+      "example_sentence_pt": "O caso vai dar muito o que falar."
+    },
+    {
+      "word_en": "prendre avec des pincettes",
+      "word_pt": "receber com cautela",
+      "example_sentence_en": "C'est une information à prendre avec des pincettes.",
+      "example_sentence_pt": "É uma informação para receber com cautela."
+    },
+    {
+      "word_en": "monter en épingle",
+      "word_pt": "exagerar a importância",
+      "example_sentence_en": "Les médias aiment monter en épingle ce genre d'incident.",
+      "example_sentence_pt": "A mídia gosta de exagerar a importância desse tipo de incidente."
+    },
+    {
+      "word_en": "passer sous silence",
+      "word_pt": "omitir de propósito",
+      "example_sentence_en": "On ne peut pas passer sous silence cet aspect.",
+      "example_sentence_pt": "Não se pode omitir de propósito este aspecto."
+    },
+    {
+      "word_en": "l'opinion publique",
+      "word_pt": "a opinião pública",
+      "example_sentence_en": "Il cherche à influencer l'opinion publique.",
+      "example_sentence_pt": "Ele procura influenciar a opinião pública."
+    }
+  ]
+}
