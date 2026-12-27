@@ -1,6 +1,6 @@
-"""Add the DVA-C03 and CLF-C02 courses with three simulados each; dry-run by default.
+"""Add the DVA-C03 and CLF-C02 courses with their simulados, plus a DVA-C03 novelties course; dry-run by default.
 
-Each course becomes a new subject that owns its simulados. The DVA-C02 course
+Each course becomes a new subject that owns its simulados, when it has any. The DVA-C02 course
 (subject 30) and the older Cloud Practitioner subject stay as they are.
 Only new rows are inserted, so undoing means deleting the ids in the report.
 Running it again is a no-op; content that differs from the catalog is refused.
@@ -40,7 +40,7 @@ class CourseSpec:
     lessons: int
     emoji: str
     description: str
-    exams: ExamSpec
+    exams: ExamSpec | None
 
 
 DVA_COURSE = CourseSpec(
@@ -58,7 +58,16 @@ CLF_COURSE = CourseSpec(
         "com 280 questões comentadas, 280 flashcards e três simulados de 65 questões. Não exige saber programar."
     ),
 )
-COURSES = (DVA_COURSE, CLF_COURSE)
+# Only what the official "Comparison of DVA-C02 and DVA-C03" page lists as additions.
+NOVELTIES_COURSE = CourseSpec(
+    content_dir=CONTENT_DIR / "dva_c03_novidades", name="DVA-C03 — Só o que mudou da DVA-C02", revision="dva-c03-new-v1",
+    lessons=11, emoji="🆕", exams=None, description=(
+        "Para quem já estudou a DVA-C02: 11 aulas somente com o que entrou na DVA-C03. Amazon Bedrock, agentes, "
+        "segurança de IA, URLs pré-assinadas, imagens no ECR, ECS, EKS, Kiro e IA em operações. "
+        "São 110 questões comentadas e 110 flashcards."
+    ),
+)
+COURSES = (DVA_COURSE, CLF_COURSE, NOVELTIES_COURSE)
 
 
 class SeedError(ValueError):
@@ -148,7 +157,8 @@ def seed_all(session: Session, *, email: str = v3.TARGET_EMAIL, child_name: str 
     for spec in COURSES:
         course = seed_course(session, subject.child_id, spec)
         report["courses"].append(course)
-        report["exams"] += seed_exams(session, subject.child_id, course["subject_id"], spec.exams)
+        if spec.exams is not None:
+            report["exams"] += seed_exams(session, subject.child_id, course["subject_id"], spec.exams)
     return report
 
 

@@ -90,8 +90,8 @@ def test_seed_only_adds_rows_and_is_idempotent() -> None:
         report = seed.seed_all(session)
         session.commit()
     require([e["status"] for e in report["exams"]] == ["created"] * 6, str(report))
-    require([c["status"] for c in report["courses"]] == ["created"] * 2, str(report))
-    dva_id, clf_id = (c["subject_id"] for c in report["courses"])
+    require([c["status"] for c in report["courses"]] == ["created"] * 3, str(report))
+    dva_id, clf_id, new_id = (c["subject_id"] for c in report["courses"])
     with Session(engine) as session:
         require(len(session.exec(select(m.Exam)).all()) == 7, "six exams join the existing one")
         for entry in report["exams"]:
@@ -104,13 +104,13 @@ def test_seed_only_adds_rows_and_is_idempotent() -> None:
             require(all(set(r.option_explanations) == set(r.options) and r.reference_url for r in rows), exam.name)
             drawn = sample_by_blueprint(rows, domains=exam.domains, count=65)
             require(len({q.id for q in drawn}) == 65, "a sitting must use the whole paper")
-        for subject_id, lessons in ((dva_id, 41), (clf_id, 28)):
+        for subject_id, lessons in ((dva_id, 41), (clf_id, 28), (new_id, 11)):
             topics = session.exec(select(m.ProgrammingTopic).where(m.ProgrammingTopic.subject_id == subject_id)).all()
             require(sorted(t.order_index for t in topics) == list(range(lessons)), f"{lessons} ordered lessons")
             for model in (m.ProgrammingQuestion, m.ProgrammingFlashcard):
                 rows = session.exec(select(model).where(model.subject_id == subject_id)).all()
                 require(len(rows) == lessons * 10, f"{model.__name__}: ten per lesson")
-        require(len(session.exec(select(m.CodingReviewItem)).all()) == 690, "every card enters the review queue")
+        require(len(session.exec(select(m.CodingReviewItem)).all()) == 800, "every card enters the review queue")
         require(not session.exec(select(m.ProgrammingTopic).where(m.ProgrammingTopic.subject_id == v3.SUBJECT_ID)).all(),
                 "the DVA-C02 course is not touched")
         require(session.get(m.ProgrammingSubject, 5).name == "prova Aws cloud practitioner", "older subject stays")
