@@ -112,3 +112,17 @@ só para ver o padrão: não reaproveite cenário, números nem alternativas del
 São seis propostas inéditas, com resposta modelo e grade de correção feita para estudo. A grade oficial
 é da banca. Outras referências: na CVM, a discursiva pediu pré-processamento e ganho de informação; na
 CGE-SP, governança de dados em quatro itens; no TJRR, comandos SQL.
+
+## Provas de nível médio (curso de Técnico)
+
+Lidas: MPU 2025, MPRJ 2025 e AMAZUL. Os casos dessas provas não foram reaproveitados.
+
+- Caso curto ou médio, com pessoa nomeada e um só problema, que termina em "é correto afirmar que".
+- Mais perguntas diretas de conceito do que nas provas de auditor.
+- Pares e trios com "respectivamente": as alternativas trocam a ordem dos mesmos termos.
+- Afirmativas I/II/III e V/F aparecem, mas são minoria.
+- Redação de 20 a 30 linhas, com tema em um parágrafo ou com textos de apoio.
+
+Cuidados do app: não use letra solta como alternativa ("M", "A"), porque ela é lida como rótulo e a
+questão some. No comentário, não cite conjunto ou termo como "B." ou "A)", que parecem o nome de uma
+alternativa.

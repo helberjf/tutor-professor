@@ -1,7 +1,6 @@
-"""Parse and validate the Banco Central (Auditor, Perfil 3, FGV) course kept as plain text.
+"""Parse and validate the Banco Central (FGV) courses kept as plain text.
 
-Each subject of the exam notice is a folder of scripts/content/bacen_auditor_p3 and
-each topic is a file NN-slug.md, in the order of the notice:
+Each subject of an exam notice is a folder of scripts/content/<course> and each topic is a file NN-slug.md, in the order of the notice:
 
     # 01. Topic title
     @ the items of the notice this topic covers
@@ -21,6 +20,7 @@ no letters, so the comment names each option by its first words.
 """
 from __future__ import annotations
 
+import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,7 +36,7 @@ from dva_c02_v3_catalog import (
     default_normalize,
 )
 
-CONTENT_ROOT = Path(__file__).resolve().parent / "content" / "bacen_auditor_p3"
+CONTENT_ROOT = Path(__file__).resolve().parent / "content"
 OPTIONS = 5
 MIN_SECTIONS = 3
 MIN_QUESTIONS = 6
@@ -51,14 +51,15 @@ class SubjectSpec:
     emoji: str
     relevance: int
     description: str
+    course: str = "bacen_auditor_p3"
 
     @property
     def content_dir(self) -> Path:
-        return CONTENT_ROOT / self.folder
+        return CONTENT_ROOT / self.course / self.folder
 
 
 # In study order: the owner's weak subjects first, then the ones to keep warm.
-SUBJECTS = (
+AUDITOR = (
     SubjectSpec(
         "estatistica", "Probabilidade, Estatística e Econometria", "📊", 5,
         "Conhecimentos Específicos, 10 das 60 questões. Prioridade 1 de estudo. Tópicos na ordem do edital nº 1/2026.",
@@ -112,6 +113,30 @@ SUBJECTS = (
         "Duas questões de até 30 linhas, 20 pontos cada, mínimo de 10 em cada uma. Seis propostas inéditas com resposta modelo e grade de correção.",
     ),
 )
+
+
+def _tecnico(folder: str, name: str, emoji: str, relevance: int, share: str) -> SubjectSpec:
+    return SubjectSpec(folder, name, emoji, relevance, f"{share} Tópicos na ordem do edital nº 2/2026.", "bacen_tecnico")
+
+
+# In the order of the notice.
+TECNICO = (
+    # Both notices print the same Portuguese programme, so the lessons are shared.
+    SubjectSpec("portugues", "Língua Portuguesa", "📝", 5,
+                "Conhecimentos Gerais, 10 das 30 questões. Tópicos na ordem do edital nº 2/2026."),
+    _tecnico("rlm", "Raciocínio Lógico Matemático", "🧩", 4, "Conhecimentos Gerais, 6 das 30 questões."),
+    _tecnico("letramento", "Letramento em Tecnologia", "💻", 5, "Conhecimentos Gerais, 10 das 30 questões."),
+    _tecnico("cidadania", "Cidadania", "🤝", 4, "Conhecimentos Gerais, 4 das 30 questões."),
+    _tecnico("direito", "Noções de Direito Constitucional e Administrativo", "⚖️", 5,
+             "Conhecimentos Específicos, 10 das 50 questões."),
+    _tecnico("gestao_publica", "Gestão Pública", "🏛️", 5, "Conhecimentos Específicos, 8 das 50 questões."),
+    _tecnico("gestao_pessoas", "Gestão de Pessoas", "👥", 5, "Conhecimentos Específicos, 8 das 50 questões."),
+    _tecnico("logistica", "Gestão Logística e Patrimonial", "📦", 5, "Conhecimentos Específicos, 8 das 50 questões."),
+    _tecnico("orcamento", "Gestão Orçamentária e Financeira", "💰", 5, "Conhecimentos Específicos, 8 das 50 questões."),
+    _tecnico("seguranca", "Segurança Institucional", "🛡️", 5, "Conhecimentos Específicos, 8 das 50 questões."),
+    _tecnico("redacao", "Redação", "✍️", 5, "Uma redação de 20 a 30 linhas, 60 pontos, mínimo de 30."),
+)
+COURSES = {"auditor": AUDITOR, "tecnico": TECNICO}
 
 
 def _label(option: str, options: list[str]) -> str:
@@ -241,10 +266,14 @@ def length_rank(topics: list[Lesson]) -> dict[int, float]:
 
 
 if __name__ == "__main__":
-    for spec in SUBJECTS:
+    # python scripts/bacen_catalog.py [folder ...] checks only the named subjects.
+    wanted = set(sys.argv[1:])
+    for spec in dict.fromkeys(spec for subjects in COURSES.values() for spec in subjects):
+        if wanted and spec.folder not in wanted:
+            continue
         topics = load_subject(spec)
         for topic in topics:
             chars = sum(len(s["body"]) for s in topic.sections)
             print(f"{topic.title} | chars={chars} questions={len(topic.quiz)} cards={len(topic.flashcards)}")
-        print(f"OK {spec.name}: {len(topics)} topics, {sum(len(t.quiz) for t in topics)} questions, "
+        print(f"OK {spec.course} {spec.name}: {len(topics)} topics, {sum(len(t.quiz) for t in topics)} questions, "
               f"answer length rank {length_rank(topics)}")

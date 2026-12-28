@@ -1,4 +1,4 @@
-"""The Banco Central discipline is complete, unbiased, only adds rows and is usable in the app."""
+"""Each Banco Central discipline is complete, unbiased, only adds rows and is usable in the app."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from sqlmodel import Session, SQLModel, create_engine, select  # noqa: E402
 
 import models.database as m  # noqa: E402
-import seed_bacen_auditor_p3 as seed  # noqa: E402
+import seed_bacen as seed  # noqa: E402
 from publish_shared_courses import publish
-from bacen_catalog import SUBJECTS, length_rank, load_subject  # noqa: E402
+from bacen_catalog import length_rank, load_subject  # noqa: E402
 from routers.coding import _programming_question_has_usable_options  # noqa: E402
 
 v3 = seed.v3
@@ -30,8 +30,8 @@ def require(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 
-def build_account():
-    engine = create_engine(f"sqlite:///{(TMP_DIR / 'account.sqlite').as_posix()}")
+def build_account(name: str):
+    engine = create_engine(f"sqlite:///{(TMP_DIR / f'{name}.sqlite').as_posix()}")
     SQLModel.metadata.create_all(engine)
     with Session(engine) as session:
         user = m.User(first_name="H", last_name="S", email=v3.TARGET_EMAIL, cpf_hash="x", password_hash="x")
@@ -46,7 +46,7 @@ def build_account():
 
 
 def test_answers_are_not_given_away() -> None:
-    for spec in SUBJECTS:
+    for spec in {spec for course in seed.COURSES.values() for spec in course.subjects}:
         topics = load_subject(spec)
         rank = length_rank(topics)
         total = sum(rank.values())
@@ -59,11 +59,16 @@ def test_answers_are_not_given_away() -> None:
 
 
 def test_seed_only_adds_rows_and_every_question_is_usable() -> None:
-    engine = build_account()
+    for name, course in seed.COURSES.items():
+        check_course(name, course)
+
+
+def check_course(name: str, course: seed.Course) -> None:
+    engine = build_account(name)
     with Session(engine) as session:
-        report = seed.seed_all(session)
+        report = seed.seed_all(session, course)
         session.commit()
-        require([s["status"] for s in report["subjects"]] == ["created"] * len(SUBJECTS), str(report))
+        require([s["status"] for s in report["subjects"]] == ["created"] * len(course.subjects), str(report))
         for entry in report["subjects"]:
             subject = session.get(m.ProgrammingSubject, entry["subject_id"])
             require((subject.track, subject.discipline_id, subject.exam_date)
@@ -79,17 +84,17 @@ def test_seed_only_adds_rows_and_every_question_is_usable() -> None:
         newest_first = session.exec(select(m.ProgrammingSubject.name).where(
             m.ProgrammingSubject.discipline_id == report["discipline_id"]).order_by(
             m.ProgrammingSubject.id.desc())).all()
-        require(list(newest_first) == [s.name for s in SUBJECTS], str(newest_first))
+        require(list(newest_first) == [s.name for s in course.subjects], str(newest_first))
         published = publish(session, email=seed.v3.TARGET_EMAIL, child_name=None,
-                            discipline=seed.DISCIPLINE, subject=None)
+                            discipline=course.discipline, subject=None)
         require([row["subject"] for row in published] == list(newest_first), str(published))
-        again = seed.seed_all(session)
+        again = seed.seed_all(session, course)
         require(all(s["status"] == "already_current" for s in again["subjects"]), str(again))
         subject.context = "{}"
         session.add(subject)
         session.flush()
         try:
-            seed.seed_all(session)
+            seed.seed_all(session, course)
         except seed.SeedError:
             pass
         else:
