@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Loader2, X } from 'lucide-react';
 
-import { api, type StudyDiscipline } from '@/lib/api';
+import { SharedCourseList } from '@/components/coding/SharedCourseList';
+import { api, createCurriculumApi, curriculumBase, type ProgrammingSubject, type StudyDiscipline } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
 /** "Criar nova disciplina": Francês, Direito... Its subjects are created inside it. */
@@ -14,11 +15,22 @@ export function CreateDisciplineModal({
   onClose: () => void;
   onCreated: (discipline: StudyDiscipline) => void;
 }) {
+  const curriculum = useMemo(() => createCurriculumApi(curriculumBase('general')), []);
   const [name, setName] = useState('');
   const [emoji, setEmoji] = useState('');
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // A ready subject brings its discipline along: open that one.
+  async function handleAdded(subjects: ProgrammingSubject[]) {
+    try {
+      const discipline = (await api.getStudyDisciplines()).find((item) => item.id === subjects[0]?.discipline_id);
+      if (discipline) onCreated(discipline);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : t("Não foi possível abrir a disciplina."));
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -51,6 +63,12 @@ export function CreateDisciplineModal({
         <p className="mb-5 text-sm font-semibold text-slate-500">
           {t("Uma disciplina reúne matérias, como Programação reúne Python e React. Depois de criar, adicione as matérias dela.")}
         </p>
+        <SharedCourseList
+          curriculum={curriculum}
+          query={name}
+          disabled={loading}
+          onAdded={(subjects) => void handleAdded(subjects)}
+        />
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex gap-3">
             <input

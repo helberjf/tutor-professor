@@ -1,6 +1,14 @@
 /** Programming curriculum, flashcards, question mode, mock exams, objectives and the activity log. */
 export const CODING_EN: Record<string, string> = {
   'Esta prova já está pronta. Fazer ou retomar não chama a IA nem consome tokens.': 'This paper is ready. Taking or resuming it does not call AI or consume tokens.',
+  'Matérias prontas': 'Ready-made subjects',
+  'Já vêm com aulas, questões e flashcards. Adicionar não usa IA.': 'They come with lessons, questions and flashcards. Adding them uses no AI.',
+  'Não foi possível adicionar a matéria pronta.': 'Could not add the ready-made subject.',
+  'Não foi possível abrir a disciplina.': 'Could not open the discipline.',
+  'Adicionando {n} de {total}...': 'Adding {n} of {total}...',
+  'Adicionar todas ({n})': 'Add all ({n})',
+  '{lessons} aulas, {questions} questões': '{lessons} lessons, {questions} questions',
+  Adicionada: 'Added',
   'Prova normal': 'Standard exam',
   'Continuar prova estilo concurso': 'Continue competitive exam style paper',
   'Conclua a prova em andamento antes de iniciar outra. Você pode preparar novas provas enquanto isso.': 'Finish the ongoing exam before starting another. You can prepare new papers in the meantime.',

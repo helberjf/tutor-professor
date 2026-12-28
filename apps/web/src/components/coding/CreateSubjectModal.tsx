@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Loader2, Sparkles, X } from 'lucide-react';
 import { type ProgrammingSubject } from '@/lib/api';
 import { t } from '@/lib/i18n';
-import { useCurriculumApi, useCurriculumTrack } from './curriculum-context';
+import { useCurriculumApi, useCurriculumDisciplineName, useCurriculumTrack } from './curriculum-context';
+import { SharedCourseList } from './SharedCourseList';
 
 const CONTEXT_PLACEHOLDER = `Instruções extras ou um guia de como a matéria deve ser organizada.
 
@@ -38,6 +39,7 @@ interface Props {
 export function CreateSubjectModal({ onClose, onCreated, autoSuggest = false }: Props) {
   const curriculum = useCurriculumApi();
   const general = useCurriculumTrack() === 'general';
+  const disciplineName = useCurriculumDisciplineName();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [contextEnabled, setContextEnabled] = useState(false);
@@ -104,6 +106,13 @@ export function CreateSubjectModal({ onClose, onCreated, autoSuggest = false }: 
             <X size={20} />
           </button>
         </div>
+        <SharedCourseList
+          curriculum={curriculum}
+          query={name}
+          discipline={general ? disciplineName : undefined}
+          disabled={loading || suggesting}
+          onAdded={(subjects) => onCreated(subjects[0])}
+        />
         <form onSubmit={handleSubmit} className="space-y-4">
           <button
             type="button"

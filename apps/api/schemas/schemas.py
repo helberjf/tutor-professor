@@ -928,6 +928,22 @@ class SuggestSubjectRequestSchema(BaseModel):
     context: Optional[str] = Field(default=None, max_length=1000)
 
 
+class SharedCourseSchema(BaseModel):
+    """A ready subject of the shared collection, offered to every account."""
+
+    id: int
+    discipline_name: str = ""
+    discipline_emoji: Optional[str] = None
+    subject_name: str
+    description: Optional[str] = None
+    icon_emoji: Optional[str] = None
+    topic_count: int = 0
+    question_count: int = 0
+    flashcard_count: int = 0
+    # Already on this student's list, under the same discipline and name.
+    added: bool = False
+
+
 class SuggestedSubjectSchema(BaseModel):
     """What the AI proposes as the next subject; nothing is saved until the reader confirms."""
 

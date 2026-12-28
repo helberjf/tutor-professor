@@ -1,3 +1,6 @@
+/** Statements longer than this read better as body text than as a title. */
+export const LONG_QUESTION_CHARS = 240;
+
 export interface FormattedQuestionPrompt {
   prompt: string;
   focusText: string | null;

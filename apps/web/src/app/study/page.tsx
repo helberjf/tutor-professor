@@ -600,7 +600,7 @@ export default function StudyPage() {
             onCreated={(discipline) => {
               setShowCreateDiscipline(false);
               setDisciplines((current) =>
-                [...(current ?? []), discipline].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
+                [...(current ?? []).filter((item) => item.id !== discipline.id), discipline].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
               );
               setDisciplinesNonce((n) => n + 1);
               requestCurriculum('diverse', discipline.id);

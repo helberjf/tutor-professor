@@ -979,3 +979,48 @@ class StudyLogAnalysis(SQLModel, table=True):
     stats: Optional[Dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class SharedCourse(SQLModel, table=True):
+    """One subject of the shared collection, written once and copied by every account.
+
+    ``listed`` courses were published by the owner and are shown to everybody. The
+    others only remember the lesson titles the AI planned for a subject, so the next
+    student who creates the same subject gets the same course without an AI call;
+    they are found by exact name and never listed. No row points at an account.
+    """
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    course_key: str = Field(max_length=64, unique=True, index=True)
+    track: str = Field(max_length=20)
+    listed: bool = Field(default=False, index=True)
+    discipline_name: str = Field(default="", max_length=100)
+    discipline_description: Optional[str] = Field(default=None, max_length=500)
+    discipline_emoji: Optional[str] = Field(default=None, max_length=10)
+    subject_name: str = Field(max_length=100)
+    description: Optional[str] = Field(default=None, max_length=500)
+    icon_emoji: Optional[str] = Field(default=None, max_length=10)
+    relevance: int = Field(default=3)
+    exam_date: Optional[date] = Field(default=None)
+    position: int = Field(default=0)
+    # Lesson titles in study order; each one leads to a SharedLesson by its key.
+    titles: list[str] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    question_count: int = Field(default=0)
+    flashcard_count: int = Field(default=0)
+    use_count: int = Field(default=0)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class SharedLesson(SQLModel, table=True):
+    """The content of one lesson of the shared collection: text, questions, flashcards."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    lesson_key: str = Field(max_length=64, unique=True, index=True)
+    title: str = Field(max_length=200)
+    ai_content: Dict[str, Any] = Field(sa_column=Column(JSON, nullable=False))
+    questions: list[dict] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    flashcards: list[dict] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    use_count: int = Field(default=0)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)

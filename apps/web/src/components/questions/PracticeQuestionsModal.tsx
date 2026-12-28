@@ -6,6 +6,7 @@ import { CheckCircle2, ChevronRight, Timer, X } from 'lucide-react';
 
 import { formatClock, useCountdown } from './use-countdown';
 import { t } from '@/lib/i18n';
+import { LONG_QUESTION_CHARS } from '@/lib/question-format';
 
 /** Minimal shape a question needs to be practised; ProgrammingQuestion and StudyQuestion both satisfy it. */
 export interface PracticeQuestion {
@@ -219,7 +220,7 @@ export function PracticeQuestionsModal({
           ) : (
             <section className="mx-auto max-w-2xl">
               <p className="text-xs font-black uppercase tracking-widest text-amber-600">{t("Questão")} {safeIndex + 1}</p>
-              <h3 className="mt-3 text-2xl font-black leading-tight text-slate-900">{question.question}</h3>
+              <h3 className={`mt-3 whitespace-pre-line text-slate-900 ${question.question.length > LONG_QUESTION_CHARS ? 'text-lg font-semibold leading-relaxed' : 'text-2xl font-black leading-tight'}`}>{question.question}</h3>
               <div className="mt-6 space-y-3">
                 {shuffledOptions.map((option) => {
                   const selected = selectedOption === option;
@@ -244,8 +245,8 @@ export function PracticeQuestionsModal({
                 })}
               </div>
               {answered && (
-                <div className={`mt-6 rounded-2xl px-4 py-3 text-sm font-bold leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
-                  {isCorrect ? 'Correto. ' : t("Ainda não.")}
+                <div className={`mt-6 whitespace-pre-line rounded-2xl px-4 py-3 text-sm font-bold leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
+                  {isCorrect ? 'Correto.' : t("Ainda não.")}{' '}
                   {question.explanation}
                 </div>
               )}

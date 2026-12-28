@@ -1217,6 +1217,20 @@ export interface ProgrammingSubject {
   due_review_count: number;
 }
 
+/** A ready subject of the shared collection: adding it copies its lessons and uses no AI. */
+export interface SharedCourse {
+  id: number;
+  discipline_name: string;
+  discipline_emoji: string | null;
+  subject_name: string;
+  description: string | null;
+  icon_emoji: string | null;
+  topic_count: number;
+  question_count: number;
+  flashcard_count: number;
+  added: boolean;
+}
+
 /** A discipline of "Outras disciplinas": holds subjects the way programming does. */
 export interface StudyDiscipline {
   id: number;
@@ -2280,6 +2294,10 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
       fetchAPI<ProgrammingSubject>(`${base}/subjects/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
     deleteCodingSubject: (id: number) =>
       fetchAPI<void>(`${base}/subjects/${id}`, { method: 'DELETE' }),
+    getSharedCourses: () =>
+      fetchAPI<SharedCourse[]>(`${base}/shared-courses`),
+    addSharedCourse: (id: number) =>
+      fetchAPI<ProgrammingSubject>(`${base}/shared-courses/${id}/use`, { method: 'POST' }),
     getCodingTopics: (subjectId: number) =>
       fetchAPI<ProgrammingTopic[]>(`${base}/subjects/${subjectId}/topics`),
     createCodingTopic: (subjectId: number, payload: { title: string; order_index?: number; generate_ai?: boolean; context?: string }) =>

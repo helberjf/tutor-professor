@@ -48,6 +48,7 @@ from models.database import (
     ProgrammingQuestion,
     ProgrammingSubject,
     ProgrammingTopic,
+    SharedCourse,
     StudyDay,
     StudyDiscipline,
     StudyLogEntry,
@@ -84,6 +85,7 @@ from schemas.schemas import (
     ProgrammingSubjectPageSchema,
     ProgrammingSubjectSchema,
     ProgrammingTopicSchema,
+    SharedCourseSchema,
     SubjectSummaryResponseSchema,
     SuggestedSubjectSchema,
     SuggestSubjectRequestSchema,
@@ -96,7 +98,7 @@ from schemas.schemas import (
     UpdateProgrammingTopicSchema,
     UpdateTopicSummarySchema,
 )
-from services import demo_account, fsrs_service, study_log_service
+from services import demo_account, fsrs_service, shared_collection_service as shared, study_log_service
 from services.ai_flashcard_service import sanitize_context
 from services.coding_service import (
     apply_deck_attempt,
@@ -707,11 +709,12 @@ def _programming_question_schema(question: ProgrammingQuestion) -> ProgrammingQu
 
 def _programming_question_has_usable_options(question: ProgrammingQuestion) -> bool:
     options = [" ".join(str(option or "").split()) for option in list(question.options or [])]
-    if len(options) != 4:
+    # The AI writes four options; imported exam banks (FGV) have five.
+    if len(options) not in (4, 5):
         return False
     if any(not option or _QUESTION_OPTION_LABEL_ONLY_RE.fullmatch(option) for option in options):
         return False
-    if len({option.casefold() for option in options}) != 4:
+    if len({option.casefold() for option in options}) != len(options):
         return False
     return question.correct_option in options
 
@@ -1089,19 +1092,83 @@ def create_coding_subject(
         created_at=datetime.utcnow(),
     )
     session.add(subject)
+    session.flush()
+    # The same subject is already published: it arrives with its lessons, unless
+    # the student wrote instructions of their own for it.
+    course = None if subject.context else shared.find_course(session, shared.subject_scope(session, subject))
+    if course is not None and course.listed:
+        _fill_from_course(session, course, subject)
     session.commit()
     session.refresh(subject)
-    return ProgrammingSubjectSchema(
-        id=subject.id or 0, child_id=subject.child_id, name=subject.name,
-        description=subject.description, context=subject.context, icon_emoji=subject.icon_emoji,
-        relevance=subject.relevance, last_used_at=subject.last_used_at,
-        track=subject_track(subject),
-        discipline_id=subject.discipline_id,
-        created_at=subject.created_at,
-        topic_count=0,
-        studied_count=0,
-        due_review_count=0,
+    return _coding_subject_schemas(session, subject.child_id, [subject])[0]
+
+
+def _fill_from_course(session: Session, course, subject: ProgrammingSubject) -> None:
+    subject.description = subject.description or course.description
+    subject.icon_emoji = subject.icon_emoji or course.icon_emoji
+    subject.relevance = course.relevance
+    subject.exam_date = course.exam_date
+    session.add(subject)
+    shared.copy_course(session, course, subject)
+
+
+@router.get("/shared-courses", response_model=list[SharedCourseSchema])
+def list_shared_courses(request: Request, session: Session = Depends(get_session)) -> list[SharedCourseSchema]:
+    """The ready subjects any account can add without spending AI."""
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    track = request_curriculum_track(request)
+    owned = {
+        shared.course_key(shared.subject_scope(session, subject))
+        for subject in session.exec(
+            select(ProgrammingSubject).where(
+                ProgrammingSubject.child_id == child.id, ProgrammingSubject.track == track
+            )
+        ).all()
+    }
+    return [
+        SharedCourseSchema(
+            id=course.id or 0,
+            discipline_name=course.discipline_name,
+            discipline_emoji=course.discipline_emoji,
+            subject_name=course.subject_name,
+            description=course.description,
+            icon_emoji=course.icon_emoji,
+            topic_count=len(course.titles),
+            question_count=course.question_count,
+            flashcard_count=course.flashcard_count,
+            added=course.course_key in owned,
+        )
+        for course in shared.listed_courses(session, track)
+    ]
+
+
+@router.post("/shared-courses/{course_id}/use", response_model=ProgrammingSubjectSchema, status_code=201)
+def use_shared_course(
+    course_id: int, request: Request, session: Session = Depends(get_session)
+) -> ProgrammingSubjectSchema:
+    """Copy a ready subject, lessons included, into the student's own list."""
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    course = session.get(SharedCourse, course_id)
+    if course is None or not course.listed or course.track != request_curriculum_track(request):
+        raise HTTPException(status_code=404, detail="Matéria pronta não encontrada.")
+    scope = (course.track, course.discipline_name, course.subject_name)
+    if shared.owned_subject(session, child_id, scope) is not None:
+        raise HTTPException(status_code=409, detail="Você já tem esta matéria.")
+    subject = ProgrammingSubject(
+        child_id=child_id,
+        discipline_id=shared.discipline_for_course(session, course, child_id),
+        name=course.subject_name,
+        track=course.track,
     )
+    session.add(subject)
+    session.flush()
+    _fill_from_course(session, course, subject)
+    session.commit()
+    session.refresh(subject)
+    return _coding_subject_schemas(session, child_id, [subject])[0]
 
 
 @router.post("/subjects/suggest", response_model=SuggestedSubjectSchema)
@@ -1122,12 +1189,6 @@ def suggest_coding_subject(
     discipline_id = request_discipline_id(request, session, child_id)
     discipline = session.get(StudyDiscipline, discipline_id) if discipline_id else None
     discipline_name = discipline.name if discipline else ""
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
     subjects = list(
         session.exec(
             select(ProgrammingSubject)
@@ -1146,6 +1207,27 @@ def suggest_coding_subject(
             }
         )
     user_context = sanitize_context(payload.context if payload else "")
+    if discipline_name and not user_context:
+        owned = {
+            shared.course_key(shared.subject_scope(session, subject)) for subject in subjects
+        }
+        for course in shared.listed_courses(session, track):
+            if (
+                shared.course_key((track, discipline_name, course.subject_name)) == course.course_key
+                and course.course_key not in owned
+            ):
+                return SuggestedSubjectSchema(
+                    name=course.subject_name,
+                    description=course.description or "",
+                    icon_emoji=course.icon_emoji,
+                    reason="É a próxima matéria pronta desta disciplina e já vem com as aulas.",
+                )
+    ai_config = _get_user_ai_config(user_session, session)
+    if ai_config is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
+        )
     session.rollback()
     try:
         suggestion = suggest_next_subject(
@@ -1279,6 +1361,27 @@ def generate_coding_subject_topic(
     if subject is None or subject.child_id != child.id:
         raise HTTPException(status_code=404, detail="Matéria não encontrada.")
 
+    existing_topics = sorted(
+        session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
+        key=lambda t: t.order_index,
+    )
+    existing_titles = [topic.title for topic in existing_topics]
+    scope = shared.subject_scope(session, subject)
+    personal = bool((subject.context or "").strip())
+    course = None if personal else shared.find_course(session, scope)
+    pending = shared.next_titles(course, existing_titles, 1)
+    if pending and shared.find_lesson(session, scope, pending[0]) is not None:
+        topic = shared.add_topics(session, subject, scope, pending, len(existing_topics))[0]
+        session.commit()
+        session.refresh(topic)
+        return _programming_topic_schema(session, topic)
+    planned_title = pending[0] if pending else ""
+    shareable = (
+        not personal
+        and not (subject.description or "").strip()
+        and shared.follows_course(course, existing_titles)
+    )
+
     ai_config = _get_user_ai_config(user_session, session)
     if ai_config is None:
         raise HTTPException(
@@ -1286,15 +1389,12 @@ def generate_coding_subject_topic(
             detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
         )
 
-    existing_topics = sorted(
-        session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
-        key=lambda t: t.order_index,
-    )
     history_context = build_topic_history_context(existing_topics)
     try:
         content = generate_topic_ai_content(
             subject_name=curriculum_ai_subject_name(session, subject),
-            topic_title="",
+            # Follow the lesson the shared course plans next, so the result can be reused.
+            topic_title=planned_title,
             ai_config=ai_config,
             previous_context=(
                 history_context
@@ -1310,10 +1410,10 @@ def generate_coding_subject_topic(
         )
         content = validate_initial_topic_content(
             content,
-            require_title=True,
+            require_title=not planned_title,
             require_code=subject_track(subject) == PROGRAMMING_TRACK,
         )
-        title = content.title or ""
+        title = planned_title or content.title or ""
         existing_normalized = {topic.title.casefold().strip() for topic in existing_topics}
         if title.casefold() in existing_normalized:
             raise ValueError("AI suggested a topic title that already exists")
@@ -1354,8 +1454,22 @@ def generate_coding_subject_topic(
         existing_questions=[],
     )
     session.commit()
+    if shareable and shared.trusted_provider(ai_config):
+        _share_new_lesson(session, scope, topic)
+        shared.remember_titles(session, scope, [topic.title])
     session.refresh(topic)
     return _programming_topic_schema(session, topic)
+
+
+def _share_new_lesson(session: Session, scope: tuple[str, str, str], topic: ProgrammingTopic) -> None:
+    """Keep a lesson the AI just wrote so the next student with the same topic copies it."""
+    shared.remember_lesson(
+        session,
+        scope,
+        topic,
+        session.exec(select(ProgrammingQuestion).where(ProgrammingQuestion.topic_id == topic.id)).all(),
+        session.exec(select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic.id)).all(),
+    )
 
 
 @router.post(
@@ -1380,12 +1494,6 @@ def generate_coding_course_outline(
     subject = session.get(ProgrammingSubject, subject_id)
     if subject is None or subject.child_id != child.id:
         raise HTTPException(status_code=404, detail="Matéria não encontrada.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
     payload = payload or GenerateCourseOutlineSchema()
     existing_topics = sorted(
         session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
@@ -1395,6 +1503,24 @@ def generate_coding_course_outline(
     subject_context = subject.context or ""
     track = subject_track(subject)
     existing_titles = [topic.title for topic in existing_topics]
+    scope = shared.subject_scope(session, subject)
+    personal = bool(subject_context.strip() or (payload.context or "").strip())
+    course = None if personal else shared.find_course(session, scope)
+    pending = shared.next_titles(course, existing_titles, payload.count)
+    if pending:
+        first_index = max((topic.order_index for topic in existing_topics), default=-1) + 1
+        ready = shared.add_topics(session, subject, scope, pending, first_index)
+        session.commit()
+        for topic in ready:
+            session.refresh(topic)
+        return [_programming_topic_schema(session, topic) for topic in ready]
+    shareable = not personal and shared.follows_course(course, existing_titles)
+    ai_config = _get_user_ai_config(user_session, session)
+    if ai_config is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
+        )
 
     # Close the read transaction before the external provider call.
     session.rollback()
@@ -1431,6 +1557,8 @@ def generate_coding_course_outline(
         created.append(topic)
         next_index += 1
     session.commit()
+    if shareable and shared.trusted_provider(ai_config):
+        shared.remember_titles(session, scope, titles)
     for topic in created:
         session.refresh(topic)
     return [_programming_topic_schema(session, topic) for topic in created]
@@ -1458,7 +1586,18 @@ def create_coding_topic(
     order_index = payload.order_index if payload.order_index is not None else existing_count
     now = datetime.utcnow()
     content: TopicAIContentSchema | None = None
-    if payload.generate_ai:
+    ai_config = None
+    scope = shared.subject_scope(session, subject)
+    personal = bool((subject.context or "").strip() or (payload.context or "").strip())
+    ready = (
+        shared.find_lesson(session, scope, payload.title)
+        if payload.generate_ai and not personal
+        else None
+    )
+    shareable = not personal and shared.follows_course(
+        shared.find_course(session, scope), [item.title for item in existing_topics]
+    )
+    if payload.generate_ai and ready is None:
         ai_config = _get_user_ai_config(user_session, session)
         if ai_config:
             try:
@@ -1496,6 +1635,8 @@ def create_coding_topic(
     try:
         session.add(topic)
         session.flush()
+        if ready is not None:
+            shared.copy_lesson(session, ready, topic, child.id or 0)
         if content is not None:
             for fc_draft in content.flashcards:
                 fc = ProgrammingFlashcard(
@@ -1523,6 +1664,9 @@ def create_coding_topic(
     except Exception:
         session.rollback()
         raise
+    if content is not None and shareable and shared.trusted_provider(ai_config):
+        _share_new_lesson(session, scope, topic)
+        session.refresh(topic)
     return _programming_topic_schema(session, topic)
 
 
@@ -1815,10 +1959,10 @@ def list_topic_questions(
     child = get_requested_child(request=request, session=session)
     topic = session.get(ProgrammingTopic, topic_id)
     if topic is None:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
+        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
     subject = session.get(ProgrammingSubject, topic.subject_id)
     if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
+        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
     questions = session.exec(
         select(ProgrammingQuestion)
         .where(ProgrammingQuestion.topic_id == topic_id)
@@ -1905,16 +2049,10 @@ def generate_topic_questions(
     child = get_requested_child(request=request, session=session)
     topic = session.get(ProgrammingTopic, topic_id)
     if topic is None:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
+        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
     subject = session.get(ProgrammingSubject, topic.subject_id)
     if subject is None or subject.child_id != child.id:
-        raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="ConfiguraÃ§Ã£o de IA nÃ£o encontrada. Configure sua chave de API em ConfiguraÃ§Ãµes.",
-        )
+        raise HTTPException(status_code=404, detail="Tópico não encontrado.")
 
     existing_questions = session.exec(
         select(ProgrammingQuestion)
@@ -1929,6 +2067,27 @@ def generate_topic_questions(
     track = subject_track(subject)
     topic_title = topic.title
     ai_content = _topic_question_generation_content(topic)
+
+    scope = shared.subject_scope(session, subject)
+    personal = bool((subject.context or "").strip() or user_context)
+    lesson = None if personal else shared.find_lesson(session, scope, topic_title)
+    ready = shared.pooled_questions(session, lesson, topic, child_id, existing_prompts)
+    if ready:
+        try:
+            session.commit()
+        except IntegrityError:
+            # The same request ran twice: fall through to what the first one saved.
+            session.rollback()
+            raise HTTPException(status_code=409, detail="Estas questões já foram adicionadas. Atualize a página.") from None
+        for question in ready:
+            session.refresh(question)
+        return [_programming_question_schema(question) for question in ready]
+    ai_config = _get_user_ai_config(user_session, session)
+    if ai_config is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
+        )
 
     session.rollback()
     try:
@@ -1954,14 +2113,14 @@ def generate_topic_questions(
         try:
             current_topic = session.get(ProgrammingTopic, topic_id)
             if current_topic is None:
-                raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
+                raise HTTPException(status_code=404, detail="Tópico não encontrado.")
             current_subject = session.get(ProgrammingSubject, current_topic.subject_id)
             if (
                 current_subject is None
                 or current_subject.id != subject_id
                 or current_subject.child_id != child_id
             ):
-                raise HTTPException(status_code=404, detail="TÃ³pico nÃ£o encontrado.")
+                raise HTTPException(status_code=404, detail="Tópico não encontrado.")
             current_questions = session.exec(
                 select(ProgrammingQuestion)
                 .where(ProgrammingQuestion.topic_id == topic_id)
@@ -1981,7 +2140,7 @@ def generate_topic_questions(
             raise HTTPException(status_code=502, detail=str(exc)) from exc
         except IntegrityError as exc:
             session.rollback()
-            raise HTTPException(status_code=409, detail="A IA tentou repetir uma questÃ£o deste tÃ³pico. Tente gerar novamente.") from exc
+            raise HTTPException(status_code=409, detail="A IA tentou repetir uma questão deste tópico. Tente gerar novamente.") from exc
         except HTTPException:
             session.rollback()
             raise
@@ -1989,6 +2148,14 @@ def generate_topic_questions(
             session.rollback()
             raise
 
+    if not personal and shared.trusted_provider(ai_config):
+        shared.remember_questions(
+            session,
+            shared.find_lesson(session, scope, topic_title),
+            session.get(ProgrammingTopic, topic_id),
+            existing_prompts,
+            created,
+        )
     for question in created:
         session.refresh(question)
     return [_programming_question_schema(question) for question in created]
@@ -2035,6 +2202,16 @@ def generate_coding_topic_content(
     subject = session.get(ProgrammingSubject, topic.subject_id)
     if subject is None or subject.child_id != child.id:
         raise HTTPException(status_code=404, detail="Tópico não encontrado.")
+    scope = shared.subject_scope(session, subject)
+    personal = bool((subject.context or "").strip() or ((payload.context if payload else "") or "").strip())
+    first_time = not topic.ai_content
+    # Only the first writing is reused: "generate again" asks for a different lesson.
+    ready = shared.find_lesson(session, scope, topic.title) if first_time and not personal else None
+    if ready is not None:
+        shared.copy_lesson(session, ready, topic, child.id or 0)
+        session.commit()
+        session.refresh(topic)
+        return _programming_topic_schema(session, topic)
     ai_config = _get_user_ai_config(user_session, session)
     if ai_config is None:
         raise HTTPException(status_code=422, detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.")
@@ -2086,6 +2263,13 @@ def generate_coding_topic_content(
         session.flush()
         seed_coding_review_item(session, child.id or 0, fc.id or 0)
     session.commit()
+    if (
+        first_time
+        and not personal
+        and shared.trusted_provider(ai_config)
+        and shared.follows_course(shared.find_course(session, scope), [item.title for item in previous_topics])
+    ):
+        _share_new_lesson(session, scope, topic)
     session.refresh(topic)
     return _programming_topic_schema(session, topic)
 
@@ -2132,13 +2316,6 @@ def generate_additional_coding_flashcards(
         raise HTTPException(status_code=404, detail="Tópico não encontrado.")
     ai_content = _validate_topic_lesson_content(topic.ai_content)
 
-    ai_config = _get_user_ai_config(user_session, session)
-    if ai_config is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
-        )
-
     existing_fcs = session.exec(
         select(ProgrammingFlashcard).where(ProgrammingFlashcard.topic_id == topic_id)
     ).all()
@@ -2149,6 +2326,22 @@ def generate_additional_coding_flashcards(
     subject_name = curriculum_ai_subject_name(session, subject)
     track = subject_track(subject)
     topic_title = topic.title
+
+    scope = shared.subject_scope(session, subject)
+    personal = bool((subject.context or "").strip() or user_context)
+    lesson = None if personal else shared.find_lesson(session, scope, topic_title)
+    ready = shared.pooled_flashcards(session, lesson, topic, child_id, existing_fronts)
+    if ready:
+        session.commit()
+        for flashcard in ready:
+            session.refresh(flashcard)
+        return [ProgrammingFlashcardSchema.model_validate(flashcard) for flashcard in ready]
+    ai_config = _get_user_ai_config(user_session, session)
+    if ai_config is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Configuração de IA não encontrada. Configure sua chave de API em Configurações.",
+        )
 
     # Do not keep a database transaction open during the external AI call.
     session.rollback()
@@ -2224,6 +2417,14 @@ def generate_additional_coding_flashcards(
             session.rollback()
             raise
 
+    if not personal and shared.trusted_provider(ai_config):
+        shared.remember_flashcards(
+            session,
+            shared.find_lesson(session, scope, topic_title),
+            session.get(ProgrammingTopic, topic_id),
+            existing_fronts,
+            created,
+        )
     for flashcard in created:
         session.refresh(flashcard)
     return [ProgrammingFlashcardSchema.model_validate(flashcard) for flashcard in created]

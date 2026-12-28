@@ -15,6 +15,7 @@ import { isReadingGuideKey, readingStepKey, splitReadingSentences } from './read
 import { buildCopyableQuestion, buildCopyableSection, buildCopyableTopic } from './topic-copy';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
 import { t } from '@/lib/i18n';
+import { LONG_QUESTION_CHARS } from '@/lib/question-format';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
 import { ReadingGoalBadge, useReadingGoal } from './reading-goal';
 import { useCurriculumApi, useCurriculumTrack } from './curriculum-context';
@@ -1025,7 +1026,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                   
                   return (
                     <div key={q.id} className="rounded-2xl bg-white p-4">
-                      <p className="mb-3 font-semibold text-slate-800">{qIdx + 1}. {q.question}</p>
+                      <p className="mb-3 whitespace-pre-line font-semibold text-slate-800">{qIdx + 1}. {q.question}</p>
                       <div className="space-y-2">
                         {shuffledOptions.map((opt) => {
                           const isSelected = state?.selected === opt;
@@ -1044,8 +1045,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                         })}
                       </div>
                       {state?.answered && (
-                        <div className={`mt-3 rounded-xl px-3 py-2 text-xs font-semibold ${state.correct ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
-                          {state.correct ? t("✅ Correto!") : t("❌ Incorreto.")}{q.explanation}
+                        <div className={`mt-3 whitespace-pre-line rounded-xl px-3 py-2 text-xs font-semibold ${state.correct ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                          {state.correct ? t("✅ Correto!") : t("❌ Incorreto.")}{' '}{q.explanation}
                         </div>
                       )}
                     </div>
@@ -1789,7 +1790,7 @@ function ReadingQuizStep({
   return (
     <section className="mx-auto w-full max-w-[72ch]">
       <p className="text-[0.72em] font-black uppercase tracking-widest text-amber-500">{t("Questão")} {quizIndex + 1}</p>
-      <h3 className="mt-3 text-[1.55em] font-black leading-tight text-slate-900">{question.question}</h3>
+      <h3 className={`mt-3 whitespace-pre-line text-slate-900 ${question.question.length > LONG_QUESTION_CHARS ? 'text-[1.1em] font-semibold leading-relaxed' : 'text-[1.55em] font-black leading-tight'}`}>{question.question}</h3>
       <div className="mt-6 space-y-3">
         {(() => {
           // Shuffle options consistently per question to avoid correct answer always being first
@@ -1824,8 +1825,8 @@ function ReadingQuizStep({
         })()}
       </div>
       {state?.answered && (
-        <div className={`mt-6 rounded-2xl px-4 py-3 text-[0.9em] font-bold leading-relaxed ${state.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
-          {state.correct ? 'Correto. ' : t("Ainda não.")}
+        <div className={`mt-6 whitespace-pre-line rounded-2xl px-4 py-3 text-[0.9em] font-bold leading-relaxed ${state.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
+          {state.correct ? 'Correto.' : t("Ainda não.")}{' '}
           {question.explanation}
         </div>
       )}

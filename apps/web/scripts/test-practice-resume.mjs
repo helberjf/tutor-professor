@@ -29,6 +29,7 @@ function open(questions, resumeFromHistory = true) {
     'react/jsx-runtime': {},
     './use-countdown': { useCountdown: () => ({ timed: false, remaining: 0 }) },
     '@/lib/i18n': { t: (text) => text },
+    '@/lib/question-format': { LONG_QUESTION_CHARS: 240 },
   };
   new Function('require', 'exports', compiled)((name) => {
     assert.ok(name in deps, `Unexpected dependency: ${name}`);
