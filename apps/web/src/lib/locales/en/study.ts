@@ -194,6 +194,15 @@ export const STUDY_EN: Record<string, string> = {
   'Aumentar tamanho da letra': 'Increase text size',
   'Diminuir tamanho da letra': 'Decrease text size',
   'Texto em {size} pixels': 'Text size {size} pixels',
+  'Iniciar leitura guiada': 'Start guided reading',
+  'Leitura guiada': 'Guided reading',
+  'Ler de novo': 'Read again',
+  'Pausar': 'Pause',
+  'Você leu esta parte até o fim!': 'You read this part to the end!',
+  'Ler mais devagar': 'Read slower',
+  'Ler mais rápido': 'Read faster',
+  '{speed} palavras/min': '{speed} words/min',
+  'Sair da leitura guiada': 'Leave guided reading',
 
   // Quiz
   'Preparando o quiz': 'Getting the quiz ready',

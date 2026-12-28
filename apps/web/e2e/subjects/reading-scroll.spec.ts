@@ -138,3 +138,78 @@ test('setas do teclado sublinham a frase que está sendo lida', async ({ page, a
   // The paragraph break between sentence 30 and 31 survives the split.
   expect(await dialog.locator('[data-testid="reading-body"]').evaluate(element => element.textContent)).toContain('aula.\n\nFrase número 31');
 });
+
+for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+  test(`leitura guiada leva a linha, a espiral e a seta pelas palavras em ${viewport.width}px`, async ({ page, account, api }, testInfo) => {
+    await page.setViewportSize(viewport);
+    expect((await api.put('/api/account/modules', { data: { modules: { coding: true } } })).ok()).toBeTruthy();
+    const subject = await (await api.post('/api/coding/subjects', { data: { name: 'Leitura guiada E2E' } })).json();
+    const topic = await (await api.post(`/api/coding/subjects/${subject.id}/topics`, {
+      data: { title: 'Ritmo de leitura', generate_ai: false },
+    })).json();
+    const long = Array.from({ length: 60 }, (_, index) => `A frase número ${index + 1} explica um conceito importante, com calma e um exemplo prático.`);
+    expect((await api.put(`/api/coding/topics/${topic.id}`, { data: { ai_content: {
+      sections: [{ title: 'Parte longa', body: long.join(' ') }, { title: 'Parte curta', body: 'Fim da aula.' }], quiz: [], flashcards: [],
+    } } })).ok()).toBeTruthy();
+    await signIn(page, account);
+    await page.goto(`/study?tab=coding&subject_id=${subject.id}&topic_id=${topic.id}`);
+    await page.getByRole('button', { name: 'Iniciar estudo', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    const main = dialog.locator('main');
+    const arrow = dialog.getByTestId('guided-reading-arrow');
+    const tip = arrow.locator('> path');
+    const trail = arrow.locator('svg');
+    const current = dialog.locator('[data-testid="reading-body"] [aria-current="true"]');
+    const place = () => tip.evaluate(element => element.getAttribute('transform'));
+
+    await expect(arrow).toHaveCount(0);
+    await dialog.getByRole('button', { name: 'Iniciar leitura guiada', exact: true }).click();
+    await expect(current).toContainText('A frase número 1 explica');
+    await expect(current).toContainText('A frase número 2 explica');
+    await page.screenshot({ path: testInfo.outputPath('guiada.png') });
+    // The arrow sits right under the sentence being read.
+    const [tipBox, textBox] = [await tip.boundingBox(), await current.boundingBox()];
+    expect(tipBox!.y).toBeGreaterThan(textBox!.y);
+    expect(tipBox!.y).toBeLessThan(textBox!.y + textBox!.height + 30);
+
+    // The line behind it reaches the arrow, and the spiral travels along.
+    const joined = await trail.evaluate(element => {
+      const end = Number(element.getAttribute('x')) + Number(element.getAttribute('width'));
+      const tipX = Number(/translate\((\S+)/.exec(element.nextElementSibling!.getAttribute('transform')!)![1]);
+      return Math.abs(end - tipX);
+    });
+    expect(joined).toBeLessThan(0.01);
+    const spiralPlace = () => trail.locator('path').getAttribute('transform');
+    const spiralBefore = await spiralPlace();
+    await expect.poll(spiralPlace).not.toBe(spiralBefore);
+
+    await page.keyboard.press('Space');
+    await expect(dialog.getByRole('button', { name: 'Continuar', exact: true })).toBeVisible();
+    const paused = await place();
+    await page.waitForTimeout(400);
+    expect(await place()).toBe(paused);
+
+    // The arrow keys jump sentences, and the page follows the arrow.
+    for (let i = 0; i < 40; i += 1) await page.keyboard.press('ArrowDown');
+    await expect(current).toContainText('A frase número 42 explica');
+    await expect.poll(() => main.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+    await expect(tip).toBeInViewport();
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(viewport.width);
+
+    await dialog.getByRole('button', { name: 'Ler mais rápido', exact: true }).click();
+    await expect(dialog.getByText('200 palavras/min')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Continuar', exact: true }).click();
+    await expect.poll(place).not.toBe(paused);
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: testInfo.outputPath('guiada-meio.png') });
+
+    await dialog.getByRole('button', { name: 'Próxima etapa do estudo', exact: true }).click();
+    await expect(arrow).toHaveCount(0);
+    await dialog.getByRole('button', { name: 'Iniciar leitura guiada', exact: true }).click();
+    await expect(dialog.getByText('Você leu esta parte até o fim!')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Sair da leitura guiada', exact: true }).click();
+    await expect(arrow).toHaveCount(0);
+    await expect(dialog.getByRole('button', { name: 'Iniciar leitura guiada', exact: true })).toBeVisible();
+  });
+}

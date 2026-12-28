@@ -8,6 +8,7 @@ import { type AIQuizQuestion, type ProgrammingFlashcard, type ProgrammingQuestio
 import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
 import { PracticeQuestionsModal } from '@/components/questions/PracticeQuestionsModal';
 import { DeepeningMarkdown } from './DeepeningMarkdown';
+import { GuidedReadingArrow, GuidedReadingBar, GuidedReadingStart, useGuidedReading } from './GuidedReading';
 import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
 import { SummarySheetModal } from './SummarySheetModal';
 import { SyntaxCodeBlock } from './SyntaxCodeBlock';
@@ -1370,6 +1371,9 @@ function ReadingStudyModal({
   const bodySegments = useMemo(() => splitReadingSentences(sectionBody), [sectionBody]);
   const sentenceCount = bodySegments.reduce((count, segment) => (segment.sentence === null ? count : count + 1), 0);
   const guideActive = step?.type === 'section' && !showDeepening && sentenceCount > 0;
+  // Guided reading moves the same marked sentence by itself, at reading speed.
+  const guided = useGuidedReading(bodySegments, setGuideSentence);
+  const { active: guidedActive, seek: seekGuided, stop: stopGuided } = guided;
 
   useEffect(() => {
     if (!guideActive) return;
@@ -1377,26 +1381,29 @@ function ReadingStudyModal({
       if (!isReadingGuideKey(event)) return;
       // Past either end the arrows go back to scrolling the page, so the code
       // example below the text can still be reached.
+      const moveTo = guidedActive ? seekGuided : setGuideSentence;
       if (event.key === 'ArrowDown' && guideSentence < sentenceCount - 1) {
         event.preventDefault();
-        setGuideSentence(guideSentence + 1);
+        moveTo(guideSentence + 1);
       } else if (event.key === 'ArrowUp' && guideSentence > 0) {
         event.preventDefault();
-        setGuideSentence(guideSentence - 1);
+        moveTo(guideSentence - 1);
       }
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [guideActive, guideSentence, sentenceCount]);
+  }, [guideActive, guideSentence, guidedActive, seekGuided, sentenceCount]);
 
   useEffect(() => {
-    if (guideSentence < 0 || !guideRef.current) return;
+    // The guided arrow scrolls the page itself, one text line at a time.
+    if (guidedActive || guideSentence < 0 || !guideRef.current) return;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     guideRef.current.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [guideSentence, showDeepening]);
+  }, [guideSentence, guidedActive, showDeepening]);
 
   useEffect(() => {
     setGuideSentence(-1);
+    stopGuided();
     stopBrowserSpeech();
     setSpeaking(false);
     setSpeechError('');
@@ -1406,7 +1413,7 @@ function ReadingStudyModal({
     setDeepeningError('');
     setDeepeningCopied(false);
     setStepCopy('idle');
-  }, [safeIndex]);
+  }, [safeIndex, stopGuided]);
 
   useEffect(() => {
     if (stepCopy === 'idle') return;
@@ -1557,6 +1564,7 @@ function ReadingStudyModal({
               <button
                 type="button"
                 onClick={() => {
+                  stopGuided();
                   setShowDeepening(true);
                   setDeepeningError('');
                 }}
@@ -1701,29 +1709,41 @@ function ReadingStudyModal({
             </section>
           ) : step.type === 'section' ? (
             <article className="mx-auto w-full max-w-[72ch]">
-              <p className="text-[0.72em] font-black uppercase tracking-widest text-slate-400">
-                {t("Parte")} {step.sectionIndex + 1}
-              </p>
+              <div className="flex min-h-11 items-center justify-between gap-3">
+                <p className="text-[0.72em] font-black uppercase tracking-widest text-slate-400">
+                  {t("Parte")} {step.sectionIndex + 1}
+                </p>
+                <GuidedReadingStart guided={guided} sentence={guideSentence} />
+              </div>
               <h3 className="mt-2 text-[1.55em] font-black leading-tight text-slate-900">
                 {step.section.title}
               </h3>
-              <p data-testid="reading-body" className="mt-5 whitespace-pre-wrap text-[1em] font-medium leading-[1.8] text-slate-700">
-                {bodySegments.map((segment, index) => {
-                  if (segment.sentence === null || segment.sentence !== guideSentence) {
-                    return <span key={index}>{segment.text}</span>;
-                  }
-                  return (
-                    <span
-                      key={index}
-                      ref={guideRef}
-                      aria-current="true"
-                      className="text-slate-900 underline decoration-primary decoration-[0.14em] underline-offset-[0.35em] [box-decoration-break:clone]"
-                    >
-                      {segment.text}
-                    </span>
-                  );
-                })}
-              </p>
+              <div ref={guided.wrapperRef} className="relative mt-5">
+                <p
+                  ref={guided.textRef}
+                  data-testid="reading-body"
+                  className={`whitespace-pre-wrap text-[1em] font-medium text-slate-700 ${guidedActive ? 'leading-[2.3]' : 'leading-[1.8]'}`}
+                >
+                  {bodySegments.map((segment, index) => {
+                    if (segment.sentence === null || segment.sentence !== guideSentence) {
+                      return <span key={index} className={guidedActive ? 'opacity-40' : undefined}>{segment.text}</span>;
+                    }
+                    return (
+                      <span
+                        key={index}
+                        ref={guideRef}
+                        aria-current="true"
+                        className={guidedActive
+                          ? 'text-slate-900'
+                          : 'text-slate-900 underline decoration-primary decoration-[0.14em] underline-offset-[0.35em] [box-decoration-break:clone]'}
+                      >
+                        {segment.text}
+                      </span>
+                    );
+                  })}
+                </p>
+                <GuidedReadingArrow guided={guided} />
+              </div>
               <p className="mt-4 hidden text-[0.72em] font-bold text-slate-400 lg:block">
                 {t("Dica: use as setas ↓ e ↑ do teclado para sublinhar a frase que você está lendo, e → e ← para mudar de parte.")}
               </p>
@@ -1742,6 +1762,8 @@ function ReadingStudyModal({
             />
           )}
         </main>
+
+        <GuidedReadingBar guided={guided} />
 
         <footer className="shrink-0 border-t border-slate-200 dialog-sheet px-3 pt-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pt-4 sm:pb-4">
           <div className="flex items-center gap-2 sm:justify-between sm:gap-3">
