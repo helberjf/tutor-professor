@@ -23,7 +23,7 @@ import { ApiError, api, hasStoredSession, type LevelAnalysis, type StudyMotivati
 import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
 import { homeHeadline } from '@/lib/home-today';
 import { t, tf } from '@/lib/i18n';
-import { studyLanguageNativeName } from '@/lib/study-language';
+import { languageScreenName, studyLanguageNativeName } from '@/lib/study-language';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
@@ -120,30 +120,34 @@ export default function HomePage() {
   const difficultWords = progress?.difficult_words ?? [];
   const streak = progress?.study_streak_count ?? 0;
 
+  const studyLanguage = level?.target_language;
   const review: HomeFeature = {
-    href: cardHref('/review'), title: t('Revisão'), detail: t('Pratique o que aprendeu'), icon: Brain, tone: 'emerald',
+    href: cardHref('/review'), title: languageScreenName('/review', studyLanguage), detail: t('Pratique o que aprendeu'), icon: Brain, tone: 'emerald',
     badge: dueReview > 0 ? tf('{count} para revisar', { count: dueReview }) : null,
   };
   const exam: HomeFeature = { href: cardHref('/exams'), title: t('Simulados'), detail: t('Teste o que você estudou, com gabarito'), icon: Trophy, tone: 'violet' };
   const questions: HomeFeature = {
-    href: cardHref('/quiz'), title: t('Questões'), detail: t('Responda e veja a explicação'), icon: ClipboardList, tone: 'sky',
-    badge: pendingQuestions === 1 ? t('1 questão') : pendingQuestions > 1 ? tf('{count} questões', { count: pendingQuestions }) : null,
+    href: cardHref('/quiz'), title: languageScreenName('/quiz', studyLanguage), detail: t('Responda e veja a explicação'), icon: ClipboardList, tone: 'sky',
   };
-  const tutor: HomeFeature = { href: cardHref('/chat'), title: t('Tutor IA'), detail: t('Tire dúvidas a qualquer hora'), icon: Bot, tone: 'rose' };
+  const tutor: HomeFeature = { href: cardHref('/chat'), title: languageScreenName('/chat', studyLanguage), detail: t('Tire dúvidas a qualquer hora'), icon: Bot, tone: 'rose' };
   const subjects: HomeFeature = { href: cardHref('/study?tab=diverse'), title: t('Matérias'), detail: t('Qualquer assunto: escreva o tema e a IA cria as aulas'), icon: Library, tone: 'indigo' };
   const language: HomeFeature = {
-    href: cardHref('/lesson'), title: isAuthenticated ? studyLanguageNativeName(level?.target_language) : t('Idiomas'),
+    href: cardHref('/lesson'), title: isAuthenticated ? studyLanguageNativeName(studyLanguage) : t('Idiomas'),
     detail: t('Aprenda as frases de hoje'), icon: Languages, tone: 'rose',
     badge: level ? tf('Nível {level}', { level: level.level }) : null,
   };
-  const quickReview: HomeFeature = { href: cardHref('/quick-review'), title: t('Revisão rápida'), detail: t('Relembre palavras em segundos'), icon: Zap, tone: 'amber' };
+  const quickReview: HomeFeature = { href: cardHref('/quick-review'), title: languageScreenName('/quick-review', studyLanguage), detail: t('Relembre palavras em segundos'), icon: Zap, tone: 'amber' };
   const studyLog: HomeFeature = { href: cardHref('/study-log'), title: t('Controle de estudos'), detail: t('Registre o que estudou e revise pelas fichas'), icon: NotebookPen, tone: 'orange' };
   const otherFeatures: HomeFeature[] = [
     ...(codingEnabled
       ? [{ href: cardHref('/study?tab=coding'), title: t('Programação'), detail: t('Aulas, exercícios e flashcards de código'), icon: Code2, tone: 'slate' } satisfies HomeFeature]
       : []),
-    { href: cardHref('/session'), title: t('Treino do dia'), detail: t('Suas revisões e questões de hoje, uma por vez'), icon: Play, tone: 'teal' },
-    { href: cardHref('/books'), title: t('Livros'), detail: t('Leia histórias no idioma que você estuda'), icon: BookMarked, tone: 'violet' },
+    {
+      href: cardHref('/session'), title: t('Treino do dia'), detail: t('Suas revisões e questões de hoje, uma por vez'), icon: Play, tone: 'teal',
+      // Questions of every subject, which are answered here and not in the language quiz.
+      badge: pendingQuestions === 1 ? t('1 questão') : pendingQuestions > 1 ? tf('{count} questões', { count: pendingQuestions }) : null,
+    },
+    { href: cardHref('/books'), title: languageScreenName('/books', studyLanguage), detail: t('Leia histórias no idioma que você estuda'), icon: BookMarked, tone: 'violet' },
     { href: cardHref('/study'), title: t('Planejamento'), detail: t('Planeje e registre seu foco'), icon: CalendarDays, tone: 'teal' },
     { href: cardHref('/objectives'), title: t('Objetivos'), detail: t('Defina aonde quer chegar e acompanhe o alcance'), icon: Target, tone: 'cyan' },
     { href: cardHref('/dashboard'), title: t('Meu progresso'), detail: t('Veja as métricas e acompanhe sua evolução'), icon: BarChart3, tone: 'slate' },
@@ -259,7 +263,7 @@ export default function HomePage() {
               </section>
             )}
           </div>}
-          <HomeBottomNav />
+          <HomeBottomNav language={studyLanguage} />
         </>
       )}
 

@@ -290,13 +290,13 @@ export default function StudySessionPage() {
                 href="/lesson"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-sky-700 px-5 text-sm font-black text-white hover:bg-sky-800"
               >
-                <ArrowRight size={16} /> {t("Abrir a lição")}
+                <ArrowRight size={16} /> {t("Abrir a lição de idiomas")}
               </Link>
               <Link
                 href="/review"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 px-5 text-sm font-black text-slate-700 hover:bg-slate-50"
               >
-                {t("Ir para a revisão")}
+                {t("Ir para a revisão de idiomas")}
               </Link>
               <Link
                 href="/"
@@ -326,7 +326,7 @@ export default function StudySessionPage() {
                 href="/lesson"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-sky-700 px-5 text-sm font-black text-white hover:bg-sky-800"
               >
-                <Sparkles size={16} /> {t("Abrir lição")}
+                <Sparkles size={16} /> {t("Abrir a lição de idiomas")}
               </Link>
               <Link
                 href="/"

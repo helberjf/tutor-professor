@@ -52,6 +52,7 @@ const {
   studyLanguageName,
   studyLanguageInSentence,
   studyLanguageNativeName,
+  languageScreenName,
 } = loadModule('../src/lib/study-language.ts');
 
 setActiveLocale('pt-BR');
@@ -64,8 +65,23 @@ assert.equal(studyLanguageNativeName('English'), 'English', 'the tab keeps readi
 assert.equal(studyLanguageName(null), 'Inglês', 'no answer yet falls back to English');
 assert.equal(studyLanguageNativeName('Japanese'), 'Japanese', 'an unknown value shows as stored rather than as English');
 
+// A button that opens a screen of the studied language says which one.
+const screenNames = {
+  '/quiz': ['Questões de francês', 'French questions'],
+  '/review': ['Revisão de francês', 'French review'],
+  '/quick-review': ['Revisão rápida de francês', 'French quick review'],
+  '/chat': ['Tutor IA de francês', 'French AI tutor'],
+  '/grammar': ['Gramática de francês', 'French grammar'],
+  '/books': ['Livros de francês', 'French books'],
+  '/lesson/history': ['Histórico de lições de francês', 'French lesson history'],
+};
+for (const [href, [portuguese]] of Object.entries(screenNames)) assert.equal(languageScreenName(href, 'French'), portuguese);
+assert.equal(languageScreenName('/quiz', null), 'Questões de idiomas', 'before the language is known, no language is guessed');
+
 registerDictionary('en', EN_DICTIONARY);
 setActiveLocale('en');
+for (const [href, [, english]] of Object.entries(screenNames)) assert.equal(languageScreenName(href, 'French'), english);
+assert.equal(languageScreenName('/quiz', undefined), 'Language questions');
 assert.equal(studyLanguageName('French'), 'French');
 assert.equal(studyLanguageInSentence('French'), 'French', 'English capitalises language names');
 assert.equal(tf('Começar lição de {language}', { language: studyLanguageInSentence('German') }), 'Start the German lesson');

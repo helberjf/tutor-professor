@@ -11,7 +11,7 @@ import { SUPPORT_EMAIL } from '@/lib/site';
 const STEPS = [
   { title: 'Estude', text: 'Em Matérias, abra um tópico e leia a aula em partes curtas. Se ele ainda não existe, a IA cria a partir do nome.', href: '/study?tab=diverse', link: 'Abrir Matérias' },
   { title: 'Teste', text: 'No fim da aula, crie questões com IA e faça o simulado do tópico. Para misturar tópicos ou ter tempo marcado, use Simulados.', href: '/exams', link: 'Abrir Simulados' },
-  { title: 'Revise', text: 'O resultado mostra o gabarito, a explicação e os tópicos em que você errou. A Revisão de Erros refaz só essas questões até você acertar.', href: '/review', link: 'Abrir Revisão' },
+  { title: 'Revise', text: 'O resultado mostra o gabarito, a explicação e os tópicos em que você errou. A Revisão de Erros refaz só essas questões até você acertar.', href: '/review', link: 'Abrir a revisão de idiomas' },
 ];
 
 const QUESTIONS = [

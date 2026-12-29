@@ -516,10 +516,17 @@ html[data-theme='dark'] .leetcode-result-output {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  padding: 0 0.75rem;
+  padding: 0 0.5rem;
   border-bottom: 2px solid transparent;
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .app-navbar-link {
+    padding: 0 0.75rem;
+  }
 }
 
 .app-navbar-link:hover,
@@ -770,8 +777,56 @@ html[data-theme='dark'] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--line-soft) !important;
 }
 
-html[data-theme='dark'] :is(.hover\:bg-slate-100:hover, .hover\:bg-slate-50:hover, .hover\:bg-primary-light:hover) {
+/* A light surface that only appears under the pointer is a class of its own too:
+ * .bg-emerald-50 never reaches "hover:bg-emerald-50", and the button turned white
+ * under light text. A step stronger than the resting tint, so the hover shows. */
+html[data-theme='dark'] :is(
+  [class~='hover:bg-white']:hover,
+  [class~='hover:bg-white/70']:hover,
+  [class~='hover:bg-slate-50']:hover,
+  [class~='hover:bg-slate-100']:hover,
+  [class~='hover:bg-slate-200']:hover,
+  [class~='hover:bg-primary-light']:hover
+) {
   background-color: rgba(51, 65, 85, 0.82) !important;
+}
+
+html[data-theme='dark'] :is(
+  [class~='hover:bg-sky-50']:hover,
+  [class~='hover:bg-sky-100']:hover
+) {
+  background-color: rgba(14, 165, 233, 0.24) !important;
+}
+
+html[data-theme='dark'] :is(
+  [class~='hover:bg-indigo-50/40']:hover,
+  [class~='hover:bg-violet-50']:hover,
+  [class~='hover:bg-violet-100']:hover
+) {
+  background-color: rgba(129, 140, 248, 0.24) !important;
+}
+
+html[data-theme='dark'] :is(
+  [class~='hover:bg-amber-50']:hover,
+  [class~='hover:bg-amber-100']:hover,
+  [class~='hover:bg-amber-200']:hover,
+  [class~='hover:bg-secondary-light']:hover
+) {
+  background-color: rgba(251, 191, 36, 0.24) !important;
+}
+
+html[data-theme='dark'] :is(
+  [class~='hover:bg-emerald-50']:hover,
+  [class~='hover:bg-emerald-100']:hover
+) {
+  background-color: rgba(34, 197, 94, 0.24) !important;
+}
+
+html[data-theme='dark'] :is(
+  [class~='hover:bg-rose-50']:hover,
+  [class~='hover:bg-rose-100']:hover
+) {
+  background-color: rgba(244, 63, 94, 0.24) !important;
 }
 
 .story-dots {

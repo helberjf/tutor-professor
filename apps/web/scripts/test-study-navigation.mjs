@@ -60,8 +60,12 @@ assert.match(
 );
 assert.match(navbar, /href: '\/study'/, 'the navbar should still reach the study planner');
 assert.doesNotMatch(layout, /<BottomNav/, 'the header menu is the only global navigation on phones');
-for (const [path, label] of [['/quiz', 'Questões'], ['/exams', 'Simulados'], ['/objectives', 'Objetivos'], ['/study-log', 'Controle de estudos']]) {
+for (const [path, label] of [['/exams', 'Simulados'], ['/objectives', 'Objetivos'], ['/study-log', 'Controle de estudos']]) {
   assert.ok(navbar.includes(`href: '${path}', label: '${label}'`), `the menu should link to ${label}`);
+}
+// "Questões" alone reads as any subject; these screens only hold the studied language.
+for (const path of ['/quiz', '/review', '/quick-review', '/chat', '/grammar', '/books', '/lesson/history']) {
+  assert.ok(navbar.includes(`href: '${path}', icon`), `the menu should name ${path} after the studied language`);
 }
 assert.doesNotMatch(homePage, /Outras [dD]isciplinas/, 'Matérias and Outras disciplinas were the same page under two names');
 assert.match(homePage, /Estude, teste, revise/, 'the home should say what the app does: study, test, review');

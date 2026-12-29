@@ -14,7 +14,8 @@ import { choosePreferredActiveChildId, clearActiveChildId, getStoredActiveChildI
 import { ageFromIsoDate, bandFromIsoDate, bandLabel, birthDateError, isMinorIsoDate } from '@/lib/age-band';
 import { AICreditsExplainer } from '@/components/ai-credits';
 import { ApiError, api, type AICredits, type AIProvider, type ChildProfile, type ChildProgressSummary, type Lesson, type UserAISettings } from '@/lib/api';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
+import { studyLanguageInSentence } from '@/lib/study-language';
 
 const LANGUAGES = [
   { value: 'English',  flag: '🇺🇸', label: "Inglês" },
@@ -465,7 +466,7 @@ export default function ParentsPage() {
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 text-sm font-black text-white transition hover:bg-primary-dark"
                 >
                   <BookOpen size={16} />
-                  {t("Começar lição")}
+                  {tf("Começar lição de {language}", { language: studyLanguageInSentence(child.target_language) })}
                 </Link>
                 {progress.difficult_words.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2">

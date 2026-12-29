@@ -171,7 +171,7 @@ export const HOME_EN: Record<string, string> = {
   'Abrir Simulados': 'Open Practice tests',
   'O resultado mostra o gabarito, a explicação e os tópicos em que você errou. A Revisão de Erros refaz só essas questões até você acertar.':
     'The result shows the answer key, the explanation and the topics you missed. Mistake review repeats only those questions until you get them right.',
-  'Abrir Revisão': 'Open Review',
+  'Abrir a revisão de idiomas': 'Open the language review',
   'Ver os planos': 'See the plans',
   'Não achou o que precisava?': 'Did not find what you needed?',
   'Questão em branco conta como erro?': 'Does a blank question count as wrong?',

@@ -123,7 +123,7 @@ export const STUDY_EN: Record<string, string> = {
   'Não foi possível criar a próxima lição.': 'Could not create the next lesson.',
   'Não foi possível criar a lição.': 'Could not create the lesson.',
   'Abrir lição': 'Open lesson',
-  'Abrir a lição': 'Open the lesson',
+  'Abrir a lição de idiomas': 'Open the language lesson',
   'Abrir lição criada': 'Open the created lesson',
   'Abrir quiz da lição': 'Open the lesson quiz',
   'Abrir página de lições': 'Open the lessons page',

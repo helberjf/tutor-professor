@@ -10,15 +10,17 @@ import { LanguageToggle } from '@/components/language-toggle';
 import { getStoredActiveChildId } from '@/lib/active-child';
 import { api } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
+import { languageScreenName, type LanguageScreen } from '@/lib/study-language';
 
-interface MenuLink { href: string; label: string; hint?: string; icon: typeof Home }
+// A screen of the studied language has no label here: its name carries the language.
+type MenuLink = { hint?: string; icon: typeof Home } & ({ href: string; label: string } | { href: LanguageScreen; label?: undefined });
 
 // The five places studying happens. On a wide screen they are always in view.
-const primaryLinks = [
+const primaryLinks: MenuLink[] = [
   { href: '/', label: 'Início', icon: Home },
   { href: '/study?tab=diverse', label: 'Matérias', icon: Library },
-  { href: '/quiz', label: 'Questões', icon: ClipboardList },
-  { href: '/review', label: 'Revisão', icon: Brain },
+  { href: '/quiz', icon: ClipboardList },
+  { href: '/review', icon: Brain },
   { href: '/exams', label: 'Simulados', icon: Trophy },
 ];
 
@@ -26,17 +28,17 @@ const studyLinks: MenuLink[] = [
   ...primaryLinks,
   { href: '/lesson', label: 'Idiomas', icon: Languages },
   { href: '/session', label: 'Treino do dia', hint: 'revisões e questões, uma por vez', icon: Play },
-  { href: '/quick-review', label: 'Revisão rápida', icon: Zap },
-  { href: '/chat', label: 'Tutor IA', icon: Bot },
-  { href: '/grammar', label: 'Gramática', icon: BookOpen },
-  { href: '/books', label: 'Livros', icon: BookMarked },
+  { href: '/quick-review', icon: Zap },
+  { href: '/chat', icon: Bot },
+  { href: '/grammar', icon: BookOpen },
+  { href: '/books', icon: BookMarked },
   { href: '/study', label: 'Planejamento', icon: CalendarDays },
   { href: '/study#pomodoro', label: 'Pomodoro', icon: Timer },
   { href: '/study-log', label: 'Controle de estudos', icon: NotebookPen },
   { href: '/objectives', label: 'Objetivos', icon: Target },
   { href: '/dashboard', label: 'Meu progresso', icon: BarChart3 },
   { href: '/activity-log', label: 'Histórico de atividades', icon: Activity },
-  { href: '/lesson/history', label: 'Histórico de lições', icon: History },
+  { href: '/lesson/history', icon: History },
 ];
 
 const helpLink = { href: '/ajuda', label: 'Ajuda', icon: HelpCircle };
@@ -81,6 +83,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [authStatus, setAuthStatus] = useState<AuthStatus>('checking');
   const [firstName, setFirstName] = useState('');
+  const [studyLanguage, setStudyLanguage] = useState<string | null>(null);
   // undefined until the browser has read the address.
   const [studyTab, setStudyTab] = useState<string | null | undefined>(undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -98,6 +101,10 @@ export function Navbar() {
     if (path !== '/study') return true;
     if (studyTab === undefined) return false;
     return query ? studyTab === 'diverse' || studyTab === 'coding' : !studyTab;
+  }
+
+  function nameOf(link: MenuLink) {
+    return link.label === undefined ? languageScreenName(link.href, studyLanguage) : t(link.label);
   }
 
   function closeMenu() {
@@ -139,7 +146,9 @@ export function Navbar() {
     api.listParentChildren()
       .then(children => {
         const active = children.find(child => child.id === getStoredActiveChildId()) ?? children[0];
-        if (!cancelled && active?.name) setFirstName(active.name.trim());
+        if (cancelled || !active) return;
+        if (active.name) setFirstName(active.name.trim());
+        setStudyLanguage(active.target_language);
       })
       // The account holder's name stays when the list does not come.
       .catch(() => undefined);
@@ -171,15 +180,15 @@ export function Navbar() {
           </Link>
           {isStudent && (
             <nav aria-label={t('Atalhos de estudo')} className="hidden items-center gap-1 lg:flex">
-              {primaryLinks.map(({ href, label }) => (
+              {primaryLinks.map((link) => (
                 <Link
-                  key={href}
-                  href={href}
-                  onClick={event => followLink(event, href)}
-                  aria-current={isCurrent(href) ? 'page' : undefined}
+                  key={link.href}
+                  href={link.href}
+                  onClick={event => followLink(event, link.href)}
+                  aria-current={isCurrent(link.href) ? 'page' : undefined}
                   className="app-navbar-link"
                 >
-                  {t(label)}
+                  {nameOf(link)}
                 </Link>
               ))}
             </nav>
@@ -232,14 +241,15 @@ export function Navbar() {
               <section key={group.label} aria-labelledby={`menu-grupo-${index}`} className={index ? 'mt-4 border-t border-[var(--line-soft)] pt-4' : ''}>
                 <h3 id={`menu-grupo-${index}`} className="px-3 text-sm font-bold text-slate-600">{t(group.label)}</h3>
                 <ul className="mt-1 grid grid-cols-2 gap-1">
-                  {group.links.map(({ href, label, hint, icon: Icon }) => {
+                  {group.links.map((link) => {
+                    const { href, hint, icon: Icon } = link;
                     const selected = isCurrent(href);
                     return (
                       <li key={href} className="min-w-0">
                         <Link href={href} onClick={event => followLink(event, href)} aria-current={selected ? 'page' : undefined} className={'flex h-full min-h-12 items-center gap-2 rounded-xl px-3 py-1 text-sm font-bold active:scale-[0.98] ' + (selected ? 'bg-primary-light text-primary-dark' : 'text-slate-800 hover:bg-primary-light')}>
                           <Icon aria-hidden size={18} strokeWidth={1.75} className="shrink-0" />
                           <span className="min-w-0 break-words leading-tight">
-                            {t(label)}
+                            {nameOf(link)}
                             {hint ? <span className="block text-xs font-medium text-slate-600">{t(hint)}</span> : null}
                           </span>
                         </Link>

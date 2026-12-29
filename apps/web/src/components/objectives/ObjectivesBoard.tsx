@@ -198,8 +198,8 @@ export function ObjectivesBoard() {
             {t("Esta tela já está no aplicativo, mas o servidor ainda está em uma versão anterior. Tente novamente mais tarde ou continue pela lição e pela revisão.")}
           </p>
           <div className="mt-3 flex flex-wrap gap-2 font-black">
-            <Link href="/lesson" className="rounded-xl bg-amber-700 px-3 py-2 text-white hover:bg-amber-800">{t("Abrir a lição")}</Link>
-            <Link href="/review" className="rounded-xl border-2 border-amber-300 px-3 py-2 text-amber-950 hover:bg-amber-100">{t("Ir para a revisão")}</Link>
+            <Link href="/lesson" className="rounded-xl bg-amber-700 px-3 py-2 text-white hover:bg-amber-800">{t("Abrir a lição de idiomas")}</Link>
+            <Link href="/review" className="rounded-xl border-2 border-amber-300 px-3 py-2 text-amber-950 hover:bg-amber-100">{t("Ir para a revisão de idiomas")}</Link>
           </div>
         </section>
       ) : null}

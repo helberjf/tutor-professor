@@ -79,6 +79,24 @@ def tint_surfaces(text: str) -> set[str]:
     return found
 
 
+def hover_surfaces(text: str) -> set[str]:
+    """Light surfaces that only appear under the pointer.
+
+    `hover:bg-emerald-50` is one more class that `.bg-emerald-50` never reaches:
+    "Virar carta" turned white under light text that way. Faint white overlays on
+    coloured buttons (`hover:bg-white/15`) are intentional.
+    """
+    families = "|".join(sorted(TAILWIND_COLOR_FAMILIES))
+    shades = "|".join(sorted(TINT_SURFACE_SHADES))
+    customs = "|".join(CUSTOM_TINT_CLASSES)
+    pattern = rf"(?<![\w:-])hover:bg-(?:(?:{families})-(?:{shades})(?:/\d+)?|(?:{customs})(?:/\d+)?|white(?:/[6-9]\d)?)(?![\w/-])"
+    found: set[str] = set()
+    for literal in re.split(r"['\"`]", text):
+        if "dark:hover:bg-" not in literal:
+            found.update(re.findall(pattern, literal))
+    return found
+
+
 def used_classes() -> set[str]:
     found: set[str] = set()
     for path in SRC.rglob("*.tsx"):
@@ -99,7 +117,7 @@ def used_classes() -> set[str]:
             # Opaque card surfaces must follow the theme, including /80.
             if not opacity or int(opacity) >= 60:
                 found.add(cls)
-        found |= tint_surfaces(text)
+        found |= tint_surfaces(text) | hover_surfaces(text)
     return found
 
 
@@ -110,6 +128,8 @@ def covered_classes() -> set[str]:
         for cls in re.findall(r"\.((?:text|bg)-[a-z0-9/-]+)", block):
             covered.add(cls)
         for cls in re.findall(r"\[class~='((?:text|bg)-[a-z0-9/-]+)'\]", block):
+            covered.add(cls)
+        for cls in re.findall(r"\[class~='(hover:bg-[a-z0-9/-]+)'\]:hover", block):
             covered.add(cls)
     return covered
 

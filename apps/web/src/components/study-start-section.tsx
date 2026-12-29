@@ -12,28 +12,28 @@ import { studyLanguageInSentence, studyLanguageName } from '@/lib/study-language
 const studyActions = [
   {
     href: '/lesson',
-    title: "Lição",
+    title: "Lição de {language}",
     description: "Comece pelas 3 frases por dia em {language}.",
     icon: BookOpen,
     tone: 'text-sky-700 bg-sky-50 border-sky-100',
   },
   {
     href: '/study?tab=english#english-questions',
-    title: "Questões",
+    title: "Questões de {language}",
     description: "Pratique somente perguntas da lição escolhida.",
     icon: ClipboardList,
     tone: 'text-emerald-700 bg-emerald-50 border-emerald-100',
   },
   {
     href: '/grammar',
-    title: "Gramática",
+    title: "Gramática de {language}",
     description: "Treine estruturas das frases de {language}.",
     icon: SpellCheck2,
     tone: 'text-violet-700 bg-violet-50 border-violet-100',
   },
   {
     href: '/review',
-    title: "Revisão",
+    title: "Revisão de {language}",
     description: "Reforce o que precisa voltar hoje.",
     icon: Brain,
     tone: 'text-amber-700 bg-amber-50 border-amber-100',
@@ -124,7 +124,7 @@ export function StudyStartSection() {
                 <ArrowRight size={18} className="hidden opacity-70 transition group-hover:translate-x-0.5 lg:block" />
               </span>
               <span>
-                <span className="block text-sm sm:text-base font-black">{t(action.title)}</span>
+                <span className="block text-sm sm:text-base font-black">{tf(action.title, { language })}</span>
                 <span className="mt-1 hidden text-xs font-bold leading-5 opacity-80 lg:block">{tf(action.description, { language })}</span>
               </span>
             </Link>

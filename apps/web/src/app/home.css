@@ -928,7 +928,8 @@ html[data-theme='dark'] .home-tile[data-tone='slate'] { --tone: #cbd5e1; }
   flex: 1 1 0%;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* A name in two lines must not push its icon out of the row of icons. */
+  justify-content: flex-start;
   gap: 0.25rem;
   border-radius: 0.75rem;
   color: var(--home-soft);
@@ -936,6 +937,7 @@ html[data-theme='dark'] .home-tile[data-tone='slate'] { --tone: #cbd5e1; }
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1rem;
+  text-align: center;
 }
 
 .home-bottom-nav > [aria-current='page'] {
@@ -998,6 +1000,11 @@ html[data-theme='dark'] .home-tile[data-tone='slate'] { --tone: #cbd5e1; }
 @media (min-width: 640px) {
   .home-actions {
     grid-template-columns: repeat(auto-fit, minmax(12rem, max-content));
+  }
+
+  /* Every name fits in one line from here on. */
+  .home-bottom-nav > * {
+    justify-content: center;
   }
 }
 

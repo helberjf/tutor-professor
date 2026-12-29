@@ -46,8 +46,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: 'Estudos', url: '/study' },
-      { name: 'Lição do dia', url: '/lesson' },
-      { name: 'Revisão', url: '/review' },
+      { name: 'Lição de idiomas', url: '/lesson' },
+      { name: 'Revisão de idiomas', url: '/review' },
     ],
   };
 }

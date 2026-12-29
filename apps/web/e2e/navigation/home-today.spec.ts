@@ -169,7 +169,7 @@ test('tudo o que o app tem continua a um toque da home', async ({ page, account 
   await page.goto('/');
   const access = page.getByRole('region', { name: 'Acesso rápido' });
   await expect(access.getByRole('listitem')).toHaveCount(6);
-  for (const name of [/^English/, /^Revisão rápida/, /^Controle de estudos/]) await expect(access.getByRole('link', { name })).toBeVisible();
+  for (const name of [/^English/, /^Revisão rápida de inglês/, /^Controle de estudos/]) await expect(access.getByRole('link', { name })).toBeVisible();
   await access.getByRole('button', { name: 'Ver tudo' }).click();
   for (const href of ['/review', '/exams', '/quiz', '/chat', '/study?tab=diverse', '/lesson', '/session', '/quick-review', '/books', '/study', '/study-log', '/objectives', '/dashboard', '/ajuda', '/account']) {
     await expect(access.locator(`a[href="${href}"]`), href).toHaveCount(1);
@@ -281,6 +281,6 @@ test('computador: a navegação fica à vista, sem abrir menu', async ({ page, a
   await signIn(page, account);
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Atalhos de estudo' });
-  await expect(nav.getByRole('link')).toHaveText(['Início', 'Matérias', 'Questões', 'Revisão', 'Simulados']);
+  await expect(nav.getByRole('link')).toHaveText(['Início', 'Matérias', 'Questões de inglês', 'Revisão de inglês', 'Simulados']);
   await expect(nav.getByRole('link', { name: 'Início' })).toHaveAttribute('aria-current', 'page');
 });

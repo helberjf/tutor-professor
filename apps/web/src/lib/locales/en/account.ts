@@ -68,7 +68,6 @@ export const ACCOUNT_EN: Record<string, string> = {
   'Última atividade:': 'Last activity:',
   Temas: 'Themes',
   'temas concluídos': 'themes completed',
-  'Começar lição': 'Start lesson',
   'Idioma das explicações (ou idioma nativo)':
     'Explanations language (your native language)',
   Ativo: 'Active',

@@ -17,14 +17,14 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
       [today.getByRole('link', { name: 'Estudar outras matérias' }), /\/study\?tab=diverse/],
       [today.getByRole('link', { name: 'Idiomas' }), /\/lesson$/],
       [today.getByRole('link', { name: 'Continuar de onde parou' }), /\/lesson/],
-      [access.getByRole('link', { name: /^Revisão Pratique/ }), /\/review$/],
+      [access.getByRole('link', { name: /^Revisão de inglês/ }), /\/review$/],
       [access.getByRole('link', { name: /^Simulados/ }), /\/exams$/],
-      [access.getByRole('link', { name: /^Questões/ }), /\/quiz$/],
+      [access.getByRole('link', { name: /^Questões de inglês/ }), /\/quiz$/],
       [access.getByRole('link', { name: /^English/ }), /\/lesson$/],
-      [access.getByRole('link', { name: /^Revisão rápida/ }), /\/quick-review$/],
+      [access.getByRole('link', { name: /^Revisão rápida de inglês/ }), /\/quick-review$/],
       [access.getByRole('link', { name: /^Controle de estudos/ }), /\/study-log$/],
       [shortcuts.getByRole('link', { name: 'Matérias' }), /\/study\?tab=diverse/],
-      [shortcuts.getByRole('link', { name: 'Revisão' }), /\/review$/],
+      [shortcuts.getByRole('link', { name: /^Revis(ão de|ar) inglês$/ }), /\/review$/],
     ] as const;
     for (const [link, url] of visits) {
       await expect(hello).toBeVisible();
