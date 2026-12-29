@@ -19,16 +19,24 @@ from fastapi import HTTPException
 from fastapi import Request
 from models.database import AdminFlashcard
 from models.database import ChildProfile
+from models.database import ContentReport
+from models.database import SharedCourse
+from models.database import StudyDiscipline
 from models.database import User
 from models.database import UserAISettings
 from models.database import UserSession
 from schemas.schemas import AdminAICreditsSchema
 from schemas.schemas import AdminUserReviewSchema
+from schemas.schemas import ContentReportSchema
+from schemas.schemas import RepositoryOutlineSchema
+from schemas.schemas import ResolveContentReportSchema
 from schemas.schemas import UserAISettingsSchema
 from schemas.schemas import UserAISettingsUpdateSchema
 from services import account_data
 from services import billing_gateway
 from services import demo_account
+from services import public_disciplines_service
+from services import shared_collection_service
 from services.mercadopago_service import PaymentGatewayError
 from services.modules import is_module_enabled
 from sqlalchemy import func
@@ -497,4 +505,52 @@ def admin_delete_flashcard(
     if card is None:
         raise HTTPException(status_code=404, detail="Flashcard não encontrado.")
     session.delete(card)
+    session.commit()
+
+
+# ── Reports about public content ─────────────────────────────────────────────
+
+
+@router.get("/api/admin/reports", response_model=list[ContentReportSchema])
+def admin_list_reports(
+    request: Request, status: str = "open", session: Session = Depends(get_session)
+) -> list[ContentReportSchema]:
+    _require_admin(request, session)
+    query = select(ContentReport).order_by(ContentReport.created_at.desc()).limit(200)
+    query = query.where(ContentReport.status == "open" if status == "open" else ContentReport.status != "open")
+    return [
+        ContentReportSchema(
+            **row.model_dump(exclude={"reporter_user_id", "resolved_at"}),
+            hidden=public_disciplines_service.is_hidden(session, row.kind, row.target_id),
+        )
+        for row in session.exec(query).all()
+    ]
+
+
+def _report_or_404(session: Session, report_id: int) -> ContentReport:
+    row = session.get(ContentReport, report_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Denúncia não encontrada.")
+    return row
+
+
+@router.get("/api/admin/reports/{report_id}/content", response_model=list[RepositoryOutlineSchema])
+def admin_read_reported_content(report_id: int, request: Request, session: Session = Depends(get_session)):
+    """What readers see, text included, even while it is hidden."""
+    _require_admin(request, session)
+    row = _report_or_404(session, report_id)
+    if row.kind == "course":
+        course = session.get(SharedCourse, row.target_id)
+        return shared_collection_service.outline(session, course) if course else []
+    discipline = session.get(StudyDiscipline, row.target_id)
+    author = session.get(ChildProfile, discipline.child_id) if discipline else None
+    return public_disciplines_service.outline(session, discipline, author, full=True) if author else []
+
+
+@router.post("/api/admin/reports/{report_id}/resolve", status_code=204)
+def admin_resolve_report(
+    report_id: int, payload: ResolveContentReportSchema, request: Request, session: Session = Depends(get_session)
+) -> None:
+    _require_admin(request, session)
+    public_disciplines_service.resolve(session, _report_or_404(session, report_id), payload.action == "remove")
     session.commit()

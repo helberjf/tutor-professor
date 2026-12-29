@@ -28,6 +28,7 @@ import { getLocalDateValue, getPomodoroCompletionMessage } from './_lib/study-he
 import { getLastStudyDiscipline } from './_lib/discipline-resume';
 import { EnglishTab } from './_components/EnglishTab';
 import { CreateDisciplineModal } from './_components/CreateDisciplineModal';
+import { RepositoryModal } from './_components/RepositoryModal';
 import { OtherSubjectsPicker, type DisciplineSelection } from './_components/OtherSubjectsPicker';
 import { DashboardTab, TabButton } from './_components/shared';
 import type { CodingMode, StudyTab } from './_lib/study-helpers';
@@ -78,6 +79,9 @@ export default function StudyPage() {
   const [restoringDiscipline, setRestoringDiscipline] = useState(true);
   const disciplineNavigationRef = useRef(0);
   const [showCreateDiscipline, setShowCreateDiscipline] = useState(false);
+  const [showRepository, setShowRepository] = useState(false);
+  const [visibilityBusy, setVisibilityBusy] = useState(false);
+  const [visibilityNote, setVisibilityNote] = useState<{ id: number; text: string } | null>(null);
   const [selectedDate, setSelectedDate] = useState(getLocalDateValue);
   const requestedStudyDateRef = useRef<string | null>(null);
 
@@ -212,6 +216,16 @@ export default function StudyPage() {
     if (value) requestCurriculum('diverse', Number(value.slice('discipline:'.length)));
   }
 
+  function openNewDiscipline(discipline: StudyDiscipline) {
+    setShowCreateDiscipline(false);
+    setShowRepository(false);
+    setDisciplines((current) =>
+      [...(current ?? []).filter((item) => item.id !== discipline.id), discipline].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
+    );
+    setDisciplinesNonce((n) => n + 1);
+    requestCurriculum('diverse', discipline.id);
+  }
+
   async function deleteDiscipline(discipline: StudyDiscipline) {
     const warning = translate("Excluir a disciplina e todas as matérias, tópicos e flashcards dela?");
     if (!window.confirm(`${discipline.name}: ${warning}`)) return;
@@ -221,6 +235,29 @@ export default function StudyPage() {
       requestCurriculum('diverse', null);
     } catch (err) {
       window.alert(err instanceof Error ? err.message : translate("Não foi possível excluir a disciplina."));
+    }
+  }
+
+  async function toggleVisibility(discipline: StudyDiscipline) {
+    const goPublic = !discipline.is_public;
+    if (goPublic && !window.confirm(translate("Deixar pública? Outros adultos poderão ver e copiar as aulas, questões e flashcards, sem o seu nome, como dizem os termos de uso. Anotações e progresso não aparecem. Quem copiar fica com a cópia."))) return;
+    setVisibilityBusy(true);
+    setVisibilityNote(null);
+    try {
+      const result = await api.setDisciplineVisibility(discipline.id, goPublic);
+      setDisciplines((current) => (current ?? []).map((item) => (item.id === discipline.id ? result.discipline : item)));
+      setVisibilityNote({
+        id: discipline.id,
+        text: !goPublic
+          ? translate("Agora só você vê esta disciplina.")
+          : result.withheld_lessons > 0
+            ? tf("Publicada. {n} aulas ficaram de fora por ter dados pessoais, instruções suas ou formato incompleto.", { n: result.withheld_lessons })
+            : translate("Publicada no repositório."),
+      });
+    } catch (err) {
+      setVisibilityNote({ id: discipline.id, text: err instanceof Error ? err.message : translate("Não foi possível mudar.") });
+    } finally {
+      setVisibilityBusy(false);
     }
   }
 
@@ -592,21 +629,22 @@ export default function StudyPage() {
             onDeleteDiscipline={
               activeTab === 'diverse' && activeDiscipline ? () => void deleteDiscipline(activeDiscipline) : undefined
             }
+            onOpenRepository={() => setShowRepository(true)}
+            onToggleVisibility={
+              activeTab === 'diverse' && activeDiscipline?.can_publish ? () => void toggleVisibility(activeDiscipline) : undefined
+            }
+            visibilityBusy={visibilityBusy}
+            visibilityNote={visibilityNote?.id === activeDiscipline?.id ? visibilityNote?.text : ''}
           />
         )}
         {showCreateDiscipline && (
           <CreateDisciplineModal
             onClose={() => setShowCreateDiscipline(false)}
-            onCreated={(discipline) => {
-              setShowCreateDiscipline(false);
-              setDisciplines((current) =>
-                [...(current ?? []).filter((item) => item.id !== discipline.id), discipline].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
-              );
-              setDisciplinesNonce((n) => n + 1);
-              requestCurriculum('diverse', discipline.id);
-            }}
+            onCreated={openNewDiscipline}
+            onOpenRepository={() => { setShowCreateDiscipline(false); setShowRepository(true); }}
           />
         )}
+        {showRepository && <RepositoryModal onClose={() => setShowRepository(false)} onAdded={openNewDiscipline} />}
 
         {activeTab === 'english' && (
           <Link

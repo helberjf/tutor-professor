@@ -335,6 +335,16 @@ def listed_courses(session: Session, track: str) -> list[SharedCourse]:
     ).order_by(SharedCourse.discipline_name, SharedCourse.position, SharedCourse.subject_name)).all())
 
 
+def outline(session: Session, course: SharedCourse) -> list[dict]:
+    """The lessons of a course with their text, for whoever reviews a report."""
+    scope = (course.track, course.discipline_name, course.subject_name)
+    lessons = [lesson for title in course.titles if (lesson := find_lesson(session, scope, title))]
+    return [{"id": course.id, "name": course.subject_name, "lessons": [
+        {"title": lesson.title, "text": "\n\n".join(
+            f"{section.get('title', '')}\n{section.get('body', '')}" for section in lesson.ai_content.get("sections", []))}
+        for lesson in lessons]}]
+
+
 def owned_subject(session: Session, child_id: int, scope: tuple[str, str, str]) -> ProgrammingSubject | None:
     """The student's subject with the same names, so a course is never copied twice."""
     wanted = course_key(scope)

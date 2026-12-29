@@ -910,12 +910,88 @@ class StudyDisciplineSchema(BaseModel):
     icon_emoji: Optional[str] = None
     subject_count: int = 0
     created_at: datetime
+    # Whether other accounts can copy it, and whether moderation took it down.
+    is_public: bool = False
+    is_blocked: bool = False
+    # Only an adult's profile is asked about publishing.
+    can_publish: bool = False
 
 
 class CreateStudyDisciplineSchema(BaseModel):
     name: str = Field(min_length=1, max_length=100)
+    # The answer to "quer deixar pública?"; silence means private.
+    is_public: bool = False
     description: Optional[str] = Field(default=None, max_length=500)
     icon_emoji: Optional[str] = Field(default=None, max_length=10)
+
+
+class DisciplineVisibilitySchema(BaseModel):
+    is_public: bool
+
+
+class DisciplineVisibilityResultSchema(BaseModel):
+    discipline: StudyDisciplineSchema
+    # Lessons kept out for having personal data or the student's own instructions.
+    withheld_lessons: int = 0
+
+
+class RepositorySubjectSchema(BaseModel):
+    id: int
+    name: str
+    icon_emoji: Optional[str] = None
+    lesson_count: int
+    added: bool = False
+
+
+class RepositoryDisciplineSchema(BaseModel):
+    id: int
+    name: str
+    description: Optional[str] = None
+    icon_emoji: Optional[str] = None
+    use_count: int = 0
+    subjects: list[RepositorySubjectSchema]
+
+
+class RepositorySchema(BaseModel):
+    # A minor's profile neither publishes nor browses what strangers wrote.
+    can_browse: bool
+    can_publish: bool
+    items: list[RepositoryDisciplineSchema] = []
+
+
+class RepositoryLessonSchema(BaseModel):
+    title: str
+    text: str = ""
+
+
+class RepositoryOutlineSchema(BaseModel):
+    id: int
+    name: str
+    lessons: list[RepositoryLessonSchema]
+
+
+class CreateContentReportSchema(BaseModel):
+    kind: Literal["discipline", "course"]
+    target_id: int
+    reason: Literal["wrong", "offensive", "personal_data", "copyright", "other"]
+    details: Optional[str] = Field(default=None, max_length=500)
+
+
+class ContentReportSchema(BaseModel):
+    id: int
+    kind: str
+    target_id: int
+    target_name: str
+    reason: str
+    details: Optional[str] = None
+    status: str
+    created_at: datetime
+    # Whether the content is out of sight right now.
+    hidden: bool
+
+
+class ResolveContentReportSchema(BaseModel):
+    action: Literal["remove", "keep"]
 
 
 class UpdateStudyDisciplineSchema(BaseModel):
@@ -1684,6 +1760,8 @@ class UserResponseSchema(FromAttributesModel):
     modules: dict[str, bool] = {}
     # What this account sees before everybody else (services/experiments.py).
     experiments: list[str] = []
+    # The terms changed since this account accepted them.
+    terms_outdated: bool = False
 
 
 class PlanSchema(BaseModel):

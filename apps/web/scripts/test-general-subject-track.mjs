@@ -62,7 +62,7 @@ assert.match(picker, /aria-label=\{translate\("Criar nova disciplina"\)\}/, 'the
 assert.match(picker, /<Plus size=\{18\} \/> \{translate\("Nova disciplina"\)\}/, 'the create action has a visible label beside its icon');
 assert.match(studyPage, /label=\{translate\("Outras Disciplinas"\)\}/);
 assert.match(studyPage, /requestCurriculum\('diverse', Number\(value\.slice\('discipline:'\.length\)\)\)/, 'picking a discipline opens it');
-assert.match(studyPage, /onCreated=\{\(discipline\) => \{[\s\S]*?requestCurriculum\('diverse', discipline\.id\)/, 'a new discipline opens right away');
+assert.match(studyPage, /function openNewDiscipline\(discipline: StudyDiscipline\) \{[\s\S]*?requestCurriculum\('diverse', discipline\.id\)[\s\S]*?onCreated=\{openNewDiscipline\}/, 'a new discipline opens right away');
 assert.match(studyPage, /discipline=\{activeTab === 'diverse' \? activeDiscipline : null\}/, 'the curriculum shows the discipline on screen');
 assert.match(api, /createStudyDiscipline:[\s\S]*?'\/api\/general\/disciplines'/);
 assert.match(curriculum, /onCreated=\{\(created\) => \{[\s\S]*?openSubject\(created\);/, 'a new subject opens right away to build its course');

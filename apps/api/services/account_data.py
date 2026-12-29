@@ -45,6 +45,8 @@ from models.database import (
     ProgrammingTopic,
     QuizAttempt,
     StudyDiscipline,
+    DisciplinePublication,
+    ContentReport,
     ReviewItem,
     StudyDay,
     StudyLogAnalysis,
@@ -173,6 +175,10 @@ def export_account(session: Session, user: User) -> dict[str, Any]:
         "coding_days": _dump(_rows(session, CodingDay, CodingDay.child_id, child_ids)),
         "books": _dump(books),
         "book_pages": _dump(_rows(session, BookPage, BookPage.book_id, book_ids)),
+        "public_disciplines": _dump(_rows(
+            session, DisciplinePublication, DisciplinePublication.discipline_id,
+            [item.id for item in _rows(session, StudyDiscipline, StudyDiscipline.child_id, child_ids)])),
+        "content_reports": _dump(_rows(session, ContentReport, ContentReport.reporter_user_id, [user.id])),
         "study_disciplines": _dump(_rows(session, StudyDiscipline, StudyDiscipline.child_id, child_ids)),
         "programming_subjects": _dump(subjects),
         "programming_topics": _dump(topics),
@@ -275,6 +281,11 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     remove(ProgrammingFlashcard, ProgrammingFlashcard.child_id, child_ids)
     remove(ProgrammingTopic, ProgrammingTopic.id, topic_ids)
     remove(ProgrammingSubject, ProgrammingSubject.child_id, child_ids)
+    discipline_ids = [
+        item.id for item in _rows(session, StudyDiscipline, StudyDiscipline.child_id, child_ids) if item.id
+    ]
+    remove(DisciplinePublication, DisciplinePublication.discipline_id, discipline_ids)
+    remove(ContentReport, ContentReport.reporter_user_id, [user.id])
     remove(StudyDiscipline, StudyDiscipline.child_id, child_ids)
 
     remove(BookPage, BookPage.book_id, book_ids)

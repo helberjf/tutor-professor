@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock3,
   Coins,
+  Flag,
   KeyRound,
   LayoutDashboard,
   ShieldAlert,
@@ -68,6 +69,7 @@ export default function AdminDashboardPage() {
   const [checkDone, setCheckDone] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [overview, setOverview] = useState<AdminOverview | null>(null);
+  const [openReports, setOpenReports] = useState(0);
   const [systemHealth, setSystemHealth] = useState<AdminSystemHealth | null>(null);
 
   useEffect(() => {
@@ -81,6 +83,7 @@ export default function AdminDashboardPage() {
           ]);
           setOverview(nextOverview);
           setSystemHealth(nextHealth);
+          api.adminReports('open').then((rows) => setOpenReports(rows.length)).catch(() => undefined);
         }
       })
       .catch(() => setIsAdmin(false))
@@ -145,6 +148,13 @@ export default function AdminDashboardPage() {
       description: t("Listar contas cadastradas e autorizar o uso da IA para cada usuário."),
       icon: <Users size={22} />,
       badge: null,
+    },
+    {
+      href: '/admin/reports',
+      title: t("Denúncias"),
+      description: t("Ler o que foi denunciado nas disciplinas públicas e nas matérias prontas, e decidir se fica."),
+      icon: <Flag size={22} />,
+      badge: openReports > 0 ? `${openReports}` : null,
     },
     {
       href: '/admin/learn',

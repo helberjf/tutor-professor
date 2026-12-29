@@ -373,7 +373,7 @@ from services.language_question_service import (
     register_lesson_question_attempt,
     validate_language_question_batch,
 )
-from services import fsrs_service
+from services import fsrs_service, public_disciplines_service
 from services.review_service import (
     build_review_cards,
     build_mixed_review_cards,
@@ -528,7 +528,7 @@ GOOGLE_OAUTH_NEXT_COOKIE_NAME = "google_oauth_next"
 GOOGLE_OAUTH_CHALLENGE_COOKIE_NAME = "google_oauth_challenge"
 # The terms and privacy text in force. Change it when the text changes, so the
 # record says which version each person accepted.
-TERMS_VERSION = os.getenv("TERMS_VERSION", "2026-12-24").strip()[:20]
+TERMS_VERSION = os.getenv("TERMS_VERSION", "2026-12-28").strip()[:20]
 
 AI_PROVIDER_OPTIONS: list[dict[str, str | bool]] = [
     {"id": "gemini", "label": "Gemini", "default_model": AI_PROVIDER_DEFAULT_MODELS["gemini"], "requires_base_url": False, "is_default": True},
@@ -2182,6 +2182,7 @@ def build_user_response(user: User) -> UserResponseSchema:
         is_demo=demo_account.is_demo_email(user.email),
         modules=resolve_modules(user.enabled_modules),
         experiments=experiments.enabled_for(user.email, is_admin=user_is_admin(user)),
+        terms_outdated=not demo_account.is_demo_email(user.email) and user.terms_version != TERMS_VERSION,
     )
 
 
@@ -4814,7 +4815,11 @@ def _discipline_schema(session: Session, discipline: StudyDiscipline) -> StudyDi
         ).one()
         or 0
     )
+    publication = public_disciplines_service.publication_of(session, discipline.id or 0)
     return StudyDisciplineSchema(
+        is_public=publication is not None and publication.active,
+        can_publish=public_disciplines_service.can_publish(session, session.get(ChildProfile, discipline.child_id)),
+        is_blocked=publication is not None and publication.blocked,
         id=discipline.id or 0,
         name=discipline.name,
         description=discipline.description,

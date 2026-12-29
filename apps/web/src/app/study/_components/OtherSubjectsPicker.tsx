@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Code2, Layers, Loader2, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, Code2, Globe, Layers, Loader2, Lock, Plus, Trash2 } from 'lucide-react';
 
 import type { StudyDiscipline } from '@/lib/api';
 import { t as translate } from '@/lib/i18n';
@@ -15,6 +15,7 @@ export type DisciplineSelection = 'coding' | `discipline:${number}` | '';
  */
 export function OtherSubjectsPicker({
   disciplines, selectedValue, codingEnabled, loading = false, onSelect, onCreateDiscipline, onDeleteDiscipline,
+  onOpenRepository, onToggleVisibility, visibilityBusy = false, visibilityNote = '',
 }: {
   disciplines: StudyDiscipline[];
   selectedValue: DisciplineSelection;
@@ -24,6 +25,11 @@ export function OtherSubjectsPicker({
   onCreateDiscipline: () => void;
   /** Present when the selected entry is a discipline that can be removed. */
   onDeleteDiscipline?: () => void;
+  onOpenRepository: () => void;
+  /** Present when the student may publish the selected discipline or take it back. */
+  onToggleVisibility?: () => void;
+  visibilityBusy?: boolean;
+  visibilityNote?: string;
 }) {
   const empty = disciplines.length === 0 && !codingEnabled;
   const selected = disciplines.find((item) => selectedValue === `discipline:${item.id}`);
@@ -92,6 +98,29 @@ export function OtherSubjectsPicker({
           )}
         </div>
       </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={onOpenRepository}
+          className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:border-primary"
+        >
+          <Globe size={16} /> {translate("Repositório")}
+        </button>
+        {selected?.is_blocked ? (
+          <p className="text-sm font-bold text-rose-700">{translate("Retirada do repositório pela moderação. Continua disponível para você.")}</p>
+        ) : selected && onToggleVisibility && !loading ? (
+          <button
+            type="button"
+            disabled={visibilityBusy}
+            onClick={onToggleVisibility}
+            className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-bold text-slate-600 hover:bg-white disabled:opacity-50"
+          >
+            {visibilityBusy ? <Loader2 size={16} className="animate-spin" /> : selected.is_public ? <Globe size={16} /> : <Lock size={16} />}
+            {selected.is_public ? translate("Pública. Deixar privada") : translate("Privada. Deixar pública")}
+          </button>
+        ) : null}
+      </div>
+      {visibilityNote && <p role="status" className="mt-2 text-sm font-semibold text-slate-600">{visibilityNote}</p>}
     </div>
   );
 }

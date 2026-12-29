@@ -5,6 +5,7 @@ import './globals.css';
 import { AuthGate } from '@/components/auth-gate';
 import { CrashRecovery } from '@/components/crash-recovery';
 import { DemoBanner } from '@/components/demo-access';
+import { TermsNotice } from '@/components/terms-notice';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
 import { StudyReminder } from '@/components/study-reminder';
 import { FocusTracker } from '@/components/focus-tracker';
@@ -127,6 +128,7 @@ export default function RootLayout({
               <AuthGate>
                 <div id="main-content" className="pt-16 pb-[env(safe-area-inset-bottom)]">
                   <DemoBanner />
+                  <TermsNotice />
                   {children}
                 </div>
               </AuthGate>

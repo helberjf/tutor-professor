@@ -521,10 +521,12 @@ _LATER_OPTIONAL_COLUMNS = {
     "studyday": {"reading_parts"},
 }
 # Whole tables that arrived after the baseline (focussession in 0045, the shared
-# collection in 0049). A
+# collection in 0049, public disciplines in 0050). A
 # create_all schema from before them is still a known shape; the migration that
 # owns each table creates it when it is missing.
-_LATER_OPTIONAL_TABLES = {"focussession", "sharedcourse", "sharedlesson"}
+_LATER_OPTIONAL_TABLES = {
+    "focussession", "sharedcourse", "sharedlesson", "disciplinepublication", "contentreport",
+}
 
 
 def _validate_known_shape(

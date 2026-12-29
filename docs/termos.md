@@ -5,7 +5,7 @@
 > `[colchetes]` precisam ser preenchidos.
 
 **Prestador:** definido na publicação, pelas variáveis `NEXT_PUBLIC_LEGAL_*`
-**Última atualização:** 24 de dezembro de 2026
+**Última atualização:** 28 de dezembro de 2026
 
 ---
 
@@ -76,6 +76,11 @@ Quando a data de nascimento indicar menos de 18 anos:
 - O conteúdo que você cria (matérias, anotações, perfis) é seu. Você nos dá
   licença de armazená-lo e processá-lo apenas para prestar o serviço.
 - O conteúdo próprio do aplicativo é nosso ou licenciado.
+- Uma disciplina só fica pública por escolha de um adulto. Publicar autoriza outras
+  contas de adultos a ver e copiar aulas, questões e flashcards dentro do
+  aplicativo, sem o nome do autor. Voltar a deixar privada vale na hora, mas não
+  desfaz cópias já feitas. Perfis de menores não publicam nem acessam o repositório.
+- Conteúdo público pode ser denunciado, ocultado durante a análise e retirado.
 
 ## 7. Disponibilidade
 

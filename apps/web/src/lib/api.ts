@@ -939,6 +939,8 @@ export interface UserProfile {
   modules?: Record<string, boolean>;
   // What this account sees before everybody else. Absent on an older backend.
   experiments?: string[];
+  // The terms changed since this account accepted them.
+  terms_outdated?: boolean;
 }
 
 export interface BillingPlan {
@@ -1239,6 +1241,46 @@ export interface StudyDiscipline {
   icon_emoji: string | null;
   subject_count: number;
   created_at: string;
+  // Absent on an older backend, which has no public disciplines.
+  is_public?: boolean;
+  is_blocked?: boolean;
+  can_publish?: boolean;
+}
+
+export interface RepositoryDiscipline {
+  id: number;
+  name: string;
+  description: string | null;
+  icon_emoji: string | null;
+  use_count: number;
+  subjects: { id: number; name: string; icon_emoji: string | null; lesson_count: number; added: boolean }[];
+}
+
+/** Disciplines other students published. A minor's profile neither browses nor publishes. */
+export interface Repository {
+  can_browse: boolean;
+  can_publish: boolean;
+  items: RepositoryDiscipline[];
+}
+
+export interface RepositoryOutline {
+  id: number;
+  name: string;
+  lessons: { title: string; text: string }[];
+}
+
+export type ContentReportReason = 'wrong' | 'offensive' | 'personal_data' | 'copyright' | 'other';
+
+export interface ContentReport {
+  id: number;
+  kind: 'discipline' | 'course';
+  target_id: number;
+  target_name: string;
+  reason: ContentReportReason;
+  details: string | null;
+  status: 'open' | 'dismissed' | 'removed';
+  created_at: string;
+  hidden: boolean;
 }
 
 /**
@@ -2886,8 +2928,25 @@ export const api = {
     }),
   // Disciplines of "Outras disciplinas" (programming is the built-in one)
   getStudyDisciplines: () => fetchAPI<StudyDiscipline[]>('/api/general/disciplines'),
-  createStudyDiscipline: (payload: { name: string; description?: string; icon_emoji?: string }) =>
+  createStudyDiscipline: (payload: { name: string; description?: string; icon_emoji?: string; is_public?: boolean }) =>
     fetchAPI<StudyDiscipline>('/api/general/disciplines', { method: 'POST', body: JSON.stringify(payload) }),
+  setDisciplineVisibility: (id: number, isPublic: boolean) =>
+    fetchAPI<{ discipline: StudyDiscipline; withheld_lessons: number }>(`/api/general/disciplines/${id}/visibility`, {
+      method: 'PUT',
+      body: JSON.stringify({ is_public: isPublic }),
+    }),
+  getRepository: (query = '') =>
+    fetchAPI<Repository>(`/api/general/repository?q=${encodeURIComponent(query.trim())}`),
+  getRepositoryDiscipline: (id: number) => fetchAPI<RepositoryOutline[]>(`/api/general/repository/${id}`),
+  addRepositorySubject: (disciplineId: number, subjectId: number) =>
+    fetchAPI<ProgrammingSubject>(`/api/general/repository/${disciplineId}/subjects/${subjectId}/use`, { method: 'POST' }),
+  reportContent: (payload: { kind: 'discipline' | 'course'; target_id: number; reason: ContentReportReason; details?: string }) =>
+    fetchAPI<{ detail: string }>('/api/general/repository/reports', { method: 'POST', body: JSON.stringify(payload) }),
+  adminReports: (status: 'open' | 'resolved') => fetchAPI<ContentReport[]>(`/api/admin/reports?status=${status}`),
+  adminReportContent: (id: number) => fetchAPI<RepositoryOutline[]>(`/api/admin/reports/${id}/content`),
+  adminResolveReport: (id: number, action: 'remove' | 'keep') =>
+    fetchAPI<void>(`/api/admin/reports/${id}/resolve`, { method: 'POST', body: JSON.stringify({ action }) }),
+  acceptTerms: () => fetchAPI<void>('/api/account/terms', { method: 'POST' }),
   deleteStudyDiscipline: (id: number) =>
     fetchAPI<void>(`/api/general/disciplines/${id}`, { method: 'DELETE' }),
   // Controle de estudos

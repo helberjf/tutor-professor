@@ -28,12 +28,25 @@ from main import (
     _module_settings_response,
     get_request_user,
     hash_password,
+    record_terms_acceptance,
     revoke_all_sessions_for_user,
     verify_password,
 )
 
 
 router = APIRouter()
+
+
+@router.post("/api/account/terms", status_code=204)
+def accept_current_terms(request: Request, session: Session = Depends(get_session)) -> None:
+    """The account read the notice that the terms changed and accepted the new text."""
+    main.require_parent_session(request, session)
+    user = get_request_user(request, session)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Sessão sem usuário vinculado.")
+    record_terms_acceptance(user)
+    session.add(user)
+    session.commit()
 
 
 @router.post("/api/account/password", status_code=204)

@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, Loader2, Plus } from 'lucide-react';
+import { Check, Flag, Loader2, Plus } from 'lucide-react';
 
+import { ReportForm } from '@/components/report-form';
 import type { CurriculumApi, ProgrammingSubject, SharedCourse } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
 
@@ -32,6 +33,7 @@ export function SharedCourseList({
   const [courses, setCourses] = useState<SharedCourse[]>([]);
   const [progress, setProgress] = useState<{ group: string; done: number; total: number } | null>(null);
   const [error, setError] = useState('');
+  const [reporting, setReporting] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,7 +103,8 @@ export function SharedCourseList({
               )}
               <ul className="space-y-1">
                 {items.map((course) => (
-                  <li key={course.id} className="flex items-center gap-2 rounded-xl bg-white px-3 py-2">
+                  <li key={course.id} className="rounded-xl bg-white px-3 py-2">
+                    <div className="flex items-center gap-2">
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-bold text-slate-700">
                         {course.icon_emoji ? `${course.icon_emoji} ` : ''}{course.subject_name}
@@ -122,6 +125,19 @@ export function SharedCourseList({
                       >
                         <Plus size={16} />
                       </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setReporting(reporting === course.id ? null : course.id)}
+                      aria-label={tf("Denunciar {name}", { name: course.subject_name })}
+                      title={t("Denunciar")}
+                      className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"
+                    >
+                      <Flag size={15} />
+                    </button>
+                    </div>
+                    {reporting === course.id && (
+                      <ReportForm kind="course" targetId={course.id} name={course.subject_name} onClose={() => setReporting(null)} />
                     )}
                   </li>
                 ))}

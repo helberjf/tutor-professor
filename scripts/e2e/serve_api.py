@@ -78,6 +78,8 @@ class FixtureOptions(BaseModel):
     onboarding_completed: bool = True
     seed_exam: bool = False
     seed_grammar: bool = False
+    seed_discipline: bool = False
+    old_terms: bool = False
 
 
 @main.app.post("/__e2e__/fixtures", include_in_schema=False)
@@ -94,7 +96,9 @@ def fixture(options: FixtureOptions, x_e2e_run: str = Header(default="")):
         user = User(first_name="Pessoa", last_name="E2E", email=f"{identity}@e2e.invalid",
                     cpf_hash=f"synthetic:{identity}", password_hash=main.hash_password("E2e!Synthetic123"),
                     status=options.status, email_verified_at=datetime.utcnow(),
-                    onboarding_completed_at=datetime.utcnow() if options.onboarding_completed else None)
+                    onboarding_completed_at=datetime.utcnow() if options.onboarding_completed else None,
+                    terms_accepted_at=datetime.utcnow(),
+                    terms_version="2026-01-01" if options.old_terms else main.TERMS_VERSION)
         session.add(user)
         session.flush()
         child = ChildProfile(name=f"Estudante {identity}", user_id=user.id, age_group="18+",
@@ -114,6 +118,26 @@ def fixture(options: FixtureOptions, x_e2e_run: str = Header(default="")):
                     topic_key=f"grammar:{lesson.id}", topic_title=f"Gramática: {lesson.title}", question=prompt,
                     question_key=main.programming_question_key(prompt), options=choices,
                     correct_option=correct, explanation=explanation))
+            session.commit()
+        if options.seed_discipline:
+            from models.database import ProgrammingQuestion, ProgrammingSubject, ProgrammingTopic, StudyDiscipline
+            discipline = StudyDiscipline(child_id=child.id, name=f"Botânica {identity}", icon_emoji="🌿")
+            session.add(discipline)
+            session.flush()
+            subject = ProgrammingSubject(child_id=child.id, discipline_id=discipline.id, track="general", name="Folhas")
+            session.add(subject)
+            session.flush()
+            quiz = {"question": "O que a folha faz?", "options": ["Fotossíntese", "Som", "Vento", "Fogo"],
+                    "correct_option": "Fotossíntese", "explanation": "A folha usa a luz."}
+            topic = ProgrammingTopic(subject_id=subject.id, title="Partes da folha", notes="Minha anotação", ai_content={
+                "title": "Partes da folha",
+                "sections": [{"title": f"Parte {i}", "body": "Limbo e pecíolo.", "code_example": ""} for i in range(3)],
+                "quiz": [{"id": i + 1, **quiz} for i in range(5)],
+                "flashcards": [{"front": f"Parte {i}?", "back": "Limbo", "code_example": ""} for i in range(5)]})
+            session.add(topic)
+            session.flush()
+            session.add(ProgrammingQuestion(topic_id=topic.id, subject_id=subject.id, child_id=child.id,
+                                            question_key="folha", **quiz))
             session.commit()
         if options.seed_exam:
             from models.database import Exam, ExamQuestion

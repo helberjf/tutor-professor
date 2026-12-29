@@ -22,6 +22,7 @@ export const routes: RouteCase[] = [
   { path: '/admin', access: 'admin', heading: /Dashboard administrativo/ },
   { path: '/admin/accounts', access: 'admin', heading: /Aprovação de contas/ },
   { path: '/admin/users', access: 'admin', heading: /Usuários e autorização de IA/ },
+  { path: '/admin/reports', access: 'admin', heading: /Denúncias/ },
   { path: '/admin/learn', access: 'admin', heading: /Aprender React & TypeScript/ },
   { path: '/dashboard', access: 'student', heading: /Resumo de estudos/ },
   { path: '/study', access: 'student', heading: /3 frases por dia/ },

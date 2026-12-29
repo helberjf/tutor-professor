@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // that version too, so the record of who accepted what stays true.
 export default function TermsPage() {
   return (
-    <LegalPage title="Termos de uso" updated="24 de dezembro de 2026">
+    <LegalPage title="Termos de uso" updated="28 de dezembro de 2026">
       <h2>1. Quem pode usar</h2>
       <p>A conta é de uma pessoa maior de 18 anos, que pode estudar nela e criar perfis para outras pessoas sob a sua responsabilidade.</p>
       <p>A data de nascimento informada no primeiro acesso define se um perfil é de um menor de 18 anos. Nesse caso, o titular declara ser o responsável legal por essa pessoa e se compromete a acompanhar o uso do aplicativo. O menor não tem conta, senha nem e-mail próprios.</p>
@@ -43,9 +43,22 @@ export default function TermsPage() {
         <li>Tentar acessar dados de outra conta ou prejudicar o funcionamento do serviço.</li>
         <li>Criar contas por meios automáticos, com dados de outra pessoa ou para repetir o teste gratuito.</li>
         <li>Revender o acesso sem contrato.</li>
+        <li>Publicar conteúdo ilegal, ofensivo, discriminatório ou sexual, dados pessoais de qualquer pessoa ou material copiado sem autorização.</li>
       </ul>
       <h2>6. Conteúdo</h2>
       <p>O que você cria é seu. Você nos autoriza a guardar e processar esse conteúdo apenas para prestar o serviço. O conteúdo próprio do aplicativo é nosso ou licenciado.</p>
+      <p>Aulas, questões e flashcards que a IA cria a partir só do nome de uma matéria e de um tópico podem ser reaproveitados para outras contas que pedirem o mesmo tema, sem indicar quem pediu primeiro. O que usa instruções suas não é reaproveitado.</p>
+      <h3 id="disciplinas-abertas">Disciplinas públicas</h3>
+      <ul>
+        <li>Uma disciplina só fica pública se você escolher. Sem a sua escolha, ela é privada.</li>
+        <li>Ao publicar, você autoriza, sem custo, que outras contas de adultos vejam e copiem dentro do aplicativo o nome, a descrição, as aulas, as questões e os flashcards. O seu nome não aparece.</li>
+        <li>Anotações, resumos, respostas, progresso e instruções para a IA nunca são publicados.</li>
+        <li>Você pode voltar a deixar privada quando quiser. Ela sai do repositório na hora, mas quem já copiou fica com a cópia.</li>
+        <li>Só deixe pública uma disciplina que você pode compartilhar. Você responde pelo conteúdo que publicar.</li>
+        <li>O perfil de um menor de idade não pode publicar nem acessar o repositório.</li>
+        <li>Não revisamos o que outros estudantes publicam. Confira antes de usar para estudar.</li>
+        <li>Qualquer conta pode denunciar um conteúdo. Podemos tirá-lo do ar enquanto analisamos e retirá-lo de vez se violar estes termos. Se discordar, escreva para o e-mail de contato.</li>
+      </ul>
       <h2>7. Disponibilidade e responsabilidade</h2>
       <p>Trabalhamos para manter o serviço no ar, mas podem ocorrer manutenções e interrupções, inclusive por falha dos provedores de hospedagem, banco de dados, e-mail, pagamento e IA de que ele depende. Se algo não funcionar, avise pelo e-mail de contato para podermos corrigir.</p>
       <p>Você pode baixar uma cópia dos seus dados a qualquer momento na área da conta. Nada nestes termos limita os direitos garantidos pelo Código de Defesa do Consumidor.</p>

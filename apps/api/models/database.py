@@ -981,6 +981,42 @@ class StudyLogAnalysis(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
+class DisciplinePublication(SQLModel, table=True):
+    """An adult's choice to let other accounts copy a discipline.
+
+    A discipline without a row was never published. ``terms_version`` and
+    ``published_at`` say what the author agreed to and when. ``blocked`` is the
+    administrator's (or enough reports'), and the author cannot undo it.
+    """
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    discipline_id: int = Field(foreign_key="studydiscipline.id", unique=True, index=True)
+    active: bool = Field(default=True, index=True)
+    blocked: bool = Field(default=False)
+    terms_version: str = Field(max_length=20)
+    published_at: datetime = Field(default_factory=datetime.utcnow)
+    use_count: int = Field(default=0)
+
+
+class ContentReport(SQLModel, table=True):
+    """Somebody saying that public content is wrong or should not be there."""
+
+    __table_args__ = (UniqueConstraint("reporter_user_id", "kind", "target_id"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    reporter_user_id: int = Field(foreign_key="user.id", index=True)
+    # "discipline" (StudyDiscipline) or "course" (SharedCourse).
+    kind: str = Field(max_length=20)
+    target_id: int = Field(index=True)
+    # The name when it was reported: the content may be gone when it is reviewed.
+    target_name: str = Field(max_length=220)
+    reason: str = Field(max_length=20)
+    details: Optional[str] = Field(default=None, max_length=500)
+    status: str = Field(default="open", max_length=20, index=True)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    resolved_at: Optional[datetime] = Field(default=None)
+
+
 class SharedCourse(SQLModel, table=True):
     """One subject of the shared collection, written once and copied by every account.
 
