@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlparse
 from test_study_resume import (
     main, httpx, Session, child_id_for, register_and_login, require,
 )
-from models.database import ChildProfile, ProgrammingSubject, StudyDiscipline, User
+from models.database import ChildProfile, ProgrammingSubject, ProgrammingTopic, StudyDiscipline, User
 
 
 async def run():
@@ -45,6 +45,19 @@ async def run():
         require((await current())["href"] == resumed["href"], "later language study must not erase the last curriculum discipline")
         normal = await client.get("/api/study/resume", headers=headers)
         require(normal.json()["kind"] == "language_review", "scoped lookup must not overwrite global resume")
+
+        # The home says how much of the last subject is studied.
+        last = normal.json()["last_subject"]
+        require(last["name"] == "Animais" and last["href"] == resumed["href"], f"wrong last subject: {last}")
+        require((last["topics_total"], last["topics_done"]) == (0, 0), f"empty subject: {last}")
+        with Session(main.engine) as session:
+            for index, status in enumerate(["studied", "mastered", "not_started", "not_started", "not_started"]):
+                session.add(ProgrammingTopic(subject_id=last["id"], title=f"T{index}", order_index=index, status=status))
+            session.commit()
+        last = (await client.get("/api/study/resume", headers=headers)).json()["last_subject"]
+        require((last["topics_total"], last["topics_done"]) == (5, 2), f"progress of the last subject: {last}")
+        other = (await client.get("/api/study/resume", headers=other_headers)).json()["last_subject"]
+        require(other["name"] == "Outro aluno" and other["topics_total"] == 0, f"learners must not mix: {other}")
 
         with Session(main.engine) as session:
             programming = ProgrammingSubject(child_id=child_id, name="Python", last_used_at=datetime(2026, 10, 21))

@@ -53,6 +53,7 @@ export function FocusGoalDialog({ onStart, onCancel }: { onStart: (goal: string)
           <button
             type="submit"
             disabled={!goal.trim()}
+              title={goal.trim() ? undefined : t('Escreva o que você vai estudar.')}
             className="min-h-11 flex-1 rounded-xl bg-sky-600 px-4 text-sm font-black text-white hover:bg-sky-700 disabled:opacity-50"
           >
             {t('Começar foco')}

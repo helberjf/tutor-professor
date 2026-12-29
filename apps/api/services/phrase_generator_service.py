@@ -349,7 +349,7 @@ class PhraseGenerationService:
             "Content-Type": "application/json",
         }
         if config.provider == "openrouter":
-            headers["X-Title"] = "Tutor and Professor"
+            headers["X-Title"] = "Tutor Professor"
 
         try:
             response = requests.post(

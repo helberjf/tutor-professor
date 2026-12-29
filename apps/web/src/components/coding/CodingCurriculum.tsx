@@ -10,7 +10,9 @@ import { CreateSubjectModal } from './CreateSubjectModal';
 import { CreateTopicModal } from './CreateTopicModal';
 import { SummarySheetModal } from './SummarySheetModal';
 import { printSubject } from './subject-print';
-import { t as translate } from '@/lib/i18n';
+import { useConfirm } from '@/components/confirm-dialog';
+import { creditCostText } from '@/components/ai-credits';
+import { t as translate, tf } from '@/lib/i18n';
 import { useCurriculumApi, useCurriculumDisciplineName, useCurriculumTrack } from './curriculum-context';
 import { MistakeReview } from '@/components/questions/MistakeReview';
 
@@ -110,6 +112,7 @@ export function CodingCurriculum({
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [summaryProgress, setSummaryProgress] = useState('');
   const [summaryError, setSummaryError] = useState('');
+  const { ask } = useConfirm();
   const [aiCredits, setAiCredits] = useState<AICredits | null>(null);
   const [updatingRelevanceId, setUpdatingRelevanceId] = useState<number | null>(null);
   // Where the student stopped across all subjects: the subject used last and
@@ -355,7 +358,12 @@ export function CodingCurriculum({
     try {
       const session = await curriculum.getCodingReview(subject.id);
       if (session.total_due === 0) {
-        alert(translate("Nenhum flashcard para revisar agora. Continue estudando e volte mais tarde!"));
+        await ask({
+          title: translate('Nada para revisar agora'),
+          message: translate("Nenhum flashcard para revisar agora. Continue estudando e volte mais tarde!"),
+          confirmLabel: translate('Entendi'),
+          notice: true,
+        });
         return;
       }
       void curriculum.markCodingSubjectUsed(subject.id).catch(() => undefined);
@@ -366,7 +374,12 @@ export function CodingCurriculum({
   }
 
   async function handleDeleteSubject(id: number) {
-    if (!confirm(translate("Remover esta matéria e todos os seus tópicos e flashcards?"))) return;
+    if (!(await ask({
+      title: translate('Excluir esta matéria?'),
+      message: translate('Os tópicos e os flashcards dela também serão excluídos. Não dá para desfazer.'),
+      confirmLabel: translate('Excluir matéria'),
+      danger: true,
+    }))) return;
     try {
       await curriculum.deleteCodingSubject(id);
       const nextPage = subjects.length === 1 && subjectPage.page > 1
@@ -416,7 +429,12 @@ export function CodingCurriculum({
   }
 
   async function handleDeleteTopic(id: number, subject: ProgrammingSubject) {
-    if (!confirm(translate("Remover este tópico e seus flashcards?"))) return;
+    if (!(await ask({
+      title: translate('Excluir este tópico?'),
+      message: translate('Os flashcards dele também serão excluídos. Não dá para desfazer.'),
+      confirmLabel: translate('Excluir tópico'),
+      danger: true,
+    }))) return;
     await curriculum.deleteCodingTopic(id);
     setTopics((prev) => prev.filter((t) => t.id !== id));
     await loadSubjects();
@@ -424,6 +442,13 @@ export function CodingCurriculum({
   }
 
   async function handleGenerateTopicAI(subject: ProgrammingSubject) {
+    const balance = await api.getMyAICredits().catch(() => aiCredits);
+    setAiCredits(balance);
+    if (!(await ask({
+      title: translate('Gerar um tópico com IA?'),
+      message: `${translate('A IA escolhe o próximo tópico desta matéria e escreve a aula, o quiz e os flashcards.')}\n\n${creditCostText(balance)}`,
+      confirmLabel: translate('Gerar tópico'),
+    }))) return;
     setGeneratingTopicAI(true);
     setTopicAIError('');
     setNewTopicId(null);
@@ -627,7 +652,7 @@ export function CodingCurriculum({
                             aria-label={`Definir relevância ${level} de 5 para ${subject.name}`}
                             aria-pressed={level === subject.relevance}
                             onClick={() => void handleRelevanceChange(subject, level)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg transition hover:bg-amber-200/70 disabled:cursor-wait disabled:opacity-60 dark:hover:bg-amber-300/15"
+                            className="flex h-11 w-9 items-center justify-center rounded-lg transition hover:bg-amber-200/70 disabled:cursor-wait disabled:opacity-60 dark:hover:bg-amber-300/15"
                           >
                             <Star
                               size={17}
@@ -639,9 +664,9 @@ export function CodingCurriculum({
                     </span>
                   </div>
                   <div className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-500">
-                    <span>{subject.studied_count}/{subject.topic_count} estudados</span>
+                    <span>{tf('{done} de {total} tópicos estudados', { done: subject.studied_count, total: subject.topic_count })}</span>
                     {subject.due_review_count > 0 && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 font-black text-amber-700">{subject.due_review_count} para revisar</span>
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 font-black text-amber-700">{tf('{count} para revisar', { count: subject.due_review_count })}</span>
                     )}
                   </div>
                   {subject.topic_count > 0 && (
@@ -672,6 +697,7 @@ export function CodingCurriculum({
                       <button
                         type="button"
                         disabled={loadingReview || subject.due_review_count === 0}
+              title={subject.due_review_count === 0 ? translate('Nada para revisar nesta matéria hoje.') : undefined}
                         onClick={() => handleStartReview(subject)}
                         className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-200 bg-amber-50 px-3 py-2 text-xs font-black text-amber-700 hover:bg-amber-100 disabled:opacity-40"
                       >
@@ -875,7 +901,7 @@ export function CodingCurriculum({
               className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 text-sm font-black text-white hover:bg-violet-700 disabled:opacity-50"
             >
               {loadingSummary ? <Loader2 size={16} className="animate-spin" /> : <FileText size={16} />}
-              {loadingSummary ? summaryProgress || translate("Montando o resumo...") : translate("Gerar resumo")}
+              {loadingSummary ? summaryProgress || translate("Montando o resumo") : translate("Gerar resumo")}
             </button>
             {!enoughSummaryCredits && (
               <p role="alert" className="mt-2 text-xs font-bold text-rose-700">
@@ -919,7 +945,7 @@ export function CodingCurriculum({
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 font-black text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {generatingTopicAI ? <Loader2 size={18} className="animate-spin" /> : <Sparkles size={18} />}
-            {generatingTopicAI ? translate("Gerando tópico...") : translate("Gerar tópico por IA")}
+            {generatingTopicAI ? translate("Gerando tópico") : translate("Gerar tópico por IA")}
           </button>
           <button
             type="button"
@@ -977,7 +1003,7 @@ export function CodingCurriculum({
                 className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 text-sm font-black text-white hover:bg-violet-700 disabled:opacity-50"
               >
                 {generatingCourse ? <Loader2 size={16} className="animate-spin" /> : <ListOrdered size={16} />}
-                {generatingCourse ? translate("Montando o curso...") : translate("Montar curso")}
+                {generatingCourse ? translate("Montando o curso") : translate("Montar curso")}
               </button>
             </div>
             {courseError && <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">{courseError}</p>}

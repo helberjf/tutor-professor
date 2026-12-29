@@ -24,7 +24,7 @@ for (const route of routes) {
     if (route.destination) await expect(page).toHaveURL(new RegExp(route.destination.replace(/[?]/g, '\\?') + '$'));
     if (route.heading) await expect(page.getByRole('heading', { name: route.heading }).first()).toBeVisible();
     if (route.kind === 'session') {
-      await expect(page.getByRole('progressbar', { name: 'Progresso da sessão' })).toBeVisible();
+      await expect(page.getByRole('progressbar', { name: 'Progresso do treino' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Ver o significado', exact: true })).toBeVisible();
     }
     if (route.kind === 'quiz') {

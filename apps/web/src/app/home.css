@@ -1,0 +1,1102 @@
+/* The home screen, light and dark.
+ *
+ * Rules of the page:
+ *   - four font sizes: 32, 24, 16 and 14px, and 56 for visitors (40 on a phone);
+ *   - every distance between blocks is a multiple of 8px;
+ *   - the colours are the ones of the app (globals.css), never a palette of its own.
+ */
+
+.home {
+  --home-ink: var(--text-strong);
+  --home-soft: #475569;
+  --home-accent: #0369a1;
+  --home-button: #075985;
+  --home-button-hover: #0369a1;
+  --home-panel: var(--surface-strong);
+  --home-line: var(--line-strong);
+  --home-track: rgb(3 105 161 / 0.14);
+  --home-hover: rgb(3 105 161 / 0.07);
+  --home-green: #047857;
+  --home-check: #ffffff;
+  --home-flame: #92400e;
+  --home-flame-line: #fcd34d;
+  --home-flame-bg: #fffbeb;
+  --home-bar: #ffffff;
+
+  display: grid;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 7rem;
+  gap: 1.5rem;
+  color: var(--home-ink);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.home[data-visitor] {
+  padding-bottom: 2rem;
+  gap: 4rem;
+}
+
+.home > * {
+  min-width: 0;
+}
+
+html[data-theme='dark'] .home {
+  --home-soft: #b6c2d5;
+  --home-accent: #7dd3fc;
+  --home-button: #0369a1;
+  --home-button-hover: #075985;
+  --home-track: rgb(125 211 252 / 0.18);
+  --home-hover: rgb(125 211 252 / 0.08);
+  --home-green: #34d399;
+  --home-check: #0f172a;
+  --home-flame: #fbbf24;
+  --home-flame-line: rgb(251 191 36 / 0.4);
+  --home-flame-bg: rgb(251 191 36 / 0.1);
+  --home-bar: #0f172a;
+}
+
+/* ── Type: the only four sizes on the page ─────────────────────────────── */
+.home-display {
+  margin-top: 1.5rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.home-display > span {
+  display: block;
+  color: var(--home-accent);
+}
+
+.home-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.home-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.home-small {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.home-soft {
+  color: var(--home-soft);
+}
+
+.home-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.home-tag-pill {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 2rem;
+  background: var(--home-panel);
+  color: var(--home-accent);
+}
+
+/* ── Greeting ──────────────────────────────────────────────────────────── */
+.home-top {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-greeting h1 {
+  overflow-wrap: anywhere;
+}
+
+/* The name and, beside it, the days in a row. */
+.home-hello {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+/* One thin line: focus, clock, start or pause, and the arrow to the other mode. */
+.home-focus {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0 0.25rem 0 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  background: var(--home-panel);
+}
+
+.home-focus-mode {
+  color: var(--home-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-focus-button {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  color: var(--home-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.home-focus-mode + strong + .home-focus-button {
+  margin-left: auto;
+}
+
+.home-focus-button:hover,
+.home-focus-button:active {
+  background: var(--home-hover);
+}
+
+.home-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--home-flame-line);
+  border-radius: 2rem;
+  background: var(--home-flame-bg);
+  color: var(--home-flame);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* A wide block and a narrow one beside it; one over the other on a phone. */
+.home-split,
+.home-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-split > *,
+.home-panels > * {
+  min-width: 0;
+}
+
+/* ── Continue: the widest block, first on the page ─────────────────────── */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1.5rem;
+  background: var(--home-panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-hero-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.home-hero-title > strong {
+  color: var(--home-accent);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* "Você já estudou 20%" on one line, the subject on the next two at most. */
+.home-hero-title > strong + span,
+.home-row-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.home-hero-track {
+  height: 0.5rem;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--home-track);
+}
+
+.home-hero-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 0.5rem;
+  background: var(--home-accent);
+}
+
+/* The subject's bar and, small beside it, the goal of the day. */
+.home-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.home-hero-progress > div {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.home-mini-goal {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 0.75rem;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+}
+
+.home-mini-goal strong {
+  color: var(--home-ink);
+}
+
+.home-mini-goal i {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--home-green) var(--value), var(--home-track) 0);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 0.25rem), #000000 calc(100% - 0.1875rem));
+}
+
+/* Under "Continuar de onde parou", where that is: one line, whatever the name. */
+.home-hero-button small {
+  display: block;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pick up, another subject, languages: always the three of them. */
+.home-hero-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem;
+}
+
+.home-hero-button {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 0.75rem;
+  color: var(--home-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.home-hero-button > svg {
+  flex-shrink: 0;
+}
+
+.home-hero-button:hover {
+  background: var(--home-hover);
+}
+
+.home-hero-button-main {
+  grid-column: 1 / -1;
+  border-color: var(--home-button);
+  background: var(--home-button);
+  color: #ffffff;
+}
+
+.home-hero-button-main:hover {
+  background: var(--home-button-hover);
+}
+
+.home-hero-button:active,
+.home-button:active,
+.home-button-quiet:active,
+.home-card:active {
+  transform: scale(0.98);
+}
+
+/* ── Panels ────────────────────────────────────────────────────────────── */
+.home-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1.5rem;
+  background: var(--home-panel);
+}
+
+.home-panel-head {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* The link in the corner keeps its 48px of touch without pushing the title. */
+.home-panel > .home-panel-head {
+  margin-top: -0.75rem;
+}
+
+.home-goal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-goal-body {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.home-goal-empty {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.home-ring {
+  position: relative;
+  display: grid;
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.home-ring::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--home-green) var(--value), var(--home-track) 0);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 0.5rem), #000000 calc(100% - 0.4375rem));
+  content: '';
+}
+
+.home-ring strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.home-week {
+  display: flex;
+  justify-content: space-between;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+}
+
+.home-week > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.home-week i {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--home-track);
+  color: var(--home-check);
+}
+
+.home-week > [data-studied] i {
+  background: var(--home-green);
+}
+
+.home-week > [data-today] {
+  color: var(--home-ink);
+  font-weight: 700;
+}
+
+.home-week > [data-today] i {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.5rem;
+  padding: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.home-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  background: var(--home-panel);
+  overflow-wrap: anywhere;
+  transition: border-color 160ms ease, transform 120ms ease;
+}
+
+a.home-card:hover {
+  border-color: var(--home-accent);
+  background: linear-gradient(var(--home-hover), var(--home-hover)), var(--home-panel);
+}
+
+.home-card[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.home-card > .home-tile {
+  margin-bottom: 1rem;
+}
+
+.home-card-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--home-soft);
+}
+
+.home-badge {
+  margin-top: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--home-flame-bg);
+  color: var(--home-flame);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.home-tile {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+}
+
+/* Each place keeps the colour it already had in the app. */
+.home-tile[data-tone='sky'] { --tone: #0369a1; }
+.home-tile[data-tone='emerald'] { --tone: #047857; }
+.home-tile[data-tone='violet'] { --tone: #6d28d9; }
+.home-tile[data-tone='rose'] { --tone: #be123c; }
+.home-tile[data-tone='indigo'] { --tone: #4338ca; }
+.home-tile[data-tone='teal'] { --tone: #0f766e; }
+.home-tile[data-tone='amber'] { --tone: #92400e; }
+.home-tile[data-tone='orange'] { --tone: #c2410c; }
+.home-tile[data-tone='cyan'] { --tone: #0e7490; }
+.home-tile[data-tone='slate'] { --tone: #334155; }
+
+html[data-theme='dark'] .home-tile[data-tone='sky'] { --tone: #7dd3fc; }
+html[data-theme='dark'] .home-tile[data-tone='emerald'] { --tone: #6ee7b7; }
+html[data-theme='dark'] .home-tile[data-tone='violet'] { --tone: #c4b5fd; }
+html[data-theme='dark'] .home-tile[data-tone='rose'] { --tone: #fda4af; }
+html[data-theme='dark'] .home-tile[data-tone='indigo'] { --tone: #a5b4fc; }
+html[data-theme='dark'] .home-tile[data-tone='teal'] { --tone: #5eead4; }
+html[data-theme='dark'] .home-tile[data-tone='amber'] { --tone: #fcd34d; }
+html[data-theme='dark'] .home-tile[data-tone='orange'] { --tone: #fdba74; }
+html[data-theme='dark'] .home-tile[data-tone='cyan'] { --tone: #67e8f9; }
+html[data-theme='dark'] .home-tile[data-tone='slate'] { --tone: #cbd5e1; }
+
+/* ── Performance ───────────────────────────────────────────────────────── */
+/* The chart takes the height that the list beside it leaves. */
+.home-performance {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-chart {
+  display: flex;
+  min-height: 8rem;
+  max-height: 16rem;
+  flex: 1 1 8rem;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Two rows: the bar, measured against the space it has, and the day. */
+.home-chart > span {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1 1 0%;
+  align-items: end;
+  justify-items: center;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+}
+
+.home-chart i {
+  display: block;
+  width: 100%;
+  max-width: 2rem;
+  min-height: 0.25rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--home-accent) 36%, transparent);
+}
+
+.home-chart > [data-today] {
+  color: var(--home-ink);
+  font-weight: 700;
+}
+
+.home-chart > [data-today] i {
+  background: var(--home-accent);
+}
+
+.home-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.home-numbers > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.home-numbers dt {
+  color: var(--home-soft);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.home-numbers dd {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+/* ── Buttons and links ─────────────────────────────────────────────────── */
+.home-actions {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.home-button,
+.home-button-quiet {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--home-button);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.home-button {
+  background: var(--home-button);
+  color: #ffffff;
+}
+
+.home-button:hover {
+  background: var(--home-button-hover);
+}
+
+.home-button-quiet {
+  border-color: var(--home-line);
+  background: var(--home-panel);
+  color: var(--home-ink);
+}
+
+.home-button-quiet:hover {
+  background: var(--home-hover);
+}
+
+.home-link {
+  display: inline-flex;
+  min-height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--home-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.home-link:active {
+  opacity: 0.72;
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+.home-rows {
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-rows > li + li {
+  border-top: 1px solid var(--home-line);
+}
+
+.home-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 4rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  text-align: left;
+  transition: background-color 160ms ease;
+}
+
+.home-row:hover,
+.home-row:active {
+  background: var(--home-hover);
+}
+
+/* The name and its number: side by side only where the name keeps whole words. */
+.home-row-text {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: center;
+  gap: 1rem;
+}
+
+.home-subject-rows .home-row-text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+@media (min-width: 480px) {
+  .home-subject-rows .home-row-text {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.home-row-main {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.home-row-main small {
+  display: block;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.home-row-meta {
+  flex-shrink: 0;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-row > svg {
+  flex-shrink: 0;
+  color: var(--home-soft);
+}
+
+.home-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.home-chip {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 0.75rem;
+  color: var(--home-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.home-chip:hover {
+  background: var(--home-hover);
+}
+
+.home-field {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #64748b;
+  border-radius: 0.75rem;
+  background: var(--home-panel);
+  color: var(--home-ink);
+  font-size: 1rem;
+}
+
+.home-field::placeholder {
+  color: var(--home-soft);
+  opacity: 1;
+}
+
+/* ── Visitor ───────────────────────────────────────────────────────────── */
+.home-intro {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+.home-intro .home-soft {
+  max-width: 32rem;
+  margin-top: 1rem;
+}
+
+.home-scene {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1.5rem;
+  background: var(--home-panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-scene .brand-logo {
+  --brand-edge: 3px;
+  width: 4rem;
+  height: 4rem;
+  grid-row: span 2;
+  border-radius: 1.25rem;
+}
+
+.home-scene .brand-logo > svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.home-float {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.home-float > svg {
+  color: var(--home-accent);
+}
+
+.home-float + .home-float > svg {
+  color: var(--home-green);
+}
+
+.home-steps,
+.home-plans {
+  display: grid;
+  margin-top: 1.5rem;
+  padding: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.home-step,
+.home-plan {
+  padding: 1.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1.5rem;
+  background: var(--home-panel);
+}
+
+.home-plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-plan[data-highlight='true'] {
+  border-color: var(--home-accent);
+}
+
+.home-plan ul {
+  flex: 1 1 auto;
+  padding: 1rem 0 1.5rem;
+  list-style: none;
+}
+
+.home-plan li {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.home-plan li svg {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--home-accent);
+}
+
+.home-faq summary {
+  display: flex;
+  min-height: 3.5rem;
+  cursor: pointer;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* ── Under the thumb, on a phone ───────────────────────────────────────── */
+.home-bottom-nav {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+  border-top-width: 1px;
+  background: var(--home-bar);
+}
+
+.home-bottom-nav > * {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  color: var(--home-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1rem;
+}
+
+.home-bottom-nav > [aria-current='page'] {
+  color: var(--home-accent);
+}
+
+.home-bottom-nav > :active {
+  background: var(--home-hover);
+}
+
+/* ── Loading: the shape of the page ────────────────────────────────────── */
+.home-skeleton {
+  display: block;
+  border-radius: 1rem;
+  background: var(--home-track);
+}
+
+.home-skeleton-hero {
+  min-height: 20rem;
+  border-radius: 1.5rem;
+}
+
+/* ── Entrance ──────────────────────────────────────────────────────────── */
+@keyframes home-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.home-enter {
+  animation: home-rise 480ms ease-out both;
+}
+
+.home-enter-late {
+  animation: home-rise 480ms ease-out 80ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-enter,
+  .home-enter-late {
+    animation: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .home-hero,
+  .home-panel {
+    padding: 1rem;
+  }
+
+  /* "Planejamento" fits whole in half of a small phone. */
+  .home-card {
+    padding-inline: 0.5rem;
+  }
+
+  .home-goal-body {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .home-actions {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, max-content));
+  }
+}
+
+@media (min-width: 768px) {
+  .home {
+    gap: 2rem;
+    padding: 2rem 2rem 7rem;
+  }
+
+  .home-display {
+    font-size: 3.5rem;
+  }
+
+  .home-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Beside the greeting, only as wide as what it says. */
+  .home-focus {
+    flex: 0 1 auto;
+  }
+
+  .home-panels {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+
+  .home-steps,
+  .home-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-intro {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 2rem 0;
+  }
+
+  /* Beside the headline there is room for the logo to be the picture. */
+  .home-scene {
+    min-height: 22rem;
+    grid-template-columns: 1fr;
+    place-items: center;
+  }
+
+  .home-scene .brand-logo {
+    width: 8rem;
+    height: 8rem;
+    grid-row: auto;
+    border-radius: 2rem;
+  }
+
+  .home-scene .brand-logo > svg {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .home-float {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+
+  .home-float + .home-float {
+    top: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home {
+    padding-bottom: 4rem;
+  }
+
+  .home-split {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  }
+
+  /* A block of the whole width: the goal on the left, the week on the right. */
+  .home-goal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.5rem 3rem;
+  }
+
+  .home-goal > .home-panel-head {
+    grid-column: 1 / -1;
+  }
+
+  .home-hero-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-hero {
+    padding: 2rem;
+  }
+
+  .home-bottom-nav {
+    display: none;
+  }
+}

@@ -7,7 +7,8 @@ import { formatClock, useCountdown } from '@/components/questions/use-countdown'
 import { api, type ExamAttemptQuestion, type ExamAttemptResult, type ExamAttemptStart } from '@/lib/api';
 
 import { ExamResult } from './ExamResult';
-import { t } from '@/lib/i18n';
+import { useConfirm } from '@/components/confirm-dialog';
+import { t, tf } from '@/lib/i18n';
 
 /**
  * One sitting.
@@ -31,6 +32,7 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
   const [result, setResult] = useState<ExamAttemptResult | null>(null);
   const [finishing, setFinishing] = useState(false);
   const [error, setError] = useState('');
+  const { ask, dismiss } = useConfirm();
 
   const durationSeconds = start.seconds_remaining;
   const clock = useCountdown(durationSeconds, result === null);
@@ -64,8 +66,23 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
     }
   }
 
+  const blankCount = total - answeredCount;
+
+  async function finishAfterWarning() {
+    if (blankCount > 0) {
+      const sure = await ask({
+        title: blankCount === 1 ? t('Entregar com 1 questão em branco?') : tf('Entregar com {count} questões em branco?', { count: blankCount }),
+        message: t('Questão em branco conta como erro.'),
+        confirmLabel: t('Entregar assim mesmo'),
+      });
+      if (!sure) return;
+    }
+    await finish();
+  }
+
   // Running out of time ends the sitting exactly like pressing "Finalizar".
   useEffect(() => {
+    if (clock.expired) dismiss();
     if (clock.expired && !result && !finishing) void finish();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clock.expired, result, finishing]);
@@ -107,14 +124,14 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
         <header className="border-b border-slate-200 px-5 pb-4 pt-[calc(1rem_+_env(safe-area-inset-top))] sm:px-7 sm:pt-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-widest text-indigo-600">{t(attempt.mode === 'competition' ? 'Prova estilo concurso' : 'Prova normal')}</p>
+              <p className="text-sm font-bold text-indigo-700">{t(attempt.mode === 'competition' ? 'Prova estilo concurso' : 'Prova normal')}</p>
               {attempt.duration_minutes != null && <p className="mt-1 text-xs font-bold text-slate-500">{attempt.duration_minutes} min</p>}
               <h2 id="exam-runner-title" className="mt-1 text-xl font-black leading-tight sm:text-2xl">
                 {exam.name}
               </h2>
               <p className="mt-1 text-sm font-bold text-slate-500">
-                {t("Questão")} {safeIndex + 1} de {total} · {answeredCount} respondidas
-                {start.resumed && ' · retomado'}
+                {t("Questão")} {safeIndex + 1} de {total} · {answeredCount === 1 ? t('1 respondida') : tf('{count} respondidas', { count: answeredCount })}
+                {start.resumed && ` · ${t('retomado')}`}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-3">
@@ -150,14 +167,26 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
-          <section className="mx-auto max-w-2xl">
-            <p className="text-xs font-black uppercase tracking-widest text-indigo-600">
+        {/* The statement stays in view while the alternatives scroll. A long one
+            scrolls inside its own box, so it never pushes them off the screen. */}
+        <div
+          key={`statement-${question.id}`}
+          role="region"
+          aria-label={t('Enunciado')}
+          tabIndex={0}
+          className="max-h-[36dvh] shrink-0 overflow-y-auto border-b border-slate-200 px-5 py-4 sm:px-8"
+        >
+          <div className="mx-auto max-w-2xl">
+            <p className="text-sm font-bold text-indigo-700">
               {question.response_type === 'multiple' ? t("Escolha todas que se aplicam") : t("Escolha uma")}
             </p>
-            <h3 className="mt-3 text-2xl font-black leading-tight">{question.question}</h3>
+            <h3 className={`mt-2 whitespace-pre-line break-words font-bold ${question.question.length > 160 ? 'text-base leading-7' : 'text-xl leading-snug'}`}>{question.question}</h3>
+          </div>
+        </div>
 
-            <div className="mt-6 space-y-3">
+        <main key={`options-${question.id}`} className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-8">
+          <section className="mx-auto max-w-2xl">
+            <div className="space-y-3">
               {question.options.map((option) => {
                 const active = selected.includes(option);
                 return (
@@ -166,7 +195,7 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleOption(option)}
-                    className={`flex w-full min-h-12 items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base font-black leading-relaxed transition ${
+                    className={`flex w-full min-h-12 items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base font-bold leading-relaxed transition active:scale-[0.99] ${
                       active
                         ? 'border-indigo-400 bg-indigo-50 text-indigo-900'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40'
@@ -180,7 +209,7 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
                     >
                       {active && <CheckCircle2 size={12} />}
                     </span>
-                    {option}
+                    <span className="min-w-0 break-words">{option}</span>
                   </button>
                 );
               })}
@@ -195,11 +224,12 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
         </main>
 
         <footer className="border-t border-slate-200 dialog-sheet px-5 pt-4 pb-[calc(1rem_+_env(safe-area-inset-bottom))] sm:rounded-b-3xl sm:px-7 sm:pb-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setIndex((current) => Math.max(0, current - 1))}
               disabled={safeIndex === 0}
+              title={safeIndex === 0 ? t('Esta é a primeira questão.') : undefined}
               className="flex min-h-12 items-center justify-center gap-1 rounded-2xl border-2 border-slate-200 px-4 font-black text-slate-600 hover:bg-slate-50 disabled:opacity-40"
             >
               <ChevronLeft size={18} /> {t("Voltar")}
@@ -215,18 +245,20 @@ export function ExamRunner({ start, onClose }: { start: ExamAttemptStart; onClos
             ) : (
               <button
                 type="button"
-                onClick={() => void finish()}
+                onClick={() => void finishAfterWarning()}
                 disabled={finishing}
-                className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 font-black text-white hover:bg-emerald-700 disabled:opacity-50"
+                className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 font-black text-white hover:bg-emerald-800 disabled:opacity-50"
               >
                 {finishing ? <Loader2 size={18} className="animate-spin" /> : <CheckCircle2 size={18} />}
                 {t("Finalizar e ver resultado")}
               </button>
             )}
           </div>
-          <p className="mt-2 text-center text-xs font-bold text-slate-400">
-            {answeredCount < total && `${total - answeredCount} questões ainda sem resposta · `}
-            {t("Sair mantém o progresso e o tempo")}
+          <p className="mt-2 text-center text-sm font-semibold text-slate-600">
+            {blankCount > 0
+              ? `${blankCount === 1 ? t('Falta 1 questão') : tf('Faltam {count} questões', { count: blankCount })}. ${t('Em branco conta como erro.')}`
+              : t('Todas respondidas.')}{' '}
+            {t('Sair guarda o progresso, mas o tempo continua.')}
           </p>
         </footer>
       </div>

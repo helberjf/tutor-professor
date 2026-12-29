@@ -187,7 +187,7 @@ export function DashboardOverview({
         <SummaryCard icon={<Timer size={22} />} value={`${totalPomodoros}`} label={`Pomodoros · ${windowLabel}`} tone="violet" />
         <SummaryCard icon={<BookOpen size={22} />} value={`${studyDays}`} label={`Dias ativos · ${windowLabel}`} tone="emerald" />
         <SummaryCard icon={<Clock size={22} />} value={formatDurationCompact(totalActivityDuration)} label={`Tempo registrado · ${windowLabel}`} tone="sky" />
-        <SummaryCard icon={<ClipboardList size={22} />} value={periodLoading ? '…' : `${periodSummary?.questions_answered ?? '—'}`} label={`Questões · ${currentPeriodLabel.toLowerCase()}`} tone="amber" />
+        <SummaryCard icon={<ClipboardList size={22} />} value={periodLoading ? <Waiting /> : periodSummary?.questions_answered ?? '—'} label={`Questões · ${currentPeriodLabel.toLowerCase()}`} tone="amber" />
       </div>
 
       <div className="rounded-[1.4rem] border-2 border-emerald-100 bg-emerald-100/70 p-5 dark:border-emerald-300/30 dark:bg-emerald-400/10">
@@ -202,7 +202,7 @@ export function DashboardOverview({
             <select
               value={activityPeriod}
               onChange={(event) => setActivityPeriod(event.target.value as ActivityPeriod)}
-              className="rounded-xl border-2 border-emerald-200 bg-white px-3 py-2 text-sm font-black text-slate-700 outline-none focus:border-emerald-400 dark:border-emerald-300/30 dark:bg-slate-950/60 dark:text-slate-50"
+              className="min-h-11 rounded-xl border-2 border-emerald-200 bg-white px-3 py-2 text-sm font-black text-slate-700 outline-none focus:border-emerald-400 dark:border-emerald-300/30 dark:bg-slate-950/60 dark:text-slate-50"
             >
               <option value="day">{t("Dia")}</option>
               <option value="month">{t("Mês")}</option>
@@ -214,15 +214,15 @@ export function DashboardOverview({
         {periodError && <p role="alert" className="mt-4 text-sm font-bold text-rose-700">{periodError}</p>}
         <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-3">
           <div className="rounded-2xl border border-emerald-100 bg-white px-3 py-3 text-center dark:border-emerald-300/20 dark:bg-slate-950/45">
-            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? '…' : periodSummary?.questions_answered ?? '—'}</p>
+            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? <Waiting /> : periodSummary?.questions_answered ?? '—'}</p>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-200">{t("Questões feitas")}</p>
           </div>
           <div className="rounded-2xl border border-emerald-100 bg-white px-3 py-3 text-center dark:border-emerald-300/20 dark:bg-slate-950/45">
-            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? '…' : periodSummary?.topics_studied ?? '—'}</p>
+            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? <Waiting /> : periodSummary?.topics_studied ?? '—'}</p>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-200">{t("Tópicos estudados")}</p>
           </div>
           <div className="rounded-2xl border border-emerald-100 bg-white px-3 py-3 text-center dark:border-emerald-300/20 dark:bg-slate-950/45">
-            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? '…' : periodSummary?.subjects_studied ?? '—'}</p>
+            <p className="text-2xl font-black text-slate-800 dark:text-slate-50">{periodLoading ? <Waiting /> : periodSummary?.subjects_studied ?? '—'}</p>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-200">{t("Matérias")}</p>
           </div>
         </div>
@@ -240,7 +240,7 @@ export function DashboardOverview({
         </div>
         {!periodLoading && !periodError && (periodSummary?.topic_names ?? []).length > 0 && (
           <details className="mt-4 rounded-2xl border border-emerald-100 bg-white px-4 py-3 dark:border-emerald-300/20 dark:bg-slate-950/45">
-            <summary className="cursor-pointer text-sm font-bold text-slate-700">{t("Tópicos estudados no período")}</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-slate-700">{t("Tópicos estudados no período")}</summary>
             <ul className="mt-3 space-y-2 text-sm font-medium text-slate-600">
               {periodSummary?.topic_names.map(name => <li key={name} className="break-words">{name}</li>)}
             </ul>
@@ -251,10 +251,10 @@ export function DashboardOverview({
       <div className="flex flex-col gap-2 rounded-[1.4rem] border-2 border-sky-100 bg-sky-100/70 p-4 dark:border-sky-300/30 dark:bg-sky-400/10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-100">{t("Comparativo semanal")}</p>
-          <p className="mt-1 text-sm font-bold text-slate-700 dark:text-slate-100">{thisWeekActivities} {t("atividades nos 7 últimos dias da janela ·")} {previousWeekActivities} nos 7 anteriores</p>
+          <p className="mt-1 text-sm font-bold text-slate-700 dark:text-slate-100">{tf(thisWeekActivities === 1 ? '{count} atividade nos últimos 7 dias, {before} nos 7 anteriores' : '{count} atividades nos últimos 7 dias, {before} nos 7 anteriores', { count: thisWeekActivities, before: previousWeekActivities })}</p>
         </div>
         <span className={`w-fit rounded-full px-3 py-1 text-sm font-black ${weeklyDelta >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-100' : 'bg-rose-100 text-rose-700 dark:bg-rose-400/15 dark:text-rose-100'}`}>
-          {previousWeekActivities === 0 ? t("Primeira semana") : `${weeklyDelta >= 0 ? '+' : ''}${weeklyDelta} eventos`}
+          {previousWeekActivities === 0 ? t("Primeira semana") : tf(Math.abs(weeklyDelta) === 1 ? '{count} atividade' : '{count} atividades', { count: `${weeklyDelta >= 0 ? '+' : ''}${weeklyDelta}` })}
         </span>
       </div>
 
@@ -287,7 +287,7 @@ export function DashboardOverview({
                       </p>
                     </div>
                     <span className="w-fit rounded-full bg-white px-3 py-1 text-sm font-black text-amber-700 shadow-sm">
-                      {accuracy}% de acerto
+                      {tf('{percent}% de acerto', { percent: accuracy })}
                     </span>
                   </div>
 
@@ -296,9 +296,9 @@ export function DashboardOverview({
                   </div>
 
                   <div className="mt-3 grid grid-cols-1 gap-2 text-center text-xs font-black min-[360px]:grid-cols-3">
-                    <span className="rounded-xl bg-white px-2 py-2 text-slate-600">{metric.resolved_count} feitas</span>
-                    <span className="rounded-xl bg-emerald-50 px-2 py-2 text-emerald-700">{metric.correct_count} acertos</span>
-                    <span className="rounded-xl bg-rose-50 px-2 py-2 text-rose-700">{metric.error_count} erros</span>
+                    <span className="rounded-xl bg-white px-2 py-2 text-slate-600">{tf(metric.resolved_count === 1 ? '{count} feita' : '{count} feitas', { count: metric.resolved_count })}</span>
+                    <span className="rounded-xl bg-emerald-50 px-2 py-2 text-emerald-700">{tf(metric.correct_count === 1 ? '{count} acerto' : '{count} acertos', { count: metric.correct_count })}</span>
+                    <span className="rounded-xl bg-rose-50 px-2 py-2 text-rose-700">{tf(metric.error_count === 1 ? '{count} erro' : '{count} erros', { count: metric.error_count })}</span>
                   </div>
                 </article>
               );
@@ -329,6 +329,7 @@ export function DashboardOverview({
               type="button"
               onClick={() => setWindowOffset((current) => Math.max(0, current - 1))}
               disabled={windowOffset === 0}
+              title={windowOffset === 0 ? t('Você já está nos dias mais recentes.') : undefined}
               className="inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent"
             >
               {t("30 dias depois")} <ChevronRight size={16} />
@@ -417,6 +418,11 @@ export function DashboardOverview({
   );
 }
 
+/** Holds the place of a number that has not arrived. */
+function Waiting() {
+  return <span className="inline-block h-6 w-10 animate-pulse rounded bg-current align-middle opacity-20" role="status" aria-label={t('Carregando')} />;
+}
+
 function formatDurationCompact(seconds: number) {
   if (seconds <= 0) return '—';
   const minutes = Math.floor(seconds / 60);
@@ -426,7 +432,7 @@ function formatDurationCompact(seconds: number) {
   return remaining ? `${hours}h ${remaining}m` : `${hours}h`;
 }
 
-function SummaryCard({ icon, label, value, tone }: { icon: ReactNode; label: string; value: string; tone: 'amber' | 'sky' | 'violet' | 'emerald' }) {
+function SummaryCard({ icon, label, value, tone }: { icon: ReactNode; label: string; value: ReactNode; tone: 'amber' | 'sky' | 'violet' | 'emerald' }) {
   const toneStyles = {
     amber: 'border-amber-100 bg-amber-50 text-amber-700',
     sky: 'border-sky-100 bg-sky-50 text-sky-700',

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { LegalPage } from '@/components/legal-page';
 
 export const metadata: Metadata = {
-  title: 'Termos de uso | Tutor and Professor',
-  description: 'As regras de uso do Tutor and Professor.',
+  title: 'Termos de uso | Tutor Professor',
+  description: 'As regras de uso do Tutor Professor.',
   alternates: { canonical: '/termos' },
 };
 

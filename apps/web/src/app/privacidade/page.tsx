@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal-page';
 
 export const metadata: Metadata = {
-  title: 'Política de privacidade | Tutor and Professor',
-  description: 'Quais dados o Tutor and Professor guarda, por quê e como apagar.',
+  title: 'Política de privacidade | Tutor Professor',
+  description: 'Quais dados o Tutor Professor guarda, por quê e como apagar.',
   alternates: { canonical: '/privacidade' },
 };
 

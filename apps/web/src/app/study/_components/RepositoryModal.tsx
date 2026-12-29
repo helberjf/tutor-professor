@@ -125,7 +125,7 @@ export function RepositoryModal({ onClose, onAdded }: {
                       className="flex min-h-11 items-center gap-2 rounded-xl bg-primary-dark px-4 text-sm font-black text-white disabled:opacity-50"
                     >
                       {adding ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
-                      {adding && progress ? tf("Adicionando {n} de {total}...", { n: progress.done + 1, total: progress.total }) : t("Adicionar")}
+                      {adding && progress ? tf("Adicionando {n} de {total}", { n: progress.done + 1, total: progress.total }) : t("Adicionar")}
                     </button>
                   )}
                   <button

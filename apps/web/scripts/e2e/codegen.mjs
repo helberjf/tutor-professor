@@ -16,7 +16,7 @@ try {
   await protectContext(context, blocked);
   const page = await context.newPage();
   await page.goto(WEB_URL);
-  await page.getByRole('heading', { name: 'Vamos aprender tudo do seu jeito' }).waitFor();
+  await page.getByRole('heading', { name: 'Aprenda mais, do seu jeito.' }).waitFor();
   if (check) {
     if (blocked.length) throw new Error('E2E Codegen tentou conectar fora do ambiente.');
     console.log('Codegen: ambiente, navegador e proteções verificados.');

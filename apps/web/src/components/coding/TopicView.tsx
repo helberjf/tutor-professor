@@ -1,5 +1,6 @@
 'use client';
 
+import { CreditCostNote } from '@/components/ai-credits';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
@@ -16,7 +17,7 @@ import { SyntaxCodeBlock } from './SyntaxCodeBlock';
 import { isReadingGuideKey, readingStepKey, splitReadingSentences } from './reading-guide';
 import { buildCopyableQuestion, buildCopyableSection, buildCopyableTopic } from './topic-copy';
 import { appendGeneratedFlashcards, syncTopicFlashcardCount } from './topic-flashcard-state';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 import { LONG_QUESTION_CHARS } from '@/lib/question-format';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
 import { ReadingGoalBadge, useReadingGoal } from './reading-goal';
@@ -635,6 +636,11 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
     );
   }
 
+  /** Lets a wrong answer be tried again, with the options open as before. */
+  function handleQuizRetry(qIdx: number) {
+    setQuizState((prev) => prev.map((s, i) => (i === qIdx ? { answered: false, selected: '', correct: false } : s)));
+  }
+
   function handleStartReadingStudy(index = savedReadingStepIndex) {
     setReadingCompletionError('');
     if (!topic.ai_content || readingStudySteps.length === 0) return;
@@ -694,8 +700,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
 
   const statusLabel =
     topic.status === 'mastered' ? t("⭐ Dominado") : topic.status === 'studied' ? t("✅ Estudado") : t("🔘 Não iniciado");
-  const flashcardCountLabel = loadingFc ? '...' : loadedFlashcardTopicId === topic.id ? flashcards.length : 'erro';
-  const questionCountLabel = loadingQuestions ? '...' : loadedQuestionTopicId === topic.id ? questions.length : 'erro';
+  const flashcardCountLabel = loadedFlashcardTopicId === topic.id && !loadingFc ? flashcards.length : '—';
+  const questionCountLabel = loadedQuestionTopicId === topic.id && !loadingQuestions ? questions.length : '—';
   const questionActionsDisabled = generating || generatingAdditionalFlashcards || generatingQuestions || loadingQuestions || loadedQuestionTopicId !== topic.id;
 
   return (
@@ -762,8 +768,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                 {!loadingSummary
                   ? t("Resumo do tópico")
                   : regeneratingSummary
-                    ? 'Resumindo...'
-                    : 'Abrindo...'}
+                    ? t('Resumindo')
+                    : t('Abrindo')}
               </button>
             )}
             {topic.ai_content && readingStudySteps.length > 0 && (
@@ -791,6 +797,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                   setShowRegenerateContext((value) => !value);
                 }}
                 disabled={loadingFc || generating || generatingAdditionalFlashcards || generatingQuestions}
+                title={loadingFc || generating || generatingAdditionalFlashcards || generatingQuestions ? t('Espere terminar o que está carregando ou sendo criado.') : undefined}
                 className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-violet-200 bg-violet-50 px-4 py-2 text-sm font-black text-violet-700 hover:bg-violet-100 disabled:opacity-50"
               >
                 {generating ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
@@ -862,6 +869,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
               className="mt-2 w-full resize-none rounded-2xl border-2 border-violet-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-violet-500"
             />
           </label>
+          <CreditCostNote className="mt-2 text-violet-800" />
           {genError && <p className="mt-2 text-sm font-bold text-rose-600">{genError}</p>}
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-end">
             <button
@@ -894,7 +902,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           <div>
             <h2 className="flex items-center gap-2 font-black text-amber-900">
               <ClipboardList size={18} />
-              {t("Questões do tópico (")}{questionCountLabel})
+              {tf('Questões do tópico ({count})', { count: questionCountLabel })}
             </h2>
             <p className="mt-1 text-xs font-bold text-amber-700">{t("Questões criadas não se repetem neste tópico.")}</p>
           </div>
@@ -903,6 +911,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
               type="button"
               onClick={handleStartQuestionPractice}
               disabled={questionActionsDisabled || questions.length === 0}
+              title={questions.length === 0 ? t('Crie questões para fazer o simulado.') : undefined}
               className="study-primary-action flex items-center justify-center gap-2 rounded-2xl bg-amber-700 text-white hover:bg-amber-800 disabled:opacity-50"
             >
               <ClipboardList size={15} />
@@ -959,7 +968,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                 className="mt-2 w-full resize-none rounded-2xl border-2 border-amber-100 bg-amber-50/40 px-3 py-2 text-sm text-slate-700 outline-none focus:border-amber-400"
               />
             </label>
-            <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <CreditCostNote className="text-amber-900" />
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() => {
@@ -978,7 +988,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                 className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-amber-700 px-4 py-2 text-sm font-black text-white hover:bg-amber-800 disabled:opacity-50"
               >
                 {generatingQuestions ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-                {generatingQuestions ? t("Gerando questões...") : t("Criar 5 questões")}
+                {generatingQuestions ? t("Gerando questões") : t("Criar 5 questões")}
               </button>
             </div>
           </form>
@@ -994,6 +1004,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           <p className="font-bold text-violet-700">{t("Nenhum conteúdo ainda.")}</p>
           <p className="mt-1 text-sm text-violet-500">{t("Gere a aula com IA para criar seções, quiz e flashcards automaticamente.")}</p>
           {genError && <p className="mt-3 text-sm font-bold text-rose-600">{genError}</p>}
+          <CreditCostNote className="mt-3 text-violet-800" />
           <button
             type="button"
             onClick={() => void handleGenerate()}
@@ -1023,7 +1034,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           {topic.ai_content.quiz.length > 0 && (
             <div className="rounded-3xl border-2 border-amber-100 bg-amber-50 p-5">
               <h2 className="mb-4 flex items-center gap-2 font-black text-amber-800">
-                <BookOpen size={18} /> {t("Quiz (")}{topic.ai_content.quiz.length} perguntas)
+                <BookOpen size={18} /> {topic.ai_content.quiz.length === 1 ? t('Quiz (1 pergunta)') : tf('Quiz ({count} perguntas)', { count: topic.ai_content.quiz.length })}
               </h2>
               <div className="space-y-5">
                 {topic.ai_content.quiz.map((q, qIdx) => {
@@ -1044,7 +1055,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                           const isSelected = state?.selected === opt;
                           const isCorrect = opt === q.correct_option;
                           const answered = state?.answered;
-                          let cls = 'rounded-xl border-2 px-4 py-2.5 text-sm font-semibold text-left w-full transition ';
+                          let cls = 'min-h-11 rounded-xl border-2 px-4 py-2.5 text-sm font-semibold text-left w-full transition ';
                           if (!answered) cls += 'border-slate-200 hover:border-primary cursor-pointer';
                           else if (isCorrect) cls += 'border-emerald-400 bg-emerald-50 text-emerald-700';
                           else if (isSelected) cls += 'border-rose-300 bg-rose-50 text-rose-700';
@@ -1061,6 +1072,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                           {state.correct ? t("✅ Correto!") : t("❌ Incorreto.")}{' '}{q.explanation}
                         </div>
                       )}
+                      {state?.answered && !state.correct && <QuizRetryButton onClick={() => handleQuizRetry(qIdx)} />}
                     </div>
                   );
                 })}
@@ -1085,16 +1097,17 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           type="button"
           onClick={handleSaveNotes}
           disabled={savingNotes || notes === (topic.notes ?? '')}
+          title={notes === (topic.notes ?? '') ? t('Nada novo para salvar.') : undefined}
           className="mt-2 min-h-11 rounded-2xl bg-primary-dark px-5 py-2 text-sm font-black text-white hover:bg-primary-dark disabled:opacity-40"
         >
-          {savingNotes ? 'Salvando...' : t("Salvar Notas")}
+          {savingNotes ? t('Salvando') : t("Salvar Notas")}
         </button>
       </div>
 
       {/* Flashcards */}
       <div className="rounded-3xl border-2 border-slate-100 bg-white p-5">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-black text-slate-800">{t("Flashcards (")}{flashcardCountLabel})</h2>
+          <h2 className="font-black text-slate-800">{tf('Flashcards ({count})', { count: flashcardCountLabel })}</h2>
           <div className="flex flex-wrap gap-2">
             {!showAdditionalFlashcardForm && (
               <button
@@ -1195,7 +1208,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
                 className="min-h-11 flex items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 py-2 text-sm font-black text-white hover:bg-violet-700 disabled:opacity-50"
               >
                 {generatingAdditionalFlashcards ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                {generatingAdditionalFlashcards ? t("Criando questões...") : t("Criar 5 questões")}
+                {generatingAdditionalFlashcards ? t("Criando questões") : t("Criar 5 questões")}
               </button>
             </div>
           </form>
@@ -1251,20 +1264,13 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
         ) : (
           <div className="space-y-3">
             {flashcards.map((fc) => (
-              <div key={fc.id} className="rounded-2xl border-2 border-slate-100 p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <p className="text-sm font-black text-slate-800">{fc.front}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{fc.back}</p>
-                    {fc.code_example && (
-                      <SyntaxCodeBlock code={fc.code_example} language={subjectName} className="mt-2" rounded="rounded-xl" padding="p-3" />
-                    )}
-                  </div>
-                  <button type="button" onClick={() => handleDeleteFlashcard(fc.id)} disabled={generating || generatingAdditionalFlashcards} className="shrink-0 rounded-xl p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-500 disabled:opacity-40">
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </div>
+              <TopicFlashcard
+                key={fc.id}
+                card={fc}
+                language={subjectName}
+                onDelete={() => void handleDeleteFlashcard(fc.id)}
+                disabled={generating || generatingAdditionalFlashcards}
+              />
             ))}
             {loadedFlashcardTopicId === topic.id && !flashcardsLoadError && flashcards.length === 0 && (
               <p className="py-4 text-center text-sm text-slate-400">{t("Nenhum flashcard. Gere com IA ou adicione manualmente.")}</p>
@@ -1286,6 +1292,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
           onStepChange={handleReadingStepChange}
           onToggleFavorite={toggleReadingFavorite}
           onQuizAnswer={handleQuizAnswer}
+          onQuizRetry={handleQuizRetry}
           onClose={handleCloseReadingStudy}
           onFinish={() => void handleFinishReadingStudy()}
           completing={completingReading}
@@ -1335,6 +1342,7 @@ function ReadingStudyModal({
   onStepChange,
   onToggleFavorite,
   onQuizAnswer,
+  onQuizRetry,
   onClose,
   onFinish,
   completing = false,
@@ -1351,6 +1359,7 @@ function ReadingStudyModal({
   onStepChange: (index: number) => void;
   onToggleFavorite: (index: number) => void;
   onQuizAnswer: (qIdx: number, option: string, question: AIQuizQuestion) => void;
+  onQuizRetry: (qIdx: number) => void;
   onClose: () => void;
   onFinish: () => void;
   completing?: boolean;
@@ -1367,7 +1376,7 @@ function ReadingStudyModal({
   const [deepeningCopied, setDeepeningCopied] = useState(false);
   const [stepCopy, setStepCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
   const readingFont = useReadingFontSize();
-  const readingGoal = useReadingGoal(maxStep);
+  const readingGoal = useReadingGoal();
   const total = steps.length;
   const safeIndex = Math.min(Math.max(currentIndex, 0), Math.max(total - 1, 0));
   const step = steps[safeIndex];
@@ -1567,7 +1576,7 @@ function ReadingStudyModal({
                 type="button"
                 onClick={() => void handleSpeakCurrentStep()}
                 title={t("Ouvir o texto desta etapa")}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 text-[0.68rem] font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary sm:min-h-11 sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-xs lg:min-h-10"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 text-[0.68rem] font-black text-slate-600 transition hover:border-primary hover:bg-sky-50 hover:text-primary sm:min-h-11 sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-xs lg:min-h-10"
               >
                 <Volume2 size={15} />
                 <span className="whitespace-nowrap">{speaking ? t("Parar áudio") : t("Ouvir texto")}</span>
@@ -1580,7 +1589,7 @@ function ReadingStudyModal({
                   setDeepeningError('');
                 }}
                 title={t("Aprofundar este assunto com IA")}
-                className="inline-flex min-h-10 min-w-0 items-center gap-1 rounded-xl border border-violet-200 px-2 py-1 text-[0.68rem] font-black text-violet-700 transition hover:border-violet-400 hover:bg-violet-50 sm:min-h-11 sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-xs lg:min-h-10"
+                className="inline-flex min-h-11 min-w-0 items-center gap-1 rounded-xl border border-violet-200 px-2 py-1 text-[0.68rem] font-black text-violet-700 transition hover:border-violet-400 hover:bg-violet-50 sm:min-h-11 sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-xs lg:min-h-10"
               >
                 <Sparkles size={15} />
                 <span className="whitespace-nowrap">{t("Aprofundar com IA")}</span>
@@ -1688,7 +1697,7 @@ function ReadingStudyModal({
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 py-2 text-[0.8em] font-black text-white hover:bg-violet-700 disabled:opacity-50"
                   >
                     {deepeningLoading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-                    {deepeningLoading ? 'Aprofundando...' : deepeningAnswer ? t("Gerar novamente") : t("Gerar aprofundamento")}
+                    {deepeningLoading ? t('Aprofundando') : deepeningAnswer ? t("Gerar novamente") : t("Gerar aprofundamento")}
                   </button>
                   {deepeningAnswer && (
                     <button
@@ -1770,6 +1779,7 @@ function ReadingStudyModal({
               quizIndex={step.quizIndex}
               state={quizState[step.quizIndex]}
               onQuizAnswer={onQuizAnswer}
+              onQuizRetry={onQuizRetry}
             />
           )}
         </main>
@@ -1798,7 +1808,7 @@ function ReadingStudyModal({
               disabled={completing}
               className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-primary-dark sm:flex-none px-3 py-2 text-xs font-black text-white hover:bg-primary-dark sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
             >
-              {completing ? t('Salvando...') : isLast ? 'Concluir' : 'Próximo'}
+              {completing ? t('Salvando') : isLast ? 'Concluir' : 'Próximo'}
               {!isLast && <ChevronRight className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />}
             </button>
           </div>
@@ -1809,16 +1819,50 @@ function ReadingStudyModal({
   );
 }
 
+function QuizRetryButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white px-4 text-sm font-black text-slate-700 hover:bg-slate-50 active:scale-[0.98]">
+      <RotateCcw size={16} aria-hidden /> {t('Tentar de novo')}
+    </button>
+  );
+}
+
+/** Closed until asked: the answer below the quiz would give the quiz away. */
+function TopicFlashcard({ card, language, onDelete, disabled }: { card: ProgrammingFlashcard; language: string; onDelete: () => void; disabled: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-2xl border-2 border-slate-100 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 flex-1 break-words text-sm font-black text-slate-800">{card.front}</p>
+        <button type="button" onClick={onDelete} disabled={disabled} aria-label={t('Excluir flashcard')} className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-600 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50">
+          <Trash2 size={16} aria-hidden />
+        </button>
+      </div>
+      {open && (
+        <div className="mt-1">
+          <p className="whitespace-pre-line break-words text-sm leading-relaxed text-slate-600">{card.back}</p>
+          {card.code_example && <SyntaxCodeBlock code={card.code_example} language={language} className="mt-2" rounded="rounded-xl" padding="p-3" />}
+        </div>
+      )}
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="mt-1 min-h-11 text-sm font-bold text-primary-dark underline">
+        {open ? t('Esconder resposta') : t('Ver resposta')}
+      </button>
+    </div>
+  );
+}
+
 function ReadingQuizStep({
   question,
   quizIndex,
   state,
   onQuizAnswer,
+  onQuizRetry,
 }: {
   question: AIQuizQuestion;
   quizIndex: number;
   state?: { answered: boolean; selected: string; correct: boolean };
   onQuizAnswer: (qIdx: number, option: string, question: AIQuizQuestion) => void;
+  onQuizRetry: (qIdx: number) => void;
 }) {
   return (
     <section className="mx-auto w-full max-w-[72ch]">
@@ -1863,6 +1907,7 @@ function ReadingQuizStep({
           {question.explanation}
         </div>
       )}
+      {state?.answered && !state.correct && <QuizRetryButton onClick={() => onQuizRetry(quizIndex)} />}
     </section>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, CheckCircle2, ChevronRight, Keyboard, Layers, Loader2, Pencil, Plus, RotateCcw,
@@ -734,7 +735,7 @@ function CardsTab({ subjectId, subjectName, overview, topics, topicsError, topic
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-dark py-2.5 font-black text-white hover:bg-primary-dark disabled:opacity-50"
           >
             {generatingWithAi ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-            {generatingWithAi ? 'Criando...' : t("Criar 5 questões")}
+            {generatingWithAi ? t('Criando') : t("Criar 5 questões")}
           </button>
         </div>
       )}
@@ -748,7 +749,7 @@ function CardsTab({ subjectId, subjectName, overview, topics, topicsError, topic
             disabled={topicsLoading || generatingWithAi}
             className="rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-xs hover:bg-amber-100 disabled:opacity-50"
           >
-            {topicsLoading ? 'Recarregando...' : t("Tentar recarregar tópicos")}
+            {topicsLoading ? t('Recarregando') : t("Tentar recarregar tópicos")}
           </button>
         </div>
       )}
@@ -784,10 +785,11 @@ function CardRow({ card, subjectName, onReload, locked }: { card: DeckCard; subj
   const [busy, setBusy] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const badge = STATE_BADGE[card.state] ?? STATE_BADGE.new;
+  const { ask } = useConfirm();
 
   async function remove() {
     if (locked) return;
-    if (!confirm(t("Remover este card?"))) return;
+    if (!(await ask({ title: t('Excluir este flashcard?'), message: t('Não dá para desfazer.'), confirmLabel: t('Excluir'), danger: true }))) return;
     setBusy(true);
     try {
       await curriculum.deleteCodingFlashcard(card.flashcard_id);
@@ -950,7 +952,7 @@ function OptionsTab({ subjectId, config, onSaved }: { subjectId: number; config?
 
       <Group title="FSRS" hint={t("Algoritmo moderno do Anki. Maior retenção = revisões mais frequentes.")}>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold uppercase tracking-wide text-slate-400">{t("Retenção desejada —")} {Math.round(form.desired_retention * 100)}%</label>
+          <label className="text-xs font-bold text-slate-700">{t("Retenção desejada —")} {Math.round(form.desired_retention * 100)}%</label>
           <input aria-label={t("Retenção desejada")} type="range" min={70} max={99} value={Math.round(form.desired_retention * 100)} onChange={(e) => set('desired_retention', Number(e.target.value) / 100)} className="accent-primary" />
         </div>
         <NumField label={t("Intervalo máximo (dias)")} value={form.maximum_interval} onChange={(v) => set('maximum_interval', v)} />

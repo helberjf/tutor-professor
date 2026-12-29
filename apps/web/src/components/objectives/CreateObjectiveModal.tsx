@@ -154,7 +154,7 @@ export function CreateObjectiveModal({ onClose, onCreated }: Props) {
               disabled={saving || !title.trim() || (studyScope !== null && !scopeValid)}
               className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 font-black text-white hover:bg-primary-dark disabled:opacity-50"
             >
-              {saving ? <><Loader2 size={18} className="animate-spin" />{analyzing ? t('Objetivo salvo. Analisando...') : t('Salvando...')}</> : t("Criar objetivo")}
+              {saving ? <><Loader2 size={18} className="animate-spin" />{analyzing ? t('Objetivo salvo. Analisando') : t('Salvando')}</> : t("Criar objetivo")}
             </button>
           </div>
           </fieldset>

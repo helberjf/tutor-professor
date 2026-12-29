@@ -9,7 +9,7 @@ import { t as translate } from '@/lib/i18n';
 export type DisciplineSelection = 'coding' | `discipline:${number}` | '';
 
 /**
- * "Outras disciplinas" opens one discipline at a time. Programming is one of
+ * The "Matérias" tab opens one discipline at a time. Programming is one of
  * them (with its LeetCode trainer); Francês or Direito are others, created
  * here, and each holds its own subjects the way programming holds Python.
  */
@@ -42,7 +42,7 @@ export function OtherSubjectsPicker({
         {translate("Disciplina")}
       </label>
       <p id="discipline-picker-hint" className="mb-4 text-sm font-medium text-slate-500">
-        {translate("Selecione onde continuar seus estudos.")}
+        {translate("A disciplina é o grupo, como Direito ou Francês. As matérias ficam dentro dela.")}
       </p>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
@@ -91,7 +91,7 @@ export function OtherSubjectsPicker({
               onClick={onDeleteDiscipline}
               aria-label={translate("Excluir disciplina")}
               title={translate("Excluir disciplina")}
-              className="flex min-h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-rose-100 bg-white text-rose-400 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+              className="flex min-h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-rose-200 bg-white text-rose-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
             >
               <Trash2 size={16} />
             </button>

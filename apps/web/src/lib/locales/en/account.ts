@@ -89,7 +89,7 @@ export const ACCOUNT_EN: Record<string, string> = {
   'Cole a nova chave': 'Paste the new key',
   'Salvar chave': 'Save key',
   'Salvar IA': 'Save AI',
-  'Salvando IA...': 'Saving AI...',
+  'Salvando IA': 'Saving AI',
   'URL base opcional': 'Optional base URL',
   'Base URL': 'Base URL',
   'URL obrigatória para este provedor': 'URL required for this provider',
@@ -138,8 +138,8 @@ export const ACCOUNT_EN: Record<string, string> = {
     'The tutor stays on the study topic, with short answers and gentle redirection. For a profile aged 4 to 12, the extra rules on appropriate content still apply.',
 
   // Modules
-  'Modulos do app': 'App modules',
-  'Não foi possível carregar os modulos.': 'Could not load the modules.',
+  'Módulos do app': 'App modules',
+  'Não foi possível carregar os módulos.': 'Could not load the modules.',
   'Não foi possível salvar a mudanca.': 'Could not save the change.',
   'Ative apenas o que sua família usa. Desligar um módulo esconde a seção do menu — nada é apagado, e você pode ligar de novo quando quiser.':
     'Turn on only what your family uses. Turning a module off hides its section from the menu — nothing is deleted, and you can turn it back on whenever you like.',
@@ -286,7 +286,7 @@ export const ACCOUNT_EN: Record<string, string> = {
   'Listar contas cadastradas e autorizar o uso da IA para cada usuário.':
     'List registered accounts and authorise AI use for each user.',
   'Conteúdo admin': 'Admin content',
-  'Acessar modulos, flashcards e editor de estudos administrativos.':
+  'Acessar módulos, flashcards e editor de estudos administrativos.':
     'Open modules, flashcards and the administrative study editor.',
   'Resumo da operação': 'Operations summary',
   'Visão geral': 'Overview',

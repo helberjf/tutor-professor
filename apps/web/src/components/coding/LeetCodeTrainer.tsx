@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, Clock, Code2, Database, Layers, Loader2, Sparkles, Terminal, Trash2, Trophy } from 'lucide-react';
 import { api, type LeetCodeMethod } from '@/lib/api';
@@ -115,6 +116,7 @@ function MethodBody({ method, reading, onDelete }: { method: LeetCodeMethod; rea
 
 export function LeetCodeTrainer({ onBack }: Props) {
   const [methods, setMethods] = useState<LeetCodeMethod[]>([]);
+  const { ask } = useConfirm();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [generating, setGenerating] = useState(false);
@@ -173,7 +175,7 @@ export function LeetCodeTrainer({ onBack }: Props) {
   }
 
   async function handleDelete(id: number) {
-    if (!confirm(t("Remover este método?"))) return;
+    if (!(await ask({ title: t('Excluir este método?'), message: t('Não dá para desfazer.'), confirmLabel: t('Excluir'), danger: true }))) return;
     try {
       await api.deleteLeetCodeMethod(id);
       setMethods((prev) => prev.filter((m) => m.id !== id));
@@ -287,7 +289,7 @@ export function LeetCodeTrainer({ onBack }: Props) {
               className="flex items-center justify-center gap-2 rounded-2xl bg-violet-600 px-5 py-2.5 text-sm font-black text-white transition hover:bg-violet-700 disabled:opacity-50"
             >
               {generating ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-              {generating ? 'Gerando...' : `Gerar método ${methods.length + 1}`}
+              {generating ? t('Gerando') : `Gerar método ${methods.length + 1}`}
             </button>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   POMODORO_STORAGE_KEY,
   resolvePomodoroState,
 } from '@/lib/pomodoro';
+import { t } from '@/lib/i18n';
 
 interface CornerState {
   seconds: number;
@@ -55,7 +56,7 @@ export function PomodoroCorner({ embedded = false }: { embedded?: boolean }) {
       aria-hidden="true"
       className={`pointer-events-none z-[9999] select-none font-mono leading-none ${embedded ? 'shrink-0 self-center text-[24px] sm:text-[36px]' : 'fixed right-2 top-[4.25rem] text-[36px]'} tabular-nums text-slate-500/60 [text-shadow:0_0_2px_rgba(15,23,42,0.35)] dark:text-slate-300/50`}
     >
-      {corner.mode === 'break' ? '☕ ' : ''}
+      {corner.mode === 'break' ? `${t('Pausa')} ` : ''}
       {formatTimer(corner.seconds)}
     </div>
   );

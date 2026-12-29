@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useState } from 'react';
 import { Archive, ArchiveRestore, CalendarClock, Check, Loader2, Trash2, Trophy } from 'lucide-react';
 
@@ -7,7 +8,7 @@ import { api, type Objective } from '@/lib/api';
 import { ObjectiveProgressBar } from './ObjectiveProgressBar';
 import { ObjectiveStudyAnalysisPanel } from './ObjectiveStudyAnalysisPanel';
 import { areaChipClass, areaLabel, deadlineLabel } from './objective-areas';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 
 interface Props {
   objective: Objective;
@@ -25,6 +26,7 @@ interface Props {
  */
 export function ObjectiveCard({ objective, onChanged, onDeleted }: Props) {
   const [busyItemId, setBusyItemId] = useState<number | null>(null);
+  const { ask } = useConfirm();
   const [error, setError] = useState('');
 
   const achieved = objective.progress_percent >= 100 && objective.item_count > 0;
@@ -72,7 +74,7 @@ export function ObjectiveCard({ objective, onChanged, onDeleted }: Props) {
   }
 
   async function removeObjective() {
-    if (!confirm(`Excluir "${objective.title}" e todos os seus itens?`)) return;
+    if (!(await ask({ title: t('Excluir este objetivo?'), message: tf('"{title}" e todos os itens dele serão excluídos. Não dá para desfazer.', { title: objective.title }), confirmLabel: t('Excluir'), danger: true }))) return;
     const result = await run(
       () => api.deleteObjective(objective.id),
       t("Não foi possível excluir o objetivo."),

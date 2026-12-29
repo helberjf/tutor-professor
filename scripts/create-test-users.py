@@ -1,5 +1,5 @@
 """
-Cria contas de teste no banco de dados local do Tutor and Professor.
+Cria contas de teste no banco de dados local do Tutor Professor.
 Execute: python scripts/create-test-users.py
 """
 import hashlib

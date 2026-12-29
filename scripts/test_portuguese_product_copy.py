@@ -126,13 +126,15 @@ def check(path: Path):
 # unaccented string twice: once where it is written, and once in the key that
 # has to copy it. The original is still scanned, which is the one worth fixing.
 LOCALES_DIR = ROOT / "apps" / "web" / "src" / "lib" / "locales"
+# Words in six languages: the Spanish "tres" is not a Portuguese typo.
+VOCABULARY = ROOT / "apps" / "api" / "services" / "basic_vocabulary.py"
 
 paths = []
 for root, suffixes in ((ROOT / "apps" / "web" / "src", {".ts", ".tsx"}), (ROOT / "apps" / "api", {".py", ".json"})):
     paths.extend(
         path
         for path in root.rglob("*")
-        if path.is_file() and path.suffix in suffixes and LOCALES_DIR not in path.parents
+        if path.is_file() and path.suffix in suffixes and LOCALES_DIR not in path.parents and path != VOCABULARY
     )
 
 violations = [violation for path in paths for violation in check(path)]

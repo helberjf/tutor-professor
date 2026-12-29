@@ -61,14 +61,27 @@ function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  // Problems with a field are told next to it, when leaving it or on submit.
+  const [checked, setChecked] = useState({ email: false, password: false });
   const [loading, setLoading] = useState(false);
   const googleProblem = GOOGLE_PROBLEMS[searchParams.get('google') ?? ''];
   const [error, setError] = useState(googleProblem ? t(googleProblem) : '');
   const [lockedOut, setLockedOut] = useState(false);
 
+  const emailProblem = !email.trim()
+    ? t('Digite o seu e-mail.')
+    : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
+      ? ''
+      : t('Confira o e-mail: falta algo como nome@exemplo.com.');
+  const passwordProblem = password ? '' : t('Digite a sua senha.');
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.trim() || !password) return;
+    setChecked({ email: true, password: true });
+    if (emailProblem || passwordProblem) {
+      document.getElementById(emailProblem ? 'email' : 'password')?.focus();
+      return;
+    }
 
     setLoading(true);
     setError('');
@@ -95,7 +108,7 @@ function LoginForm() {
   }
 
   const inputCls =
-    'w-full rounded-2xl border-2 border-slate-200 bg-white py-3 pl-10 pr-4 text-base text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-primary disabled:opacity-60';
+    'w-full rounded-2xl border-2 border-slate-200 bg-white py-3 pl-10 pr-4 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-primary disabled:opacity-60';
 
   return (
     <div className="flex min-h-screen flex-col px-3 py-5 sm:px-4 sm:py-6">
@@ -103,7 +116,7 @@ function LoginForm() {
       <div className="mx-auto w-full max-w-md">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-primary-dark"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-slate-600 transition hover:text-primary-dark"
         >
           <ArrowLeft size={16} />
           {t("Voltar ao início")}
@@ -114,13 +127,13 @@ function LoginForm() {
       <div className="mx-auto mt-6 w-full max-w-md sm:mt-10">
         {/* Icon + title */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-sky-100 via-amber-50 to-emerald-100 shadow-[0_16px_40px_rgba(14,165,233,0.15)]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-primary-light">
             <ShieldCheck className="text-primary-dark" size={32} />
           </div>
           <h1 className="mt-2 text-3xl font-black text-slate-800 md:text-4xl">{t("Entrar na sua conta")}</h1>
           <p className="mt-2 text-sm text-slate-500">
             {t("Não tem conta?")}{' '}
-            <Link href="/register" className="font-bold text-primary hover:underline">
+            <Link href="/register" className="inline-flex min-h-11 items-center px-1 font-bold text-primary-dark underline">
               {t("Cadastrar")}
             </Link>
           </p>
@@ -133,7 +146,7 @@ function LoginForm() {
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* Email */}
             <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-sm font-bold uppercase tracking-[0.16em] text-slate-400">
+              <label htmlFor="email" className="block text-sm font-bold text-slate-700">
                 {t("E-mail")}
               </label>
               <div className="relative">
@@ -145,17 +158,21 @@ function LoginForm() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onBlur={() => { if (email) setChecked((current) => ({ ...current, email: true })); }}
+                  aria-invalid={checked.email && Boolean(emailProblem)}
+                  aria-describedby={checked.email && emailProblem ? 'email-problem' : undefined}
                   placeholder={t("seu@email.com")}
                   autoComplete="email"
                   disabled={loading}
                   className={inputCls}
                 />
               </div>
+              {checked.email && emailProblem && <p id="email-problem" className="text-sm font-semibold text-rose-700">{emailProblem}</p>}
             </div>
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-sm font-bold uppercase tracking-[0.16em] text-slate-400">
+              <label htmlFor="password" className="block text-sm font-bold text-slate-700">
                 {t("Senha")}
               </label>
               <div className="relative">
@@ -167,21 +184,23 @@ function LoginForm() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  aria-invalid={checked.password && Boolean(passwordProblem)}
+                  aria-describedby={checked.password && passwordProblem ? 'password-problem' : undefined}
                   placeholder={t("Sua senha")}
                   autoComplete="current-password"
                   disabled={loading}
-                  className={`${inputCls} pr-11`}
+                  className={`${inputCls} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 transition hover:text-slate-600"
-                  tabIndex={-1}
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-500 transition hover:text-slate-700"
                   aria-label={showPassword ? t("Ocultar senha") : t("Mostrar senha")}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+              {checked.password && passwordProblem && <p id="password-problem" className="text-sm font-semibold text-rose-700">{passwordProblem}</p>}
             </div>
 
             {error && (
@@ -199,14 +218,14 @@ function LoginForm() {
 
             <button
               type="submit"
-              disabled={loading || lockedOut || !email.trim() || !password}
+              disabled={loading || lockedOut}
               className="app-button w-full bg-primary-dark hover:bg-primary-dark"
             >
-              {loading ? 'Entrando…' : t("Entrar")}
+              {loading ? t('Entrando') : t("Entrar")}
             </button>
 
             <p className="text-center text-sm font-semibold text-slate-500">
-              <Link href="/forgot-password" className="font-bold text-primary hover:underline">
+              <Link href="/forgot-password" className="inline-flex min-h-11 items-center px-2 font-bold text-primary-dark underline">
                 {t("Esqueci minha senha")}
               </Link>
             </p>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import {
   finishPomodoro, parseStoredPomodoroState, pausePomodoro, POMODORO_STORAGE_KEY,
-  resolvePomodoroState, startPomodoro, type PomodoroState,
+  resetPomodoro, resolvePomodoroState, startPomodoro, type PomodoroState,
 } from '@/lib/pomodoro';
 
 export function readFocusTimer() {
@@ -41,11 +41,13 @@ export function useFocusTimer() {
     };
   }, []);
 
-  function change(action: 'toggle' | 'finish') {
+  function change(action: 'toggle' | 'finish' | 'switch') {
     try {
       const current = readFocusTimer();
       const next = action === 'finish'
         ? finishPomodoro(current)
+        : action === 'switch'
+        ? resetPomodoro(finishPomodoro(current), current.mode === 'focus' ? 'break' : 'focus')
         : current.running ? pausePomodoro(current) : startPomodoro(current);
       saveFocusTimer(next);
       setState(next);

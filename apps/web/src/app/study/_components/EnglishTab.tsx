@@ -147,7 +147,7 @@ export function EnglishTab({
             ? t("Meta do dia cumprida estudando.")
             : goalMet
               ? t("Meta do dia cumprida. Salve para registrar.")
-              : t("Estude na sessão de hoje ou registre o que estudou no Controle de estudos para fechar a meta.")}
+              : t("Faça o treino do dia ou registre o que estudou no Controle de estudos para fechar a meta.")}
         </p>
 
         {/* The four nested cards became a stat row: same numbers, one card
@@ -282,7 +282,7 @@ export function EnglishTab({
                 <button
                   type="button"
                   onClick={onRetryLoadDay}
-                  className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-xl border-2 border-amber-300 px-3 text-xs font-black text-amber-900 transition hover:bg-amber-100"
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-amber-300 px-3 text-xs font-black text-amber-900 transition hover:bg-amber-100"
                 >
                   <RotateCcw size={14} /> {t("Tentar carregar de novo")}
                 </button>
@@ -319,7 +319,7 @@ export function EnglishTab({
               className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 text-sm font-black text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {generatingLesson ? <Loader2 className="animate-spin" size={16} /> : <Sparkles size={16} />}
-              {generatingLesson ? t("Criando lição...") : t("Criar lição com IA")}
+              {generatingLesson ? t("Criando lição") : t("Criar lição com IA")}
             </button>
             {lessonGenMessage && (
               <p className={`mt-3 rounded-2xl px-4 py-3 text-sm font-bold ${lessonGenMessage.startsWith(t("Nova")) ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>

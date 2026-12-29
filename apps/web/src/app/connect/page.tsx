@@ -218,7 +218,7 @@ export default function ConnectPage() {
 
             <form onSubmit={handleSave} className="mt-8 space-y-5">
               <div>
-                <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("URL do tunnel")}</label>
+                <label className="mb-2 block text-sm font-bold text-slate-700">{t("URL do tunnel")}</label>
                 <input
               aria-label="https://random-name.trycloudflare.com"
                   type="url"
@@ -247,7 +247,7 @@ cloudflared tunnel --url http://127.0.0.1:8001
 
               <div className="flex flex-col gap-4 sm:flex-row">
                 <button type="submit" disabled={saving || !draft.trim()} className="app-button bg-primary-dark hover:bg-primary-dark">
-                  {saving ? 'Verificando...' : t("Salvar conexão")}
+                  {saving ? t('Verificando') : t("Salvar conexão")}
                   <CheckCircle2 className="ml-2" size={18} />
                 </button>
                 <Link

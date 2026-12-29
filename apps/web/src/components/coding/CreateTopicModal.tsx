@@ -103,6 +103,7 @@ export function CreateTopicModal({ subjectId, topicCount, onClose, onCreated }: 
             <button
               type="submit"
               disabled={loading || !title.trim()}
+              title={title.trim() ? undefined : t('Escreva o título do tópico.')}
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 font-black text-white hover:bg-primary-dark disabled:opacity-50"
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : t("Criar")}

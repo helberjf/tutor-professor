@@ -253,7 +253,7 @@ export function SummarySheetModal({
                       className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-primary-dark px-3 py-2 text-xs font-black text-white hover:bg-primary-dark disabled:opacity-50"
                     >
                       {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
-                      {saving ? 'Salvando...' : t("Salvar")}
+                      {saving ? t('Salvando') : t("Salvar")}
                     </button>
                     <button
                       type="button"
@@ -271,7 +271,7 @@ export function SummarySheetModal({
                   className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-violet-200 px-3 py-2 text-xs font-black text-violet-700 transition hover:border-violet-400 hover:bg-violet-50 disabled:opacity-50"
                 >
                   {regenerating ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-                  {regenerating ? 'Gerando...' : t("Gerar de novo")}
+                  {regenerating ? t('Gerando') : t("Gerar de novo")}
                 </button>
               </>
             )}

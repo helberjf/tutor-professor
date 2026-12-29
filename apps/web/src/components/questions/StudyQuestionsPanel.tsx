@@ -8,7 +8,7 @@ import { buildPracticeQueue, countPending } from '@/lib/question-queue';
 
 import { PracticeQuestionsModal } from './PracticeQuestionsModal';
 import { MistakeReview } from './MistakeReview';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 
 /** Below this many unanswered questions, the topic is topped up in the background. */
 const PREFETCH_THRESHOLD = 3;
@@ -194,7 +194,7 @@ export function StudyQuestionsPanel({
     setPracticeList(buildPracticeQueue(questions, { includeMastered: replayAll }));
     setPracticeOpen(true);
   }
-  const countLabel = loading ? '...' : loadError ? 'erro' : String(questions.length);
+  const countLabel = loading || loadError ? '—' : String(questions.length);
   const busy = loading || generating;
   const hasQuestions = questions.length > 0;
 
@@ -204,7 +204,7 @@ export function StudyQuestionsPanel({
         <div className="min-w-0">
           <h3 className={`flex items-center gap-2 font-black ${palette.title}`}>
             <ClipboardList size={18} />
-            {t("Modo questões (")}{countLabel})
+            {tf('Modo questões ({count})', { count: countLabel })}
           </h3>
           <p className={`mt-1 text-xs font-bold ${palette.helper}`}>
             {!hasQuestions
@@ -219,6 +219,7 @@ export function StudyQuestionsPanel({
             type="button"
             onClick={() => startPractice(false)}
             disabled={busy || pendingCount === 0}
+              title={pendingCount === 0 ? t('Você já praticou todas. Gere novas ou refaça as antigas.') : undefined}
             className={`flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-black text-white disabled:opacity-50 ${palette.primary}`}
           >
             <ClipboardList size={15} />
@@ -307,7 +308,7 @@ export function StudyQuestionsPanel({
               className={`flex min-h-11 items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-black text-white disabled:opacity-50 ${palette.primary}`}
             >
               {generating ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-              {generating ? t("Gerando questões...") : t("Criar 5 questões")}
+              {generating ? t("Gerando questões") : t("Criar 5 questões")}
             </button>
           </div>
           {generationContextPrefix ? (

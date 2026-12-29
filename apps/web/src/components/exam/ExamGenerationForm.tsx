@@ -45,7 +45,7 @@ export function ExamGenerationForm({ examId, mistakesCount, attemptId, onGenerat
         <textarea id={`${id}-context`} maxLength={2000} value={context} disabled={busy} onChange={(event) => setContext(event.target.value)} className="w-full rounded-xl border p-2" />
         {error && <p role="alert" className="text-sm font-bold text-rose-700">{error}</p>}
         {success && <p role="status" className="text-sm font-bold text-emerald-700">{success}</p>}
-        <button type="submit" disabled={busy || (mode === 'mistakes' && mistakesCount === 0)} className="min-h-11 rounded-xl bg-indigo-600 px-4 font-black text-white disabled:opacity-50">{busy ? t('Gerando questões...') : t('Gerar questões com IA')}</button>
+        <button type="submit" disabled={busy || (mode === 'mistakes' && mistakesCount === 0)} className="min-h-11 rounded-xl bg-indigo-600 px-4 font-black text-white disabled:opacity-50">{busy ? t('Gerando questões') : t('Gerar questões com IA')}</button>
       </form>
     </details>
   );

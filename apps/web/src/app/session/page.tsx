@@ -90,7 +90,7 @@ export default function StudySessionPage() {
         setPhase('outdated-server');
         return;
       }
-      setError(err instanceof ApiError ? err : new ApiError(t("Não foi possível abrir a sessão.")));
+      setError(err instanceof ApiError ? err : new ApiError(t("Não foi possível abrir o treino.")));
       setPhase('error');
     }
   }, []);
@@ -256,7 +256,7 @@ export default function StudySessionPage() {
         <div>
           <StatusCard
             tone="error"
-            title={t("Não foi possível abrir a sessão")}
+            title={t("Não foi possível abrir o treino")}
             message={error?.message || t("Tente novamente em instantes.")}
             primaryAction={
               <button
@@ -281,7 +281,7 @@ export default function StudySessionPage() {
         <div className="mx-auto max-w-xl">
           <div className="app-surface border-amber-200 p-8 text-center">
             <Sparkles size={40} className="mx-auto text-amber-500" />
-            <h1 className="mt-4 text-2xl font-black text-slate-800">{t("A sessão ainda não chegou ao servidor")}</h1>
+            <h1 className="mt-4 text-2xl font-black text-slate-800">{t("O treino ainda não chegou ao servidor")}</h1>
             <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
               {t("Esta tela já existe no aplicativo, mas o servidor ainda está em uma versão anterior. Enquanto isso, a lição e a revisão funcionam normalmente.")}
             </p>
@@ -319,7 +319,7 @@ export default function StudySessionPage() {
             <PartyPopper size={40} className="mx-auto text-emerald-500" />
             <h1 className="mt-4 text-2xl font-black text-slate-800">{t("Tudo em dia!")}</h1>
             <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
-              {t("Não há revisão vencida nem questões pendentes agora. Faça uma lição nova ou gere questões para continuar praticando.")}
+              {t("Não há revisões nem questões para hoje. Faça uma lição nova ou gere questões para continuar praticando.")}
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
               <Link
@@ -349,7 +349,7 @@ export default function StudySessionPage() {
         <div className="mx-auto max-w-xl">
           <div className="app-surface border-emerald-200 p-8 text-center">
             <CheckCircle2 size={44} className="mx-auto text-emerald-500" />
-            <h1 className="mt-4 text-2xl font-black text-slate-800">{t("Sessão concluída")}</h1>
+            <h1 className="mt-4 text-2xl font-black text-slate-800">{t("Treino concluído")}</h1>
             <p className="mt-2 text-sm font-bold text-slate-500">
               {answered} {answered === 1 ? 'item respondido' : 'itens respondidos'} · {accuracy}% de acerto
             </p>
@@ -382,12 +382,17 @@ export default function StudySessionPage() {
   return (
     <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-2xl">
-        {/* Progress: the only chrome on the screen */}
-        <div className="flex items-center gap-3">
+        <h1 className="text-xl font-black text-slate-800">{t('Treino do dia')}</h1>
+        {index === 0 && (
+          <p className="mt-1 text-sm font-semibold text-slate-600">
+            {t('O app juntou as revisões e as questões de hoje. Responda uma por vez; se sair, você volta de onde parou.')}
+          </p>
+        )}
+        <div className="mt-3 flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 text-slate-500 transition hover:bg-slate-50"
-            aria-label={t("Sair da sessão")}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 text-slate-600 transition hover:bg-slate-50"
+            aria-label={t("Sair do treino")}
           >
             <Home size={18} />
           </Link>
@@ -397,7 +402,7 @@ export default function StudySessionPage() {
             aria-valuenow={index}
             aria-valuemin={0}
             aria-valuemax={total}
-            aria-label={t("Progresso da sessão")}
+            aria-label={t("Progresso do treino")}
           >
             <div
               className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"

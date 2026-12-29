@@ -8,32 +8,29 @@ test(`meta por tópicos persiste entre dashboard e Objetivos em ${width}px`, asy
   await signIn(page, account);
   await page.goto('/dashboard');
   const goal = page.getByRole('region', { name: 'Meta diária', exact: true });
-  await goal.getByLabel('Medir a meta por').selectOption('topics');
   await goal.getByRole('button', { name: '2', exact: true }).click();
-  await expect(goal.getByText('Faltam 2 tópicos completos para a meta de hoje.')).toBeVisible();
+  await expect(goal.getByText('Faltam 2 tópicos para a meta de hoje.')).toBeVisible();
   await page.reload();
-  await expect(goal.getByText('Faltam 2 tópicos completos para a meta de hoje.')).toBeVisible();
+  await expect(goal.getByText('Faltam 2 tópicos para a meta de hoje.')).toBeVisible();
   await page.goto('/objectives');
   const size = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
   expect(size.scroll).toBeLessThanOrEqual(size.client + 1);
-  await expect(goal.getByText('Faltam 2 tópicos completos para a meta de hoje.')).toBeVisible();
+  await expect(goal.getByText('Faltam 2 tópicos para a meta de hoje.')).toBeVisible();
   await goal.getByRole('button', { name: 'Alterar meta', exact: true }).click();
   await goal.getByRole('button', { name: '1', exact: true }).click();
-  await expect(goal.getByText('Falta 1 tópico completo para a meta de hoje.')).toBeVisible();
+  await expect(goal.getByText('Falta 1 tópico para a meta de hoje.')).toBeVisible();
   await page.goto('/dashboard');
-  await expect(goal.getByText('Falta 1 tópico completo para a meta de hoje.')).toBeVisible();
+  await expect(goal.getByText('Falta 1 tópico para a meta de hoje.')).toBeVisible();
   await goal.getByRole('button', { name: 'Alterar meta', exact: true }).click();
-  await goal.getByLabel('Medir a meta por').selectOption('parts');
-  await goal.getByLabel('Quantidade por dia').fill('7');
+  await goal.getByLabel('Tópicos por dia').fill('7');
   await goal.getByRole('button', { name: 'Salvar meta', exact: true }).click();
-  await expect(goal.getByText('Faltam 7 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
+  await expect(goal.getByText('Faltam 7 tópicos para a meta de hoje.')).toBeVisible();
   await goal.getByRole('button', { name: 'Alterar meta', exact: true }).click();
-  await goal.getByLabel('Medir a meta por').selectOption('topics');
   await goal.getByRole('button', { name: 'Cancelar', exact: true }).click();
-  await expect(goal.getByText('Faltam 7 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
+  await expect(goal.getByText('Faltam 7 tópicos para a meta de hoje.')).toBeVisible();
   await goal.getByRole('button', { name: 'Alterar meta', exact: true }).click();
   await goal.getByRole('button', { name: 'Sem meta', exact: true }).click();
-  await expect(goal.getByLabel('Medir a meta por')).toBeVisible();
+  await expect(goal.getByLabel('Tópicos por dia')).toBeVisible();
 });
 
 }
@@ -89,12 +86,12 @@ test('a leitura só fecha a meta por tópicos ao concluir os dois tópicos', asy
 });
 
 
-test('uma API antiga não pode salvar uma meta por tópicos como partes', async ({ page, createAccount }) => {
+test('uma API antiga não pode gravar tópicos como se fossem partes', async ({ page, createAccount }) => {
   const account = await createAccount({ onboarding_completed: true });
   await signIn(page, account);
   await page.goto('/dashboard');
   const goal = page.getByRole('region', { name: 'Meta diária', exact: true });
-  await goal.getByLabel('Medir a meta por').selectOption('topics');
+  await expect(goal.getByLabel('Tópicos por dia')).toBeVisible();
   let writes = 0;
   await page.route('**/api/study/motivation', async route => {
     const response = await route.fetch();
@@ -110,5 +107,5 @@ test('uma API antiga não pode salvar uma meta por tópicos como partes', async 
   await goal.getByRole('button', { name: '2', exact: true }).click();
   await expect(goal.getByRole('alert')).toHaveText('O servidor precisa ser atualizado para usar metas por tópicos. A meta não foi alterada.');
   expect(writes).toBe(0);
-  await expect(goal.getByLabel('Medir a meta por')).toHaveValue('topics');
+  await expect(goal.getByLabel('Tópicos por dia')).toBeVisible();
 });

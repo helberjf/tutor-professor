@@ -157,6 +157,10 @@ export function BillingSection() {
               <Metric label={t("Criações com IA por dia")} value={String(subscription.daily_ai_limit ?? '—')} />
             </div>
 
+            <a href="#ia-da-conta" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-primary-dark underline">
+              {t('Saldo de hoje e o que gasta crédito')}
+            </a>
+
             {subscription.checkout_pending ? (
               <div className="mt-4 rounded-2xl bg-sky-50 p-3 text-sm font-bold text-sky-800">
                 <p>{t('Há um pagamento em aberto no Mercado Pago. O plano muda assim que ele for confirmado.')}</p>
@@ -172,7 +176,7 @@ export function BillingSection() {
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" disabled={busy !== null} onClick={() => void cancel()} className="min-h-11 rounded-2xl bg-rose-600 px-4 text-sm font-black text-white disabled:opacity-60">
-                      {busy === 'cancel' ? t('Cancelando…') : t('Sim, cancelar')}
+                      {busy === 'cancel' ? t('Cancelando') : t('Sim, cancelar')}
                     </button>
                     <button type="button" onClick={() => setConfirmingCancel(false)} className="min-h-11 rounded-2xl border-2 border-slate-200 px-4 text-sm font-black text-slate-600">
                       {t('Manter o plano')}

@@ -215,7 +215,7 @@ function Publish-RuntimeStateViaGit([string]$BaseUrl) {
 
 Write-Host ''
 Write-Host '====================================================' -ForegroundColor Green
-Write-Host '  Tutor and Professor - Ativar Backend Completo' -ForegroundColor Green
+Write-Host '  Tutor Professor - Ativar Backend Completo' -ForegroundColor Green
 Write-Host '====================================================' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Este script vai:' -ForegroundColor Cyan

@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
+  DEFAULT_THEME,
+  THEME_BAR_COLORS,
   THEME_STORAGE_KEY,
   normalizeThemePreference,
   resolveThemePreference,
@@ -18,7 +20,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readInitialPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return DEFAULT_THEME;
   return normalizeThemePreference(window.localStorage.getItem(THEME_STORAGE_KEY));
 }
 
@@ -27,12 +29,13 @@ function getSystemPrefersDark() {
 }
 
 function applyTheme(preference: ThemePreference, systemPrefersDark = getSystemPrefersDark()) {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') return DEFAULT_THEME;
   const resolvedTheme = resolveThemePreference(preference, systemPrefersDark);
   const root = document.documentElement;
   root.dataset.themePreference = preference;
   root.dataset.theme = resolvedTheme;
   root.style.colorScheme = resolvedTheme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_BAR_COLORS[resolvedTheme]);
   return resolvedTheme;
 }
 
@@ -45,8 +48,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Nothing flashes because of this: ThemeScript already wrote data-theme on
   // <html> before the first paint, so the page is painted in the right colours
   // while these two values catch up one tick later.
-  const [preference, setPreferenceState] = useState<ThemePreference>('system');
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
+  const [preference, setPreferenceState] = useState<ThemePreference>(DEFAULT_THEME);
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(DEFAULT_THEME);
   const [adopted, setAdopted] = useState(false);
 
   useEffect(() => {
@@ -57,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Until the stored preference is known, applying "system" here would undo
+    // Until the stored preference is known, applying the default here would undo
     // what ThemeScript did for someone who chose light or dark by hand.
     if (!adopted) return;
     const media = window.matchMedia('(prefers-color-scheme: dark)');

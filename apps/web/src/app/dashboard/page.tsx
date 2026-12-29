@@ -8,7 +8,9 @@ import { ArrowLeft } from 'lucide-react';
 import { api, type StudyDashboard, ApiError } from '@/lib/api';
 import { ActivityLogSection } from '@/components/activity-log-section';
 import { DashboardOverview } from '@/components/dashboard-overview';
+import { LevelProgressCard } from '@/components/level-progress-card';
 import { ObjectivesProgressCard } from '@/components/objectives-progress-card';
+import { StudyMotivationPanel } from '@/components/study-motivation-panel';
 import { StudyStartSection } from '@/components/study-start-section';
 import { StatusCard } from '@/components/status-card';
 import { t } from '@/lib/i18n';
@@ -26,10 +28,10 @@ export default function DashboardPage() {
   const { state: pomodoroState } = useFocusTimer();
   const focusReady = pomodoroState !== null;
 
+  // Links from the home point at a section that only exists after the load.
   useEffect(() => {
-    if (!loading && focusReady && window.location.hash === '#focus-time') {
-      document.getElementById('focus-time')?.scrollIntoView({ block: 'start' });
-    }
+    if (loading || !focusReady || !window.location.hash) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   }, [loading, focusReady]);
 
   useEffect(() => {
@@ -163,7 +165,12 @@ export default function DashboardPage() {
 
         <StudyStartSection />
 
+        <LevelProgressCard />
+
         <DailyReadingGoal />
+
+        <StudyMotivationPanel />
+
         {pomodoroState && (
           <section id="focus-time" className="app-surface scroll-mt-20 rounded-2xl p-4">
             <h2 className="font-bold text-slate-800">{t('Tempo de foco hoje')}</h2>

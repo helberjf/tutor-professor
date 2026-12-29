@@ -1,23 +1,38 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, BarChart3, BookOpen, Bot, Brain, ClipboardList, Layers, Library, LogIn, NotebookPen, PlayCircle, Sparkles, Target, UserPlus, WifiOff, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight, BarChart3, BookMarked, Bot, Brain, CalendarDays, Check, ClipboardList, Code2, Flame, HelpCircle,
+  Languages, Library, NotebookPen, Play, Sparkles, Target, Trophy, Zap,
+} from 'lucide-react';
 
-import { ApiError, api, hasStoredSession, type LevelAnalysis, type Progress, type StudyMotivation, type StudyResume, type StudySessionState } from '@/lib/api';
-import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
-import { t } from '@/lib/i18n';
-import { StudyMotivationPanel } from '@/components/study-motivation-panel';
-import { HomeStudyProgress } from '@/components/home-study-progress';
+import { BrandLogo } from '@/components/brand-logo';
 import { DemoButton } from '@/components/demo-access';
+import { HomeBottomNav } from '@/components/home/bottom-nav';
+import { ContinueCard } from '@/components/home/continue-card';
+import { FeatureGrid, type HomeFeature } from '@/components/home/feature-grid';
+import { HomeFocusTimer } from '@/components/home/focus-timer';
+import { GoalCard } from '@/components/home/goal-card';
+import { HomeRow } from '@/components/home/home-row';
+import { PerformanceCard } from '@/components/home/performance-card';
+import { SubjectList } from '@/components/home/subject-list';
 import { PublicLanding } from '@/components/public-landing';
+import { SiteFooter } from '@/components/site-footer';
+import { ApiError, api, hasStoredSession, type LevelAnalysis, type StudyMotivation, type StudyResume, type StudySessionState } from '@/lib/api';
+import { getApiConnectionDetails, refreshRuntimeBackendConfig, subscribeToApiBaseUrlChange } from '@/lib/api-config';
+import { homeHeadline } from '@/lib/home-today';
+import { t, tf } from '@/lib/i18n';
+import { studyLanguageNativeName } from '@/lib/study-language';
 
 type HomeStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 type HomeProgress = Awaited<ReturnType<typeof api.getProgress>>;
 
 export default function HomePage() {
+  const [firstName, setFirstName] = useState('');
   const [progress, setProgress] = useState<HomeProgress | null>(null);
-  const [motivation, setMotivation] = useState<StudyMotivation | null>(null);
+  // undefined while it loads, null when the server did not answer.
+  const [motivation, setMotivation] = useState<StudyMotivation | null | undefined>(undefined);
   const [level, setLevel] = useState<LevelAnalysis | null>(null);
   // What is still open in the study queue, so the first screen can offer to
   // continue it instead of asking the student to find their way back to it.
@@ -25,6 +40,7 @@ export default function HomePage() {
   const [studyResume, setStudyResume] = useState<StudyResume | null>(null);
   const [status, setStatus] = useState<HomeStatus>('loading');
   const [oneTapHome, setOneTapHome] = useState(false);
+  const [codingEnabled, setCodingEnabled] = useState(false);
   const [connection, setConnection] = useState(() => getApiConnectionDetails());
 
   useEffect(() => {
@@ -46,10 +62,11 @@ export default function HomePage() {
     api
       .getUserMe()
       .then((profile) => {
+        setFirstName(profile.first_name.trim().split(/\s+/)[0]);
         setOneTapHome(profile.experiments?.includes('one_tap_home') ?? false);
-        // Authenticated — now fetch progress. The level analysis rides along
-        // because it is the only source of the real next-level target; without
-        // it the progress bar has nothing honest to measure against.
+        setCodingEnabled(profile.modules?.coding === true);
+        // Heavier than the rest, so the headline and the button do not wait for it.
+        api.getStudyMotivation().then(setMotivation).catch(() => setMotivation(null));
         return Promise.all([
           api.getProgress().catch(() => null),
           api.getChildLevel().catch(() => null),
@@ -86,315 +103,173 @@ export default function HomePage() {
   const cardsDisabled = serverMissing || status === 'loading';
   const cardHref = (href: string) =>
     isUnauthenticated ? `/login?next=${encodeURIComponent(href)}` : href;
-  const levelProgress = getLevelProgress(progress, level);
   const hasOpenSession = Boolean(sessionState?.has_session && sessionState.remaining > 0);
-  const resumeDestination = getResumeDestination(studyResume, sessionState);
-  const queueHint = describeQueue(sessionState, hasOpenSession);
+  const savedDestination = getResumeDestination(studyResume, sessionState);
   // An open session already is the "Continuar" button.
   const oneTap = oneTapHome && !hasOpenSession;
+  const resumeDestination = oneTap ? null : savedDestination;
+  const nextStep = oneTap
+    ? { href: '/session', title: t('Estudar agora'), label: t('Treino do dia: revisões e questões, uma por vez') }
+    : sessionState?.lesson_pending
+      ? { href: '/lesson', title: t('Começar a lição de hoje'), label: '' }
+      : null;
+  const headline = homeHeadline({ state: sessionState, resume: studyResume, level, motivation });
+  const pendingQuestions = sessionState?.pending_questions ?? 0;
+  const dueReview = sessionState?.due_review ?? 0;
+  const exams = (motivation?.exams ?? []).filter((exam) => exam.days_left >= 0);
+  const difficultWords = progress?.difficult_words ?? [];
+  const streak = progress?.study_streak_count ?? 0;
+
+  const review: HomeFeature = {
+    href: cardHref('/review'), title: t('Revisão'), detail: t('Pratique o que aprendeu'), icon: Brain, tone: 'emerald',
+    badge: dueReview > 0 ? tf('{count} para revisar', { count: dueReview }) : null,
+  };
+  const exam: HomeFeature = { href: cardHref('/exams'), title: t('Simulados'), detail: t('Teste o que você estudou, com gabarito'), icon: Trophy, tone: 'violet' };
+  const questions: HomeFeature = {
+    href: cardHref('/quiz'), title: t('Questões'), detail: t('Responda e veja a explicação'), icon: ClipboardList, tone: 'sky',
+    badge: pendingQuestions === 1 ? t('1 questão') : pendingQuestions > 1 ? tf('{count} questões', { count: pendingQuestions }) : null,
+  };
+  const tutor: HomeFeature = { href: cardHref('/chat'), title: t('Tutor IA'), detail: t('Tire dúvidas a qualquer hora'), icon: Bot, tone: 'rose' };
+  const subjects: HomeFeature = { href: cardHref('/study?tab=diverse'), title: t('Matérias'), detail: t('Qualquer assunto: escreva o tema e a IA cria as aulas'), icon: Library, tone: 'indigo' };
+  const language: HomeFeature = {
+    href: cardHref('/lesson'), title: isAuthenticated ? studyLanguageNativeName(level?.target_language) : t('Idiomas'),
+    detail: t('Aprenda as frases de hoje'), icon: Languages, tone: 'rose',
+    badge: level ? tf('Nível {level}', { level: level.level }) : null,
+  };
+  const quickReview: HomeFeature = { href: cardHref('/quick-review'), title: t('Revisão rápida'), detail: t('Relembre palavras em segundos'), icon: Zap, tone: 'amber' };
+  const studyLog: HomeFeature = { href: cardHref('/study-log'), title: t('Controle de estudos'), detail: t('Registre o que estudou e revise pelas fichas'), icon: NotebookPen, tone: 'orange' };
+  const otherFeatures: HomeFeature[] = [
+    ...(codingEnabled
+      ? [{ href: cardHref('/study?tab=coding'), title: t('Programação'), detail: t('Aulas, exercícios e flashcards de código'), icon: Code2, tone: 'slate' } satisfies HomeFeature]
+      : []),
+    { href: cardHref('/session'), title: t('Treino do dia'), detail: t('Suas revisões e questões de hoje, uma por vez'), icon: Play, tone: 'teal' },
+    { href: cardHref('/books'), title: t('Livros'), detail: t('Leia histórias no idioma que você estuda'), icon: BookMarked, tone: 'violet' },
+    { href: cardHref('/study'), title: t('Planejamento'), detail: t('Planeje e registre seu foco'), icon: CalendarDays, tone: 'teal' },
+    { href: cardHref('/objectives'), title: t('Objetivos'), detail: t('Defina aonde quer chegar e acompanhe o alcance'), icon: Target, tone: 'cyan' },
+    { href: cardHref('/dashboard'), title: t('Meu progresso'), detail: t('Veja as métricas e acompanhe sua evolução'), icon: BarChart3, tone: 'slate' },
+    { href: '/ajuda', title: t('Ajuda'), detail: t('Como estudar, testar e revisar aqui'), icon: HelpCircle, tone: 'slate' },
+  ];
 
   return (
-    <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-6 md:px-8 md:py-10">
-      <div className="mx-auto max-w-6xl">
-        {isAuthenticated && <HomeStudyProgress streak={progress?.study_streak_count} motivation={motivation} />}
-
-        {/* Server notice */}
-        {serverMissing && (
-          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-700">
-            <WifiOff size={16} className="shrink-0" />
-            <span>{t("O tutor está temporariamente indisponível. Tente novamente em instantes.")}</span>
-          </div>
-        )}
-
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-[1.75rem] border-2 border-slate-100 bg-white p-4 text-left shadow-[0_18px_50px_rgba(15,23,42,0.10)] sm:p-7 md:p-10">
-          <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-2.5 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-sky-700 ring-1 ring-sky-100 sm:px-3 sm:py-2">
-                <Sparkles size={15} /> {t("Seu tutor pessoal")}
-              </span>
-            <h1 className="mt-3 max-w-3xl text-[1.7rem] sm:mt-4 font-semibold leading-tight text-slate-800 sm:text-4xl sm:leading-tight md:text-5xl">
-              {t("Vamos aprender tudo do seu jeito")}
-            </h1>
-            <p className="mt-3 max-w-2xl text-base font-semibold leading-6 text-slate-600 sm:mt-4 sm:text-lg sm:leading-8">
-              {isUnauthenticated
-                ? t("Idiomas, matérias da escola, concursos ou certificações: lições, questões e revisão no mesmo lugar, no seu ritmo.")
-                : t("Escolha uma matéria ou retome sua última aula.")}
+    <main className="home" data-visitor={isUnauthenticated || undefined}>
+      {/* Hero */}
+      {status === 'loading' ? (
+        <div role="status" aria-label={t('Carregando')} className="home-top">
+          <span className="home-skeleton h-16 w-64" />
+          <span className="home-skeleton home-skeleton-hero" />
+        </div>
+      ) : isUnauthenticated ? (
+        <section className="home-intro">
+          <div className="home-enter">
+            <p className="home-tag home-tag-pill"><Sparkles size={16} aria-hidden />{t('Seu tutor pessoal com IA')}</p>
+            <h1 className="home-display">{t('Aprenda mais,')} <span>{t('do seu jeito.')}</span></h1>
+            <p className="home-soft">
+              {t('Estude, teste, revise: termine uma aula, faça um simulado criado com IA sobre ela e veja, com gabarito, o que falta revisar.')}
             </p>
-            </div>
-
-            {/* CTA principal */}
-            {serverMissing ? (
-              <Link
-                href="/offline"
-                className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-amber-300 sm:mt-6 px-6 text-lg font-black text-slate-950 shadow-[0_14px_30px_rgba(251,191,36,0.24)] transition hover:scale-[1.02] hover:bg-amber-200 sm:w-auto sm:px-8"
-              >
-                <WifiOff size={24} />
-                {t("Ver status")}
+            <div className="home-actions">
+              <Link href="/register" className="home-button">{t('Começar grátis')} <ArrowRight size={16} aria-hidden /></Link>
+              <DemoButton buttonClassName="home-button-quiet" />
+              <Link href="/login" className="home-button-quiet">
+                {t("Entrar")}
               </Link>
-            ) : isUnauthenticated ? (
-              <div className="mt-1 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap">
-                <DemoButton className="sm:basis-full" />
-                <Link
-                  href="/register"
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-500 px-6 text-lg font-black text-white shadow-[0_14px_30px_rgba(14,165,233,0.22)] transition hover:scale-[1.02] sm:w-auto"
-                >
-                  <UserPlus size={22} />
-                  {t("Cadastrar grátis")}
-                </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 px-6 text-lg font-black text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 sm:w-auto"
-                >
-                  <LogIn size={22} />
-                  {t("Entrar")}
-                </Link>
-              </div>
-            ) : isAuthenticated ? (
-              <div className="min-w-0 space-y-3">
-                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-                  {/* Continuing comes first: to a student who was already in the
-                      middle of a session, it is the only thing on this screen
-                      they are looking for. */}
-                  {oneTap && (
-                    <Link href="/session" className="home-study-action home-study-action-primary sm:col-span-2">
-                      <Brain size={28} className="shrink-0" aria-hidden />
-                      <span className="min-w-0">
-                        <span className="block text-lg font-black">{t("Estudar agora")}</span>
-                        <span className="mt-1 block text-sm font-medium leading-5 text-white/85">{t("A fila de hoje, um cartão por vez")}</span>
-                      </span>
-                    </Link>
-                  )}
-                  {resumeDestination && (
-                    <Link
-                      href={resumeDestination.href}
-                      className="home-study-action home-study-action-primary sm:col-span-2"
-                    >
-                      <PlayCircle size={28} className="shrink-0" aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-black">{t("Continuar de onde parou")}</span>
-                        <span className="mt-1 line-clamp-2 break-words text-sm font-medium leading-5 text-white/85" title={resumeDestination.label}>
-                          {resumeDestination.label}
-                        </span>
-                      </span>
-                      <ArrowRight size={20} className="shrink-0" aria-hidden />
-                    </Link>
-                  )}
-                  {/* The queue above is one sitting of cards. This is the study
-                      area itself — subjects, reading, flashcards and simulados —
-                      which until now was only reachable from a small card far
-                      below the fold. */}
-                  <Link
-                    href="/study?tab=diverse"
-                    className={`home-study-action${resumeDestination || oneTap ? '' : ' home-study-action-primary'}`}
-                  >
-                    <Layers size={24} className="shrink-0" aria-hidden />
-                    <span className="min-w-0">
-                      <span className="block text-base font-black">{t("Estudar outras matérias")}</span>
-                      <span className={`mt-1 block text-sm font-medium leading-5 ${resumeDestination || oneTap ? 'text-slate-500' : 'text-white/85'}`}>{t("Abrir matérias e aulas")}</span>
-                    </span>
-                  </Link>
-                  <Link href="/lesson" className="home-study-action">
-                    <BookOpen size={24} className="shrink-0 text-primary" aria-hidden />
-                    <span className="min-w-0">
-                      <span className="block text-base font-black">{t("Idiomas")}</span>
-                      <span className="mt-1 block text-sm font-medium leading-5 text-slate-500">{t("Abrir página de lições")}</span>
-                    </span>
-                  </Link>
-                </div>
-                {queueHint ? (
-                  <p className="text-xs font-semibold text-slate-500 sm:text-sm">{queueHint}</p>
-                ) : null}
-              </div>
-            ) : null}
+            </div>
+          </div>
+          <div className="home-scene home-enter-late" aria-hidden="true">
+            <BrandLogo light />
+            <span className="home-float"><Sparkles size={20} />{t('Tutor com IA')}</span>
+            <span className="home-float"><Check size={20} />{t('Lição concluída')}</span>
           </div>
         </section>
-
-        {/* Mini progress dashboard */}
-        {isAuthenticated && progress && (
-          <section aria-label={t("Progresso do aluno")} className="mt-3 flex min-w-0 items-center gap-2 rounded-[1.5rem] border-2 border-white/80 bg-white/85 px-3 py-4 shadow-[0_8px_24px_rgba(14,165,233,0.08)] sm:mt-4 sm:gap-4 sm:px-5">
-            <span title={level?.label} className="shrink-0 whitespace-nowrap rounded-full bg-sky-100 px-2 py-1 text-xs font-black text-sky-700">
-              {t("Nível")} {level?.level ?? progress.current_level}
-            </span>
-            {levelProgress && (
-              <div
-                className="h-2.5 min-w-3 flex-1 overflow-hidden rounded-full bg-slate-100"
-                role="progressbar"
-                aria-valuenow={levelProgress.percent}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`Progresso para o nível ${levelProgress.nextLevel}`}
-                aria-valuetext={`${levelProgress.learned} de ${levelProgress.target} ${t("tópicos para o nível")} ${levelProgress.nextLevel}`}
-                title={`${levelProgress.learned} de ${levelProgress.target} ${t("tópicos para o nível")} ${levelProgress.nextLevel}`}
-              >
-                <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-700" style={{ width: `${levelProgress.percent}%` }} />
-              </div>
-            )}
-            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600">
-              <Target size={14} className="text-emerald-600" aria-hidden />
-              <strong className="text-slate-800">{progress.vocabulary_learned}</strong> {t("Tópicos")}
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-slate-600">
-              <BookOpen size={14} className="text-violet-600" aria-hidden />
-              <strong className="text-slate-800">{progress.themes_completed}</strong> {t("Temas")}
-            </span>
-          </section>
-        )}
-
-        {/* Daily goal, exam countdown, the year of studied days and the reminder */}
-        {isAuthenticated && <StudyMotivationPanel onStateChange={setMotivation} />}
-
-        {isUnauthenticated && (
-          <h2 className="mt-10 text-2xl font-black text-slate-800 sm:text-3xl">{t("O que você encontra aqui")}</h2>
-        )}
-
-        {/* Activity cards */}
-        <section className={`mt-4 grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 ${isAuthenticated ? 'hidden md:grid' : 'grid'}`}>
-          <ActivityCard
-            href={cardHref('/dashboard')}
-            emoji="📊"
-            icon={<BarChart3 size={28} />}
-            title={t("Dashboard")}
-            description={t("Veja as métricas e acompanhe sua evolução")}
-            bg="bg-slate-50"
-            border="border-slate-200"
-            iconColor="text-slate-700"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/objectives')}
-            emoji="🎯"
-            icon={<Target size={28} />}
-            title={t("Objetivos")}
-            description={t("Defina aonde quer chegar e acompanhe o alcance")}
-            bg="bg-cyan-50"
-            border="border-cyan-200"
-            iconColor="text-cyan-700"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/lesson')}
-            emoji="📖"
-            icon={<BookOpen size={28} />}
-            title={t("Lição")}
-            description={t("Aprenda as frases de hoje")}
-            bg="bg-sky-50"
-            border="border-sky-200"
-            iconColor="text-sky-600"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/review')}
-            emoji="🧠"
-            icon={<Brain size={28} />}
-            title={t("Revisão")}
-            description={t("Pratique o que aprendeu")}
-            bg="bg-emerald-50"
-            border="border-emerald-200"
-            iconColor="text-emerald-600"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/study')}
-            emoji="📝"
-            icon={<ClipboardList size={28} />}
-            title={t("Estudos")}
-            description={t("Planeje e registre seu foco")}
-            bg="bg-teal-50"
-            border="border-teal-200"
-            iconColor="text-teal-600"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/study-log')}
-            emoji="📒"
-            icon={<NotebookPen size={28} />}
-            title={t("Controle de estudos")}
-            description={t("Registre o que estudou e revise pelas fichas")}
-            bg="bg-orange-50"
-            border="border-orange-200"
-            iconColor="text-orange-600"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/diverse')}
-            emoji="🧩"
-            icon={<Layers size={28} />}
-            title={t("Outras disciplinas")}
-            description={t("Crie aulas com IA")}
-            bg="bg-indigo-50"
-            border="border-indigo-200"
-            iconColor="text-indigo-600"
-            disabled={cardsDisabled}
-            highlight
-          />
-          <ActivityCard
-            href={cardHref('/chat')}
-            emoji="🤖"
-            icon={<Bot size={28} />}
-            title={t("Chat")}
-            description={t("Converse com o tutor")}
-            bg="bg-rose-50"
-            border="border-rose-200"
-            iconColor="text-rose-500"
-            disabled={cardsDisabled}
-          />
-          <ActivityCard
-            href={cardHref('/quick-review')}
-            emoji="⚡"
-            icon={<Zap size={28} />}
-            title={t("Revisão rápida")}
-            description={t("Relembre palavras em segundos")}
-            bg="bg-amber-50"
-            border="border-amber-300"
-            iconColor="text-amber-500"
-            disabled={cardsDisabled}
-            highlight
-          />
-          <ActivityCard
-            href={cardHref('/books')}
-            emoji="📚"
-            icon={<Library size={28} />}
-            title={t("Livros")}
-            description={t("Leia histórias no idioma que você estuda")}
-            bg="bg-violet-50"
-            border="border-violet-200"
-            iconColor="text-violet-600"
-            disabled={cardsDisabled}
-          />
-        </section>
-
-        {isUnauthenticated && <PublicLanding />}
-
-        {/* Difficult words — only when there's data */}
-        {isAuthenticated && progress?.difficult_words && progress.difficult_words.length > 0 && (
-          <section className="mt-6 app-surface border-slate-200/60 p-6">
-            <p className="text-sm font-bold uppercase tracking-widest text-slate-400">{t("Para praticar mais")}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {progress.difficult_words.map((word) => (
-                <Link
-                  key={word}
-                  href="/review"
-                  className="rounded-full bg-slate-100 px-4 py-2 text-base font-bold text-slate-700 transition hover:bg-primary-light hover:text-primary-dark"
-                >
-                  {word}
-                </Link>
-              ))}
+      ) : (
+        <div className="home-top">
+          <header className="home-greeting">
+            <div className="home-hello">
+              <h1 className="home-title">
+                {serverMissing ? t('O que você estudou está salvo.') : firstName ? tf('Olá, {name}!', { name: firstName }) : t('Olá!')}
+              </h1>
+              {serverMissing && <p className="home-soft">{t("O tutor está temporariamente indisponível. Tente novamente em instantes.")}</p>}
+              {progress && (
+                <p className="home-streak">
+                  <Flame size={16} strokeWidth={2} aria-hidden />
+                  {streak === 0 ? t('Comece sua sequência hoje') : streak === 1 ? t('1 dia seguido') : tf('{count} dias seguidos', { count: streak })}
+                </p>
+              )}
             </div>
-          </section>
-        )}
+            {!serverMissing && <HomeFocusTimer />}
+          </header>
+          {serverMissing ? (
+            <div><Link href="/offline" className="home-button">{t("Ver status")}</Link></div>
+          ) : (
+            <ContinueCard headline={headline} resumeDestination={resumeDestination} action={nextStep} motivation={motivation} />
+          )}
+        </div>
+      )}
 
+      <FeatureGrid
+        title={isUnauthenticated ? t('Tudo para o seu aprendizado') : t('Acesso rápido')}
+        intro={isUnauthenticated ? t('Escolha o que estudar e acompanhe seu progresso.') : undefined}
+        first={isUnauthenticated ? [subjects, exam, review, tutor] : [review, exam, questions, language, quickReview, studyLog]}
+        rest={isUnauthenticated ? [questions, language, ...otherFeatures, quickReview, studyLog] : [subjects, tutor, ...otherFeatures]}
+        disabled={cardsDisabled}
+      >
         {/* Account area link — hidden while logged out, where it only led to a
             login wall for an area a visitor has nothing to do in yet. */}
         {isAuthenticated && (
-          <div className="mt-6 text-center">
-            <Link href="/account" className="inline-flex min-h-11 items-center px-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-400 transition hover:text-slate-600">
-              {t("Área da conta")}
-            </Link>
+          <div>
+            <Link href="/account" className="home-link mt-2">{t("Área da conta")}</Link>
           </div>
         )}
+      </FeatureGrid>
 
-      </div>
+      {isAuthenticated && (
+        <>
+          <GoalCard motivation={motivation} />
+          {motivation && (
+            <div className="home-split">
+              <SubjectList motivation={motivation} />
+              <PerformanceCard motivation={motivation} level={level} />
+            </div>
+          )}
+          {(exams.length > 0 || difficultWords.length > 0) && <div className="home-panels">
+            {exams.length > 0 && (
+              <section aria-labelledby="home-exams" className="home-panel">
+                <h2 id="home-exams" className="home-heading">{t('Próximas provas')}</h2>
+                <ul className="home-rows">
+                  {exams.map((item) => (
+                    <HomeRow
+                      key={item.subject_id}
+                      href="/dashboard#exam-dates"
+                      title={item.subject_name}
+                      detail={tf('{done} de {total} tópicos estudados', { done: item.topics_done, total: item.topics_total })}
+                      meta={item.days_left === 0 ? t('Hoje') : item.days_left === 1 ? t('Amanhã') : tf('{count} dias', { count: item.days_left })}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
+            {difficultWords.length > 0 && (
+              <section aria-labelledby="para-revisar" className="home-panel">
+                <h2 id="para-revisar" className="home-heading">{t('Para revisar hoje')}</h2>
+                <p className="home-small home-soft">{t('Palavras que você mais errou')}</p>
+                <div className="home-chips">
+                  {difficultWords.map((word) => (
+                    <Link key={word} href="/review" className="home-chip">{word}</Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>}
+          <HomeBottomNav />
+        </>
+      )}
+
+      {/* A visitor reaches the end of the page here, after everything above. */}
+      {isUnauthenticated && (
+        <>
+          <PublicLanding />
+          <SiteFooter />
+        </>
+      )}
     </main>
   );
 }
@@ -402,8 +277,8 @@ export default function HomePage() {
 /** "Faltam 4 itens - Revisão": what the continue button is promising. */
 function describeRemaining(state: StudySessionState | null): string {
   if (!state || state.remaining <= 0) return '';
-  const items = state.remaining === 1 ? '1 item' : `${state.remaining} itens`;
-  return state.next_label ? `Faltam ${items} · ${state.next_label}` : `Faltam ${items}`;
+  const items = state.remaining === 1 ? t('Falta 1 item') : tf('Faltam {count} itens', { count: state.remaining });
+  return state.next_label ? `${items} · ${state.next_label}` : items;
 }
 
 /**
@@ -416,102 +291,13 @@ function getResumeDestination(
   state: StudySessionState | null,
 ): { href: string; label: string } | null {
   if (resume?.has_resume && resume.href) {
-    return { href: resume.href, label: resume.label || describeRemaining(state) };
+    const label = resume.label || describeRemaining(state);
+    // The practice carries only the name of its next card, which alone looks like a topic of the subject.
+    return { href: resume.href, label: resume.kind === 'guided_session' ? tf('Treino do dia: {next}', { next: label }) : label };
   }
   if (state?.has_session && state.remaining > 0) {
     return { href: '/session', label: describeRemaining(state) };
   }
+  if (resume?.last_subject) return { href: resume.last_subject.href, label: resume.last_subject.name };
   return null;
-}
-
-/**
- * One line saying what a new session would hold.
- *
- * It is here so the buttons are not a leap of faith: a student with nothing due
- * should read that, rather than press a button and land on an empty screen.
- */
-function describeQueue(state: StudySessionState | null, hasOpenSession: boolean): string {
-  if (!state) return '';
-  const parts: string[] = [];
-  if (state.lesson_pending) parts.push('lição de hoje');
-  if (state.due_review > 0) {
-    parts.push(state.due_review === 1 ? '1 revisão vencida' : `${state.due_review} revisões vencidas`);
-  }
-  if (state.pending_questions > 0) {
-    parts.push(
-      state.pending_questions === 1
-        ? '1 questão pendente'
-        : `${state.pending_questions} questões pendentes`,
-    );
-  }
-  if (parts.length === 0) {
-    return hasOpenSession ? t("Termine a sessão aberta para fechar o dia.") : t("Tudo em dia por aqui.");
-  }
-  return `Na fila: ${parts.join(' · ')}.`;
-}
-
-/**
- * How far the student is through the current level, or null when the backend did
- * not give a usable target. Clamped because `next_level_at` is a threshold the
- * child can already be sitting on top of.
- */
-function getLevelProgress(progress: Progress | null, level: LevelAnalysis | null) {
-  if (!level || !Number.isFinite(level.next_level_at) || level.next_level_at <= 0) {
-    return null;
-  }
-
-  const learned = level.vocabulary_learned ?? progress?.vocabulary_learned ?? 0;
-  const target = level.next_level_at;
-
-  return {
-    learned,
-    target,
-    nextLevel: level.level + 1,
-    percent: Math.max(0, Math.min(100, Math.round((learned / target) * 100))),
-  };
-}
-
-function ActivityCard({
-  href,
-  emoji,
-  icon,
-  title,
-  description,
-  bg,
-  border,
-  iconColor,
-  disabled,
-  highlight = false,
-}: {
-  href: string;
-  emoji: string;
-  icon: ReactNode;
-  title: string;
-  description: string;
-  bg: string;
-  border: string;
-  iconColor: string;
-  disabled: boolean;
-  highlight?: boolean;
-}) {
-  const inner = (
-    <div
-      className={`app-surface flex h-full min-h-[5.5rem] items-center gap-3.5 p-3.5 transition duration-200 sm:block sm:min-h-[7.5rem] sm:gap-4 sm:p-5 md:p-6 ${border} ${disabled ? 'cursor-not-allowed opacity-50 grayscale' : 'cursor-pointer hover:-translate-y-1 hover:shadow-lg'} ${highlight && !disabled ? 'ring-2 ring-amber-300 ring-offset-1' : ''}`}
-    >
-      <div className={`inline-flex shrink-0 rounded-2xl p-2.5 sm:p-3 ${bg}`}>
-        <span className={iconColor}>{icon}</span>
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-base font-black leading-tight text-slate-900 sm:mt-4 sm:text-xl md:text-2xl">{title}</p>
-        <p className="mt-0.5 text-[0.8125rem] font-semibold leading-5 text-slate-600 sm:mt-1 sm:text-sm sm:leading-6 md:text-base md:leading-7">{description}</p>
-      </div>
-      <p className="shrink-0 text-xl sm:mt-4 sm:text-2xl">{emoji}</p>
-    </div>
-  );
-
-  if (disabled) {
-    return <div aria-disabled="true">{inner}</div>;
-  }
-
-  return <Link href={href}>{inner}</Link>;
 }

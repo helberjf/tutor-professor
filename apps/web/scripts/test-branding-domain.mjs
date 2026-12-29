@@ -20,7 +20,7 @@ const files = [
 
 for (const file of files) {
   const source = readFileSync(resolve(repoRoot, file), 'utf8');
-  assert.match(source, /tutorprofessor\.vercel\.app|Tutor and Professor/, `${file} should reference the canonical brand or Vercel domain`);
+  assert.match(source, /tutorprofessor\.vercel\.app|Tutor Professor/, `${file} should reference the canonical brand or Vercel domain`);
 }
 
 const apiEnvExample = readFileSync(resolve(repoRoot, 'apps/api/.env.example'), 'utf8');

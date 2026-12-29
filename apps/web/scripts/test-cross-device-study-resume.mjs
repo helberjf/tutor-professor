@@ -12,7 +12,8 @@ const read = (file) => {
 
 const apiClient = read('src/lib/api.ts');
 const resumeClient = read('src/lib/study-resume.ts');
-const homePage = read('src/app/page.tsx');
+// The home fetches the bookmark and its first block draws the button.
+const homePage = read('src/app/page.tsx') + read('src/components/home/continue-card.tsx');
 const studyPage = read('src/app/study/page.tsx');
 const codingTab = read('src/app/study/_components/CodingTab.tsx');
 const codingCurriculum = read('src/components/coding/CodingCurriculum.tsx');
@@ -36,7 +37,7 @@ assert.match(
 assert.match(homePage, /api\.getStudyResume\(\)/, 'home should load the latest study destination');
 assert.match(
   homePage,
-  /href=\{resumeDestination\.href\}/,
+  /resumeDestination \? \{ \.\.\.resumeDestination[\s\S]*?href=\{primary\.href\}/,
   'continue must use the canonical server destination instead of a fixed route',
 );
 assert.match(
@@ -46,7 +47,7 @@ assert.match(
 );
 assert.match(
   homePage,
-  /\{resumeDestination\.label\}/,
+  /<small title=\{place\}>\{place\}<\/small>/,
   'continue should display the subject or lesson it will reopen',
 );
 

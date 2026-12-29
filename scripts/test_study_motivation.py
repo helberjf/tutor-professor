@@ -95,8 +95,14 @@ async def run() -> None:
 
         bad_goal = await client.put("/api/study/motivation/goal", headers=headers, json={"daily_reading_goal": 0})
         require(bad_goal.status_code == 422, "a goal of zero parts is rejected")
-        goal = await client.put("/api/study/motivation/goal", headers=headers, json={"daily_reading_goal": 3})
-        require(goal.json()["daily_reading_goal"] == 3, f"goal not saved: {goal.text}")
+        # A goal in parts, from before the app counted topics, reads as topics.
+        for parts, topics in ((3, 1), (5, 1), (10, 2), (12, 3), (30, 6)):
+            goal = (await client.put("/api/study/motivation/goal", headers=headers, json={"daily_reading_goal": parts})).json()
+            require(
+                (goal["daily_reading_goal"], goal["daily_reading_goal_unit"]) == (topics, "topics"),
+                f"{parts} parts should read as {topics} topics: {goal}",
+            )
+        await client.put("/api/study/motivation/goal", headers=headers, json={"daily_reading_goal": 3})
 
         # Two parts forward, back one, forward again: only the new part counts.
         await read_to(client, headers, topic_ids[0], 2)
@@ -113,8 +119,8 @@ async def run() -> None:
             state["reading_parts_today"] == 2 + coding_routes.MAX_READING_PARTS_PER_SAVE,
             f"jump not capped: {state['reading_parts_today']}",
         )
-        require(state["goal_met_today"], "the goal is met once the parts reach it")
-        require(state["studied_today"] and state["study_streak_count"] == 1, f"goal must keep the streak: {state}")
+        require(not state["goal_met_today"], "turning pages is not finishing a topic")
+        require(state["studied_today"] and state["study_streak_count"] == 1, f"reading must keep the streak: {state}")
         today_cell = [day for day in state["heatmap"] if day["date"] == TODAY.isoformat()]
         require(
             today_cell and today_cell[0]["activities"] == 1 and today_cell[0]["reading_parts"] == 12,
@@ -175,11 +181,24 @@ async def run() -> None:
         state = (await client.get('/api/study/motivation', headers=headers)).json()
         require(state['topics_completed_today'] == 2, 'unrelated activity metadata must not count as a topic')
 
-        # Restore the exam fixture and the legacy parts goal.
+        # A finished language lesson is a topic too, once per lesson and day.
+        with DbSession(main.engine) as db:
+            for lesson_id in (901, 901, 902):
+                db.add(main.DailyActivity(child_id=child_id, activity_date=TODAY, activity_type="lesson",
+                    activity_title="Lesson", activity_id=lesson_id))
+            db.commit()
+        state = (await client.get('/api/study/motivation', headers=headers)).json()
+        require(state['topics_completed_today'] == 4, f"lessons must count once each: {state['topics_completed_today']}")
+        with DbSession(main.engine) as db:
+            for record in db.exec(main.select(main.DailyActivity).where(main.DailyActivity.activity_type == "lesson")).all():
+                db.delete(record)
+            db.commit()
+
+        # Restore the exam fixture and a goal saved in parts.
         for tid in topic_ids[1:3]:
             await client.put(f'/api/coding/topics/{tid}', headers=headers, json={'status': 'not_started'})
         legacy = await client.put('/api/study/motivation/goal', headers=headers, json={'daily_reading_goal': 3})
-        require(legacy.json()['daily_reading_goal_unit'] == 'parts', 'legacy requests keep parts mode')
+        require(legacy.json()['daily_reading_goal_unit'] == 'topics', 'the goal is always told in topics')
 
         # Exam countdown: 1 of 4 topics studied, 3 left over 2 days -> 2 per day.
         await client.put(f"/api/coding/topics/{topic_ids[0]}", headers=headers, json={"status": "studied"})
@@ -196,6 +215,11 @@ async def run() -> None:
         require(exam["days_left"] == 2 and exam["topics_total"] == 4 and exam["topics_done"] == 1, f"{exam}")
         require(exam["topics_per_day"] == 2, f"pace must round up: {exam}")
         require(dated.json()["subjects"][0]["exam_date"] == exam_day.isoformat(), "subject keeps the date")
+        # The home lists first what was studied last.
+        used = await client.post(f"/api/coding/subjects/{subject['id']}/use", headers=headers)
+        require(used.status_code == 200, used.text)
+        listed = (await client.get("/api/study/motivation", headers=headers)).json()["subjects"][0]
+        require(listed["last_used_at"] == used.json()["last_used_at"], f"last use missing: {listed}")
 
         # A past exam leaves the countdown; clearing the date removes it too.
         past = await client.put(

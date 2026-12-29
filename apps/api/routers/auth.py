@@ -349,7 +349,7 @@ def demo_login(
     """Open a demo account for one visitor, with no credentials."""
 
     if not demo_login_available():
-        raise HTTPException(status_code=404, detail="The demo is not available.")
+        raise HTTPException(status_code=404, detail="A demonstração não está disponível agora.")
     try:
         user = demo_account.create_demo_account(
             session, password_hash=hash_password(secrets.token_urlsafe(32))

@@ -36,7 +36,7 @@ export function GoogleLoginButton({ next, disabled = false }: { next: string; di
         className="flex min-h-12 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-700 transition hover:border-primary hover:text-primary disabled:opacity-60"
       >
         <Chrome aria-hidden size={18} />
-        {opening ? t('Abrindo Google…') : t('Continuar com Google')}
+        {opening ? t('Abrindo Google') : t('Continuar com Google')}
       </button>
       {error ? (
         <p role="alert" className="mt-2 text-sm font-semibold text-red-600">{error}</p>

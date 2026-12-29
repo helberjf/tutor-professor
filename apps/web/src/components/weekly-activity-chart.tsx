@@ -125,7 +125,7 @@ export function WeeklyActivityChart() {
 
   const maxActivities = Math.max(1, ...weekData.map(day => day.total));
   return (
-    <div className="rounded-xl border-2 border-slate-200 bg-white p-6">
+    <div className="rounded-xl border-2 border-slate-200 bg-white p-4 sm:p-6">
       {/* Header */}
       <div className="mb-6">
         <h2 className="text-2xl font-black text-slate-800">{t("Atividades da Semana")}</h2>
@@ -133,9 +133,9 @@ export function WeeklyActivityChart() {
       </div>
 
       {/* Chart */}
-      <div className="flex items-end justify-between gap-2">
+      <div className="flex items-end justify-between gap-1 sm:gap-2">
         {weekData.map((day) => (
-          <div key={day.date} className="flex flex-1 flex-col items-center gap-2">
+          <div key={day.date} className="flex min-w-0 flex-1 flex-col items-center gap-2">
             {/* Bar */}
             <div className="relative h-32 w-full rounded-t-lg border-2 border-slate-200 bg-slate-50">
               {day.total > 0 && (

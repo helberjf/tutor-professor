@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useState } from 'react';
 import {
   Archive,
@@ -20,7 +21,7 @@ import { ObjectiveCard } from './ObjectiveCard';
 import { ObjectiveProgressBar } from './ObjectiveProgressBar';
 import { deadlineLabel } from './objective-areas';
 import { activePriorities, archivedPriorities, isFinished } from './plan-helpers';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 
 interface Props {
   plan: StudyPlan;
@@ -52,6 +53,7 @@ export function PlanPanel({ plan, onChanged, onDeleted, onRevise, onObjectiveCha
   const archived = archivedPriorities(plan);
   const next = active.find((objective) => objective.id === plan.next_objective_id) ?? null;
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set(next ? [next.id] : []));
+  const { ask } = useConfirm();
   const [showArchived, setShowArchived] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -97,10 +99,14 @@ export function PlanPanel({ plan, onChanged, onDeleted, onRevise, onObjectiveCha
   }
 
   async function remove() {
-    if (!confirm(`Excluir o plano "${plan.title}"? As prioridades continuam na sua lista como objetivos comuns.`)) return;
-    const alsoObjectives = confirm(
-      t("Excluir também os objetivos e itens deste plano? Escolha \"Cancelar\" para mantê-los com o progresso atual."),
-    );
+    if (!(await ask({ title: t('Excluir este plano?'), message: tf('"{title}" será excluído. As prioridades continuam na sua lista como objetivos comuns, a não ser que você escolha excluir também.', { title: plan.title }), confirmLabel: t('Excluir plano'), danger: true }))) return;
+    const alsoObjectives = await ask({
+      title: t('Excluir também os objetivos?'),
+      message: t('Os objetivos e itens deste plano podem continuar na sua lista, com o progresso atual.'),
+      confirmLabel: t('Excluir também'),
+      cancelLabel: t('Manter objetivos'),
+      danger: true,
+    });
     setBusy(true);
     setError('');
     try {

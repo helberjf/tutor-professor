@@ -29,7 +29,11 @@ def main() -> None:
     require("Visão geral" in dashboard, "dashboard labels the metrics overview")
     require("Últimas notificações" in dashboard, "dashboard renders recent notifications")
     require("Apagar conta" in queue, "account queue exposes the delete action")
-    require("window.confirm" in queue, "account deletion requires explicit confirmation")
+    confirmation = queue.index("await ask({", queue.index("async function deleteUser"))
+    require(
+        confirmation < queue.index("adminDeleteUser(user.id)") and "if (!confirmed) return;" in queue,
+        "account deletion requires explicit confirmation",
+    )
     require("adminDeleteUser(user.id)" in queue, "queue calls the admin delete endpoint")
     require("filter((item) => item.id !== user.id)" in queue, "queue removes the deleted account locally")
     require("adminSystemHealth" in api, "admin system health is exposed in the API client")

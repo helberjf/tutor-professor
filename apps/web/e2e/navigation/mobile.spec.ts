@@ -11,10 +11,10 @@ for (const path of ['/login', '/study', '/objectives', '/study-log']) {
   });
 }
 
-test('mobile: o painel de ritmo da home cabe na tela, com o mapa rolando por dentro', async ({ page, account }) => {
+test('mobile: o painel de ritmo cabe na tela, com o mapa rolando por dentro', async ({ page, account }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, account);
-  await page.goto('/');
+  await page.goto('/dashboard');
   await expect(page.getByText('Seu ritmo de estudo', { exact: true })).toBeVisible();
   await expect(page.getByText('Esta semana x semana passada', { exact: true })).toBeVisible();
   const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
@@ -26,7 +26,7 @@ test('mobile: o painel de ritmo da home cabe na tela, com o mapa rolando por den
   expect(scroll.left).toBeGreaterThanOrEqual(scroll.max - 1);
 });
 
-test('mobile: títulos longos na prontidão e na contagem quebram linha em vez de alargar a home', async ({ page, account }) => {
+test('mobile: títulos longos na prontidão e na contagem quebram linha em vez de alargar a página', async ({ page, account }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await signIn(page, account);
   // A fresh account has no subject, so the real response is widened with the
@@ -46,7 +46,7 @@ test('mobile: títulos longos na prontidão e na contagem quebram linha em vez d
     }];
     await route.fulfill({ response, json: body });
   });
-  await page.goto('/');
+  await page.goto('/dashboard');
   await expect(page.getByText(`Prontidão: ${name}`, { exact: true })).toBeVisible();
   const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width + 1);

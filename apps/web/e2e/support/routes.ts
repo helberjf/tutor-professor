@@ -3,7 +3,7 @@ export type RouteCase = { path: string; access: 'public' | 'student' | 'admin'; 
 // Explicit expectations: a loader, a generic error or a login redirect is not a
 // successful visit to a student's page. Keep this list in sync with App Router.
 export const routes: RouteCase[] = [
-  { path: '/', access: 'public', heading: /Vamos aprender tudo do seu jeito/ },
+  { path: '/', access: 'public', heading: /Aprenda mais|Olá/ },
   { path: '/login', access: 'public', heading: /Entrar na sua conta/ },
   { path: '/register', access: 'public', heading: /^Criar conta$/ },
   { path: '/forgot-password', access: 'public', heading: /Esqueci minha senha/ },
@@ -11,6 +11,7 @@ export const routes: RouteCase[] = [
   { path: '/verify-email', access: 'public', heading: /Link inválido ou expirado/ },
   { path: '/offline', access: 'public', heading: /Sistema temporariamente indisponível/ },
   { path: '/planos', access: 'public', heading: /^Planos$/ },
+  { path: '/ajuda', access: 'public', heading: /^Ajuda$/ },
   { path: '/termos', access: 'public', heading: /^Termos de uso$/ },
   { path: '/privacidade', access: 'public', heading: /^Política de privacidade$/ },
   // Opened without a code from Google, it goes back to the login and says so.

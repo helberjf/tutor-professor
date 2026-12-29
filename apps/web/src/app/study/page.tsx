@@ -25,6 +25,7 @@ import {
 } from '@/lib/pomodoro';
 
 import { getLocalDateValue, getPomodoroCompletionMessage } from './_lib/study-helpers';
+import { useConfirm } from '@/components/confirm-dialog';
 import { getLastStudyDiscipline } from './_lib/discipline-resume';
 import { EnglishTab } from './_components/EnglishTab';
 import { CreateDisciplineModal } from './_components/CreateDisciplineModal';
@@ -58,6 +59,7 @@ const CodingTab = dynamic(() => import('./_components/CodingTab').then((m) => m.
 
 export default function StudyPage() {
   const authState = useRequireAuth();
+  const { ask } = useConfirm();
   // The language tab follows the language chosen at signup, not always English.
   const studyLanguage = useStudyLanguage();
 
@@ -194,7 +196,7 @@ export default function StudyPage() {
     window.history.replaceState(null, '', url.toString());
   }
 
-  function requestCurriculum(tab: 'diverse' | 'coding', disciplineId: number | null) {
+  function requestCurriculum(tab: 'diverse' | 'coding', disciplineId: number | null, keepAddress = false) {
     disciplineNavigationRef.current += 1;
     setRestoringDiscipline(false);
     setActiveTab(tab);
@@ -205,7 +207,9 @@ export default function StudyPage() {
       topicId: null,
       nonce: current.nonce + 1,
     }));
-    setStudyUrlTab(tab, disciplineId);
+    // Going back to the last discipline is the page's idea, not the student's:
+    // the address stays what was opened.
+    if (!keepAddress) setStudyUrlTab(tab, disciplineId);
   }
 
   function selectDiscipline(value: DisciplineSelection) {
@@ -227,20 +231,29 @@ export default function StudyPage() {
   }
 
   async function deleteDiscipline(discipline: StudyDiscipline) {
-    const warning = translate("Excluir a disciplina e todas as matérias, tópicos e flashcards dela?");
-    if (!window.confirm(`${discipline.name}: ${warning}`)) return;
+    const warning = translate("As matérias, os tópicos e os flashcards dela também serão excluídos. Não dá para desfazer.");
+    if (!(await ask({ title: tf('Excluir {name}?', { name: discipline.name }), message: warning, confirmLabel: translate('Excluir disciplina'), danger: true }))) return;
     try {
       await api.deleteStudyDiscipline(discipline.id);
       setDisciplines((current) => (current ?? []).filter((item) => item.id !== discipline.id));
       requestCurriculum('diverse', null);
     } catch (err) {
-      window.alert(err instanceof Error ? err.message : translate("Não foi possível excluir a disciplina."));
+      await ask({
+        title: translate("Não foi possível excluir a disciplina."),
+        message: err instanceof Error ? err.message : translate("Tente novamente em instantes."),
+        confirmLabel: translate('Entendi'),
+        notice: true,
+      });
     }
   }
 
   async function toggleVisibility(discipline: StudyDiscipline) {
     const goPublic = !discipline.is_public;
-    if (goPublic && !window.confirm(translate("Deixar pública? Outros adultos poderão ver e copiar as aulas, questões e flashcards, sem o seu nome, como dizem os termos de uso. Anotações e progresso não aparecem. Quem copiar fica com a cópia."))) return;
+    if (goPublic && !(await ask({
+      title: translate('Deixar esta disciplina pública?'),
+      message: translate("Outros adultos poderão ver e copiar as aulas, questões e flashcards, sem o seu nome, como dizem os termos de uso. Anotações e progresso não aparecem. Quem copiar fica com a cópia."),
+      confirmLabel: translate('Deixar pública'),
+    }))) return;
     setVisibilityBusy(true);
     setVisibilityNote(null);
     try {
@@ -309,7 +322,7 @@ export default function StudyPage() {
       .then((resume) => {
         if (cancelled || navigation !== disciplineNavigationRef.current) return;
         const destination = getLastStudyDiscipline(resume, disciplines, codingEnabled);
-        if (destination) requestCurriculum(destination.tab, destination.disciplineId);
+        if (destination) requestCurriculum(destination.tab, destination.disciplineId, true);
       })
       .catch(() => { /* Without history, the first available discipline stays usable. */ })
       .finally(() => {
@@ -444,7 +457,7 @@ export default function StudyPage() {
         window.localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify(resolved));
         const msg = getPomodoroCompletionMessage(stored.mode);
         setPomodoroMessage(msg);
-        if (notificationPermission === 'granted') new Notification('Tutor and Professor', { body: msg });
+        if (notificationPermission === 'granted') new Notification('Tutor Professor', { body: msg });
       }
       setPomodoroState(current => JSON.stringify(current) === JSON.stringify(resolved) ? current : resolved);
     };
@@ -502,12 +515,12 @@ export default function StudyPage() {
   async function requestNotifications() {
     if (typeof window === 'undefined' || !('Notification' in window)) {
       setNotificationPermission('unsupported');
-      setPomodoroMessage(translate("Este navegador não suporta notificacoes."));
+      setPomodoroMessage(translate("Este navegador não suporta notificações."));
       return;
     }
     const p = await Notification.requestPermission();
     setNotificationPermission(p);
-    setPomodoroMessage(p === 'granted' ? translate("Notificacoes ativadas.") : translate("Notificacoes não foram ativadas."));
+    setPomodoroMessage(p === 'granted' ? translate("Notificações ativadas.") : translate("Notificacoes não foram ativadas."));
   }
 
   function addDistraction() {
@@ -611,8 +624,7 @@ export default function StudyPage() {
             active={activeTab === 'diverse' || activeTab === 'coding'}
             onClick={selectDiverseOverview}
             icon={<Layers size={17} />}
-            label={translate("Outras Disciplinas")}
-            mobileLabel={translate("Matérias")}
+            label={translate("Matérias")}
           />
         </div>
 

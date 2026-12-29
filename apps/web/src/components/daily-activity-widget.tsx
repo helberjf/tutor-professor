@@ -119,7 +119,7 @@ export function DailyActivityWidget() {
       </div>
 
       {/* Stats */}
-      <div className="mb-3 flex gap-2">
+      <div className="mb-3 flex flex-wrap gap-2">
         {Object.entries(activities.activities_by_type).map(([type, count]) => (
           <div key={type} className={`rounded-lg px-2 py-1 text-xs font-medium ${ACTIVITY_COLORS[type] || 'bg-gray-50'}`}>
             {count} {getActivityLabel(type)}
@@ -149,7 +149,7 @@ export function DailyActivityWidget() {
             <div className="flex-shrink-0">
               {ACTIVITY_ICONS[activity.activity_type as keyof typeof ACTIVITY_ICONS] || '•'}
             </div>
-            <div className="flex-grow">
+            <div className="min-w-0 flex-grow">
               <p className="truncate text-xs font-medium text-slate-800">{activity.activity_title}</p>
               <ActivityDetails details={activity.result_details} compact />
             </div>

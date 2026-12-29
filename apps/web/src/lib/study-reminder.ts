@@ -63,8 +63,6 @@ export function reminderMessage(state: {
   studied_today: boolean;
   study_streak_count: number;
   daily_reading_goal: number | null;
-  reading_parts_today: number;
-  daily_reading_goal_unit?: 'parts' | 'topics';
   topics_completed_today?: number;
   goal_met_today: boolean;
 }): string | null {
@@ -75,15 +73,10 @@ export function reminderMessage(state: {
       : tf('Sua sequência de {count} dias termina à meia-noite. Bora estudar um pouco?', { count: state.study_streak_count });
   }
   if (state.daily_reading_goal != null && !state.goal_met_today) {
-    const topics = state.daily_reading_goal_unit === 'topics';
-    const progress = topics ? state.topics_completed_today ?? 0 : state.reading_parts_today;
-    const left = Math.max(state.daily_reading_goal - progress, 0);
-    if (topics) return left === 1
+    const left = Math.max(state.daily_reading_goal - (state.topics_completed_today ?? 0), 0);
+    return left === 1
       ? t('Falta 1 tópico para a meta de hoje.')
       : tf('Faltam {count} tópicos para a meta de hoje.', { count: left });
-    return left === 1
-      ? t('Falta 1 parte para a meta de leitura de hoje.')
-      : tf('Faltam {count} partes para a meta de leitura de hoje.', { count: left });
   }
   return t('Você ainda não estudou hoje. Que tal começar uma sequência nova?');
 }

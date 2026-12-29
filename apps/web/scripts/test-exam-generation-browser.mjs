@@ -106,12 +106,13 @@ try {
   assert.deepEqual(practicePayloads, [{ mode: 'mistakes', count: 3, context: 'Priorizar garantias constitucionais' }]);
   await page.getByRole('button', { name: 'Continuar prova estilo concurso' }).click();
   await page.getByRole('button', { name: 'Finalizar e ver resultado' }).click();
+  await page.getByRole('button', { name: 'Entregar assim mesmo' }).click();
   await page.locator('summary').filter({ hasText: 'Gerar questões com base nestes erros' }).click();
   await expect(page.getByLabel('Tipo de prática')).toHaveValue('mistakes');
   await page.getByRole('button', { name: 'Gerar questões com IA', exact: true }).click();
   await expect(page.getByText('5 questões criadas. Acervo normal: 17.', { exact: true })).toBeVisible();
   assert.deepEqual(practicePayloads[1], { mode: 'mistakes', count: 5, context: '', attempt_id: 4 });
-  await page.getByRole('button', { name: /Revisar as 1 que errei/ }).click();
+  await page.getByRole('button', { name: 'Revisar a que errei' }).click();
   await expect(page.locator('blockquote')).toContainText('Trecho literal sintético para revisão.');
   await expect(page.getByText('Corresponde ao trecho citado.', { exact: true })).toBeVisible();
   assert.deepEqual(errors, []);

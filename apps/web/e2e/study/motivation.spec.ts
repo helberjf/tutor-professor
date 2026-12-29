@@ -1,9 +1,9 @@
 import { test, expect, signIn } from '../fixtures/test';
 
-test('a home mostra meta diária, contagem da prova e o ano de estudo', async ({ page, createAccount }) => {
+test('Meu progresso mostra meta diária, contagem da prova e o ano de estudo', async ({ page, createAccount }) => {
   const account = await createAccount({ onboarding_completed: true });
   await signIn(page, account);
-  await page.goto('/');
+  await page.goto('/dashboard');
 
   await expect(page.getByText('Seu ritmo de estudo', { exact: true })).toBeVisible();
   await expect(page.getByText('Seu ano de estudo', { exact: true })).toBeVisible();
@@ -12,17 +12,17 @@ test('a home mostra meta diária, contagem da prova e o ano de estudo', async ({
   await expect(page.getByText('Crie uma matéria em', { exact: false })).toBeVisible();
 
   // Escolher a meta grava no servidor e sobrevive a um recarregamento.
-  await page.getByRole('button', { name: '10', exact: true }).click();
-  await expect(page.getByRole('progressbar', { name: 'Meta de leitura de hoje' })).toBeVisible();
-  await expect(page.getByText('Faltam 10 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  await expect(page.getByRole('progressbar', { name: 'Meta de hoje' })).toBeVisible();
+  await expect(page.getByText('Faltam 2 tópicos para a meta de hoje.')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('Faltam 10 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
+  await expect(page.getByText('Faltam 2 tópicos para a meta de hoje.')).toBeVisible();
 });
 
-test('a home mostra a semana e a folga da sequência', async ({ page, createAccount }) => {
+test('Meu progresso mostra a semana e a folga da sequência', async ({ page, createAccount }) => {
   const account = await createAccount({ onboarding_completed: true });
   await signIn(page, account);
-  await page.goto('/');
+  await page.goto('/dashboard');
   await expect(page.getByText('Esta semana x semana passada', { exact: true })).toBeVisible();
   await expect(page.getByText('Folga da semana disponível: faltar um dia não quebra a sequência.')).toBeVisible();
 });
@@ -60,7 +60,7 @@ test('modo foco pede objetivo, guarda pensamentos e pergunta o resultado no fim'
   await review.getByRole('button', { name: 'Sim', exact: true }).click();
   await expect(review).toHaveCount(0);
 
-  await page.reload();
+  await page.goto('/dashboard');
   await expect(page.getByText(/Foco: 1 de 1 objetivos cumpridos/)).toBeVisible();
 });
 

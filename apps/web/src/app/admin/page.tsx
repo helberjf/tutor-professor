@@ -159,7 +159,7 @@ export default function AdminDashboardPage() {
     {
       href: '/admin/learn',
       title: t("Conteúdo admin"),
-      description: t("Acessar modulos, flashcards e editor de estudos administrativos."),
+      description: t("Acessar módulos, flashcards e editor de estudos administrativos."),
       icon: <BookOpen size={22} />,
       badge: null,
     },

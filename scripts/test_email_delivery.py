@@ -17,7 +17,7 @@ SETTINGS = {
     "SMTP_PORT": "465",
     "SMTP_USERNAME": "user",
     "SMTP_PASSWORD": "not-a-real-password",
-    "EMAIL_FROM": "Tutor and Professor <no-reply@example.com>",
+    "EMAIL_FROM": "Tutor Professor <no-reply@example.com>",
     "EMAIL_REPLY_TO": "help@example.com",
 }
 
@@ -47,7 +47,7 @@ class FakeServer:
 
 def send(**overrides: str) -> bool:
     message = email_service.EmailMessageSpec(
-        to="person@example.com", subject="Confirme seu e-mail — Tutor and Professor", body=f"Olá!\n\n{LINK}\n"
+        to="person@example.com", subject="Confirme seu e-mail — Tutor Professor", body=f"Olá!\n\n{LINK}\n"
     )
     with patch.dict(os.environ, {**SETTINGS, **overrides}), patch("smtplib.SMTP_SSL", FakeServer):
         service = email_service.EmailService()
@@ -59,9 +59,9 @@ if __name__ == "__main__":
     assert send() is True
     message = FakeServer.sent.pop()
     assert FakeServer.logins == [("user", "not-a-real-password")]
-    assert message["From"] == "Tutor and Professor <no-reply@example.com>", message["From"]
+    assert message["From"] == "Tutor Professor <no-reply@example.com>", message["From"]
     assert message["Reply-To"] == "help@example.com", message["Reply-To"]
-    assert message["Subject"] == "Confirme seu e-mail — Tutor and Professor"
+    assert message["Subject"] == "Confirme seu e-mail — Tutor Professor"
     assert LINK in message.get_content(), "the link must arrive whole"
 
     assert send(EMAIL_REPLY_TO="") is True

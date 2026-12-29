@@ -5,7 +5,7 @@ import { ClipboardList, GraduationCap, Loader2 } from 'lucide-react';
 
 import { api, type ExamSource, type ExamSourceArea } from '@/lib/api';
 import { useStudyLanguage } from '@/hooks/use-study-language';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 import { studyLanguageName } from '@/lib/study-language';
 
 // The 'english' area holds the lessons of whatever language the child studies;
@@ -19,35 +19,48 @@ const AREA_LABELS: Record<Exclude<ExamSourceArea, 'english'>, string> = {
 const AREA_ORDER: ExamSourceArea[] = ['english', 'general', 'diverse', 'coding'];
 
 const QUESTION_COUNTS = [10, 20, 30, 50];
+const DEFAULT_COUNT = 20;
+// The same pace the server uses to set the clock (SECONDS_PER_QUESTION).
+const MINUTES_PER_QUESTION = 2;
+
+/** Never more than the subject has: with 4 questions the only size is 4. */
+export function questionCountChoices(available: number): number[] {
+  const smaller = QUESTION_COUNTS.filter((count) => count < available);
+  return smaller.length === QUESTION_COUNTS.length ? smaller : [...smaller, available];
+}
+
+/** The subject the student came from or studied last, when it has questions. */
+async function preferredSubjectId(): Promise<number | null> {
+  const asked = Number(new URLSearchParams(window.location.search).get('subject_id'));
+  if (asked > 0) return asked;
+  const resume = await api.getStudyResume('curriculum').catch(() => null);
+  if (!resume?.has_resume) return null;
+  return Number(new URL(resume.href, 'https://study.invalid').searchParams.get('subject_id')) || null;
+}
 
 /** Curriculum subjects (programming and general) are identified by id; the other areas only have a name. */
 export function examSourceKey(source: ExamSource): string {
   return source.subject_id != null ? `${source.area}:${source.subject_id}` : `${source.area}:${source.subject_name}`;
 }
 
-/** Turns any subject that already has questions into a simulado, or refreshes it. */
-export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
+/** Turns any subject that already has questions into a simulado and opens it. */
+export function SubjectExamBuilder({ onCreated }: { onCreated: (examId: number, notice: string) => Promise<void> }) {
   const studyLanguage = useStudyLanguage();
   const [sources, setSources] = useState<ExamSource[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [selectedKey, setSelectedKey] = useState('');
-  const [questionCount, setQuestionCount] = useState(20);
+  const [chosenCount, setChosenCount] = useState(DEFAULT_COUNT);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const [error, setError] = useState('');
 
   const loadSources = useCallback(async () => {
     setLoadError('');
     try {
-      const loaded = await api.getExamSources();
+      const [loaded, subjectId] = await Promise.all([api.getExamSources(), preferredSubjectId()]);
+      const first = loaded.find((source) => subjectId !== null && source.subject_id === subjectId) ?? loaded[0];
       setSources(loaded);
-      setSelectedKey((current) =>
-        loaded.some((source) => examSourceKey(source) === current)
-          ? current
-          : loaded[0]
-            ? examSourceKey(loaded[0])
-            : '',
-      );
+      setSelectedKey(first ? examSourceKey(first) : '');
     } catch {
       setLoadError(t("Não foi possível carregar as matérias."));
     } finally {
@@ -60,11 +73,13 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
   }, [loadSources]);
 
   const selected = sources.find((source) => examSourceKey(source) === selectedKey) ?? null;
+  const choices = questionCountChoices(selected?.question_count ?? 0);
+  const questionCount = Math.min(chosenCount, choices[choices.length - 1]);
 
   async function buildExam() {
     if (!selected) return;
     setBusy(true);
-    setMessage(null);
+    setError('');
     try {
       const result = await api.createExamFromSubject({
         area: selected.area,
@@ -72,21 +87,16 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
         subject_name: selected.subject_name,
         question_count: questionCount,
       });
-      const skipped =
-        result.skipped > 0
-          ? ` ${result.skipped} questão${result.skipped !== 1 ? 'ões incompletas ficaram' : ' incompleta ficou'} de fora.`
-          : '';
-      setMessage({
-        tone: 'ok',
-        text: `${result.exam.name}: ${result.pool_size} questões no acervo (${result.imported} novas).${skipped}`,
-      });
-      onCreated();
-      void loadSources();
+      await onCreated(
+        result.exam.id,
+        result.skipped === 0
+          ? ''
+          : result.skipped === 1
+            ? t('1 questão incompleta ficou de fora do simulado.')
+            : tf('{count} questões incompletas ficaram de fora do simulado.', { count: result.skipped }),
+      );
     } catch (err) {
-      setMessage({
-        tone: 'error',
-        text: err instanceof Error ? err.message : t("Não foi possível montar o simulado."),
-      });
+      setError(err instanceof Error ? err.message : t("Não foi possível montar o simulado."));
     } finally {
       setBusy(false);
     }
@@ -100,7 +110,7 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
         </span>
         <div className="min-w-0">
           <h3 className="text-lg font-black text-slate-800">{t("Simulado de uma matéria")}</h3>
-          <p className="mt-1 max-w-2xl text-sm font-medium leading-6 text-slate-500">
+          <p className="mt-1 max-w-2xl text-sm font-medium leading-6 text-slate-600">
             {t("Qualquer matéria que já tem questões vira uma prova cronometrada. Gerou questões novas? Atualize o simulado para incluir.")}
           </p>
         </div>
@@ -134,7 +144,7 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
                   <optgroup key={area} label={area === 'english' ? studyLanguageName(studyLanguage) : t(AREA_LABELS[area])}>
                     {inArea.map((source) => (
                       <option key={examSourceKey(source)} value={examSourceKey(source)}>
-                        {source.subject_name} · {source.question_count} {t("questões")}
+                        {source.subject_name} · {source.question_count === 1 ? t('1 questão') : tf('{count} questões', { count: source.question_count })}
                         {source.exam_id !== null ? ' · já tem simulado' : ''}
                       </option>
                     ))}
@@ -147,10 +157,10 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
             {t("Questões por prova")}
             <select
               value={questionCount}
-              onChange={(event) => setQuestionCount(Number(event.target.value))}
+              onChange={(event) => setChosenCount(Number(event.target.value))}
               className="mt-1 block min-h-12 w-full rounded-2xl border-2 border-slate-200 bg-white px-3 text-sm font-bold normal-case tracking-normal text-slate-800"
             >
-              {QUESTION_COUNTS.map((count) => (
+              {choices.map((count) => (
                 <option key={count} value={count}>
                   {count}
                 </option>
@@ -164,19 +174,17 @@ export function SubjectExamBuilder({ onCreated }: { onCreated: () => void }) {
             className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:opacity-50 sm:col-span-2 xl:col-span-1"
           >
             {busy ? <Loader2 size={18} className="animate-spin" /> : <ClipboardList size={18} />}
-            {selected?.exam_id !== null && selected?.exam_id !== undefined ? t("Atualizar simulado") : t("Criar simulado")}
+            {selected?.exam_id != null ? t("Atualizar simulado e começar") : t("Criar simulado e começar")}
           </button>
+          <p className="text-sm font-semibold text-slate-600 sm:col-span-2 xl:col-span-3">
+            {tf('Cerca de {minutes} min, com o tempo na tela. Questão em branco conta como erro.', { minutes: questionCount * MINUTES_PER_QUESTION })}
+          </p>
         </div>
       )}
 
-      {message && (
-        <p
-          role={message.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-3 rounded-2xl px-4 py-3 text-sm font-bold ${
-            message.tone === 'error' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'
-          }`}
-        >
-          {message.text}
+      {error && (
+        <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
+          {error}
         </p>
       )}
     </section>

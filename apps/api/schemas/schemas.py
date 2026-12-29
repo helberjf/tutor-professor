@@ -343,12 +343,23 @@ class StudyResumeUpdateSchema(BaseModel):
     mode: Optional[Literal["reading", "flashcards", "questions"]] = None
 
 
+class StudyLastSubjectSchema(BaseModel):
+    """The subject the student opened last and how much of it is studied."""
+
+    id: int
+    name: str
+    href: str
+    topics_total: int = 0
+    topics_done: int = 0
+
+
 class StudyResumeSchema(BaseModel):
     has_resume: bool = False
     kind: Optional[StudyResumeKind] = None
     href: str = ""
     label: str = ""
     updated_at: Optional[datetime] = None
+    last_subject: Optional[StudyLastSubjectSchema] = None
 
 
 class StudySessionProgressSchema(BaseModel):
@@ -447,6 +458,13 @@ class StudyMotivationSubjectSchema(BaseModel):
     id: int
     name: str
     exam_date: Optional[date] = None
+    # The home lists the last ones studied first.
+    last_used_at: Optional[datetime] = None
+    # Where the study area opens it, and how much of it was studied.
+    study_tab: str = "coding"
+    discipline_id: Optional[int] = None
+    topics_total: int = 0
+    topics_done: int = 0
 
 
 class StudyHeatmapDaySchema(BaseModel):

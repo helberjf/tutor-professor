@@ -34,9 +34,10 @@ const {
 assert.equal(THEME_STORAGE_KEY, 'english-kids-tutor.theme-preference');
 assert.deepEqual(THEME_OPTIONS.map((option) => option.value), ['system', 'light', 'dark']);
 
-assert.equal(normalizeThemePreference(), 'system');
-assert.equal(normalizeThemePreference(''), 'system');
-assert.equal(normalizeThemePreference('banana'), 'system');
+// Dark until the person chooses; a choice, "system" included, is kept.
+assert.equal(normalizeThemePreference(), 'dark');
+assert.equal(normalizeThemePreference(''), 'dark');
+assert.equal(normalizeThemePreference('banana'), 'dark');
 assert.equal(normalizeThemePreference('LIGHT'), 'light');
 assert.equal(normalizeThemePreference('dark'), 'dark');
 assert.equal(normalizeThemePreference('system'), 'system');
@@ -70,5 +71,6 @@ assert.match(
 
 const script = readFileSync(resolve(scriptDir, '../src/components/theme-script.tsx'), 'utf8');
 assert.match(script, /root\.dataset\.theme = theme/, 'the inline script still paints before hydration');
+assert.match(script, /stored : '\$\{DEFAULT_THEME\}'/, 'the inline script and the provider start from the same default');
 
 console.log('theme preference tests passed');

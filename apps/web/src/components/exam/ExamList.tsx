@@ -19,6 +19,7 @@ export function ExamList() {
   const [loadError, setLoadError] = useState('');
   const [startError, setStartError] = useState('');
   const [startingId, setStartingId] = useState<number | null>(null);
+  const [notice, setNotice] = useState('');
   const [session, setSession] = useState<ExamAttemptStart | null>(null);
   const [competitionExam, setCompetitionExam] = useState<Exam | null>(null);
 
@@ -65,7 +66,8 @@ export function ExamList() {
   return (
     <div className="space-y-5">
       {/* Outside the loading branch, so its confirmation survives the list reload. */}
-      <SubjectExamBuilder onCreated={() => void load()} />
+      <SubjectExamBuilder onCreated={async (examId, created) => { setNotice(created); await start(examId); void load(true); }} />
+      {notice && <p role="status" className="rounded-2xl bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">{notice}</p>}
       <ExamCards
         exams={exams}
         loading={loading}
@@ -121,7 +123,7 @@ function ExamCards({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-2 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-black text-white hover:bg-rose-700"
+          className="mt-2 min-h-11 rounded-xl bg-rose-700 px-4 text-sm font-black text-white hover:bg-rose-700"
         >
           {t("Tentar de novo")}
         </button>
@@ -173,7 +175,7 @@ function ExamCards({
                 </h3>
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-sm font-bold text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <Play size={14} /> {drawn} {t("questões")}
+                    <Play size={14} /> {drawn === 1 ? t('1 questão') : tf('{count} questões', { count: drawn })}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Timer size={14} /> {exam.duration_minutes} min
@@ -183,11 +185,11 @@ function ExamCards({
                       <Trophy size={14} /> melhor: {best}%
                     </span>
                   )}
-                  {attempts > 0 && <span>{attempts} tentativa{attempts !== 1 ? 's' : ''}</span>}
+                  {attempts > 0 && <span>{attempts === 1 ? t('1 tentativa') : tf('{count} tentativas', { count: attempts })}</span>}
                 </div>
                 {thin && (
                   <p className="mt-2 text-xs font-bold text-amber-700">
-                    {t("O acervo tem")} {poolSize} {t("questões, menos que as")} {exam.question_count} {t("do formato — a prova sai com")} {drawn}.
+                    {tf('Este simulado pede {wanted} questões e o acervo tem {available}. A prova sai com {available}.', { wanted: exam.question_count, available: poolSize })}
                   </p>
                 )}
                 {open && (
@@ -234,7 +236,7 @@ function ExamCards({
                 return <div key={mode}>
                 <h5 className="text-sm font-bold">{t(mode === 'standard' ? 'Prova normal' : 'Prova estilo concurso')}</h5>
                 {change != null && <p className={`mt-1 text-xs font-bold ${change > 0 ? 'text-rose-700' : change < 0 ? 'text-emerald-700' : 'text-slate-600'}`}>{tf('Variação dos erros: {delta} p.p. em relação à prova anterior.', { delta: change > 0 ? `+${change}` : change })}</p>}
-                <ol className="mt-1 space-y-1 text-xs text-slate-600">{modeHistory.map((item) => <li key={item.attempt_id}><time dateTime={item.finished_at}>{new Date(item.finished_at).toLocaleDateString()}</time> · {item.errors}/{item.total} {t('erros')} · {item.error_percent}%</li>)}</ol>
+                <ol className="mt-1 space-y-1 text-xs text-slate-600">{modeHistory.map((item) => <li key={item.attempt_id}><time dateTime={item.finished_at}>{new Date(item.finished_at).toLocaleDateString()}</time> · {tf('{errors} de {total} erradas', { errors: item.errors, total: item.total })} · {item.error_percent}%</li>)}</ol>
               </div>;
               })}</div>
             </section>}

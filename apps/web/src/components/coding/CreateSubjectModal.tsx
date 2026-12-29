@@ -147,7 +147,7 @@ export function CreateSubjectModal({ onClose, onCreated, autoSuggest = false }: 
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={general ? t("Nome da matéria (ex: Gramática)") : t("Nome da matéria (ex: React)")}
-              maxLength={100}
+              maxLength={60}
               required
               autoFocus
               className="min-w-0 flex-1 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-slate-700 outline-none focus:border-primary"
@@ -202,6 +202,7 @@ export function CreateSubjectModal({ onClose, onCreated, autoSuggest = false }: 
             <button
               type="submit"
               disabled={loading || !name.trim()}
+              title={name.trim() ? undefined : t('Escreva o nome da matéria.')}
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 font-black text-white hover:bg-primary-dark disabled:opacity-50"
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : t("Criar Matéria")}

@@ -22,6 +22,7 @@ from fastapi import Request
 from learning import add_daily_activity
 from learning import get_study_day_record
 from learning import subject_track
+from models.database import ChildProfile
 from models.database import CodingDay
 from models.database import DailyActivity
 from models.database import DiverseDay
@@ -51,6 +52,7 @@ from schemas.schemas import PrefetchStudyQuestionsSchema
 from schemas.schemas import StudyDashboardSchema
 from schemas.schemas import StudyDaySchema
 from schemas.schemas import StudyDayUpdateSchema
+from schemas.schemas import StudyLastSubjectSchema
 from schemas.schemas import StudyMotivationSchema
 from schemas.schemas import StudyMotivationSubjectSchema
 from schemas.schemas import StudyQuestionAttemptResultSchema
@@ -192,6 +194,18 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
     )
 
 
+# A lesson has three to five parts. Goals saved when the app counted parts are
+# read as the topics they amount to, so nobody has to set the goal again.
+PARTS_PER_TOPIC = 5
+
+
+def daily_topic_goal(child: ChildProfile) -> int | None:
+    goal = child.daily_reading_goal
+    if not goal or child.daily_reading_goal_unit == "topics":
+        return goal
+    return max(1, -(-goal // PARTS_PER_TOPIC))
+
+
 @router.get("/api/study/motivation", response_model=StudyMotivationSchema)
 def get_study_motivation(request: Request, session: Session = Depends(get_session)) -> StudyMotivationSchema:
     main.require_parent_session(request, session)
@@ -203,7 +217,7 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
     streak = active_study_streak(studied, today)
     today_record = get_study_day_record(session=session, child_id=child_id, target_date=today)
     parts_today = (today_record.reading_parts or 0) if today_record else 0
-    goal = child.daily_reading_goal
+    goal = daily_topic_goal(child)
     subjects = list(
         session.exec(
             select(ProgrammingSubject)
@@ -217,6 +231,8 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
     # profile and its accessible subjects. A later mastery/reset cannot add one.
     allowed_subjects = {subject.id for subject in subjects}
     completed_topics = set()
+    # A finished language lesson is the topic of the day for who studies one.
+    completed_lessons = set()
     for activity in session.exec(select(DailyActivity).where(
         DailyActivity.child_id == child_id, DailyActivity.activity_date == today,
     )).all():
@@ -230,11 +246,12 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
                 and (details.get("reading_completed") is True
                      or details.get("previous_status") == "not_started")):
             completed_topics.add(topic_id)
-    topics_today = len(completed_topics)
-    goal_unit = child.daily_reading_goal_unit or "parts"
-    goal_progress = topics_today if goal_unit == "topics" else parts_today
+        elif activity.activity_type == "lesson" and activity.activity_id:
+            completed_lessons.add(activity.activity_id)
+    topics_today = len(completed_topics) + len(completed_lessons)
     week_start = today - timedelta(days=today.weekday())
     frozen_this_week = any(study_week(day) == study_week(today) for day in streak.frozen_days)
+    topics_total, topics_done = main.count_subject_topics(session, subjects)
 
     return StudyMotivationSchema(
         today=today,
@@ -244,12 +261,21 @@ def get_study_motivation(request: Request, session: Session = Depends(get_sessio
         studied_today=today in studied,
         reading_parts_today=parts_today,
         daily_reading_goal=goal,
-        daily_reading_goal_unit=goal_unit,
+        daily_reading_goal_unit="topics",
         topics_completed_today=topics_today,
-        goal_met_today=bool(goal and goal_progress >= goal),
+        goal_met_today=bool(goal and topics_today >= goal),
         exams=build_exam_countdowns(session, subjects, today),
         subjects=[
-            StudyMotivationSubjectSchema(id=subject.id or 0, name=subject.name, exam_date=subject.exam_date)
+            StudyMotivationSubjectSchema(
+                id=subject.id or 0,
+                name=subject.name,
+                exam_date=subject.exam_date,
+                last_used_at=subject.last_used_at,
+                study_tab=main.curriculum_study_tab(subject),
+                discipline_id=subject.discipline_id,
+                topics_total=topics_total.get(subject.id or 0, 0),
+                topics_done=topics_done.get(subject.id or 0, 0),
+            )
             for subject in subjects
         ],
         heatmap=build_study_heatmap(
@@ -465,6 +491,27 @@ def upsert_study_day(
     )
 
 
+def _last_used_subject(request: Request, session: Session, child_id: int) -> ProgrammingSubject | None:
+    """The subject opened last, even after a lesson or a practice run moved the bookmark."""
+    tracks = [track for track, module in (("programming", "coding"), ("general", "diverse"))
+              if _account_module_enabled(request, session, module)]
+    return session.exec(
+        select(ProgrammingSubject).where(
+            ProgrammingSubject.child_id == child_id,
+            ProgrammingSubject.track.in_(tracks),
+            ProgrammingSubject.last_used_at.is_not(None),
+        ).order_by(ProgrammingSubject.last_used_at.desc(), ProgrammingSubject.id.desc())
+    ).first()
+
+
+def _subject_resume(session: Session, child_id: int, subject: ProgrammingSubject) -> StudyResumeSchema:
+    result, _, _ = _coding_resume(
+        session, child_id=child_id, kind="coding_subject",
+        context={"subject_id": subject.id}, updated_at=subject.last_used_at,
+    )
+    return result
+
+
 @router.get("/api/study/resume", response_model=StudyResumeSchema)
 def read_study_resume(
     request: Request,
@@ -473,34 +520,33 @@ def read_study_resume(
 ) -> StudyResumeSchema:
     main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
+    child_id = child.id or 0
+    subject = _last_used_subject(request, session, child_id)
     if scope == "curriculum":
-        # Keep the last discipline available even after a language lesson or
-        # guided session replaces the global bookmark. This lookup writes nothing.
-        tracks = [track for track, module in (("programming", "coding"), ("general", "diverse"))
-                  if _account_module_enabled(request, session, module)]
-        subject = session.exec(
-            select(ProgrammingSubject).where(
-                ProgrammingSubject.child_id == child.id,
-                ProgrammingSubject.track.in_(tracks),
-                ProgrammingSubject.last_used_at.is_not(None),
-            ).order_by(ProgrammingSubject.last_used_at.desc(), ProgrammingSubject.id.desc())
-        ).first()
-        if subject is None:
-            return StudyResumeSchema()
-        result, _, _ = _coding_resume(
-            session, child_id=child.id or 0, kind="coding_subject",
-            context={"subject_id": subject.id}, updated_at=subject.last_used_at,
+        # This lookup writes nothing.
+        return _subject_resume(session, child_id, subject) if subject else StudyResumeSchema()
+    # Read before the commit below, which expires what was loaded.
+    last_subject = None
+    if subject is not None:
+        totals, done = main.count_subject_topics(session, [subject])
+        last_subject = StudyLastSubjectSchema(
+            id=subject.id or 0,
+            name=subject.name,
+            href=_subject_resume(session, child_id, subject).href,
+            topics_total=totals.get(subject.id or 0, 0),
+            topics_done=done.get(subject.id or 0, 0),
         )
-        return result
-    record = get_study_resume(session, child.id or 0)
+    record = get_study_resume(session, child_id)
     if record is None:
-        return _active_session_resume(session, child.id or 0)
-    result, normalized_kind, normalized_context = resolve_study_resume(session, child, record)
-    if record.kind != normalized_kind or record.context != normalized_context:
-        record.kind = normalized_kind
-        record.context = normalized_context
-        session.add(record)
-        session.commit()
+        result = _active_session_resume(session, child_id)
+    else:
+        result, normalized_kind, normalized_context = resolve_study_resume(session, child, record)
+        if record.kind != normalized_kind or record.context != normalized_context:
+            record.kind = normalized_kind
+            record.context = normalized_context
+            session.add(record)
+            session.commit()
+    result.last_subject = last_subject
     return result
 
 

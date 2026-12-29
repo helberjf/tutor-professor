@@ -1,6 +1,7 @@
 import { ACCOUNT_EN } from './account';
 import { CODING_EN } from './coding';
 import { COMMON_EN } from './common';
+import { HOME_EN } from './home';
 import { STUDY_EN } from './study';
 import { STUDY_LOG_EN } from './study-log';
 import { OBJECTIVES_EN } from './objectives';
@@ -17,6 +18,7 @@ import { PUBLIC_EN } from './public';
 export const EN_DICTIONARY: Record<string, string> = {
   ...COMMON_EN,
   ...ACCOUNT_EN,
+  ...HOME_EN,
   ...STUDY_EN,
   ...STUDY_LOG_EN,
   ...CODING_EN,

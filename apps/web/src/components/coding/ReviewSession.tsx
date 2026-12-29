@@ -40,10 +40,10 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
   // Build multiple-choice options once (stable)
   const [choiceOptions] = useState(() =>
     cards.map((c) => {
-      const correctAns = c.back.slice(0, 120);
+      const correctAns = c.back;
       const others = cards
         .filter((o) => o.flashcard_id !== c.flashcard_id)
-        .map((o) => o.back.slice(0, 120))
+        .map((o) => o.back)
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
       return [correctAns, ...others].sort(() => Math.random() - 0.5);
@@ -76,7 +76,7 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
   // Multiple choice: record the attempt, then keep the card on screen with
   // right/wrong feedback until the person moves on.
   async function handleChoice(option: string) {
-    await submitRating(option === card.back.slice(0, 120) ? 'knew' : 'unknown', option);
+    await submitRating(option === card.back ? 'knew' : 'unknown', option);
   }
 
   if (finished) {
@@ -106,7 +106,7 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
 
   if (!card) return null;
 
-  const correctChoice = card.back.slice(0, 120);
+  const correctChoice = card.back;
   const choiceCorrect = state.selected === correctChoice;
 
   return (
@@ -124,13 +124,14 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`px-4 py-2 text-xs font-black transition ${mode === m ? 'bg-primary-dark text-white' : 'bg-white text-slate-500 hover:bg-slate-50'}`}
+                aria-pressed={mode === m}
+                className={`min-h-11 px-4 text-sm font-black transition ${mode === m ? 'bg-primary-dark text-white' : 'bg-white text-slate-500 hover:bg-slate-50'}`}
               >
-                {m === 'flip' ? 'Flip' : 'Múltipla'}
+                {m === 'flip' ? t('Virar') : t('Múltipla escolha')}
               </button>
             ))}
           </div>
-          <button type="button" onClick={onClose} className="rounded-xl p-2 text-slate-400 hover:bg-slate-100">
+          <button type="button" onClick={onClose} aria-label={t("Fechar")} className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100">
             <X size={18} />
           </button>
         </div>
@@ -168,7 +169,7 @@ export function ReviewSession({ subjectName, cards, onClose }: Props) {
                 {state.done ? (
                   <NextButton last={index + 1 >= total} onClick={advance} />
                 ) : (
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex gap-3">
                   <button
                     type="button"
                     disabled={submitting}

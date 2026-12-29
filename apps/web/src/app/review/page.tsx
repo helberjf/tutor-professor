@@ -38,7 +38,7 @@ import {
   revealMixedReviewLessonAnswer,
   type ReviewConfidenceValue,
 } from '@/lib/mixed-review-state';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 
 type GenerationMessage = {
   tone: 'success' | 'warning' | 'error';
@@ -559,7 +559,7 @@ export default function ReviewPage() {
                 className="app-button justify-center bg-violet-600 hover:bg-violet-700 disabled:opacity-60"
               >
                 {generating ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />}
-                {generating ? t("Criando próxima lição...") : t("Criar próxima lição")}
+                {generating ? t("Criando próxima lição") : t("Criar próxima lição")}
               </button>
             )}
           </div>
@@ -592,7 +592,7 @@ export default function ReviewPage() {
     <main className="min-h-screen px-4 py-6 md:px-8 md:py-10">
       <div className="mx-auto max-w-lg">
         <div className="mb-5 flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-primary-dark"><ArrowLeft size={18} /> {t("Voltar")}</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-dark"><ArrowLeft size={18} /> {t("Voltar")}</Link>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700"><Brain size={12} /> {t("Revisão")}</span>
             <span className="app-tag text-xs">{currentIndex + 1}/{total}</span>
@@ -678,20 +678,20 @@ export default function ReviewPage() {
           </section>
         ) : (
           <section aria-label={t("Revisão de vocabulário")}>
-            <div className="flashcard-scene mb-4" style={{ perspective: '1200px', minHeight: '260px' }}>
+            <div className="flashcard-scene mb-4" style={{ perspective: '1200px' }}>
               <div
-                className="flashcard-inner relative w-full transition-transform duration-500"
+                className="flashcard-inner transition-transform duration-500 motion-reduce:transition-none"
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  minHeight: '260px',
                 }}
               >
                 <div
-                  className="flashcard-face absolute inset-0 flex flex-col rounded-[1.75rem] border-2 border-emerald-200 bg-white p-6 shadow-[0_8px_40px_rgba(0,0,0,0.10)] md:p-8"
+                  inert={flipped}
+                  className="flashcard-face flex min-w-0 flex-col rounded-[1.75rem] border-2 border-emerald-200 bg-white p-4 sm:p-8"
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
                       {t("Frente")}
                     </span>
@@ -701,10 +701,10 @@ export default function ReviewPage() {
                           type="button"
                           key={speed}
                           onClick={(event) => { event.stopPropagation(); setAudioSpeed(speed); }}
-                          className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          className={`min-h-11 min-w-11 rounded-full px-2 text-sm font-bold transition active:scale-95 ${
                             audioSpeed === speed
                               ? 'bg-emerald-700 text-white'
-                              : 'border border-slate-200 text-slate-500 hover:border-emerald-400'
+                              : 'border border-slate-300 text-slate-700 hover:border-emerald-400'
                           }`}
                           aria-pressed={audioSpeed === speed}
                           aria-label={`Velocidade ${speed}x`}
@@ -716,31 +716,33 @@ export default function ReviewPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col items-center justify-center gap-4 py-4">
-                    <p className="text-center text-4xl font-black leading-snug text-slate-800 md:text-5xl">
+                    <p className="max-w-full break-words text-center text-3xl font-black leading-snug text-slate-800 md:text-5xl">
                       {card.word_en}
                     </p>
                     <button
                       type="button"
                       onClick={(event) => { event.stopPropagation(); void playAudio(card.word_en); }}
                       disabled={audioLoading}
-                      className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700 text-white shadow-[0_8px_24px_rgba(34,197,94,0.35)] transition hover:bg-emerald-800 active:scale-95 disabled:opacity-60"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 font-black text-white transition hover:bg-emerald-800 active:scale-95 disabled:opacity-60"
                       aria-label={`Ouvir: ${card.word_en}`}
                     >
-                      {audioLoading ? <Loader2 size={22} className="animate-spin" /> : <Volume2 size={22} />}
+                      {audioLoading ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <Volume2 size={20} aria-hidden />}
+                      {t('Ouvir')}
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleFlip}
-                    className="mt-2 w-full rounded-2xl border-2 border-dashed border-slate-200 py-3 text-sm font-black text-slate-400 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-600"
+                    className="mt-2 min-h-12 w-full rounded-2xl border-2 border-dashed border-slate-300 py-3 text-base font-black text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50 active:scale-[0.98]"
                   >
                     {t("Virar carta ↻")}
                   </button>
                 </div>
 
                 <div
-                  className="flashcard-face absolute inset-0 flex flex-col rounded-[1.75rem] border-2 border-primary/30 bg-white p-6 shadow-[0_8px_40px_rgba(0,0,0,0.10)] md:p-8"
+                  inert={!flipped}
+                  className="flashcard-face flex min-w-0 flex-col rounded-[1.75rem] border-2 border-primary/30 bg-white p-4 sm:p-8"
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
@@ -756,7 +758,7 @@ export default function ReviewPage() {
 
                   <div className="flex flex-1 flex-col items-center justify-center py-4">
                     <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{t("Tradução")}</p>
-                    <p className="mt-2 text-center text-3xl font-black text-slate-800 md:text-4xl">
+                    <p className="mt-2 max-w-full break-words text-center text-3xl font-black text-slate-800 md:text-4xl">
                       {card.word_pt}
                     </p>
                   </div>
@@ -766,7 +768,7 @@ export default function ReviewPage() {
                       <p className="mb-3 text-center text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
                         {t("Como você se saiu?")}
                       </p>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-3">
                         {CONFIDENCE_LEVELS.map((level) => (
                           <button
                             type="button"
@@ -775,8 +777,7 @@ export default function ReviewPage() {
                             disabled={submitting}
                             className={`rounded-2xl border-2 px-3 py-3 text-center font-bold transition active:scale-[.97] hover:scale-[1.02] disabled:opacity-60 ${level.bg} ${level.border} ${level.text}`}
                           >
-                            <span className="block text-xl" aria-hidden="true">{level.emoji}</span>
-                            <span className="mt-0.5 block text-xs">{level.label}</span>
+                            <span className="block text-sm">{level.label}</span>
                           </button>
                         ))}
                       </div>
@@ -807,7 +808,9 @@ export default function ReviewPage() {
         )}
 
         {card.difficulty_score > 0 && (
-          <p className="mt-4 text-center text-xs font-bold text-slate-400">{t("Dificuldade:")} {Math.round(card.difficulty_score * 100)}% · {card.error_count} erros anteriores</p>
+          <p className="mt-4 text-center text-sm font-bold text-slate-600">
+            {t("Dificuldade:")} {Math.round(card.difficulty_score * 100)}% · {tf(card.error_count === 1 ? '{count} erro anterior' : '{count} erros anteriores', { count: card.error_count })}
+          </p>
         )}
         {generationPanel}
       </div>

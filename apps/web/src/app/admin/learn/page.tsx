@@ -518,7 +518,7 @@ function FlashcardsTab() {
           </div>
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">{t("Frente (termo)")}</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t("Frente (termo)")}</label>
               <input
               aria-label={t("O que é um generic?")}
                 value={form.front}
@@ -528,7 +528,7 @@ function FlashcardsTab() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">{t("Verso (resposta)")}</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t("Verso (resposta)")}</label>
               <textarea
                 value={form.back}
                 onChange={(e) => setForm((f) => ({ ...f, back: e.target.value }))}
@@ -538,7 +538,7 @@ function FlashcardsTab() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">{t("Exemplo de código (opcional)")}</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t("Exemplo de código (opcional)")}</label>
               <textarea
                 value={form.code_example ?? ''}
                 onChange={(e) => setForm((f) => ({ ...f, code_example: e.target.value || undefined }))}
@@ -548,7 +548,7 @@ function FlashcardsTab() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">{t("Categoria")}</label>
+              <label className="mb-1 block text-xs font-bold text-slate-700">{t("Categoria")}</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
@@ -568,7 +568,7 @@ function FlashcardsTab() {
             className="app-button mt-4 bg-primary-dark hover:bg-primary-dark"
           >
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-            <span className="ml-2">{saving ? 'Salvando...' : t("Criar flashcard")}</span>
+            <span className="ml-2">{saving ? t('Salvando') : t("Criar flashcard")}</span>
           </button>
         </form>
       )}
@@ -963,7 +963,7 @@ function UsersTab() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-dark px-4 py-2 text-sm font-black text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? <Loader2 size={15} className="animate-spin" /> : <KeyRound size={15} />}
-                {saving ? 'Salvando...' : t("Salvar chave")}
+                {saving ? t('Salvando') : t("Salvar chave")}
               </button>
             </div>
           </article>

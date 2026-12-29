@@ -60,7 +60,7 @@ def start_checkout(
 
     created = mercadopago.create_subscription(
         access_token=access_token(),
-        reason=f"Tutor and Professor - Plano {plan.name}",
+        reason=f"Tutor Professor - Plano {plan.name}",
         amount_cents=plan.price_cents,
         currency=plan.currency,
         payer_email=payer_email,

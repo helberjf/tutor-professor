@@ -1,7 +1,7 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Loader2, WifiOff } from 'lucide-react';
 
 import { ApiError, api, isSessionRejection, subscribeToUserProfileRevalidation, type UserProfile } from '@/lib/api';
@@ -14,12 +14,9 @@ type GateStatus = 'checking' | 'allowed' | 'awaiting_review' | 'redirecting' | '
 export function AuthGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname() || '/';
-  const searchParams = useSearchParams();
-  const currentPath = useMemo(() => {
-    const query = searchParams.toString();
-    return query ? `${pathname}?${query}` : pathname;
-  }, [pathname, searchParams]);
-  const requiresAuth = isPrivateAppPath(currentPath);
+  // Only the path decides. Reading the query with useSearchParams would keep
+  // every page out of the prerendered HTML and show an empty screen first.
+  const requiresAuth = isPrivateAppPath(pathname);
   const [status, setStatus] = useState<GateStatus>(requiresAuth ? 'checking' : 'allowed');
   const [user, setUser] = useState<UserProfile | null>(null);
   const [recheckCount, setRecheckCount] = useState(0);
@@ -41,7 +38,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     };
     const sendToLogin = () => {
       setStatus('redirecting');
-      router.replace(`/login?next=${encodeURIComponent(currentPath + window.location.hash)}`);
+      router.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search + window.location.hash)}`);
     };
 
     // getUserMe responde com o perfil da última visita quando existe um, e a
@@ -77,7 +74,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
       cancelled = true;
       unsubscribe();
     };
-  }, [currentPath, recheckCount, requiresAuth, router]);
+  }, [pathname, recheckCount, requiresAuth, router]);
 
   if (!requiresAuth || status === 'allowed') {
     return <>{children}</>;

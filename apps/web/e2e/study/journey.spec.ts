@@ -2,9 +2,9 @@ import { test, expect, signIn } from '../fixtures/test';
 
 /**
  * The whole motivation loop as a learner walks it, in the order a recording
- * would capture: pick a daily goal and an exam date on the home page, read in
- * the lesson until the goal is met, run a focus pomodoro with a goal and a
- * parked thought, and see all of it come back on the home page.
+ * would capture: pick a daily goal and an exam date in Meu progresso, finish
+ * a lesson and meet the goal, run a focus pomodoro with a goal and a parked
+ * thought, and see all of it come back in Meu progresso and on the home.
  */
 for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
   test(`jornada de estudo: meta, prova, leitura e foco em ${viewport.width}px`, async ({ page, account, api }) => {
@@ -28,12 +28,12 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     })).ok()).toBeTruthy();
 
     await signIn(page, account);
-    await page.goto('/');
+    await page.goto('/dashboard');
     await expect(page.getByText('Seu ritmo de estudo', { exact: true })).toBeVisible();
 
-    // 1. Daily reading goal: 3 parts.
-    await page.getByRole('button', { name: '3', exact: true }).click();
-    await expect(page.getByText('Faltam 3 partes. Cada “Próximo” na leitura conta.')).toBeVisible();
+    // 1. Daily goal: 1 topic.
+    await page.getByRole('button', { name: '1', exact: true }).click();
+    await expect(page.getByText('Falta 1 tópico para a meta de hoje.')).toBeVisible();
 
     // 2. Exam date three weeks ahead: the countdown and the readiness card appear.
     await page.getByRole('button', { name: 'Definir data da prova' }).click();
@@ -46,18 +46,18 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(page.getByText('Prontidão: DVA-C02 E2E', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /IAM para desenvolvedores/ })).toBeVisible();
 
-    // 3. Reading: each "Próximo" counts one part; the third one meets the goal.
+    // 3. Reading: turning pages does not count, finishing the lesson does.
     await page.getByRole('link', { name: /IAM para desenvolvedores/ }).click();
     await page.getByRole('button', { name: 'Iniciar estudo', exact: true }).click();
     const reader = page.getByRole('dialog', { name: 'IAM para desenvolvedores' });
     const badge = reader.getByRole('status').filter({ visible: true });
-    await expect(badge).toHaveText('Meta do dia: 0/3');
+    await expect(badge).toHaveText('Meta do dia: 0/1 tópico');
     for (const next of ['Avaliação', 'Condições', 'Menor privilégio']) {
       await reader.getByRole('button', { name: 'Próxima etapa do estudo', exact: true }).click();
       await expect(reader.getByRole('heading', { name: next, exact: true })).toBeVisible();
     }
-    await expect(badge).toHaveText('Meta do dia batida! 🎉');
-    await reader.getByRole('button', { name: 'Fechar estudo' }).click();
+    await expect(badge).toHaveText('Meta do dia: 0/1 tópico');
+    await reader.getByRole('button', { name: 'Próxima etapa do estudo', exact: true }).click();
     await expect(reader).toHaveCount(0);
 
     // 4. A focus pomodoro with a goal and one parked thought.
@@ -85,13 +85,25 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await review.getByRole('button', { name: 'Sim', exact: true }).click();
     await expect(review).toHaveCount(0);
 
-    // 5. Back on the home page, everything that happened today shows up.
+    // 5. The home celebrates it: how much of the subject, the streak and the goal.
     await page.reload();
+    await expect(page.getByRole('heading', { level: 2, name: 'Você já estudou 33% de DVA-C02 E2E.' })).toBeVisible();
+    await expect(page.getByText('Meta de hoje batida. Sua evolução continua!')).toBeVisible();
+    await expect(page.getByText('1 dia seguido', { exact: true })).toBeVisible();
+
+    // 6. And Meu progresso keeps the details.
+    await page.goto('/dashboard');
     await expect(page.getByText('Meta batida! O dia já conta para a sequência.')).toBeVisible();
     await expect(page.getByText(/Foco: 1 de 1 objetivos cumpridos/)).toBeVisible();
     await expect(page.getByText('1 dia estudado', { exact: true })).toBeVisible();
     await expect(page.getByText('Folga da semana disponível: faltar um dia não quebra a sequência.')).toBeVisible();
-    const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
-    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width + 1);
+    // Names what is too wide instead of only saying that something is.
+    const wide = await page.evaluate(() => {
+      const limit = document.documentElement.clientWidth + 1;
+      if (document.documentElement.scrollWidth <= limit) return [];
+      return [...document.querySelectorAll<HTMLElement>('main *')].filter(element => element.getBoundingClientRect().right > limit)
+        .map(element => `${element.tagName} .${element.className} "${element.innerText?.slice(0, 40)}"`);
+    });
+    expect(wide).toEqual([]);
   });
 }

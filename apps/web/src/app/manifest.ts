@@ -9,7 +9,7 @@ import type { MetadataRoute } from 'next';
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Tutor and Professor',
+    name: 'Tutor Professor',
     short_name: 'Tutor',
     description:
       'Lições, revisão espaçada e estudo guiado para quem quiser aprender.',
@@ -19,8 +19,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait-primary',
-    background_color: '#F8FAFC',
-    theme_color: '#0EA5E9',
+    background_color: '#0F172A',
+    theme_color: '#0F172A',
     categories: ['education', 'productivity'],
     icons: [
       {

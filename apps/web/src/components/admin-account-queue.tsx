@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Coins, KeyRound, Loader2, RotateCcw, ShieldCheck, ShieldX, Trash2, X } from 'lucide-react';
 
@@ -29,6 +30,7 @@ function formatDate(value: string) {
 
 export function AdminAccountQueue() {
   const [users, setUsers] = useState<AdminUser[]>([]);
+  const { ask } = useConfirm();
   const [filter, setFilter] = useState<AccountStatus | 'all'>('pending');
   const [loading, setLoading] = useState(true);
   const [busyUserId, setBusyUserId] = useState<number | null>(null);
@@ -157,9 +159,12 @@ export function AdminAccountQueue() {
   }
 
   async function deleteUser(user: AdminUser) {
-    const confirmed = window.confirm(
-      `Apagar permanentemente a conta ${user.email}?\n\nEsta ação remove perfis de estudante, estudos, sessões e todos os dados relacionados. Não pode ser desfeita.`,
-    );
+    const confirmed = await ask({
+      title: t('Apagar esta conta para sempre?'),
+      message: `${user.email}\n\n${t('Esta ação remove perfis de estudante, estudos, sessões e todos os dados relacionados. Não pode ser desfeita.')}`,
+      confirmLabel: t('Apagar conta'),
+      danger: true,
+    });
     if (!confirmed) return;
 
     setBusyUserId(user.id);

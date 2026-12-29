@@ -111,8 +111,8 @@ test('responder em duas abas repõe as questões uma única vez', async ({ page,
 test('o progresso soma as palavras e os temas das lições concluídas', async ({ page, createAccount }) => {
   const account = await createAccount({ completed_lessons: 12 });
   await signIn(page, account);
-  await page.goto(WEB_URL);
+  await page.goto(`${WEB_URL}/dashboard`);
   const progress = page.getByRole('region', { name: 'Progresso do aluno' });
-  await expect(progress).toContainText(/24\s*Tópicos/);
-  await expect(progress).toContainText(/12\s*Temas/);
+  await expect(progress).toContainText('24 palavras aprendidas');
+  await expect(progress).toContainText('12 temas concluídos');
 });

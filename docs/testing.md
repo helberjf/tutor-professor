@@ -30,6 +30,12 @@ pnpm test:e2e:fuzz
   aumenta o número de passos. Usa o site compilado (`E2E_COMPILED=1`, que também serve para
   o `pnpm test:e2e` normal) e leva cerca de 14 minutos. Com pouca memória livre o Chromium
   para de 10 a 20 segundos sozinho; o teste espera e tenta abrir a página mais uma vez.
+- **Sobreposição:** `e2e/navigation/overlap.spec.ts` rola cada tela no celular e no computador e
+  acusa controle em cima de outro ou que nunca fica livre para o toque.
+
+O site compilado precisa da fonte Inter no build, e a proteção de rede dos testes recusa o Google.
+Aponte `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` para um arquivo `.cjs` que associe a URL da fonte ao CSS
+com arquivos locais. Com a fonte real a largura dos textos é a mesma da produção.
 
 Um travamento da API vira teste em `scripts/test_fuzz_regressions.py`; um das telas, em
 `apps/web/e2e/resilience`.

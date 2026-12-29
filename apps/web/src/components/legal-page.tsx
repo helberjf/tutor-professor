@@ -7,7 +7,7 @@ import { LEGAL_ADDRESS, LEGAL_DETAILS_READY, LEGAL_DOCUMENT, LEGAL_NAME, SUPPORT
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
     <main className="min-h-screen px-3 py-6 sm:px-5 md:py-10">
-      <article className="app-surface mx-auto max-w-3xl p-5 text-base font-medium leading-7 text-slate-700 sm:p-8 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-black [&_h2]:text-slate-800 [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
+      <article className="app-surface mx-auto max-w-3xl p-5 text-base font-medium leading-7 text-slate-700 sm:p-8 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-black [&_h2]:text-[color:var(--text-strong)] [&_h3]:mt-6 [&_h3]:font-black [&_h3]:text-[color:var(--text-strong)] [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
         <h1 className="text-3xl font-black text-slate-800">{title}</h1>
         <p className="text-sm font-bold text-slate-500">Atualizado em {updated}</p>
         {LEGAL_DETAILS_READY ? (

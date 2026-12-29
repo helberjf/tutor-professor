@@ -316,6 +316,7 @@ function GenerateForm({ onClose, onBookComplete, targetLanguage }: GenerateFormP
             <button
               type="submit"
               disabled={!bookContext.trim()}
+              title={bookContext.trim() ? undefined : t('Escreva sobre o que será o livro.')}
               className="flex w-full items-center justify-center gap-3 rounded-2xl bg-primary-dark py-4 text-base font-black text-white shadow-[0_8px_24px_rgba(14,165,233,0.3)] transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Sparkles size={20} />

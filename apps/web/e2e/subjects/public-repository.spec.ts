@@ -22,11 +22,11 @@ test('publicar, copiar com outra conta, denunciar e moderar', async ({ page, bro
   const author = await createAccount({ seed_discipline: true });
   await signIn(page, author);
   await page.goto('/study?tab=diverse');
-  page.on('dialog', (dialog) => void dialog.accept());
   const toggle = page.getByRole('button', { name: 'Privada. Deixar pública' });
   await expect(page.getByText('Folhas').first()).toBeVisible();
   const before = await page.evaluate(() => window.scrollY);
   await toggle.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Deixar pública', exact: true }).click();
   await expect(page.getByText('Publicada no repositório.')).toBeVisible();
   expect(await page.evaluate(() => window.scrollY), 'publicar não move a tela').toBeLessThanOrEqual(before);
   await page.evaluate(() => window.scrollTo(0, 0));

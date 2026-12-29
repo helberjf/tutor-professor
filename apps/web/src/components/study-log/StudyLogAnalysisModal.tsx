@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
@@ -246,6 +247,7 @@ export function StudyLogAnalysisModal({
   const [statsError, setStatsError] = useState('');
   const [analyses, setAnalyses] = useState<StudyLogAnalysisItem[] | null>(null);
   const [analysis, setAnalysis] = useState<StudyLogAnalysis | null>(null);
+  const { ask } = useConfirm();
   const [writing, setWriting] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
@@ -369,7 +371,7 @@ export function StudyLogAnalysisModal({
   }
 
   async function remove() {
-    if (!analysis || !window.confirm(t("Excluir esta análise? Dá para gerar outra depois."))) return;
+    if (!analysis || !(await ask({ title: t('Excluir esta análise?'), message: t('Dá para gerar outra depois.'), confirmLabel: t('Excluir'), danger: true }))) return;
     try {
       await api.deleteStudyLogAnalysis(analysis.id);
       setAnalyses((current) => (current ?? []).filter((item) => item.id !== analysis.id));

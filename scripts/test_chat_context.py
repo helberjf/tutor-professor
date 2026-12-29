@@ -70,6 +70,24 @@ class ChatContextTests(unittest.TestCase):
         self.assertIn("francês", response)
         self.assertNotIn("inglês", response)
 
+    def test_suggested_question_is_answered_without_a_lesson(self):
+        self.assertIn("é rouge", self.reply("Como se diz vermelho em francês?", language="French"))
+        self.assertIn("é bleu", self.reply("azul em francês"))
+        self.assertIn("é grün", self.reply("Como se diz verde em alemão?", language="German"))
+
+    def test_colour_practice_lists_colours(self):
+        response = self.reply("Podemos praticar cores?", language="Spanish")
+        self.assertIn("azul é azul", response)
+        self.assertIn("vermelho é rojo", response)
+
+    def test_meaning_of_an_everyday_word(self):
+        self.assertIn("significa vermelho", self.reply("O que significa rouge?", language="French"))
+
+    def test_unknown_translation_is_honest(self):
+        response = self.reply("Como se diz fotossíntese em francês?", language="French")
+        self.assertIn("Ainda não sei dizer", response)
+        self.assertNotIn("qual palavra ou frase", response)
+
     def test_other_profile_content_is_not_used(self):
         self.assertNotIn("private-secret", self.reply("O que significa segredo?"))
 

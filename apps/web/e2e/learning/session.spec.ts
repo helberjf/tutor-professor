@@ -5,7 +5,7 @@ import { test, expect, signIn } from '../fixtures/test';
 test('estudante revela significado, avança e retoma o próximo cartão após recarregar', async ({ page, account, api }) => {
   await signIn(page, account);
   await page.goto('/session');
-  const progress = page.getByRole('progressbar', { name: 'Progresso da sessão' });
+  const progress = page.getByRole('progressbar', { name: 'Progresso do treino' });
   await expect(progress).toHaveAttribute('aria-valuenow', '0');
   await page.getByRole('button', { name: 'Ver o significado', exact: true }).click();
   await expect(page.getByText('Bom dia', { exact: true })).toBeVisible();

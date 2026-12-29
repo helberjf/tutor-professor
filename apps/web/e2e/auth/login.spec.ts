@@ -65,3 +65,17 @@ test('token de recuperação inválido é recusado pela API real', async ({ requ
   });
   expect(response.status()).toBe(400);
 });
+
+test('e-mail incompleto é apontado ao lado do campo, sem chamar o servidor', async ({ page }) => {
+  let calls = 0;
+  page.on('request', request => { if (request.url().endsWith('/api/auth/login')) calls++; });
+  await page.goto('/login');
+  const email = page.getByLabel('E-mail', { exact: true });
+  await email.fill('pessoa@');
+  await page.getByLabel('Senha', { exact: true }).fill('E2e!Synthetic123');
+  await expect(email).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#email-problem')).toBeVisible();
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(email).toBeFocused();
+  expect(calls).toBe(0);
+});

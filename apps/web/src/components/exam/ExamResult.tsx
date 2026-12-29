@@ -5,7 +5,7 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 
 import { formatClock } from '@/components/questions/use-countdown';
 import type { ExamAttemptResult } from '@/lib/api';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 import { ExamGenerationForm } from './ExamGenerationForm';
 
 /**
@@ -18,6 +18,7 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
   const percent = attempt.score_percent ?? 0;
   const passed = attempt.passed ?? false;
   const missed = review.filter((item) => !item.correct);
+  const blank = missed.filter((item) => item.selected_options.length === 0).length;
   const domains = Object.entries(attempt.domain_breakdown ?? {});
   // A single "Geral" bucket says nothing the headline has not already said.
   const showDomains = domains.length > 1;
@@ -32,25 +33,30 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
       <div className="flex min-h-[100dvh] w-full max-w-3xl flex-col dialog-sheet text-slate-900 shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:rounded-3xl">
         <main className="flex-1 overflow-y-auto px-5 pb-8 pt-[calc(2rem_+_env(safe-area-inset-top))] sm:px-8 sm:pt-8">
           <section className="text-center">
-            <p className="text-xs font-black uppercase tracking-widest text-slate-400">{exam.name}</p>
+            <p className="text-sm font-bold text-slate-600">{exam.name}</p>
             <p className="mt-2 text-sm font-bold text-indigo-700">{t(attempt.mode === 'competition' ? 'Prova estilo concurso' : 'Prova normal')}</p>
             <p
               id="exam-result-title"
-              className={`mt-3 text-6xl font-black tabular-nums ${passed ? 'text-emerald-600' : 'text-amber-600'}`}
+              className={`mt-3 text-6xl font-black tabular-nums ${passed ? 'text-emerald-700' : 'text-amber-700'}`}
             >
               {percent}%
             </p>
             <p className="mt-2 text-lg font-black text-slate-700">
-              {attempt.correct_count} de {attempt.question_count} corretas
+              {tf('{correct} de {total} corretas', { correct: attempt.correct_count, total: attempt.question_count })}
             </p>
+            {blank > 0 && (
+              <p className="mt-1 text-sm font-semibold text-slate-600">
+                {blank === 1 ? t('1 em branco, contada como erro') : tf('{count} em branco, contadas como erro', { count: blank })}
+              </p>
+            )}
             <p className={`mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black ${
               passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
             }`}
             >
               {passed ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
               {passed
-                ? `Acima da meta de ${exam.passing_percent}%`
-                : `Abaixo da meta de ${exam.passing_percent}%`}
+                ? tf('Atingiu a meta de {percent}%', { percent: exam.passing_percent })
+                : tf('Abaixo da meta de {percent}%', { percent: exam.passing_percent })}
             </p>
             {attempt.duration_seconds !== null && (
               <p className="mt-3 text-sm font-bold text-slate-500">
@@ -63,7 +69,7 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
 
           {showDomains && (
             <section className="mt-8">
-              <h3 className="text-sm font-black uppercase tracking-widest text-slate-400">{t("Por assunto")}</h3>
+              <h3 className="text-base font-black text-slate-800">{t("Por assunto")}</h3>
               <div className="mt-3 space-y-3">
                 {domains.map(([name, counts]) => {
                   const domainPercent = counts.total > 0 ? Math.round((counts.correct / counts.total) * 100) : 0;
@@ -95,23 +101,23 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
                 onClick={() => setShowReview((value) => !value)}
                 className="w-full rounded-2xl border-2 border-slate-200 px-4 py-3 text-sm font-black text-slate-700 hover:bg-slate-50"
               >
-                {showReview ? 'Ocultar' : `Revisar as ${missed.length} que errei`}
+                {showReview ? t('Ocultar') : missed.length === 1 ? t('Revisar a que errei') : tf('Revisar as {count} que errei', { count: missed.length })}
               </button>
 
               {showReview && (
                 <div className="mt-4 space-y-4">
                   {missed.map((item) => (
                     <article key={item.question.id} className="rounded-2xl border-2 border-slate-100 p-4">
-                      <p className="text-xs font-black uppercase tracking-widest text-slate-400">
+                      <p className="text-sm font-bold text-slate-600">
                         {item.question.domain}
                       </p>
-                      <p className="mt-2 font-black text-slate-800">{item.question.question}</p>
+                      <p className="mt-2 whitespace-pre-line break-words font-bold text-slate-800">{item.question.question}</p>
                       {item.selected_options.length > 0 ? (
                         <p className="mt-3 text-sm font-bold text-rose-600">
                           {t("Você marcou:")} {item.selected_options.join(' · ')}
                         </p>
                       ) : (
-                        <p className="mt-3 text-sm font-bold text-slate-400">{t("Você deixou em branco.")}</p>
+                        <p className="mt-3 text-sm font-bold text-rose-700">{t("Você deixou em branco.")}</p>
                       )}
                       <p className="mt-1 text-sm font-bold text-emerald-700">
                         {t("Correta:")} {item.question.correct_options.join(' · ')}
@@ -124,7 +130,7 @@ export function ExamResult({ result, onClose }: { result: ExamAttemptResult; onC
                           href={item.question.reference_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-block text-sm font-black text-indigo-600 hover:underline"
+                          className="mt-2 inline-flex min-h-11 items-center text-sm font-black text-indigo-700 underline"
                         >
                           {t("Ver documentação")}
                         </a>

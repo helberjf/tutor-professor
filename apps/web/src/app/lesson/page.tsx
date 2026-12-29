@@ -448,7 +448,7 @@ function LessonPageContent() {
                 className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary-dark px-6 py-4 text-lg font-black text-white shadow-[0_12px_30px_rgba(14,165,233,0.35)] transition hover:scale-105 hover:bg-primary-dark disabled:opacity-70 sm:w-auto sm:px-10 sm:py-5 sm:text-xl"
               >
                 {generatingNew ? <Loader2 className="animate-spin" size={24} /> : <Sparkles size={24} />}
-                {generatingNew ? 'Gerando...' : t("Gerar nova lição com IA")}
+                {generatingNew ? t('Gerando') : t("Gerar nova lição com IA")}
               </button>
               <Link href="/review" className="rounded-full border-2 border-slate-200 px-8 py-4 text-base font-bold text-slate-600 transition hover:border-primary hover:text-primary">
                 {t("Praticar revisão das frases")}
@@ -871,7 +871,7 @@ function LessonPageContent() {
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-black text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {lessonQuestionGenerating ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />}
-                    {lessonQuestionGenerating ? t("Criando 5 questões...") : t("Criar 5 novas questões")}
+                    {lessonQuestionGenerating ? t("Criando 5 questões") : t("Criar 5 novas questões")}
                   </button>
                 </div>
               </form>
@@ -945,7 +945,7 @@ function LessonPageContent() {
             >
               {isLastPhrase
                 ? savingLesson
-                  ? 'Salvando...'
+                  ? t('Salvando')
                   : t("Finalizar lição")
                 : t("Próxima frase")}
               <ChevronRight size={22} />

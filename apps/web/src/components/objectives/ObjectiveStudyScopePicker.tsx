@@ -86,11 +86,11 @@ export function ObjectiveStudyScopePicker({ value, onChange, savedScope, disable
                 <p role="status" aria-live="polite" className="text-xs font-semibold text-[var(--text)]">{tf('{count} tópicos ou assuntos selecionados', { count: value.target_keys.length })}</p>
                 <div className="flex flex-wrap gap-1">
                   <button type="button" onClick={() => selectTargets(subject, true)} disabled={selectable.length === 0 || allVisibleSelected || value.target_keys.length >= MAX_STUDY_TARGETS}
-                    className="min-h-10 rounded-lg px-2 text-xs font-bold text-[var(--sky)] transition hover:bg-[var(--surface-tint)] disabled:cursor-default disabled:text-[var(--text-muted)]">
+                    className="min-h-11 rounded-lg px-2 text-xs font-bold text-[var(--sky)] transition hover:bg-[var(--surface-tint)] disabled:cursor-default disabled:text-[var(--text-muted)]">
                     {t('Selecionar todos')}
                   </button>
                   <button type="button" onClick={() => { setSelectionLimited(false); onChange({ ...value, target_keys: [] }); }} disabled={value.target_keys.length === 0}
-                    className="min-h-10 rounded-lg px-2 text-xs font-semibold text-[var(--text-muted)] transition hover:bg-[var(--surface-muted)] disabled:opacity-50">
+                    className="min-h-11 rounded-lg px-2 text-xs font-semibold text-[var(--text-muted)] transition hover:bg-[var(--surface-muted)] disabled:opacity-50">
                     {t('Limpar seleção')}
                   </button>
                 </div>

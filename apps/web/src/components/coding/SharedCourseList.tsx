@@ -95,7 +95,7 @@ export function SharedCourseList({
                   className="mb-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-primary-dark px-4 text-sm font-black text-white disabled:opacity-50"
                 >
                   {progress?.group === name && progress.total > 1 ? (
-                    <><Loader2 size={16} className="animate-spin" /> {tf("Adicionando {n} de {total}...", { n: progress.done + 1, total: progress.total })}</>
+                    <><Loader2 size={16} className="animate-spin" /> {tf("Adicionando {n} de {total}", { n: progress.done + 1, total: progress.total })}</>
                   ) : (
                     <><Plus size={16} /> {tf("Adicionar todas ({n})", { n: pending.length })}</>
                   )}

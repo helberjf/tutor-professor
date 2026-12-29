@@ -15,15 +15,12 @@ for (const [width, theme] of [[390, 'dark'], [782, 'dark'], [1440, 'dark'], [782
       label: 'Curso de preparação — tópico com título longo para verificar o uso de toda a largura disponível', updated_at: null,
     } }));
     await page.goto('/');
-    const resume = page.getByRole('link', { name: /Continuar de onde parou/ });
-    await expect(resume).toBeVisible();
-    const heading = page.getByRole('heading', { name: 'Vamos aprender tudo do seu jeito' });
-    const hero = page.locator('main > div > section').filter({ has: heading });
-    if (width < 1024) {
-      const heroBox = await hero.boundingBox();
-      const headingBox = await heading.boundingBox();
-      expect(headingBox!.width).toBeGreaterThan(heroBox!.width * 0.7);
-    }
+    const resume = page.getByRole('main').getByRole('link', { name: /^Continuar de onde parou/ });
+    await expect(resume).toBeInViewport({ ratio: 1 });
+    const panel = await page.locator('[data-home-today]').boundingBox();
+    const button = await resume.boundingBox();
+    expect(button!.width).toBeGreaterThan(panel!.width * 0.8);
+    expect(button!.x + button!.width).toBeLessThanOrEqual(width);
     await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`), fullPage: false });
     await page.goto('/study?tab=coding');
     await expect(page.getByRole('combobox', { name: 'Abrir lista de disciplinas' })).toHaveValue('coding');

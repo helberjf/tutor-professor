@@ -113,7 +113,7 @@ assert.match(
 );
 assert.match(
   read('../src/app/page.tsx'),
-  /href=\{cardHref\('\/objectives'\)\}/,
+  /href: cardHref\('\/objectives'\), title: t\('Objetivos'\)/,
   'the home screen should offer the objectives card',
 );
 

@@ -66,7 +66,7 @@ export function ObjectiveStudyAnalysisPanel({ objective, onChanged }: { objectiv
             </>
           ) : <p className="mt-1 text-xs leading-5 text-slate-500">{t('Vincule uma disciplina e tópicos para analisar seus estudos em relação ao objetivo.')}</p>}
         </div>
-        <button type="button" onClick={editScope} disabled={!!busy || editing} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-bold text-sky-800 hover:bg-sky-100 disabled:opacity-50">
+        <button type="button" onClick={editScope} disabled={!!busy || editing} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-bold text-sky-800 hover:bg-sky-100 disabled:opacity-50">
           <Pencil size={14} />{scope ? t('Editar tópicos') : t('Vincular estudos')}
         </button>
       </div>
@@ -132,7 +132,7 @@ export function ObjectiveStudyAnalysisPanel({ objective, onChanged }: { objectiv
           ) : options && !options.ai_available && !canResumeWithoutCredit ? <p className="text-xs leading-5 text-slate-500">{t(studyAiUnavailableMessage(options.ai_unavailable_reason))}</p> : null}
           <button type="button" onClick={() => void analyze()} disabled={!canAnalyze} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 text-sm font-bold text-white hover:bg-sky-800 disabled:opacity-50">
             {busy === 'analyze' ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-            {busy === 'analyze' ? t('Analisando estudos...') : pendingAnalysis ? t('Continuar análise') : analysis ? t('Atualizar análise') : t('Analisar objetivo')}
+            {busy === 'analyze' ? t('Analisando estudos') : pendingAnalysis ? t('Continuar análise') : analysis ? t('Atualizar análise') : t('Analisar objetivo')}
           </button>
           {busy === 'analyze' ? <ObjectiveAnalysisProgress progress={analysisProgress} /> : null}
           {!analysis ? <p className="text-xs leading-5 text-slate-500">{t('A IA compara o objetivo com os estudos registrados nos tópicos escolhidos.')}</p> : null}

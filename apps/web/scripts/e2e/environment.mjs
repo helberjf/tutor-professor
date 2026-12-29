@@ -109,6 +109,10 @@ export async function startEnvironment({ onStop = async () => {} } = {}) {
     const compiled = process.env.E2E_COMPILED === '1';
     if (compiled) {
       webEnv.NODE_ENV = 'production';
+      // The build normally downloads Inter and the network guard refuses it. A local
+      // file with the answer (see docs/testing.md) keeps the build offline.
+      const fonts = process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES;
+      if (fonts) webEnv.NEXT_FONT_GOOGLE_MOCKED_RESPONSES = resolve(fonts);
       const build = spawnSync(process.execPath, [next, 'build', stagedWeb], {
         cwd: stagedWeb, env: { ...webEnv, SKIP_BUILD_CHECKS: '1' }, stdio: 'inherit', windowsHide: true,
       });

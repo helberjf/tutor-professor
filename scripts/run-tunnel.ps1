@@ -112,7 +112,7 @@ Set-Location $RepoRoot
 Reset-RuntimeFiles
 
 Write-Host ''
-Write-Host 'Tutor and Professor Tunnel'
+Write-Host 'Tutor Professor Tunnel'
 Write-Host 'Forwarding: http://127.0.0.1:8001'
 Write-Host 'Note: this tunnel exposes the backend API. It should not point to the frontend on http://localhost:3000.'
 Write-Host "Tunnel URL file: $TunnelUrlFile"

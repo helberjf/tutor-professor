@@ -63,11 +63,11 @@ export default function ExamsPage() {
               <ClipboardList size={24} />
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t("Modo independente")}</p>
+              <p className="text-sm font-bold text-slate-600">{t("Modo independente")}</p>
               <h1 className="mt-1 text-2xl font-black text-slate-800 sm:text-3xl md:text-4xl">{t("Simulados")}</h1>
             </div>
           </div>
-          <p className="mt-4 max-w-3xl text-sm font-medium leading-7 text-slate-500 md:text-base">
+          <p className="mt-4 max-w-3xl text-sm font-medium leading-7 text-slate-600 md:text-base">
             {t("Abra uma prova quando quiser medir progresso. Este modo não depende de concluir lição, questões ou revisão antes.")}
           </p>
         </section>

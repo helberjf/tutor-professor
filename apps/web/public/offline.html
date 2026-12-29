@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Sem conexao - Tutor and Professor</title>
+    <title>Sem conexão - Tutor Professor</title>
     <!--
       Pagina estatica de proposito: e a ultima coisa que o service worker tem
       para mostrar quando a rede caiu, entao nao pode depender de nenhum
@@ -41,11 +41,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #38bdf8, #6366f1 55%, #34d399);
+        background: #0369a1;
       }
       .badge svg { width: 34px; height: 34px; }
       h1 { margin: 0 0 10px; font-size: 1.55rem; font-weight: 800; }
-      p { margin: 0 0 22px; font-size: 0.95rem; line-height: 1.6; color: #64748b; }
+      p { margin: 0 0 22px; font-size: 0.95rem; line-height: 1.6; color: #475569; }
       button {
         appearance: none;
         border: 0;
@@ -53,13 +53,14 @@
         width: 100%;
         padding: 14px 20px;
         border-radius: 999px;
-        background: #0ea5e9;
+        min-height: 48px;
+        background: #0369a1;
         color: #ffffff;
         font-size: 0.95rem;
         font-weight: 800;
         letter-spacing: 0.02em;
       }
-      button:active { background: #0369a1; }
+      button:active { background: #075985; }
       @media (prefers-color-scheme: dark) {
         body { background: #0f172a; color: #e2e8f0; }
         .card { background: #1e293b; border-color: #334155; }
@@ -75,9 +76,9 @@
           <path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" />
         </svg>
       </div>
-      <h1>Voce esta sem internet</h1>
+      <h1>Você está sem internet</h1>
       <p>
-        O app precisa de conexao para carregar esta tela. Assim que a internet
+        O app precisa de conexão para carregar esta tela. Assim que a internet
         voltar, toque em tentar de novo.
       </p>
       <button type="button" onclick="location.reload()">Tentar de novo</button>

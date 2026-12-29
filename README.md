@@ -1,4 +1,4 @@
-# Tutor and Professor
+# Tutor Professor
 
 **▶ [Try the live demo](https://tutorprofessor.vercel.app/login)**: click **Try the demo**, no sign-up or approval needed.
 

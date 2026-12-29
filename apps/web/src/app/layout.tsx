@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 
 import './globals.css';
+import './home.css';
 import { AuthGate } from '@/components/auth-gate';
+import { ConfirmProvider } from '@/components/confirm-dialog';
 import { CrashRecovery } from '@/components/crash-recovery';
 import { DemoBanner } from '@/components/demo-access';
 import { TermsNotice } from '@/components/terms-notice';
@@ -12,20 +14,22 @@ import { FocusTracker } from '@/components/focus-tracker';
 import { Navbar } from '@/components/navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ThemeScript } from '@/components/theme-script';
+import { DEFAULT_THEME, THEME_BAR_COLORS } from '@/lib/theme';
 import { LocaleProvider } from '@/components/locale-provider';
 import { LocaleScript } from '@/components/locale-script';
 import { SkipLink } from '@/components/skip-link';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
+import { inter } from '@/lib/fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tutorprofessor.vercel.app'),
-  title: 'Tutor and Professor',
-  description: 'Tutor and Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
+  title: 'Tutor Professor',
+  description: 'Tutor Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
   openGraph: {
-    title: 'Tutor and Professor',
-    description: 'Tutor and Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
+    title: 'Tutor Professor',
+    description: 'Tutor Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
     url: 'https://tutorprofessor.vercel.app',
-    siteName: 'Tutor and Professor',
+    siteName: 'Tutor Professor',
     locale: 'pt_BR',
     type: 'website',
     images: [
@@ -33,17 +37,17 @@ export const metadata: Metadata = {
         url: '/icons/icon-512.png',
         width: 512,
         height: 512,
-        alt: 'Tutor and Professor',
+        alt: 'Tutor Professor',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tutor and Professor',
-    description: 'Tutor and Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
+    title: 'Tutor Professor',
+    description: 'Tutor Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.',
     images: ['/icons/icon-512.png'],
   },
-  applicationName: 'Tutor and Professor',
+  applicationName: 'Tutor Professor',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     // What makes "Adicionar a Tela de Início" open without Safari's chrome.
@@ -89,10 +93,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0EA5E9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0F172A' },
-  ],
+  // ThemeProvider changes it for who uses the light theme.
+  themeColor: THEME_BAR_COLORS[DEFAULT_THEME],
 };
 
 export default function RootLayout({
@@ -106,7 +108,7 @@ export default function RootLayout({
     /* lang is the server default here; LocaleScript rewrites it before the
        first paint, from the stored choice or from the system. */
     <html lang="pt-BR" suppressHydrationWarning>
-      <body>
+      <body className={inter.className}>
         {/* React hoists these into <head> on its own. */}
         {apiPreconnectOrigin ? (
           <>
@@ -123,6 +125,7 @@ export default function RootLayout({
         <LocaleProvider>
           <SkipLink />
           <ThemeProvider>
+            <ConfirmProvider>
             <Navbar />
             <Suspense fallback={<div className="pt-16" />}>
               <AuthGate>
@@ -134,6 +137,7 @@ export default function RootLayout({
               </AuthGate>
             </Suspense>
             <PomodoroCorner />
+            </ConfirmProvider>
           </ThemeProvider>
         </LocaleProvider>
       </body>

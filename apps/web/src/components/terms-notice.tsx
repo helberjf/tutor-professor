@@ -3,9 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 
 import { api } from '@/lib/api';
 import { t } from '@/lib/i18n';
+
+// Closing it is not accepting: it comes back on the next visit.
+const CLOSED_KEY = 'tutor-professor:terms-notice-closed';
 
 /** Shown until the account accepts the current terms; studying goes on meanwhile. */
 export function TermsNotice() {
@@ -13,16 +17,18 @@ export function TermsNotice() {
   const [outdated, setOutdated] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [closed, setClosed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+    setClosed(window.sessionStorage.getItem(CLOSED_KEY) === '1');
     api.getUserMe()
       .then((profile) => { if (!cancelled) setOutdated(Boolean(profile.terms_outdated)); })
       .catch(() => { if (!cancelled) setOutdated(false); });
     return () => { cancelled = true; };
   }, [pathname]);
 
-  if (!outdated) return null;
+  if (!outdated || closed) return null;
 
   async function accept() {
     setSaving(true);
@@ -38,24 +44,33 @@ export function TermsNotice() {
     }
   }
 
+  function close() {
+    window.sessionStorage.setItem(CLOSED_KEY, '1');
+    setClosed(true);
+  }
+
   return (
-    <section aria-label={t("Mudança nos termos")} className="border-b border-sky-200 bg-sky-50 px-4 py-3">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center">
-        <p className="flex-1 text-sm font-semibold leading-6 text-sky-900">
-          {t("Os termos mudaram: agora um adulto pode deixar uma disciplina pública. O que você já criou continua privado.")}{' '}
-          <Link href="/termos" className="font-black underline">{t("Termos de uso")}</Link>{' · '}
-          <Link href="/privacidade" className="font-black underline">{t("Política de privacidade")}</Link>
+    <section aria-label={t("Mudança nos termos")} className="terms-notice border-b border-sky-200 bg-sky-50 px-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3">
+        <p className="min-w-0 flex-1 basis-40 py-1 text-sm font-semibold leading-5 text-sky-900">
+          {t("Os termos mudaram.")}{' '}
+          <Link href="/termos" className="inline-flex min-h-11 items-center underline">{t("Ver o que mudou")}</Link>
         </p>
-        <button
-          type="button"
-          disabled={saving}
-          onClick={() => void accept()}
-          className="min-h-11 shrink-0 rounded-xl bg-primary-dark px-4 text-sm font-black text-white disabled:opacity-50"
-        >
-          {t("Li e aceito")}
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => void accept()}
+            className="terms-accept min-h-11 rounded-xl bg-primary-dark px-4 text-sm font-black text-white active:scale-[0.98] disabled:opacity-50"
+          >
+            {t("Li e aceito")}
+          </button>
+          <button type="button" onClick={close} aria-label={t("Fechar aviso")} className="flex h-11 w-11 items-center justify-center rounded-xl text-sky-900 active:scale-[0.98]">
+            <X size={18} aria-hidden />
+          </button>
+        </div>
       </div>
-      {error && <p role="alert" className="mx-auto mt-2 max-w-5xl text-sm font-bold text-rose-700">{error}</p>}
+      {error && <p role="alert" className="mx-auto max-w-6xl pb-2 text-sm font-bold text-rose-700">{error}</p>}
     </section>
   );
 }

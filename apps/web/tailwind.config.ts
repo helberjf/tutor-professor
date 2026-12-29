@@ -35,6 +35,18 @@ const config: Config = {
           blue: "#60A5FA",
         }
       },
+      // Text only: the usual shades are fine as fills, but as letters on white
+      // or on a pastel card they stay under the 4.5:1 that small text needs.
+      textColor: {
+        primary: { DEFAULT: "#0369A1" },
+        slate: { 400: "#56657A", 500: "#4F5D72" },
+        sky: { 500: "#0369A1", 600: "#0369A1" },
+        amber: { 500: "#A14A06", 600: "#A14A06" },
+        emerald: { 500: "#047857", 600: "#047857" },
+        violet: { 400: "#7C3AED", 500: "#6D28D9" },
+        indigo: { 500: "#4F46E5" },
+        rose: { 400: "#BE123C", 500: "#BE123C" },
+      },
       borderRadius: {
         "card": "1.5rem",
       }

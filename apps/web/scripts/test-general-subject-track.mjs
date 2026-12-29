@@ -60,7 +60,8 @@ assert.match(picker, /disciplines\.map\(\(discipline\) => \(\s*<option key=\{dis
 assert.match(picker, /\{codingEnabled \? <option value="coding">/, 'programming is one more entry once its module is on');
 assert.match(picker, /aria-label=\{translate\("Criar nova disciplina"\)\}/, 'the create button remains accessible beside the list');
 assert.match(picker, /<Plus size=\{18\} \/> \{translate\("Nova disciplina"\)\}/, 'the create action has a visible label beside its icon');
-assert.match(studyPage, /label=\{translate\("Outras Disciplinas"\)\}/);
+assert.match(studyPage, /label=\{translate\("Matérias"\)\}/);
+assert.doesNotMatch(studyPage, /Outras Disciplinas/, 'the same place has one name everywhere');
 assert.match(studyPage, /requestCurriculum\('diverse', Number\(value\.slice\('discipline:'\.length\)\)\)/, 'picking a discipline opens it');
 assert.match(studyPage, /function openNewDiscipline\(discipline: StudyDiscipline\) \{[\s\S]*?requestCurriculum\('diverse', discipline\.id\)[\s\S]*?onCreated=\{openNewDiscipline\}/, 'a new discipline opens right away');
 assert.match(studyPage, /discipline=\{activeTab === 'diverse' \? activeDiscipline : null\}/, 'the curriculum shows the discipline on screen');

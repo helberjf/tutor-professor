@@ -378,7 +378,7 @@ export function PracticeQuestionsModal({
               disabled={!revealed || saving}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-700 px-4 py-3 text-sm font-black text-white hover:bg-amber-800 disabled:opacity-40"
             >
-              {saving ? t('Salvando resposta…')
+              {saving ? t('Salvando resposta')
                 : inspecting ? t('Voltar ao resultado')
                 : safeIndex + 1 >= total ? t("Ver resultado") : t("Próxima questão")}
               {!saving && !inspecting && safeIndex + 1 < total && <ChevronRight size={17} />}

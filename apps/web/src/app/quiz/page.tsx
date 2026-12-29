@@ -9,7 +9,7 @@ import { StatusCard } from '@/components/status-card';
 import { ApiError, api, type Quiz, type QuizSubmitResponse } from '@/lib/api';
 import { formatQuestionPrompt } from '@/lib/question-format';
 import { useRequireAuth } from '@/hooks/use-require-auth';
-import { t } from '@/lib/i18n';
+import { t, tf } from '@/lib/i18n';
 
 export default function QuizPage() {
   return (
@@ -37,6 +37,9 @@ function QuizPageContent() {
   const [error, setError] = useState<ApiError | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  // What was answered first on this question: it is what counts, however many
+  // times the student tries again to get it right.
+  const [firstOption, setFirstOption] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, {
     question_number: number;
@@ -65,6 +68,7 @@ function QuizPageContent() {
       setQuiz(data);
       setCurrentIndex(0);
       setSelectedOption(null);
+      setFirstOption(null);
       setScore(0);
       setAnsweredQuestions({});
       setFinished(false);
@@ -87,12 +91,13 @@ function QuizPageContent() {
     }
 
     const question = quiz.questions[currentIndex];
-    const correct = selectedOption === question.correct_option;
+    const counted = firstOption ?? selectedOption;
+    const correct = counted === question.correct_option;
     const nextScore = correct ? score + 1 : score;
     const answer = {
       question_number: currentIndex + 1,
       question: question.question,
-      selected_option: selectedOption,
+      selected_option: counted,
       correct,
     };
     const allAnswers = [...Object.values(answeredQuestions), answer].sort(
@@ -104,6 +109,7 @@ function QuizPageContent() {
     if (currentIndex < quiz.questions.length - 1) {
       setCurrentIndex((value) => value + 1);
       setSelectedOption(null);
+      setFirstOption(null);
       return;
     }
 
@@ -242,8 +248,7 @@ function QuizPageContent() {
             </div>
             <h1 className="mt-5 text-3xl font-black text-slate-800 md:mt-6 md:text-5xl">{t("Quiz completo!")}</h1>
             <p className="mt-4 text-lg text-slate-600 md:text-2xl">
-              {t("Você fez")} <span className="font-black text-slate-800">{score}</span> de{' '}
-              <span className="font-black text-slate-800">{total}</span>.
+              {score === 1 ? tf('Você acertou 1 de {total}.', { total }) : tf('Você acertou {score} de {total}.', { score, total })}
             </p>
             <div className="mt-6 flex justify-center gap-2">
               {Array.from({ length: 3 }, (_, index) => (
@@ -282,11 +287,11 @@ function QuizPageContent() {
     <main className="min-h-screen px-4 py-6 md:px-10 md:py-12">
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 text-base font-bold text-primary-dark hover:text-primary md:text-lg">
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-base font-bold text-primary-dark hover:text-primary md:text-lg">
             <ArrowLeft size={22} /> {t("Voltar")}
           </Link>
           <p className="app-tag">
-            {t("Pergunta")} {currentIndex + 1} de {quiz.questions.length}
+            {tf('Pergunta {number} de {total}', { number: currentIndex + 1, total: quiz.questions.length })}
           </p>
         </div>
 
@@ -320,7 +325,7 @@ function QuizPageContent() {
               return (
                 <button
                   key={option}
-                  onClick={() => setSelectedOption(option)}
+                  onClick={() => { setSelectedOption(option); setFirstOption((current) => current ?? option); }}
                   disabled={Boolean(selectedOption)}
                   className={`rounded-[1.25rem] border-2 px-4 py-3.5 text-left text-lg font-bold transition md:rounded-[1.5rem] md:px-5 md:py-4 md:text-2xl ${optionClass}`}
                 >
@@ -343,17 +348,32 @@ function QuizPageContent() {
                 </p>
               </div>
               <p className="mt-4 text-base leading-7 text-slate-700 md:text-xl md:leading-9">{question.explanation}</p>
+              {!isCorrect && (
+                <p className="mt-3 text-sm font-semibold text-slate-600">{t('Você pode tentar de novo. A pontuação conta a primeira resposta.')}</p>
+              )}
+              <div className="mt-6 flex flex-wrap gap-3">
+              {!isCorrect && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedOption(null)}
+                  disabled={savingResult}
+                  className="min-h-12 rounded-full border-2 border-slate-300 bg-white px-5 font-black text-slate-700 active:scale-[0.98]"
+                >
+                  {t('Tentar de novo')}
+                </button>
+              )}
               <button
                 onClick={() => void handleNext()}
                 disabled={savingResult}
-                className="app-button mt-6 bg-secondary-dark hover:bg-secondary"
+                className="app-button bg-secondary-dark hover:bg-secondary"
               >
-                {currentIndex < quiz.questions.length - 1 ? t("Próxima pergunta") : savingResult ? 'Salvando...' : t("Ver minha pontuação")}
+                {currentIndex < quiz.questions.length - 1 ? t("Próxima pergunta") : savingResult ? t('Salvando') : t("Ver minha pontuação")}
                 <ChevronRight className="ml-2" size={20} />
               </button>
+              </div>
             </div>
           ) : (
-            <p className="mt-6 text-base font-bold uppercase tracking-[0.15em] text-slate-400">
+            <p className="mt-6 text-base font-semibold text-slate-600">
               {t("Escolha uma resposta para liberar a explicação.")}
             </p>
           )}

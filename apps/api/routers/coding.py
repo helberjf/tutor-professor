@@ -202,7 +202,7 @@ def record_reading_parts(
             session,
             child_id=child_id,
             activity_type=curriculum_activity_type(subject, "coding_topic"),
-            activity_title=f"Meta de leitura do dia: {goal} partes",
+            activity_title=f"Leitura do dia: {goal} partes",
             result_details={
                 "reading_goal": goal,
                 "subject_id": subject.id,

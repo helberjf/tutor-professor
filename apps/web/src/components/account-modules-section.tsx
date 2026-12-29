@@ -26,7 +26,7 @@ export function AccountModulesSection() {
       })
       .catch((cause) => {
         if (cancelled) return;
-        setError(cause instanceof ApiError ? cause.message : t("Não foi possível carregar os modulos."));
+        setError(cause instanceof ApiError ? cause.message : t("Não foi possível carregar os módulos."));
       });
     return () => {
       cancelled = true;
@@ -59,7 +59,7 @@ export function AccountModulesSection() {
         <ToggleRight className="text-indigo-600" size={28} />
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Personalizar")}</p>
-          <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Modulos do app")}</h2>
+          <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Módulos do app")}</h2>
         </div>
       </div>
       <p className="mt-3 text-sm leading-6 text-slate-500">

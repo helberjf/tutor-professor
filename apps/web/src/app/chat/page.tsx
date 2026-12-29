@@ -111,7 +111,7 @@ export default function ChatPage() {
           <WifiOff size={32} className="mx-auto mb-3 text-slate-400" />
           <p className="font-bold text-slate-700">{t("Servidor não disponível")}</p>
           <p className="mt-1 text-sm text-slate-500">{t("O sistema está temporariamente indisponível.")}</p>
-          <Link href="/offline" className="mt-4 inline-block font-bold text-primary hover:underline">{t("Ver status")}</Link>
+          <Link href="/offline" className="mt-4 inline-flex min-h-11 items-center font-bold text-primary-dark underline">{t("Ver status")}</Link>
         </div>
       </main>
     );
@@ -148,17 +148,18 @@ export default function ChatPage() {
               ))}
             </div>
             <div className="mt-6 flex flex-col gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-400">{t("Velocidade do áudio")}</span>
-              <div className="flex gap-2">
+              <span className="text-sm font-bold text-slate-700">{t("Velocidade do áudio")}</span>
+              <div className="flex gap-3">
                 {([0.5, 0.75, 1.0] as const).map((speed) => (
                   <button
                     key={speed}
                     type="button"
                     onClick={() => setAudioSpeed(speed)}
-                    className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${
+                    aria-pressed={audioSpeed === speed}
+                    className={`min-h-11 min-w-14 rounded-full px-4 text-sm font-bold transition ${
                       audioSpeed === speed
-                        ? 'bg-brand-pink text-white'
-                        : 'border border-slate-200 text-slate-500 hover:border-brand-pink hover:text-brand-pink'
+                        ? 'bg-primary-dark text-white'
+                        : 'border border-slate-300 text-slate-700 hover:border-primary hover:text-primary-dark'
                     }`}
                   >
                     {speed}x
@@ -175,7 +176,7 @@ export default function ChatPage() {
                 <p className="mt-3 text-lg leading-8 text-slate-600">
                   {t("O chat está temporariamente indisponível. Tente novamente em instantes.")}
                 </p>
-                <Link href="/offline" className="mt-5 inline-flex font-bold uppercase tracking-[0.16em] text-primary-dark">
+                <Link href="/offline" className="mt-3 inline-flex min-h-11 items-center font-bold text-primary-dark underline">
                   {t("Abrir configuração de conexão")}
                 </Link>
               </div>
@@ -188,7 +189,7 @@ export default function ChatPage() {
                 <p className="mt-3 text-lg leading-8 text-slate-600">
                   {t("Não foi possível acessar o chat agora. Tente novamente em instantes.")}
                 </p>
-                <Link href="/offline" className="mt-5 inline-flex font-bold uppercase tracking-[0.16em] text-primary-dark">
+                <Link href="/offline" className="mt-3 inline-flex min-h-11 items-center font-bold text-primary-dark underline">
                   {t("Abrir configuração de conexão")}
                 </Link>
               </div>
@@ -216,10 +217,11 @@ export default function ChatPage() {
                           <button
                             onClick={() => void playAudio(index, message.audioUrl, message.content)}
                             disabled={playingIndex !== null}
+                            aria-label={t("Ouvir")}
                             title={t("Ouvir")}
-                            className="mt-1 shrink-0 rounded-full bg-white/80 p-1.5 text-primary-dark shadow-sm transition hover:bg-white disabled:opacity-50"
+                            className="-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/80 text-primary-dark shadow-sm transition hover:bg-white disabled:opacity-50"
                           >
-                            {playingIndex === index ? <Loader2 size={15} className="animate-spin" /> : <Volume2 size={15} />}
+                            {playingIndex === index ? <Loader2 size={18} className="animate-spin" /> : <Volume2 size={18} />}
                           </button>
                         )}
                       </div>
@@ -230,7 +232,7 @@ export default function ChatPage() {
 
               <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 border-t border-slate-100 px-2 pt-4 sm:flex-row">
                 <input
-              aria-label={t("Peça uma frase ou diga oi")}
+                  aria-label={t("Peça uma frase ou diga oi")}
                   type="text"
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
@@ -238,8 +240,10 @@ export default function ChatPage() {
                   placeholder={t("Peça uma frase ou diga oi...")}
                   maxLength={300}
                 />
-                <button type="submit" disabled={sending || !draft.trim()} className="app-button bg-primary-dark hover:bg-primary-dark">
-                  {sending ? 'Enviando...' : 'Enviar'}
+                <button type="submit" disabled={sending || !draft.trim()}
+                  title={draft.trim() ? undefined : t("Escreva a mensagem para enviar.")}
+                  className="app-button bg-primary-dark hover:bg-primary-dark">
+                  {sending ? t('Enviando') : t('Enviar')}
                   <Send className="ml-2" size={18} />
                 </button>
               </form>

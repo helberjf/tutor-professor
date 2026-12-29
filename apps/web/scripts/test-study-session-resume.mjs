@@ -21,7 +21,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 
-const homePage = read('src/app/page.tsx');
+// The home fetches the state and its first block draws the button.
+const homePage = read('src/app/page.tsx') + read('src/components/home/continue-card.tsx');
 const sessionPage = read('src/app/session/page.tsx');
 const onboardingPage = read('src/app/onboarding/page.tsx');
 const loginPage = read('src/app/login/page.tsx');
@@ -48,7 +49,7 @@ assert.match(
 );
 assert.match(
   homePage,
-  /resumeDestination\s*&&\s*\([\s\S]{0,300}<Link[\s\S]{0,120}href=\{resumeDestination\.href\}/,
+  /resumeDestination \? \{ \.\.\.resumeDestination, title: t\('Continuar de onde parou'\) \}[\s\S]*?<Link href=\{primary\.href\}/,
   'the continue button should render from the latest valid server bookmark',
 );
 assert.match(
@@ -58,12 +59,12 @@ assert.match(
 );
 assert.match(
   homePage,
-  /Continuar de onde parou[\s\S]{0,2000}<Link href="\/lesson"/,
+  /href=\{primary\.href\}[\s\S]*href="\/lesson"/,
   'continuing should come before the plain lessons entry, not after it',
 );
 assert.match(
   homePage,
-  /\{resumeDestination\.label\}/,
+  /<small title=\{place\}>\{place\}<\/small>/,
   'the continue button should name what will reopen',
 );
 assert.match(
@@ -73,7 +74,7 @@ assert.match(
 );
 assert.match(
   homePage,
-  /Faltam \$\{items\}/,
+  /state\.remaining === 1 \? t\('Falta 1 item'\) : tf\('Faltam \{count\} itens'/,
   'the label should count the items the student still owes',
 );
 

@@ -1,5 +1,5 @@
 /*
- * Service worker do Tutor and Professor.
+ * Service worker do Tutor Professor.
  *
  * Escopo deliberadamente pequeno: guardar a casca do app para ele abrir
  * instalado e sobreviver a uma queda de rede. Ele NAO toca no backend.
@@ -15,7 +15,7 @@
  *   hash do conteudo: um arquivo novo tem nome novo.
  */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `tutor-shell-${VERSION}`;
 const ASSET_CACHE = `tutor-assets-${VERSION}`;
 const OFFLINE_URL = '/offline.html';

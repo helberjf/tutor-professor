@@ -244,7 +244,7 @@ export default function RegisterPage() {
             )}
 
             <button type="submit" disabled={loading} className="app-button w-full bg-primary-dark">
-              {loading ? t("Criando conta…") : t("Criar conta grátis")}
+              {loading ? t("Criando conta") : t("Criar conta grátis")}
             </button>
           </form>
         </div>

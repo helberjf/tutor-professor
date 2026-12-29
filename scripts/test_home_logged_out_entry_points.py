@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME_PAGE = ROOT / "apps" / "web" / "src" / "app" / "page.tsx"
+HOME_CARD = ROOT / "apps" / "web" / "src" / "components" / "home" / "feature-grid.tsx"
 LOGIN_PAGE = ROOT / "apps" / "web" / "src" / "app" / "login" / "page.tsx"
 
 
@@ -41,14 +42,15 @@ class HomeCardsTests(unittest.TestCase):
             "a logged-out card must carry the visitor back to where they clicked",
         )
         # Every activity card goes through that helper rather than a bare href.
-        for route in ("/dashboard", "/lesson", "/review", "/diverse", "/chat", "/quick-review", "/books"):
+        for route in ("/dashboard", "/lesson", "/review", "/study?tab=diverse", "/chat", "/quick-review", "/books"):
             self.assertIn(f"cardHref('{route}')", self.home, f"{route} card bypasses cardHref")
 
     def test_a_truly_disabled_card_looks_disabled(self) -> None:
         # opacity-90 is invisible; a card nobody can click has to read that way.
         self.assertNotIn("'opacity-90'", self.home)
-        self.assertIn("cursor-not-allowed", self.home)
-        self.assertIn('aria-disabled="true"', self.home)
+        card = read(HOME_CARD)
+        self.assertIn("cursor-not-allowed", card)
+        self.assertIn('aria-disabled="true"', card)
 
 
 class HomeEntrarTests(unittest.TestCase):

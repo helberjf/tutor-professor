@@ -233,7 +233,7 @@ export function FocusTracker() {
                 <button
                   type="button"
                   onClick={() => void navigator.clipboard?.writeText(focus.thoughts.map((item) => `- ${item}`).join('\n')).catch(() => undefined)}
-                  className="flex min-h-9 items-center gap-1 rounded-xl px-2 text-xs font-bold text-amber-700 hover:bg-amber-100"
+                  className="flex min-h-11 items-center gap-1 rounded-xl px-2 text-xs font-bold text-amber-700 hover:bg-amber-100"
                 >
                   <Copy size={13} aria-hidden /> {t('Copiar')}
                 </button>
@@ -283,14 +283,16 @@ export function FocusTracker() {
     );
   }
 
-  // Docked between "Anterior" and "Próximo" in a lesson; elsewhere a corner
-  // above the bottom navigation. The box always opens upwards from the bulb.
+  // Docked between "Anterior" and "Próximo" in a lesson and in the focus line
+  // of the home; elsewhere a corner above the bottom navigation. The box opens
+  // upwards from the bulb, except at the top of the home, where only below fits.
   const docked = slot !== null && slot.isConnected;
+  const opensDown = docked && slot?.dataset.opens === 'down';
   return createPortal(
     <div className={docked ? 'relative' : 'fixed bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] right-3 z-[70] md:bottom-24 md:right-6'}>
       {boxOpen ? (
         <div
-          className={`dialog-sheet absolute bottom-full z-[70] mb-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3 shadow-2xl ${docked ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}
+          className={`dialog-sheet absolute ${opensDown ? 'top-full mt-2' : 'bottom-full mb-2'} z-[70] w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3 shadow-2xl ${docked && !opensDown ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}
           role="dialog"
           aria-label={t('Caixa de pensamentos')}
         >

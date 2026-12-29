@@ -72,7 +72,7 @@ function Stop-RunningCloudflared() {
 
 Write-Host ''
 Write-Host '=============================================' -ForegroundColor Green
-Write-Host '  Tutor and Professor - Ativar Backend Global' -ForegroundColor Green
+Write-Host '  Tutor Professor - Ativar Backend Global' -ForegroundColor Green
 Write-Host '=============================================' -ForegroundColor Green
 
 # ── 1. Token ──────────────────────────────────────────────────────────────────

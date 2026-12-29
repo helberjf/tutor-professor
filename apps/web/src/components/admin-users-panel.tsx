@@ -537,7 +537,7 @@ export function AdminUsersPanel() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-dark px-4 py-2 text-sm font-black text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? <Loader2 size={15} className="animate-spin" /> : <KeyRound size={15} />}
-            {saving ? 'Salvando...' : t("Salvar chave")}
+            {saving ? t('Salvando') : t("Salvar chave")}
           </button>
         </div>
       </article>

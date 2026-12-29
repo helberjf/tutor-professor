@@ -8,6 +8,8 @@ import { SharedCourseList } from '@/components/coding/SharedCourseList';
 import { api, createCurriculumApi, curriculumBase, type ProgrammingSubject, type StudyDiscipline } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
+const inputClass = 'mt-1 min-h-12 w-full rounded-2xl border-2 border-slate-300 bg-white px-4 text-base font-semibold text-slate-800 outline-none focus:border-primary';
+
 /** "Criar nova disciplina": Francês, Direito... Its subjects are created inside it. */
 export function CreateDisciplineModal({
   onClose,
@@ -44,6 +46,15 @@ export function CreateDisciplineModal({
 
   const unanswered = canPublish === null || (canPublish && isPublic === null);
 
+  // Why the button is off, said next to it.
+  const missing = !name.trim()
+    ? t('Escreva o nome para criar a disciplina.')
+    : canPublish && isPublic === null
+      ? t('Escolha se ela será pública ou só sua.')
+      : canPublish === null
+        ? t('Conferindo as opções da sua conta.')
+        : '';
+
   // A ready subject brings its discipline along: open that one.
   async function handleAdded(subjects: ProgrammingSubject[]) {
     try {
@@ -76,14 +87,15 @@ export function CreateDisciplineModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-xl font-black text-slate-800">{t("Nova disciplina")}</h2>
-          <button type="button" onClick={onClose} aria-label={t("Fechar")} className="rounded-xl p-2 text-slate-400 hover:bg-slate-100">
+      <div role="dialog" aria-modal="true" aria-labelledby="create-discipline-title" className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between px-6 pb-2 pt-4">
+          <h2 id="create-discipline-title" className="text-xl font-black text-slate-800">{t("Nova disciplina")}</h2>
+          <button type="button" onClick={onClose} aria-label={t("Fechar")} className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100">
             <X size={20} />
           </button>
         </div>
-        <p className="mb-5 text-sm font-semibold text-slate-500">
+        <div className="min-h-0 overflow-y-auto px-6 pb-6">
+        <p className="mb-5 text-sm font-semibold text-slate-600">
           {t("Uma disciplina reúne matérias, como Programação reúne Python e React. Depois de criar, adicione as matérias dela.")}
         </p>
         <SharedCourseList
@@ -102,34 +114,26 @@ export function CreateDisciplineModal({
           </button>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex gap-3">
+          <label className="block text-sm font-bold text-slate-800">
+            {t("Nome da disciplina")}
             <input
-              aria-label={t("Emoji da disciplina")}
-              value={emoji}
-              onChange={(event) => setEmoji(event.target.value)}
-              placeholder="🇫🇷"
-              maxLength={4}
-              className="w-16 rounded-2xl border-2 border-slate-200 bg-white px-3 py-3 text-center text-xl outline-none focus:border-primary"
-            />
-            <input
-              aria-label={t("Nome da disciplina")}
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder={t("Nome da disciplina (ex: Francês)")}
-              maxLength={100}
+              placeholder={t("Ex.: Francês")}
+              maxLength={60}
               required
               autoFocus
-              className="min-w-0 flex-1 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-slate-700 outline-none focus:border-primary"
+              className={inputClass}
             />
-          </div>
-          <input
-            aria-label={t("Descrição")}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder={t("Descrição (opcional)")}
-            maxLength={500}
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none focus:border-primary"
-          />
+          </label>
+          <label className="block text-sm font-bold text-slate-800">
+            {t("Descrição (opcional)")}
+            <input value={description} onChange={(event) => setDescription(event.target.value)} maxLength={500} className={inputClass} />
+          </label>
+          <label className="block text-sm font-bold text-slate-800">
+            {t("Emoji da disciplina (opcional)")}
+            <input value={emoji} onChange={(event) => setEmoji(event.target.value)} maxLength={4} className={inputClass} />
+          </label>
           {canPublish && (
             <fieldset>
               <legend className="mb-2 text-sm font-black text-slate-800">{t("Quer deixar esta disciplina pública?")}</legend>
@@ -153,19 +157,23 @@ export function CreateDisciplineModal({
             </fieldset>
           )}
           {error && <p className="rounded-2xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">{error}</p>}
+          {missing && <p id="create-discipline-missing" className="text-sm font-semibold text-slate-600">{missing}</p>}
           <div className="flex gap-3 pt-1">
-            <button type="button" onClick={onClose} className="flex-1 rounded-2xl border-2 border-slate-200 py-3 font-bold text-slate-600 hover:bg-slate-50">
+            <button type="button" onClick={onClose} className="min-h-12 flex-1 rounded-2xl border-2 border-slate-200 py-3 font-bold text-slate-700 hover:bg-slate-50">
               {t("Cancelar")}
             </button>
             <button
               type="submit"
-              disabled={loading || !name.trim() || unanswered}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 font-black text-white hover:bg-primary-dark disabled:opacity-50"
+              disabled={loading || Boolean(missing)}
+              title={missing || undefined}
+              aria-describedby={missing ? 'create-discipline-missing' : undefined}
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-primary-dark py-3 font-black text-white hover:bg-primary-dark disabled:opacity-50"
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : t("Criar disciplina")}
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );

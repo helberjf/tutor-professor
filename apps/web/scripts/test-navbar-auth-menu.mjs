@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const navbar = readFileSync(new URL('../src/components/navbar.tsx', import.meta.url), 'utf8');
 
-assert.match(navbar, /import \{ usePathname, useRouter \} from 'next\/navigation';/);
+assert.match(navbar, /import \{ usePathname, useRouter(, useSearchParams)? \} from 'next\/navigation';/);
 assert.match(navbar, /LogOut/);
 assert.match(navbar, /type AuthStatus = 'checking' \| 'authenticated' \| 'unauthenticated';/);
 assert.match(navbar, /api\.getUserMe\(\)/);

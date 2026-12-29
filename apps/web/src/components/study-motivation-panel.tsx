@@ -13,22 +13,17 @@ import {
   type StudyReminderPrefs,
 } from '@/lib/study-reminder';
 
-import { DailyGoalCard } from './daily-reading-goal';
 const REMINDER_HOURS = [18, 19, 20, 21, 22];
 const HEATMAP_WEEKS = 53;
 
 /**
- * What the home page offers to keep studying: today's reading goal, the
- * countdown to each exam with the pace it asks for, a year of studied days,
- * and the evening reminder.
+ * The rhythm of study on "Meu progresso": the countdown to each exam with the
+ * pace it asks for, how ready each subject is, this week against the last one,
+ * a year of studied days and the evening reminder.
  */
-export function StudyMotivationPanel({ onStateChange }: { onStateChange?: (state: StudyMotivation | null) => void } = {}) {
+export function StudyMotivationPanel() {
   const [state, setState] = useState<StudyMotivation | null>(null);
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    onStateChange?.(state);
-  }, [state, onStateChange]);
 
   useEffect(() => {
     api
@@ -38,32 +33,32 @@ export function StudyMotivationPanel({ onStateChange }: { onStateChange?: (state
   }, []);
 
   if (failed) return null;
-  if (!state) {
-    return (
-      <section className="mt-3 flex min-h-24 items-center justify-center rounded-[1.5rem] border-2 border-white/80 bg-white/85 p-4 sm:mt-4">
-        <Loader2 size={18} className="animate-spin text-slate-400" aria-label={t('Carregando')} />
-      </section>
-    );
-  }
 
   return (
-    <section className="mt-3 rounded-[1.5rem] border-2 border-white/80 bg-white/85 p-4 shadow-[0_8px_24px_rgba(14,165,233,0.08)] sm:mt-4 sm:p-5">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t('Seu ritmo de estudo')}</p>
-      {/* Grid items default to min-width: auto, so any long word inside one
-          would stretch the column past the screen; [&>*]:min-w-0 caps them. */}
-      <div className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
-        <DailyGoalCard state={state} onChange={setState} />
-        <ExamCard state={state} onChange={setState} />
-      </div>
-      {state.readiness.length > 0 ? (
-        <div className="mt-3 grid gap-3 [&>*]:min-w-0">
-          {state.readiness.map((item) => <ReadinessCard key={item.subject_id} readiness={item} />)}
-        </div>
-      ) : null}
-      {state.this_week && state.last_week ? <WeekSummary thisWeek={state.this_week} lastWeek={state.last_week} /> : null}
-      <StudyHeatmap days={state.heatmap} today={state.today} />
-      <StreakFreezeNote state={state} />
-      <ReminderToggle />
+    <section
+      id="exam-dates"
+      aria-label={t('Seu ritmo de estudo')}
+      aria-busy={!state}
+      className="scroll-mt-20 rounded-[1.6rem] border-2 border-slate-100 bg-white/95 p-4 sm:p-6"
+    >
+      <h2 className="mb-4 text-xl font-black text-slate-800">{t('Seu ritmo de estudo')}</h2>
+      {!state ? (
+        // The height of the cards that are coming, so the page does not jump.
+        <div className="min-h-96 animate-pulse rounded-2xl bg-slate-100" role="status" aria-label={t('Carregando')} />
+      ) : (
+        <>
+          {/* Grid items default to min-width: auto, so any long word inside one
+              would stretch the column past the screen; [&>*]:min-w-0 caps them. */}
+          <div className="grid gap-4 [&>*]:min-w-0">
+            <ExamCard state={state} onChange={setState} />
+            {state.readiness.map((item) => <ReadinessCard key={item.subject_id} readiness={item} />)}
+          </div>
+          {state.this_week && state.last_week ? <WeekSummary thisWeek={state.this_week} lastWeek={state.last_week} /> : null}
+          <StudyHeatmap days={state.heatmap} today={state.today} />
+          <StreakFreezeNote state={state} />
+          <ReminderToggle />
+        </>
+      )}
     </section>
   );
 }
@@ -185,7 +180,7 @@ function ExamCard({ state, onChange }: { state: StudyMotivation; onChange: (next
         {header}
         {state.subjects.length === 0 ? (
           <p className="mt-2 text-xs font-semibold text-slate-500">
-            {t('Crie uma matéria em')} <Link href="/study" className="font-black text-primary underline">{t('Estudos')}</Link>{' '}
+            {t('Crie uma matéria em')} <Link href="/study?tab=diverse" className="font-black text-primary underline">{t('Estudos')}</Link>{' '}
             {t('para marcar a data da prova dela.')}
           </p>
         ) : (
@@ -213,7 +208,7 @@ function ExamCard({ state, onChange }: { state: StudyMotivation; onChange: (next
         <button
           type="button"
           onClick={() => startEditing()}
-          className="flex min-h-9 items-center gap-1 rounded-xl px-2 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-primary"
+          className="flex min-h-11 items-center gap-1 rounded-xl px-3 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-primary"
         >
           <Pencil size={13} aria-hidden /> {t('Datas')}
         </button>
@@ -387,12 +382,12 @@ function ReminderToggle() {
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60">
       <BellRing size={16} className={active ? 'text-amber-500' : 'text-slate-400'} aria-hidden />
-      <label className="flex min-h-10 flex-1 cursor-pointer items-center gap-2 text-sm font-bold text-slate-700">
+      <label className="flex min-h-11 flex-1 cursor-pointer items-center gap-2 text-sm font-bold text-slate-700">
         <input
           type="checkbox"
           checked={active}
           onChange={(event) => void toggle(event.target.checked)}
-          className="h-4 w-4 accent-amber-500"
+          className="h-5 w-5 accent-amber-500"
         />
         {t('Me lembrar à noite se eu não tiver estudado')}
       </label>
@@ -401,7 +396,7 @@ function ReminderToggle() {
           value={prefs.hour}
           onChange={(event) => writeStudyReminderPrefs({ ...prefs, hour: Number(event.target.value), lastHandled: null })}
           aria-label={t('Horário do lembrete')}
-          className="min-h-10 rounded-xl border-2 border-slate-200 bg-white px-2 text-sm font-bold text-slate-700"
+          className="min-h-11 rounded-xl border-2 border-slate-200 bg-white px-2 text-sm font-bold text-slate-700"
         >
           {REMINDER_HOURS.map((hour) => (
             <option key={hour} value={hour}>{`${hour}h`}</option>
@@ -482,7 +477,7 @@ function ReadinessCard({ readiness }: { readiness: StudyReadiness }) {
               <li key={topic.topic_id}>
                 <Link
                   href={topicHref(readiness, topic.topic_id)}
-                  className="flex min-h-10 flex-col items-start justify-between gap-0.5 rounded-xl px-2 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-primary sm:flex-row sm:items-center sm:gap-2"
+                  className="flex min-h-11 flex-col items-start justify-between gap-0.5 rounded-xl px-2 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-primary sm:flex-row sm:items-center sm:gap-2"
                 >
                   {/* Without min-w-0 a flex item never shrinks below its text, and
                       one long topic title widened the whole home on a phone. */}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const files = {
-  home: '../src/app/page.tsx',
+  home: '../src/app/home.css',
   login: '../src/app/login/page.tsx',
   register: '../src/app/register/page.tsx',
   connect: '../src/app/connect/page.tsx',
@@ -19,8 +19,9 @@ const source = Object.fromEntries(
   ]),
 );
 
-assert.match(source.home, /text-\[1\.7rem\][^"]*font-semibold leading-tight[^"]*sm:text-4xl/);
-assert.match(source.home, /grid-cols-1 gap-2\.5[^"]*sm:grid-cols-2[^"]*lg:grid-cols-3[^"]*hidden md:grid/);
+// The home is written for the phone and only widens from there.
+assert.doesNotMatch(source.home, /@media[^{]*max-width: (?!359px)/, 'the home styles start from the phone; only the tiniest screens step back');
+assert.match(source.home, /@media[^{]*min-width/, 'the home adapts to wide screens');
 assert.match(source.login, /px-3 py-5 sm:px-4 sm:py-6/);
 assert.match(source.register, /px-3 py-5 sm:px-4 sm:py-6/);
 assert.match(source.register, /grid gap-4 sm:grid-cols-2/);

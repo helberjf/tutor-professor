@@ -56,7 +56,7 @@ DEMO_MAX_ACCOUNTS = 300
 # Every visit erases more than the one account it creates, so none pile up.
 _ERASED_PER_VISIT = 2
 
-DEMO_BLOCKED_DETAIL = "This action is disabled in the demo account."
+DEMO_BLOCKED_DETAIL = "Esta ação não está disponível na demonstração. Crie uma conta grátis para usar."
 
 demo_request: ContextVar[bool] = ContextVar("demo_request", default=False)
 

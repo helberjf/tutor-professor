@@ -418,12 +418,22 @@ export type StudyResumeKind =
   | 'diverse_subject'
   | 'diverse_lesson';
 
+/** The subject the student opened last and how much of it is studied. */
+export interface StudyLastSubject {
+  id: number;
+  name: string;
+  href: string;
+  topics_total: number;
+  topics_done: number;
+}
+
 export interface StudyResume {
   has_resume: boolean;
   kind: StudyResumeKind | null;
   href: string;
   label: string;
   updated_at: string | null;
+  last_subject?: StudyLastSubject | null;
 }
 
 export interface StudyResumeUpdatePayload {
@@ -542,6 +552,19 @@ export interface FocusSession {
   thoughts: string[];
 }
 
+export interface StudyMotivationSubject {
+  id: number;
+  name: string;
+  exam_date: string | null;
+  // Where the study area opens it and how much was studied. Absent on an older backend.
+  study_tab?: string;
+  /** When it was last opened to study; missing on an older API. */
+  last_used_at?: string | null;
+  discipline_id?: number | null;
+  topics_total?: number;
+  topics_done?: number;
+}
+
 export interface StudyMotivation {
   today: string;
   study_streak_count: number;
@@ -557,7 +580,7 @@ export interface StudyMotivation {
   topics_completed_today: number;
   goal_met_today: boolean;
   exams: StudyExamCountdown[];
-  subjects: Array<{ id: number; name: string; exam_date: string | null }>;
+  subjects: StudyMotivationSubject[];
   heatmap: StudyHeatmapDay[];
 }
 
@@ -2459,15 +2482,15 @@ export const api = {
   getStudyDashboard: () => fetchAPI<StudyDashboard>('/api/study/dashboard'),
   // ── What keeps the student going: exam countdown, daily goal, heatmap ──────
   getStudyMotivation: async () => requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation')),
-  setDailyReadingGoal: async (dailyReadingGoal: number | null, unit: 'parts' | 'topics' = 'parts') => {
+  setDailyTopicGoal: async (topics: number | null) => {
     requireDailyReadingGoalSupport(await fetchAPI<StudyMotivation>('/api/study/motivation'));
     const saved = await fetchAPI<StudyMotivation>('/api/study/motivation/goal', {
       method: 'PUT',
-      body: JSON.stringify({ daily_reading_goal: dailyReadingGoal, daily_reading_goal_unit: unit }),
+      body: JSON.stringify({ daily_reading_goal: topics, daily_reading_goal_unit: 'topics' }),
     });
     try {
       requireDailyReadingGoalSupport(saved);
-      if (saved.daily_reading_goal !== dailyReadingGoal || saved.daily_reading_goal_unit !== unit) {
+      if (saved.daily_reading_goal !== topics || saved.daily_reading_goal_unit !== 'topics') {
         throw new DailyReadingGoalUnavailableError();
       }
     } catch {

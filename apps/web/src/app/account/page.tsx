@@ -12,6 +12,7 @@ import { AccountDataSection } from '@/components/account-data-section';
 import { BillingSection } from '@/components/billing-section';
 import { choosePreferredActiveChildId, clearActiveChildId, getStoredActiveChildId, isStoredActiveChildExplicit, saveActiveChildId } from '@/lib/active-child';
 import { ageFromIsoDate, bandFromIsoDate, bandLabel, birthDateError, isMinorIsoDate } from '@/lib/age-band';
+import { AICreditsExplainer } from '@/components/ai-credits';
 import { ApiError, api, type AICredits, type AIProvider, type ChildProfile, type ChildProgressSummary, type Lesson, type UserAISettings } from '@/lib/api';
 import { t } from '@/lib/i18n';
 
@@ -395,7 +396,7 @@ export default function ParentsPage() {
     { href: '#alunos', label: 'Estudantes' },
     ...(isDemo ? [] : [
       { href: '#plano', label: 'Plano' },
-      { href: '#ia-da-conta', label: 'IA' },
+      { href: '#ia-da-conta', label: 'Créditos de IA' },
       { href: '#senha-e-dados', label: 'Senha e dados' },
     ]),
   ];
@@ -412,7 +413,7 @@ export default function ParentsPage() {
           <Link href="/" className="-ml-2 inline-flex min-h-11 items-center gap-2 px-2 text-base font-bold text-primary-dark hover:text-primary md:text-lg">
             <ArrowLeft size={22} /> {t("Voltar")}
           </Link>
-          <button onClick={() => void handleLogout()} className="rounded-full border-2 border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:border-primary hover:text-primary md:px-5 md:py-3 md:text-base">
+          <button onClick={() => void handleLogout()} className="min-h-11 rounded-full border-2 border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:border-primary hover:text-primary md:px-5 md:py-3 md:text-base">
             {t("Sair")}
           </button>
         </div>
@@ -434,7 +435,7 @@ export default function ParentsPage() {
           <div className="flex items-center gap-3">
             <BarChart3 className="text-emerald-700" size={28} />
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Acompanhamento")}</p>
+              <p className="text-sm font-bold text-slate-600">{t("Acompanhamento")}</p>
               <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{t("Progresso por estudante")}</h2>
             </div>
           </div>
@@ -503,7 +504,7 @@ export default function ParentsPage() {
                 )}
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Nome do estudante")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Nome do estudante")}</label>
                     <input
                       aria-label={t("Nome do estudante")}
                       type="text"
@@ -513,7 +514,7 @@ export default function ParentsPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                       {t("Data de nascimento")}
                     </label>
                     <input
@@ -536,7 +537,7 @@ export default function ParentsPage() {
                     ) : null}
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Idioma alvo")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Idioma alvo")}</label>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6">
                       {LANGUAGES.map((lang) => (
                         <button
@@ -556,7 +557,7 @@ export default function ParentsPage() {
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Idioma das explicações (ou idioma nativo)")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Idioma das explicações (ou idioma nativo)")}</label>
                     <p className="mb-2 text-xs font-semibold text-slate-400">
                       {t("Idioma em que as traduções e explicações das aulas são escritas.")}
                     </p>
@@ -588,7 +589,7 @@ export default function ParentsPage() {
                 </div>
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Voz do tutor")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Voz do tutor")}</label>
                     <select
                       value={form.voice_preference}
                       onChange={(event) => setForm((current) => ({ ...current, voice_preference: event.target.value }))}
@@ -615,7 +616,7 @@ export default function ParentsPage() {
             {message ? <p className="mt-6 text-sm font-bold text-primary-dark">{message}</p> : null}
             <button type="submit" disabled={saving} className="app-button mt-8 bg-primary-dark hover:bg-primary-dark">
               <Save className="mr-2" size={18} />
-              {saving ? 'Salvando...' : t("Salvar configurações")}
+              {saving ? t('Salvando') : t("Salvar configurações")}
             </button>
           </form>
 
@@ -650,7 +651,7 @@ export default function ParentsPage() {
                           <button
                             type="button"
                             onClick={() => void handleSelectChild(child.id)}
-                            className="rounded-full border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-primary hover:text-primary"
+                            className="min-h-11 rounded-full border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-600 transition hover:border-primary hover:text-primary"
                           >
                             {t("Ativar")}
                           </button>
@@ -663,7 +664,7 @@ export default function ParentsPage() {
 
               <form onSubmit={handleCreateChild} className="mt-6 space-y-4">
                 <div>
-                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Nome do novo estudante")}</label>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">{t("Nome do novo estudante")}</label>
                   <input
                     aria-label={t("Nome do novo estudante")}
                     type="text"
@@ -674,7 +675,7 @@ export default function ParentsPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">
+                  <label className="mb-2 block text-sm font-bold text-slate-700">
                     {t("Data de nascimento")}
                   </label>
                   <input
@@ -697,7 +698,7 @@ export default function ParentsPage() {
                   )}
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Idioma alvo")}</label>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">{t("Idioma alvo")}</label>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {LANGUAGES.map((lang) => (
                       <button
@@ -716,13 +717,18 @@ export default function ParentsPage() {
                     ))}
                   </div>
                 </div>
+                {!newChildName.trim() && (
+                  <p id="new-child-missing" className="text-sm font-semibold text-slate-600">{t('Escreva o nome do estudante para criar o perfil.')}</p>
+                )}
                 <button
                   type="submit"
                   disabled={creatingChild || !newChildName.trim()}
+                  title={newChildName.trim() ? undefined : t('Escreva o nome do estudante para criar o perfil.')}
+                  aria-describedby={newChildName.trim() ? undefined : 'new-child-missing'}
                   className="app-button bg-sky-600 hover:bg-sky-700"
                 >
                   <UserPlus className="mr-2" size={18} />
-                  {creatingChild ? t("Criando perfil...") : t("Criar novo perfil")}
+                  {creatingChild ? t("Criando perfil") : t("Criar novo perfil")}
                 </button>
               </form>
             </div>
@@ -730,27 +736,12 @@ export default function ParentsPage() {
             {!isDemo && (<div id="ia-da-conta" className="app-surface scroll-mt-24 border-indigo-200 p-5 md:p-8">
               <div className="flex items-center gap-3">
                 <Bot className="text-indigo-700" size={28} />
-                <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("IA da conta")}</h2>
+                <h2 className="text-xl font-black text-slate-800 md:text-2xl">{t("Créditos de IA")}</h2>
               </div>
 
-              {aiCredits?.metered ? (
-                <div
-                  className={`mt-4 rounded-[1.25rem] border-2 p-4 ${
-                    aiCredits.credits > 0
-                      ? 'border-slate-200 bg-slate-50'
-                      : 'border-amber-200 bg-amber-50'
-                  }`}
-                >
-                  <p className="text-sm font-black text-slate-700">
-                    {aiCredits.credits > 0
-                      ? `${aiCredits.credits} créditos de IA restantes`
-                      : t("Seus créditos de IA acabaram")}
-                  </p>
-                  <p className="mt-1 text-xs font-bold leading-5 text-slate-500">
-                    {t("Seu limite é de")} {aiCredits.daily_limit} {t("por dia. Cada geração concluída usa 1 crédito, inclusive livros. Hoje você já usou")} {aiCredits.used}.
-                  </p>
-                </div>
-              ) : null}
+              <div className="mt-4">
+                <AICreditsExplainer credits={aiCredits} />
+              </div>
 
               <details className="mt-4">
               <summary className="flex min-h-11 cursor-pointer items-center text-sm font-black text-slate-700">
@@ -759,7 +750,7 @@ export default function ParentsPage() {
               <form onSubmit={handleSaveAISettings} className="mt-3 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Provedor")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Provedor")}</label>
                     <select
                       value={aiForm.provider}
                       onChange={(event) => handleAIProviderChange(event.target.value)}
@@ -773,7 +764,7 @@ export default function ParentsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Modelo")}</label>
+                    <label className="mb-2 block text-sm font-bold text-slate-700">{t("Modelo")}</label>
                     <input
                       aria-label={t("Modelo")}
                       type="text"
@@ -786,7 +777,7 @@ export default function ParentsPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-slate-400">
+                  <label className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-700">
                     <KeyRound size={14} />
                     {t("Chave API")}
                   </label>
@@ -809,7 +800,7 @@ export default function ParentsPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("URL base opcional")}</label>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">{t("URL base opcional")}</label>
                   <input
                     aria-label={t("URL base opcional")}
                     type="url"
@@ -828,7 +819,7 @@ export default function ParentsPage() {
                   className="app-button bg-indigo-600 hover:bg-indigo-700"
                 >
                   <Save className="mr-2" size={18} />
-                  {aiSaving ? t("Salvando IA...") : t("Salvar IA")}
+                  {aiSaving ? t("Salvando IA") : t("Salvar IA")}
                 </button>
               </form>
               </details>
@@ -843,7 +834,7 @@ export default function ParentsPage() {
                 {t("Gere o próximo dia com 3 frases novas.")}
               </p>
               <div className="mt-5">
-                <label className="mb-2 block text-sm font-bold uppercase tracking-[0.18em] text-slate-400">{t("Tema opcional")}</label>
+                <label className="mb-2 block text-sm font-bold text-slate-700">{t("Tema opcional")}</label>
                 <input
                   aria-label={t("Tema opcional")}
                   type="text"
@@ -880,7 +871,7 @@ export default function ParentsPage() {
                   disabled={generatingLesson}
                   className="app-button mt-6 bg-primary-dark hover:bg-primary-dark"
                 >
-                  {generatingLesson ? t("Criando lição...") : t("Criar nova lição com IA")}
+                  {generatingLesson ? t("Criando lição") : t("Criar nova lição com IA")}
                 </button>
               )}
               {generatorMessage ? (

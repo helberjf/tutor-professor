@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/components/confirm-dialog';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   BarChart3,
@@ -177,7 +178,7 @@ function RenameForm({
         {mergeWith
           ? tf("Já existe \"{name}\": os registros vão para lá e os dois grupos viram um só.", { name: mergeWith })
           : state.kind === 'discipline'
-            ? t("Muda só aqui no Controle de estudos; em Outras disciplinas o nome continua o mesmo.")
+            ? t("Muda só aqui no Controle de estudos; em Matérias o nome continua o mesmo.")
             : t("Vale para todos os registros desta matéria.")}
       </p>
       {error ? <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">{error}</p> : null}
@@ -216,6 +217,7 @@ export function StudyLogBoard() {
   const [requestedDate, setRequestedDate] = useState(() => getLocalDateKey());
   const [options, setOptions] = useState<StudyLogOptions | null>(null);
   const [entries, setEntries] = useState<StudyLogEntryItem[] | null>(null);
+  const { ask } = useConfirm();
   const [loadError, setLoadError] = useState('');
   const [reloadNonce, setReloadNonce] = useState(0);
   const [view, setView] = useState<LogView>('day');
@@ -384,7 +386,7 @@ export function StudyLogBoard() {
   }
 
   async function deleteEntry(id: number) {
-    if (!window.confirm(t("Excluir este registro? A ficha e o texto dele somem junto."))) return;
+    if (!(await ask({ title: t('Excluir este registro?'), message: t('A ficha e o texto dele somem junto.'), confirmLabel: t('Excluir'), danger: true }))) return;
     setEntryBusy(id, 'deleting');
     try {
       await api.deleteStudyLogEntry(id);

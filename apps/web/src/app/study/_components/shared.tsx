@@ -22,6 +22,7 @@ export function TabButton({ active, onClick, icon, label, mobileLabel }: { activ
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={`flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[1.15rem] px-2 py-2.5 text-xs font-black transition sm:gap-2 sm:px-4 sm:text-sm ${
         active ? 'bg-primary-dark text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
       }`}
@@ -94,7 +95,7 @@ export function PomodoroWidget({
           aria-expanded={open}
           aria-controls="pomodoro-details"
           aria-label={open ? t("Fechar ajustes do pomodoro") : t("Abrir ajustes do pomodoro")}
-          className="inline-flex h-11 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 md:hidden"
         >
           <ChevronDown size={18} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>

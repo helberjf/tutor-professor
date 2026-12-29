@@ -41,10 +41,16 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // The badge of `next dev` covers the first item of the home's bottom bar.
+  devIndicators: false,
   // Only CI sets this, right after running both checks by themselves.
   ...(process.env.SKIP_BUILD_CHECKS === '1'
     ? { eslint: { ignoreDuringBuilds: true }, typescript: { ignoreBuildErrors: true } }
     : {}),
+  // The address people type in Portuguese.
+  async redirects() {
+    return [{ source: '/cadastro', destination: '/register', permanent: false }];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

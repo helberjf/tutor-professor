@@ -101,10 +101,12 @@ export function StudyStartSection() {
           <PlayCircle size={22} />
           {hasOpenSession ? t("Continuar de onde parou") : t("Estudar agora")}
         </span>
-        <span className="text-xs font-bold uppercase tracking-[0.12em] text-white/85">
-          {hasOpenSession ? `Faltam ${remaining}` : t("Fila do dia")}
+        <span className="text-sm font-bold text-white">
+          {hasOpenSession ? (remaining === 1 ? t('Falta 1 item') : tf('Faltam {count} itens', { count: remaining })) : t('Treino do dia')}
         </span>
       </Link>
+
+      <p className="mt-2 text-sm font-semibold text-slate-600">{t('O treino junta as revisões e as questões de hoje, uma por vez.')}</p>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
         {studyActions.map((action) => {

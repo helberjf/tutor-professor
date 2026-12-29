@@ -553,7 +553,7 @@ EXPOSE_API_DOCS = (
     os.getenv("EXPOSE_API_DOCS", "false" if os.getenv("VERCEL") else "true").strip().lower() == "true"
 )
 app = FastAPI(
-    title="Tutor and Professor API",
+    title="Tutor Professor API",
     version="1.0.0",
     docs_url="/docs" if EXPOSE_API_DOCS else None,
     redoc_url="/redoc" if EXPOSE_API_DOCS else None,
@@ -2593,6 +2593,28 @@ def build_study_heatmap(
     ]
 
 
+def count_subject_topics(
+    session: Session,
+    subjects: list[ProgrammingSubject],
+) -> tuple[dict[int, int], dict[int, int]]:
+    """How many topics each subject has and how many were studied, in one query."""
+
+    totals: dict[int, int] = {}
+    done: dict[int, int] = {}
+    subject_ids = [subject.id for subject in subjects if subject.id is not None]
+    if not subject_ids:
+        return totals, done
+    for subject_id, status, count in session.exec(
+        select(ProgrammingTopic.subject_id, ProgrammingTopic.status, func.count())
+        .where(ProgrammingTopic.subject_id.in_(subject_ids))
+        .group_by(ProgrammingTopic.subject_id, ProgrammingTopic.status)
+    ).all():
+        totals[subject_id] = totals.get(subject_id, 0) + count
+        if str(getattr(status, "value", status)) in {"studied", "mastered"}:
+            done[subject_id] = done.get(subject_id, 0) + count
+    return totals, done
+
+
 def build_exam_countdowns(
     session: Session,
     subjects: list[ProgrammingSubject],
@@ -2604,16 +2626,7 @@ def build_exam_countdowns(
     ]
     if not upcoming:
         return []
-    totals: dict[int, int] = {}
-    done: dict[int, int] = {}
-    for subject_id, status in session.exec(
-        select(ProgrammingTopic.subject_id, ProgrammingTopic.status).where(
-            ProgrammingTopic.subject_id.in_([subject.id for subject in upcoming])
-        )
-    ).all():
-        totals[subject_id] = totals.get(subject_id, 0) + 1
-        if str(getattr(status, "value", status)) in {"studied", "mastered"}:
-            done[subject_id] = done.get(subject_id, 0) + 1
+    totals, done = count_subject_topics(session, upcoming)
 
     countdowns = []
     for subject in sorted(upcoming, key=lambda item: (item.exam_date, item.name)):
@@ -3611,7 +3624,7 @@ def _active_session_resume(session: Session, child_id: int) -> StudyResumeSchema
     label = str(
         next_item.get("topic_title")
         or next_item.get("source_label")
-        or "Sessão guiada"
+        or "Treino do dia"
     )
     return _resume_result(
         kind="guided_session",
@@ -5605,7 +5618,7 @@ def send_verification_email(user: User, session: Session) -> None:
     email_service.send(
         EmailMessageSpec(
             to=user.email,
-            subject="Confirme seu e-mail — Tutor and Professor",
+            subject="Confirme seu e-mail — Tutor Professor",
             body=(
                 f"Olá, {user.first_name}!\n\n"
                 "Confirme seu e-mail para ativar sua conta:\n\n"
@@ -5628,7 +5641,7 @@ def send_password_reset_email(user: User, session: Session) -> None:
     email_service.send(
         EmailMessageSpec(
             to=user.email,
-            subject="Redefinir sua senha — Tutor and Professor",
+            subject="Redefinir sua senha — Tutor Professor",
             body=(
                 f"Olá, {user.first_name}!\n\n"
                 "Recebemos um pedido para redefinir sua senha:\n\n"
@@ -5651,7 +5664,7 @@ def notify_admin_of_signup(user: User) -> None:
     email_service.send(
         EmailMessageSpec(
             to=ADMIN_EMAIL,
-            subject="Novo cadastro aguardando aprovação — Tutor and Professor",
+            subject="Novo cadastro aguardando aprovação — Tutor Professor",
             body=(
                 f"{user.first_name} {user.last_name} ({user.email}) criou uma conta e "
                 "está aguardando a sua aprovação:\n\n"
@@ -5665,14 +5678,14 @@ def send_review_result_email(user: User) -> None:
     """Tell the person the answer, instead of leaving them to keep trying."""
 
     if user.status == USER_STATUS_APPROVED:
-        subject = "Sua conta foi liberada — Tutor and Professor"
+        subject = "Sua conta foi liberada — Tutor Professor"
         body = (
             f"Olá, {user.first_name}!\n\n"
             "Sua conta foi aprovada. Você já pode entrar e começar a estudar:\n\n"
             f"{FRONTEND_BASE_URL}/login"
         )
     else:
-        subject = "Sobre o seu cadastro — Tutor and Professor"
+        subject = "Sobre o seu cadastro — Tutor Professor"
         body = (
             f"Olá, {user.first_name}!\n\n"
             "Seu cadastro não foi aprovado desta vez, então a conta não dá acesso ao aplicativo."

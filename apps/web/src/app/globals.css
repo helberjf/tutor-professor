@@ -145,7 +145,65 @@ textarea {
 }
 
 .app-button {
-  @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-base font-bold text-white shadow-[0_18px_40px_rgba(14,165,233,0.22)] transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 md:px-6 md:py-4 md:text-lg;
+  @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-base font-bold text-white shadow-[0_18px_40px_rgba(14,165,233,0.22)] transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 md:px-6 md:py-4 md:text-lg;
+}
+
+/* A button that cannot be pressed looks it, and one that can answers the finger. */
+:where(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+
+:where(button):disabled:not([class*='opacity-']) {
+  opacity: 0.5;
+}
+
+@media (hover: none) {
+  :where(button, a[class*='rounded'], summary):active:not(:disabled) {
+    opacity: 0.8;
+  }
+}
+
+/* Fingers need 44px. Controls that were drawn smaller for the mouse grow on
+ * touch screens; round icons keep their drawing and only answer in a wider area. */
+@media (max-width: 767px), (pointer: coarse) {
+  :where(button, select, summary, [role='button'], a[class*='inline-flex'], a[class*='rounded']):not([class*=' h-'], [class^='h-']) {
+    min-height: 2.75rem;
+  }
+
+  :where(button) {
+    position: relative;
+  }
+
+  button:is([class*=' h-5'], [class*=' h-6'], [class*=' h-7'], [class*=' h-8'], [class*=' h-9'], [class*=' h-10'])::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+
+  :where(button, a)[class*='p-1'][class*='rounded'],
+  :where(button, a)[class*='p-1.5'][class*='rounded'],
+  :where(button, a)[class*=' p-2'][class*='rounded'] {
+    min-width: 2.75rem;
+  }
+
+  .gap-2:has(> button + button, > button + a, > a + button),
+  .gap-1\.5:has(> button + button, > button + a, > a + button) {
+    gap: 0.75rem;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
+
+  label:has(> input[type='checkbox'], > input[type='radio']) {
+    min-height: 2.75rem;
+  }
 }
 
 /* Give the next study step a consistent visual priority within existing cards. */
@@ -235,36 +293,6 @@ html[data-theme='dark'] button[class~='text-white']:disabled {
   background: var(--surface-tint);
 }
 
-.home-study-action {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  min-width: 0;
-  min-height: 5.5rem;
-  padding: 1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 1.25rem;
-  background: var(--surface-strong);
-  color: var(--text-strong);
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.home-study-action:hover {
-  border-color: var(--sky);
-  background: var(--surface-tint);
-}
-
-.home-study-action-primary {
-  border-color: transparent;
-  background: #075985;
-  color: white;
-}
-
-.home-study-action-primary:hover {
-  border-color: #38bdf8;
-  background: #0369a1;
-}
-
 .study-mode-tabs {
   display: flex;
   gap: 0.5rem;
@@ -292,9 +320,8 @@ html[data-theme='dark'] button[class~='text-white']:disabled {
 }
 
 .study-mode-tab-active {
-  background: #0ea5e9;
+  background: #0369a1;
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.22);
 }
 
 .study-mode-tab-idle {
@@ -385,17 +412,163 @@ html[data-theme='dark'] .leetcode-result-output {
   background: color-mix(in srgb, var(--surface-strong) 90%, transparent);
 }
 
+.app-navbar {
+  color: var(--text-strong);
+}
+
+.app-brand {
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.125rem;
+  text-transform: uppercase;
+}
+
+/* Beside the logo the name takes two lines on a phone and one on a wide screen. */
+@media (max-width: 639px) {
+  .app-brand {
+    gap: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .app-brand > span:last-child > span {
+    display: block;
+  }
+}
+
+.brand-logo {
+  position: relative;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+}
+
+@property --brand-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* The reflection: a light that runs along the edge of the logo without stopping.
+   `::after` is the edge itself; `::before` is its glow, painted behind the logo
+   so that it also shows on a light page, where a white edge alone disappears. */
+.brand-logo[data-light]::before,
+.brand-logo[data-light]::after {
+  position: absolute;
+  border-radius: inherit;
+  background: conic-gradient(from var(--brand-angle), transparent 50%, var(--brand-light-edge) 78%, var(--brand-light-core) 92%, transparent);
+  content: '';
+  animation: brand-light 4s linear infinite;
+}
+
+.brand-logo[data-light]::before {
+  --brand-light-edge: rgb(14 165 233 / 0.75);
+  --brand-light-core: #0ea5e9;
+  inset: -3px;
+  z-index: -1;
+  filter: blur(4px);
+}
+
+.brand-logo[data-light]::after {
+  --brand-light-edge: rgb(255 255 255 / 0.7);
+  --brand-light-core: #ffffff;
+  inset: 0;
+  padding: var(--brand-edge, 2px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+[data-theme='dark'] .brand-logo[data-light]::before {
+  --brand-light-edge: rgb(125 211 252 / 0.75);
+  --brand-light-core: #e0f2fe;
+}
+
+.app-brand:hover .brand-logo[data-light]::before,
+.app-brand:hover .brand-logo[data-light]::after,
+.app-brand:focus-visible .brand-logo[data-light]::before,
+.app-brand:focus-visible .brand-logo[data-light]::after {
+  animation-duration: 1.6s;
+}
+
+@keyframes brand-light {
+  to { --brand-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo[data-light]::before,
+  .brand-logo[data-light]::after {
+    display: none;
+  }
+}
+
+.app-navbar-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.app-navbar-link:hover,
+.app-navbar-link[aria-current='page'] {
+  border-color: currentColor;
+}
+
+.app-navbar-link:active,
+.app-navbar-pill:active,
+.app-navbar-menu:active {
+  opacity: 0.7;
+}
+
+.app-navbar-pill {
+  display: inline-flex;
+  min-width: 2.75rem;
+  max-width: 10rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.app-navbar-menu {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
 .app-menu-overlay {
   background: rgba(15, 23, 42, 0.28);
 }
 
-.theme-toggle {
+.theme-toggle,
+.language-toggle {
   border-color: var(--line-soft);
   background: color-mix(in srgb, var(--surface-strong) 86%, transparent);
 }
 
-html[data-theme='dark'] .theme-toggle-option[aria-checked='true'] {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+html[data-theme='dark'] :is(.theme-toggle-option, .language-toggle-option)[aria-checked='true'] {
+  background: #0369a1;
   color: #ffffff !important;
 }
 
@@ -636,12 +809,15 @@ html[data-theme='dark'] :is(.hover\:bg-slate-100:hover, .hover\:bg-slate-50:hove
 }
 
 .flashcard-inner {
-  position: relative;
+  /* Both faces share one cell, so the card is as tall as the taller one and
+     nothing inside it can spill over what comes below. */
+  display: grid;
   width: 100%;
   transform-style: preserve-3d;
 }
 
 .flashcard-face {
+  grid-area: 1 / 1;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }

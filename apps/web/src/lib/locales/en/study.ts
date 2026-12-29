@@ -5,7 +5,6 @@ export const STUDY_EN: Record<string, string> = {
   'Meta de foco': 'Focus goal',
   'Meta do dia': "Today's goal",
   'Definir meta': 'Set goal',
-  '{read}/{goal} partes': '{read}/{goal} parts',
   '{read}/{goal} tópicos': '{read}/{goal} topics',
   'Estudar outras matérias': 'Study other subjects',
   'Tempo de foco hoje': 'Focus time today',
@@ -25,8 +24,8 @@ export const STUDY_EN: Record<string, string> = {
   'Vamos aprender tudo do seu jeito': "Let's learn everything your way",
   'Lições, revisão espaçada e estudo guiado para quem quiser aprender.':
     'Lessons, spaced repetition and guided study for anyone who wants to learn.',
-  'Tutor and Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.':
-    'Tutor and Professor: lessons, spaced repetition and guided study for anyone who wants to learn.',
+  'Tutor Professor: aulas, revisão espaçada e estudo guiado para quem quiser aprender.':
+    'Tutor Professor: lessons, spaced repetition and guided study for anyone who wants to learn.',
   'Crie sua conta gratuita e comece com lições, revisão e livros no mesmo lugar.':
     'Create your free account and start with lessons, review and books in one place.',
   'Escolha uma trilha, mantenha o ritmo e continue aprendendo com foco.':
@@ -117,10 +116,10 @@ export const STUDY_EN: Record<string, string> = {
   'Gere uma nova lição de {language} com inteligência artificial.':
     'Generate a new {language} lesson with artificial intelligence.',
   'Gerando nova lição com IA...': 'Generating a new lesson with AI...',
-  'Criando lição...': 'Creating lesson...',
+  'Criando lição': 'Creating lesson',
   'Criar próxima lição': 'Create the next lesson',
   'Criar próxima lição com IA': 'Create the next lesson with AI',
-  'Criando próxima lição...': 'Creating the next lesson...',
+  'Criando próxima lição': 'Creating the next lesson',
   'Não foi possível criar a próxima lição.': 'Could not create the next lesson.',
   'Não foi possível criar a lição.': 'Could not create the lesson.',
   'Abrir lição': 'Open lesson',
@@ -170,7 +169,7 @@ export const STUDY_EN: Record<string, string> = {
   'Criar mais questões': 'Create more questions',
   'Criar 5 questões': 'Create 5 questions',
   'Criar 5 novas questões': 'Create 5 new questions',
-  'Criando 5 questões...': 'Creating 5 questions...',
+  'Criando 5 questões': 'Creating 5 questions',
   'Serão criadas 5 questões': '5 questions will be created',
   'Serão criadas 5 questões relacionadas a esta lição.':
     '5 questions related to this lesson will be created.',
@@ -507,14 +506,8 @@ export const STUDY_EN: Record<string, string> = {
   // Study motivation: daily goal, exam countdown, year heatmap, reminder
   'Seu ritmo de estudo': 'Your study rhythm',
   'Carregando': 'Loading',
-  'Meta de leitura de hoje': "Today's reading goal",
   'Mudar': 'Change',
-  'partes': 'parts',
   'Meta batida! O dia já conta para a sequência.': 'Goal reached! Today already counts for your streak.',
-  'Falta 1 parte. Cada “Próximo” na leitura conta.': '1 part to go. Every “Next” while reading counts.',
-  'Faltam {count} partes. Cada “Próximo” na leitura conta.': '{count} parts to go. Every “Next” while reading counts.',
-  'Quantas partes de aula você quer ler por dia? Bater a meta conta para a sequência.':
-    'How many lesson parts do you want to read per day? Reaching the goal counts for your streak.',
   'Sem meta': 'No goal',
   'Cancelar': 'Cancel',
   'Salvar': 'Save',
@@ -555,13 +548,9 @@ export const STUDY_EN: Record<string, string> = {
     'Your 1-day streak ends at midnight. How about a little study?',
   'Sua sequência de {count} dias termina à meia-noite. Bora estudar um pouco?':
     'Your {count}-day streak ends at midnight. How about a little study?',
-  'Falta 1 parte para a meta de leitura de hoje.': "1 part left for today's reading goal.",
-  'Faltam {count} partes para a meta de leitura de hoje.': "{count} parts left for today's reading goal.",
   'Você ainda não estudou hoje. Que tal começar uma sequência nova?':
     "You haven't studied today yet. How about starting a new streak?",
-  'Meta do dia batida! 🎉': "Today's goal reached! 🎉",
   'Meta do dia batida': "Today's goal reached",
-  'Meta do dia: {read}/{goal}': "Today's goal: {read}/{goal}",
 
   // Focus mode, exam readiness, weekly summary and the streak's weekly day off
   'O que você vai fazer nestes 25 minutos?': 'What will you do in these 25 minutes?',
@@ -608,7 +597,6 @@ export const STUDY_EN: Record<string, string> = {
   'Mistura simulados recentes, acerto nas questões e quanto da matéria já foi estudado, sempre contra a nota de aprovação.':
     'Blends recent mock exams, question accuracy and how much of the subject you studied, always against the pass mark.',
   'Dias estudados': 'Days studied',
-  'Partes lidas': 'Parts read',
   'Pomodoros': 'Pomodoros',
   'Atividades': 'Activities',
   'Esta semana x semana passada': 'This week vs last week',

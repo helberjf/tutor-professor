@@ -110,7 +110,7 @@ $kokoroUrl = if ($env:KOKORO_URL) {
 
 Set-Location $ApiDir
 Write-Host ''
-Write-Host 'Tutor and Professor API'
+Write-Host 'Tutor Professor API'
 Write-Host "Folder: $ApiDir"
 Write-Host 'URL: http://localhost:8001'
 Write-Host "Kokoro URL: $kokoroUrl"
