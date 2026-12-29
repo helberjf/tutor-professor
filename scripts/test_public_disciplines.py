@@ -158,7 +158,8 @@ async def run() -> None:
         born(0, None)
         born(2, young)
         minor = (await client.get(REPO, headers=third)).json()
-        require(minor == {"can_browse": False, "can_publish": False, "items": []}, minor)
+        require(minor == {"can_browse": False, "can_publish": False, "items": [], "page": 1, "total": 0,
+                          "total_pages": 1}, minor)
         require((await client.post(use, headers=third)).status_code == 403, "a minor cannot take it")
         born(2, None)
 
@@ -214,6 +215,29 @@ async def run() -> None:
         require(await names(third) == [], "private again")
         kept = (await client.get("/api/general/disciplines", headers=reader)).json()
         require([item["name"] for item in kept] == ["História do Brasil"] and not kept[0]["is_public"], kept)
+
+        # Pages of ten, in alphabetical order whatever the accents and the order of publishing.
+        with Session(main.engine) as session:
+            for name in ["Zoologia", "Ética", *(f"Matéria {letter}" for letter in "JIHGFEDCBA")]:
+                discipline = m.StudyDiscipline(child_id=child_id, name=name)
+                session.add(discipline)
+                session.flush()
+                session.add(m.DisciplinePublication(discipline_id=discipline.id, terms_version="x"))
+                subject = m.ProgrammingSubject(child_id=child_id, discipline_id=discipline.id, track="general", name="Base")
+                session.add(subject)
+                session.flush()
+                lesson(session, subject, f"{name} 1")
+            session.commit()
+
+        async def page(number: int, q: str = "") -> dict:
+            return (await client.get(REPO, headers=third, params={"page": number, "q": q})).json()
+
+        first, second = await page(1), await page(2)
+        require([item["name"] for item in first["items"]] == ["Ética", *(f"Matéria {letter}" for letter in "ABCDEFGHI")], first)
+        require([item["name"] for item in second["items"]] == ["Matéria J", "Zoologia"], second)
+        require((first["total"], first["total_pages"], second["page"]) == (12, 2, 2), first)
+        require((await page(99))["page"] == 2 and (await page(0))["page"] == 1, "pages out of range are clamped")
+        require((await page(1, "zoo"))["total_pages"] == 1, "a search has its own pages")
 
         # New terms: told once, recorded when accepted.
         with Session(main.engine) as session:

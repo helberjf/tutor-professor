@@ -210,6 +210,10 @@ export const CODING_EN: Record<string, string> = {
   'Ordem alfabética': 'Alphabetical',
   'Paginação de matérias': 'Subject pagination',
   'Exibindo até': 'Showing up to',
+  'Buscar matéria pelo nome': 'Search subjects by name',
+  '1 matéria encontrada': '1 subject found',
+  '{n} matérias encontradas': '{n} subjects found',
+  'Limpar busca': 'Clear search',
   'As próximas são carregadas somente quando você troca de página.':
     'The next ones load only when you change page.',
   Concluidos: 'Completed',

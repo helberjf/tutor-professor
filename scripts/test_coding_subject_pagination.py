@@ -201,6 +201,22 @@ async def run() -> None:
         )
         require(direct.status_code == 200 and direct.json()["id"] == created[4]["id"], direct.text)
 
+        async def search(text: str, page: int = 1) -> dict:
+            answer = await client.get("/api/coding/subjects/page", headers=headers,
+                                      params={"search": text, "sort": "alphabetical", "page": page})
+            require(answer.status_code == 200, answer.text)
+            return answer.json()
+
+        await client.post("/api/coding/subjects", headers=headers, json={"name": "Programação Avançada"})
+        accented = await search("  PROGRAMACAO avancada ")
+        require([item["name"] for item in accented["items"]] == ["Programação Avançada"], "search ignores accents and case")
+        require(accented["total"] == 1 and accented["subject_count"] == 13, accented)
+        many = await search("o", 9)
+        require(many["page"] == many["total_pages"] == 1 and many["total"] == len(many["items"]) > 1, many)
+        nothing = await search("inexistente")
+        require(nothing["items"] == [] and nothing["total"] == 0 and nothing["subject_count"] == 13, nothing)
+        require((await search("%"))["total"] == 13, "punctuation alone is not a search")
+
         invalid_sort = await client.get(
             "/api/coding/subjects/page?page=1&sort=unknown",
             headers=headers,

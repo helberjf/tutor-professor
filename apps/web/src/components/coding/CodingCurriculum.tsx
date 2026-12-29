@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
-import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, FileText, Flame, Layers, ListOrdered, Loader2, PlayCircle, Plus, Printer, Sparkles, Star, Trash2, Trophy } from 'lucide-react';
+import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, FileText, Flame, Layers, ListOrdered, Loader2, PlayCircle, Plus, Printer, Search, Sparkles, Star, Trash2, Trophy } from 'lucide-react';
 import { api, type AICredits, type CodingReviewCard, type CodingSubjectSort, type CodingSubjectSummary, type ProgrammingSubject, type ProgrammingSubjectPage, type ProgrammingTopic } from '@/lib/api';
 import { rememberStudyLocation } from '@/lib/study-resume';
 import { CreateSubjectModal } from './CreateSubjectModal';
@@ -60,6 +60,7 @@ const EMPTY_SUBJECT_PAGE: ProgrammingSubjectPage = {
   page_size: SUBJECTS_PER_PAGE,
   total: 0,
   total_pages: 1,
+  subject_count: 0,
   topic_count: 0,
   studied_count: 0,
   due_review_count: 0,
@@ -88,6 +89,10 @@ export function CodingCurriculum({
   const [subjects, setSubjects] = useState<ProgrammingSubject[]>([]);
   const [subjectPage, setSubjectPage] = useState<ProgrammingSubjectPage>(EMPTY_SUBJECT_PAGE);
   const [subjectSort, setSubjectSort] = useState<CodingSubjectSort>('last_used');
+  const [subjectSearch, setSubjectSearch] = useState('');
+  // The search the list on screen answers; it trails what is being typed.
+  const [listedSearch, setListedSearch] = useState('');
+  const [searching, setSearching] = useState(false);
   const [topics, setTopics] = useState<ProgrammingTopic[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingTopics, setLoadingTopics] = useState(false);
@@ -176,6 +181,15 @@ export function CodingCurriculum({
   }, [initialSubjectId]);
 
   useEffect(() => {
+    const wanted = subjectSearch.trim();
+    if (wanted === listedSearch) return;
+    const timer = window.setTimeout(() => void loadSubjects(1, subjectSort, false, true), 300);
+    return () => window.clearTimeout(timer);
+  // Only typing starts a search; sorting and paging load the list themselves.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subjectSearch, listedSearch]);
+
+  useEffect(() => {
     if (loading || loadingTopics) return;
     if (view.type === 'topic') {
       rememberStudyLocation({
@@ -201,7 +215,8 @@ export function CodingCurriculum({
   }, [focusMode, loading, loadingTopics, view]);
 
   useEffect(() => {
-    if (view.type !== 'subjects' || loading || focusMode === 'flashcards') return;
+    // A search does not change where the student stopped.
+    if (view.type !== 'subjects' || loading || focusMode === 'flashcards' || listedSearch) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -224,7 +239,7 @@ export function CodingCurriculum({
     return () => { cancelled = true; };
   // curriculum is stable per track; reruns follow the list the student sees.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view.type, loading, focusMode, subjects, subjectSort, subjectPage.page]);
+  }, [view.type, loading, focusMode, subjects, subjectSort, subjectPage.page, listedSearch]);
 
   useEffect(() => {
     setError('');
@@ -270,10 +285,14 @@ export function CodingCurriculum({
     requestedPage = subjectPage.page,
     requestedSort = subjectSort,
     restoreDeepLink = false,
+    keepList = false,
   ) {
+    const search = subjectSearch.trim();
     const requestId = subjectLoadRequestRef.current + 1;
     subjectLoadRequestRef.current = requestId;
-    setLoading(true);
+    // While typing, the cards stay in place until the answer arrives.
+    if (keepList) setSearching(true);
+    else setLoading(true);
     setError('');
     try {
       const shouldRestore = restoreDeepLink && !initialRestoreDoneRef.current;
@@ -292,10 +311,11 @@ export function CodingCurriculum({
         return;
       }
 
-      const loadedPage = await curriculum.getCodingSubjectPage(requestedPage, requestedSort);
+      const loadedPage = await curriculum.getCodingSubjectPage(requestedPage, requestedSort, search);
       if (subjectLoadRequestRef.current !== requestId) return;
       setSubjects(loadedPage.items);
       setSubjectPage(loadedPage);
+      setListedSearch(search);
       if (shouldRestore) {
         initialRestoreDoneRef.current = true;
         const requestedSubject = loadedPage.items.find((subject) => subject.id === initialSubjectId);
@@ -312,7 +332,10 @@ export function CodingCurriculum({
       if (subjectLoadRequestRef.current !== requestId) return;
       setError(translate("Erro ao carregar matérias."));
     } finally {
-      if (subjectLoadRequestRef.current === requestId) setLoading(false);
+      if (subjectLoadRequestRef.current === requestId) {
+        setLoading(false);
+        setSearching(false);
+      }
     }
   }
 
@@ -528,7 +551,7 @@ export function CodingCurriculum({
                 : translate("Modo leitura: escolha uma matéria para estudar.")}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 sm:grid-cols-3">
-            <MetricChip icon={<BookOpen size={18} className="sm:h-5 sm:w-5" />} label={translate("Matérias")} value={subjectPage.total} tone="sky" />
+            <MetricChip icon={<BookOpen size={18} className="sm:h-5 sm:w-5" />} label={translate("Matérias")} value={subjectPage.subject_count ?? subjectPage.total} tone="sky" />
             <MetricChip icon={<CheckCircle2 size={18} className="sm:h-5 sm:w-5" />} label={translate("Tópicos estudados")} value={subjectPage.studied_count} tone="green" />
             <MetricChip icon={<Flame size={18} className="sm:h-5 sm:w-5" />} label={translate("Para revisar")} value={subjectPage.due_review_count} tone="orange" />
           </div>
@@ -567,10 +590,33 @@ export function CodingCurriculum({
           </button>
         )}
 
-        <div className="flex flex-col gap-2 rounded-2xl border-2 border-slate-100 bg-white/85 p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
-          <div>
-            <p className="text-sm font-black text-slate-700">{translate("Exibindo até")} {SUBJECTS_PER_PAGE} {translate("matérias")}</p>
-            <p className="text-xs font-semibold text-slate-500">{translate("As próximas são carregadas somente quando você troca de página.")}</p>
+        <div className="flex flex-col gap-3 rounded-2xl border-2 border-slate-100 bg-white/85 p-3 sm:px-4">
+          <div className="relative">
+            {searching
+              ? <Loader2 size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 animate-spin text-primary" />
+              : <Search size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />}
+            <input
+              type="search"
+              aria-label={translate("Buscar matéria")}
+              value={subjectSearch}
+              onChange={(event) => setSubjectSearch(event.target.value)}
+              placeholder={translate("Buscar matéria pelo nome")}
+              maxLength={100}
+              className="min-h-12 w-full rounded-xl border-2 border-slate-200 bg-white pl-11 pr-4 font-semibold text-slate-700 outline-none focus:border-primary"
+            />
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div role="status">
+            {listedSearch ? (
+              <p className="text-sm font-black text-slate-700">
+                {subjectPage.total === 1 ? translate("1 matéria encontrada") : tf('{n} matérias encontradas', { n: subjectPage.total })}
+              </p>
+            ) : (
+              <>
+                <p className="text-sm font-black text-slate-700">{translate("Exibindo até")} {SUBJECTS_PER_PAGE} {translate("matérias")}</p>
+                <p className="text-xs font-semibold text-slate-500">{translate("As próximas são carregadas somente quando você troca de página.")}</p>
+              </>
+            )}
           </div>
           <label className="flex min-h-11 items-center gap-2 text-sm font-bold text-slate-600" htmlFor="coding-subject-sort">
             {translate("Ordenar por")}
@@ -586,6 +632,7 @@ export function CodingCurriculum({
               <option value="relevance">{translate("Relevância")}</option>
             </select>
           </label>
+          </div>
         </div>
 
         {error && (
@@ -716,10 +763,25 @@ export function CodingCurriculum({
               ))}
               {subjects.length === 0 && (
                 <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white px-6 py-12 text-center sm:col-span-2 lg:col-span-3">
-                  <p className="font-black text-slate-600">{translate("Nenhuma matéria cadastrada.")}</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-400">{general
-                      ? translate("Crie a primeira matéria desta disciplina (ex.: Gramática) e monte o curso dela.")
-                      : translate("Crie sua primeira matéria para começar.")}</p>
+                  {listedSearch ? (
+                    <>
+                      <p className="break-words font-black text-slate-600">{tf('Nenhuma matéria com “{name}”.', { name: listedSearch })}</p>
+                      <button
+                        type="button"
+                        onClick={() => setSubjectSearch('')}
+                        className="mt-3 min-h-11 rounded-xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-600 hover:border-primary/40"
+                      >
+                        {translate("Limpar busca")}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-black text-slate-600">{translate("Nenhuma matéria cadastrada.")}</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-400">{general
+                          ? translate("Crie a primeira matéria desta disciplina (ex.: Gramática) e monte o curso dela.")
+                          : translate("Crie sua primeira matéria para começar.")}</p>
+                    </>
+                  )}
                 </div>
               )}
               <div className="grid min-h-40 gap-3">

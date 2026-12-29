@@ -991,6 +991,7 @@ def page_coding_subjects(
     request: Request,
     page: int = Query(default=1, ge=1),
     sort: CodingSubjectSort = Query(default="last_used"),
+    search: str = Query(default="", max_length=100),
     session: Session = Depends(get_session),
 ) -> ProgrammingSubjectPageSchema:
     require_parent_session(request, session)
@@ -1000,22 +1001,20 @@ def page_coding_subjects(
     discipline_id = request_discipline_id(request, session, child_id)
     _ensure_coding_subjects(session, child_id, track)
 
-    total = int(
-        session.exec(
-            select(func.count(ProgrammingSubject.id)).where(
-                ProgrammingSubject.child_id == child_id,
-                *curriculum_scope(track, discipline_id),
-            )
-        ).one()
-        or 0
-    )
+    scope = [ProgrammingSubject.child_id == child_id, *curriculum_scope(track, discipline_id)]
+    subject_count = int(session.exec(select(func.count(ProgrammingSubject.id)).where(*scope)).one() or 0)
+    total = subject_count
+    wanted = shared.fold(search)
+    if wanted:
+        # Folded here because the databases do not ignore accents the same way.
+        named = session.exec(select(ProgrammingSubject.id, ProgrammingSubject.name).where(*scope)).all()
+        found = [subject_id for subject_id, name in named if wanted in shared.fold(name)]
+        total = len(found)
+        scope.append(ProgrammingSubject.id.in_(found))
     total_pages = max(1, (total + CODING_SUBJECT_PAGE_SIZE - 1) // CODING_SUBJECT_PAGE_SIZE)
     page = min(page, total_pages)
 
-    query = select(ProgrammingSubject).where(
-        ProgrammingSubject.child_id == child_id,
-        *curriculum_scope(track, discipline_id),
-    )
+    query = select(ProgrammingSubject).where(*scope)
     if sort == "alphabetical":
         query = query.order_by(func.lower(ProgrammingSubject.name), ProgrammingSubject.id)
     elif sort == "created_at":
@@ -1045,6 +1044,7 @@ def page_coding_subjects(
         page_size=CODING_SUBJECT_PAGE_SIZE,
         total=total,
         total_pages=total_pages,
+        subject_count=subject_count,
         topic_count=topic_count,
         studied_count=studied_count,
         due_review_count=due_review_count,

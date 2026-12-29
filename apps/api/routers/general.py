@@ -120,14 +120,14 @@ def set_discipline_visibility(
 
 
 @router.get("/api/general/repository", response_model=RepositorySchema)
-def list_repository(request: Request, q: str = "", session: Session = Depends(get_session)) -> RepositorySchema:
+def list_repository(request: Request, q: str = "", page: int = 1, session: Session = Depends(get_session)) -> RepositorySchema:
     main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
     adult = public.is_adult(child)
     return RepositorySchema(
         can_browse=adult,
         can_publish=public.can_publish(session, child),
-        items=public.listed(session, child, q[:100]) if adult else [],
+        **(public.listed(session, child, q[:100], page) if adult else {}),
     )
 
 

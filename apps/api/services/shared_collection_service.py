@@ -42,7 +42,7 @@ _TRUSTED_BASE_URLS = {url.rstrip("/") for url in OPENAI_COMPATIBLE_BASE_URLS.val
 }
 
 
-def _fold(value: object) -> str:
+def fold(value: object) -> str:
     """Case, accents, punctuation and spacing do not make another subject; C++ and C# do."""
     text = unicodedata.normalize("NFKD", str(value or "")).casefold()
     text = "".join(char for char in text if not unicodedata.combining(char))
@@ -60,11 +60,11 @@ def subject_scope(session: Session, subject: ProgrammingSubject) -> tuple[str, s
 
 
 def course_key(scope: tuple[str, str, str]) -> str:
-    return _key("course", scope[0], _fold(scope[1]), _fold(scope[2]))
+    return _key("course", scope[0], fold(scope[1]), fold(scope[2]))
 
 
 def lesson_key(scope: tuple[str, str, str], title: str) -> str:
-    return _key("lesson", scope[0], _fold(scope[1]), _fold(scope[2]), _fold(title))
+    return _key("lesson", scope[0], fold(scope[1]), fold(scope[2]), fold(title))
 
 
 def find_course(session: Session, scope: tuple[str, str, str]) -> SharedCourse | None:
@@ -72,7 +72,7 @@ def find_course(session: Session, scope: tuple[str, str, str]) -> SharedCourse |
 
 
 def find_lesson(session: Session, scope: tuple[str, str, str], title: str) -> SharedLesson | None:
-    if not _fold(title):
+    if not fold(title):
         return None
     return session.exec(select(SharedLesson).where(SharedLesson.lesson_key == lesson_key(scope, title))).first()
 
@@ -85,16 +85,16 @@ def trusted_provider(config: AIProviderConfig | None) -> bool:
 
 def follows_course(course: SharedCourse | None, titles: list[str]) -> bool:
     """Whether every lesson the student has is one the shared course already names."""
-    known = {_fold(title) for title in (course.titles if course else [])}
-    return all(_fold(title) in known for title in titles)
+    known = {fold(title) for title in (course.titles if course else [])}
+    return all(fold(title) in known for title in titles)
 
 
 def next_titles(course: SharedCourse | None, existing: list[str], count: int) -> list[str]:
     """The course's next lessons for this student, or nothing when the AI is needed."""
     if course is None or not follows_course(course, existing):
         return []
-    have = {_fold(title) for title in existing}
-    pending = [title for title in course.titles if _fold(title) not in have]
+    have = {fold(title) for title in existing}
+    pending = [title for title in course.titles if fold(title) not in have]
     # A published course ends where it ends; a planned one must cover the request.
     if course.listed or len(pending) >= count:
         return pending[:count]
@@ -237,7 +237,7 @@ def _commit_quietly(session: Session, what: str) -> None:
 
 def remember_lesson(session: Session, scope: tuple[str, str, str], topic: ProgrammingTopic,
                     questions: list, flashcards: list) -> None:
-    if not topic.ai_content or not _fold(topic.title) or find_lesson(session, scope, topic.title) is not None:
+    if not topic.ai_content or not fold(topic.title) or find_lesson(session, scope, topic.title) is not None:
         return
     session.add(SharedLesson(lesson_key=lesson_key(scope, topic.title), title=topic.title, ai_content=topic.ai_content,
                              questions=_question_data(questions), flashcards=_card_data(flashcards)))
@@ -252,8 +252,8 @@ def remember_titles(session: Session, scope: tuple[str, str, str], titles: list[
     if course is None:
         course = SharedCourse(course_key=course_key(scope), track=scope[0], discipline_name=scope[1],
                               subject_name=scope[2], titles=[])
-    known = {_fold(title) for title in course.titles}
-    course.titles = [*course.titles, *(title for title in titles if _fold(title) not in known)]
+    known = {fold(title) for title in course.titles}
+    course.titles = [*course.titles, *(title for title in titles if fold(title) not in known)]
     course.updated_at = datetime.utcnow()
     session.add(course)
     _commit_quietly(session, "a course outline")
@@ -299,7 +299,7 @@ def publish_subject(session: Session, subject: ProgrammingSubject, *, position: 
         if topic.ai_content]
     if not topics:
         raise ValueError(f"{subject.name!r} has no lesson with content to publish")
-    if len({_fold(topic.title) for topic in topics}) != len(topics):
+    if len({fold(topic.title) for topic in topics}) != len(topics):
         raise ValueError(f"{subject.name!r} has two lessons with the same title")
     totals = [0, 0]
     for topic in topics:
@@ -358,7 +358,7 @@ def discipline_for_course(session: Session, course: SharedCourse, child_id: int)
     if course.track != GENERAL_TRACK:
         return None
     for discipline in session.exec(select(StudyDiscipline).where(StudyDiscipline.child_id == child_id)).all():
-        if _fold(discipline.name) == _fold(course.discipline_name):
+        if fold(discipline.name) == fold(course.discipline_name):
             return discipline.id
     discipline = StudyDiscipline(child_id=child_id, name=course.discipline_name or course.subject_name,
                                  description=course.discipline_description, icon_emoji=course.discipline_emoji)

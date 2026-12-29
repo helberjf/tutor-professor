@@ -42,7 +42,7 @@ from services.coding_service import GENERAL_TRACK
 REPORT_REASONS = {"wrong", "offensive", "personal_data", "copyright", "other"}
 # This many accounts hide a discipline until the administrator looks at it.
 AUTO_HIDE_REPORTS = 3
-MAX_LISTED = 60
+PAGE_SIZE = 10
 
 _CONTACT_RES = (
     re.compile(r"[\w.+-]+@(?!(?:exemplo|example|empresa|email|teste|test)\b)[\w-]+(?:\.[\w-]+)+", re.IGNORECASE),
@@ -168,13 +168,13 @@ def withheld(session: Session, discipline: StudyDiscipline, child: ChildProfile)
     return sum(1 for content in contents if content) - shared_count
 
 
-def listed(session: Session, reader: ChildProfile, query: str = "") -> list[dict]:
-    """Published disciplines of other accounts, most used first."""
-    wanted = shared._fold(query)
-    items = []
+def listed(session: Session, reader: ChildProfile, query: str = "", page: int = 1) -> dict:
+    """One page of the disciplines other accounts published, in alphabetical order."""
+    wanted = shared.fold(query)
+    found_items = []
     for publication in session.exec(select(DisciplinePublication).where(
             DisciplinePublication.active.is_(True), DisciplinePublication.blocked.is_(False),
-    ).order_by(DisciplinePublication.use_count.desc(), DisciplinePublication.id.desc())).all():
+    )).all():
         found = visible(session, publication.discipline_id)
         if found is None or found[1].user_id == reader.user_id:
             continue
@@ -183,20 +183,22 @@ def listed(session: Session, reader: ChildProfile, query: str = "") -> list[dict
         counts = _lesson_counts(session, [subject.id or 0 for subject in subjects])
         subjects = [subject for subject in subjects if counts.get(subject.id or 0)]
         names = " ".join([discipline.name, discipline.description or "", *(subject.name for subject in subjects)])
-        if not subjects or (wanted and wanted not in shared._fold(names)):
+        if not subjects or (wanted and wanted not in shared.fold(names)):
             continue
-        items.append({
-            "id": discipline.id, "name": discipline.name, "description": discipline.description,
-            "icon_emoji": discipline.icon_emoji, "use_count": publication.use_count,
-            "subjects": [{"id": subject.id, "name": subject.name, "icon_emoji": subject.icon_emoji,
-                          "lesson_count": counts[subject.id or 0],
-                          "added": shared.owned_subject(
-                              session, reader.id or 0, (GENERAL_TRACK, discipline.name, subject.name)) is not None}
-                         for subject in subjects],
-        })
-        if len(items) == MAX_LISTED:
-            break
-    return items
+        found_items.append((shared.fold(discipline.name), discipline, publication, subjects, counts))
+    found_items.sort(key=lambda item: (item[0], item[1].id or 0))
+    total_pages = max(1, (len(found_items) + PAGE_SIZE - 1) // PAGE_SIZE)
+    page = min(max(1, page), total_pages)
+    items = [{
+        "id": discipline.id, "name": discipline.name, "description": discipline.description,
+        "icon_emoji": discipline.icon_emoji, "use_count": publication.use_count,
+        "subjects": [{"id": subject.id, "name": subject.name, "icon_emoji": subject.icon_emoji,
+                      "lesson_count": counts[subject.id or 0],
+                      "added": shared.owned_subject(
+                          session, reader.id or 0, (GENERAL_TRACK, discipline.name, subject.name)) is not None}
+                     for subject in subjects],
+    } for _name, discipline, publication, subjects, counts in found_items[(page - 1) * PAGE_SIZE:page * PAGE_SIZE]]
+    return {"items": items, "page": page, "total": len(found_items), "total_pages": total_pages}
 
 
 def _lesson_counts(session: Session, subject_ids: list[int]) -> dict[int, int]:

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Flag, Loader2, Plus, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Flag, Loader2, Plus, X } from 'lucide-react';
 
 import { ReportForm } from '@/components/report-form';
 import { api, type Repository, type RepositoryDiscipline, type RepositoryOutline, type StudyDiscipline } from '@/lib/api';
@@ -12,7 +12,10 @@ export function RepositoryModal({ onClose, onAdded }: {
   onClose: () => void;
   onAdded: (discipline: StudyDiscipline) => void;
 }) {
-  const [query, setQuery] = useState('');
+  // Together, so that typing goes back to the first page in one request.
+  const [{ query, page }, setWanted] = useState({ query: '', page: 1 });
+  const [paging, setPaging] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const [repository, setRepository] = useState<Repository | null>(null);
   const [error, setError] = useState('');
   const [open, setOpen] = useState<{ id: number; subjects: RepositoryOutline[] | null } | null>(null);
@@ -22,14 +25,27 @@ export function RepositoryModal({ onClose, onAdded }: {
   useEffect(() => {
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      api.getRepository(query)
-        .then((data) => { if (!cancelled) { setRepository(data); setError(''); } })
+      api.getRepository(query, page)
+        .then((data) => {
+          if (cancelled) return;
+          setRepository(data);
+          setError('');
+          listRef.current?.scrollTo({ top: 0 });
+        })
         .catch((err: unknown) => {
           if (!cancelled) setError(err instanceof Error ? err.message : t("Não foi possível abrir o repositório."));
-        });
-    }, query ? 300 : 0);
+        })
+        .finally(() => { if (!cancelled) setPaging(false); });
+    }, query && page === 1 ? 300 : 0);
     return () => { cancelled = true; window.clearTimeout(timer); };
-  }, [query]);
+  }, [query, page]);
+
+  function goTo(next: number) {
+    setPaging(true);
+    setOpen(null);
+    setReporting(null);
+    setWanted({ query, page: next });
+  }
 
   async function look(id: number) {
     if (open?.id === id) { setOpen(null); return; }
@@ -58,7 +74,7 @@ export function RepositoryModal({ onClose, onAdded }: {
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : t("Não foi possível adicionar a disciplina."));
       // Part of it may have gone in: show what is left to add.
-      api.getRepository(query).then(setRepository).catch(() => undefined);
+      api.getRepository(query, page).then(setRepository).catch(() => undefined);
     } finally {
       setProgress(null);
     }
@@ -81,14 +97,14 @@ export function RepositoryModal({ onClose, onAdded }: {
             type="search"
             aria-label={t("Buscar no repositório")}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => setWanted({ query: event.target.value, page: 1 })}
             placeholder={t("Buscar disciplina ou matéria")}
             maxLength={100}
             className="mb-4 min-h-12 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 font-semibold text-slate-700 outline-none focus:border-primary"
           />
         )}
         {error && <p role="alert" className="mb-3 rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">{error}</p>}
-        <div className="min-h-24 flex-1 space-y-3 overflow-y-auto">
+        <div ref={listRef} aria-busy={paging} className="min-h-24 flex-1 space-y-3 overflow-y-auto">
           {repository === null && !error && <Loader2 className="mx-auto mt-6 animate-spin text-primary" />}
           {repository && !repository.can_browse && (
             <p className="rounded-2xl bg-slate-50 p-4 text-sm font-semibold text-slate-600">
@@ -97,7 +113,7 @@ export function RepositoryModal({ onClose, onAdded }: {
           )}
           {repository?.can_browse && repository.items.length === 0 && (
             <p className="rounded-2xl bg-slate-50 p-4 text-sm font-semibold text-slate-600">
-              {query ? t("Nada encontrado com esse nome.") : t("Ninguém publicou uma disciplina ainda.")}
+              {query ? t("Nada encontrado com esse nome.") : t("Nenhuma disciplina de outros estudantes ainda. As suas não aparecem aqui para você.")}
             </p>
           )}
           {repository?.items.map((item) => {
@@ -164,6 +180,29 @@ export function RepositoryModal({ onClose, onAdded }: {
             );
           })}
         </div>
+        {repository && repository.total_pages > 1 && (
+          <nav aria-label={t("Páginas do repositório")} className="mt-3 flex items-center justify-between gap-3 border-t-2 border-slate-100 pt-3">
+            <button
+              type="button"
+              disabled={paging || progress !== null || repository.page <= 1}
+              onClick={() => goTo(repository.page - 1)}
+              className="flex min-h-11 items-center gap-1 rounded-xl border-2 border-slate-200 px-3 text-sm font-black text-slate-600 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft size={17} /> {t("Anterior")}
+            </button>
+            <p role="status" className="text-center text-sm font-bold text-slate-600">
+              {tf("Página {page} de {total}", { page: repository.page, total: repository.total_pages })}
+            </p>
+            <button
+              type="button"
+              disabled={paging || progress !== null || repository.page >= repository.total_pages}
+              onClick={() => goTo(repository.page + 1)}
+              className="flex min-h-11 items-center gap-1 rounded-xl bg-primary-dark px-3 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {t("Próxima")} <ChevronRight size={17} />
+            </button>
+          </nav>
+        )}
       </div>
     </div>
   );

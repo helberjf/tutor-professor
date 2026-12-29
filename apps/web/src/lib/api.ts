@@ -1284,6 +1284,9 @@ export interface Repository {
   can_browse: boolean;
   can_publish: boolean;
   items: RepositoryDiscipline[];
+  page: number;
+  total: number;
+  total_pages: number;
 }
 
 export interface RepositoryOutline {
@@ -1504,6 +1507,8 @@ export interface ProgrammingSubjectPage {
   page_size: 10;
   total: number;
   total_pages: number;
+  /** Every subject, also the ones a search leaves out. */
+  subject_count: number;
   topic_count: number;
   studied_count: number;
   due_review_count: number;
@@ -2347,8 +2352,8 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
   return {
     getCodingSubjects: () =>
       fetchAPI<ProgrammingSubject[]>(scoped(`${base}/subjects`)),
-    getCodingSubjectPage: (page = 1, sort: CodingSubjectSort = 'last_used') =>
-      fetchAPI<ProgrammingSubjectPage>(scoped(`${base}/subjects/page?page=${page}&sort=${sort}`)),
+    getCodingSubjectPage: (page = 1, sort: CodingSubjectSort = 'last_used', search = '') =>
+      fetchAPI<ProgrammingSubjectPage>(scoped(`${base}/subjects/page?page=${page}&sort=${sort}${search ? `&search=${encodeURIComponent(search)}` : ''}`)),
     getCodingSubject: (id: number) =>
       fetchAPI<ProgrammingSubject>(`${base}/subjects/${id}`),
     markCodingSubjectUsed: (id: number) =>
@@ -2960,8 +2965,8 @@ export const api = {
       method: 'PUT',
       body: JSON.stringify({ is_public: isPublic }),
     }),
-  getRepository: (query = '') =>
-    fetchAPI<Repository>(`/api/general/repository?q=${encodeURIComponent(query.trim())}`),
+  getRepository: (query = '', page = 1) =>
+    fetchAPI<Repository>(`/api/general/repository?q=${encodeURIComponent(query.trim())}&page=${page}`),
   getRepositoryDiscipline: (id: number) => fetchAPI<RepositoryOutline[]>(`/api/general/repository/${id}`),
   addRepositorySubject: (disciplineId: number, subjectId: number) =>
     fetchAPI<ProgrammingSubject>(`/api/general/repository/${disciplineId}/subjects/${subjectId}/use`, { method: 'POST' }),

@@ -909,6 +909,8 @@ class ProgrammingSubjectPageSchema(BaseModel):
     page_size: int = 10
     total: int = 0
     total_pages: int = 1
+    # Every subject of the list, also the ones a search leaves out.
+    subject_count: int = 0
     topic_count: int = 0
     studied_count: int = 0
     due_review_count: int = 0
@@ -975,6 +977,9 @@ class RepositorySchema(BaseModel):
     can_browse: bool
     can_publish: bool
     items: list[RepositoryDisciplineSchema] = []
+    page: int = 1
+    total: int = 0
+    total_pages: int = 1
 
 
 class RepositoryLessonSchema(BaseModel):
