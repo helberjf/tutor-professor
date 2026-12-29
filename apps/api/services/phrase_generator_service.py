@@ -31,6 +31,13 @@ class AIProviderConfig:
     # because every generation funnels through generate_json_text, which is the
     # only place that knows the call succeeded.
     on_success: Callable[[], None] | None = None
+    # Invoked right before the provider is called: the metered key takes its
+    # credit here and raises when there is none, so simultaneous requests cannot
+    # all pass a balance check and spend more than the account has. on_failure
+    # gives it back when no answer came. Both take the session to bill on, for a
+    # caller whose own session must not commit; by default it is the request's.
+    on_start: Callable[..., None] | None = None
+    on_failure: Callable[..., None] | None = None
 
 
 AI_PROVIDER_DEFAULT_MODELS = {
@@ -231,14 +238,21 @@ class PhraseGenerationService:
         budget = {} if max_output_tokens is None else {"max_output_tokens": max_output_tokens}
         if max_output_tokens is not None and not 1 <= max_output_tokens <= 16000:
             raise ValueError("max_output_tokens must be between 1 and 16000")
-        text = generate(
-            system_text=system_text,
-            prompt=prompt,
-            temperature=temperature,
-            config=config,
-            timeout_seconds=timeout,
-            **budget,
-        )
+        if config.on_start is not None:
+            config.on_start()
+        try:
+            text = generate(
+                system_text=system_text,
+                prompt=prompt,
+                temperature=temperature,
+                config=config,
+                timeout_seconds=timeout,
+                **budget,
+            )
+        except Exception:
+            if config.on_failure is not None:
+                config.on_failure()
+            raise
         # Only after the provider answered: a refused or failed call costs nothing.
         if config.on_success is not None:
             config.on_success()
@@ -264,6 +278,8 @@ class PhraseGenerationService:
             # the resolved config back to generate_json_text, so dropping it here
             # would silently stop metering every lesson draft.
             on_success=ai_config.on_success,
+            on_start=ai_config.on_start,
+            on_failure=ai_config.on_failure,
         )
 
     def _generate_gemini_json_text(

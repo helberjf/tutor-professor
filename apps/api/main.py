@@ -31,8 +31,8 @@ from fastapi.routing import APIRoute
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
 from pydantic import BaseModel, Field, ValidationError
-from sqlalchemy import case, func, inspect, text, update
-from sqlalchemy.exc import DataError, IntegrityError, OperationalError
+from sqlalchemy import and_, case, func, inspect, or_, text, update
+from sqlalchemy.exc import DataError, IntegrityError, OperationalError, SQLAlchemyError
 from sqlalchemy.pool import NullPool
 from sqlalchemy.orm.attributes import set_committed_value
 from sqlmodel import Session, SQLModel, create_engine, select
@@ -63,6 +63,7 @@ from services.billing_service import (
 )
 from services.email_service import EmailMessageSpec, EmailService
 from services.rate_limit import RateLimitRule, build_rate_limiter
+from services.work_lease import claim_lease, release_lease
 from services.request_logging import (
     RequestLogEntry,
     Stopwatch,
@@ -455,6 +456,9 @@ from deps import (  # noqa: E402
     record_usage,
     daily_ai_credit_limit,
     raise_ai_credits_to_plan,
+    refund_ai_credit,
+    reserve_ai_credit,
+    settle_ai_credit,
     refresh_daily_ai_credits,
     request_session_token,
     require_parent_session,
@@ -1430,7 +1434,18 @@ def list_accessible_lessons(session: Session, child_id: int, child_level: int | 
       stay visible to everyone, as before.
     - Shared generated lessons (child_id=None) are visible when level and target_language match.
     """
-    lessons = session.exec(select(Lesson).order_by(Lesson.id)).all()
+    # Other children's private lessons and other languages' shared ones never
+    # qualify, so they are left in the database instead of loaded and dropped.
+    lessons = session.exec(
+        select(Lesson)
+        .where(
+            or_(
+                Lesson.child_id == child_id,
+                and_(Lesson.child_id.is_(None), Lesson.target_language == target_language),
+            )
+        )
+        .order_by(Lesson.id)
+    ).all()
     result: list[Lesson] = []
     for lesson in lessons:
         if lesson.child_id is not None:
@@ -1506,6 +1521,16 @@ def get_lesson_items(session: Session, lesson_id: int) -> list[LessonItem]:
     ).all()
 
 
+def count_lesson_items(session: Session, lesson_ids: Iterable[int]) -> int:
+    """How many items these lessons hold together, in one query."""
+    wanted = set(lesson_ids)
+    if not wanted:
+        return 0
+    return session.exec(
+        select(func.count()).select_from(LessonItem).where(LessonItem.lesson_id.in_(wanted))
+    ).one()
+
+
 MIN_CHILD_LEVEL = 1
 MAX_CHILD_LEVEL = 10
 
@@ -1547,45 +1572,36 @@ def count_child_answered_questions(session: Session, child_id: int) -> tuple[int
     the question cards did not, even though the child answered both the same
     way. Every surface counts here now, exactly as the ladder above promises.
     """
-    answered = 0
-    correct = 0
-
-    review_items = session.exec(
-        select(ReviewItem).where(ReviewItem.child_id == child_id)
-    ).all()
-    for item in review_items:
+    # Every surface keeps its own counters, so sums are enough and there is no
+    # need to pull every row the child has ever answered.
+    review_attempts = func.coalesce(ReviewItem.attempt_count, 0)
+    review_hits = func.coalesce(ReviewItem.correct_count, 0)
+    review_errors = func.coalesce(ReviewItem.error_count, 0)
+    totals = [
         # attempt_count is the authoritative counter, but fall back to the
         # correct/error split for rows written before it was maintained.
-        item_answered = item.attempt_count or (item.correct_count + item.error_count)
-        answered += item_answered
-        correct += item.correct_count
-
-    quiz_attempts = session.exec(
-        select(QuizAttempt).where(QuizAttempt.child_id == child_id)
-    ).all()
-    for attempt in quiz_attempts:
-        answered += attempt.total_questions or 0
-        correct += attempt.score or 0
-
-    exam_attempts = session.exec(
-        select(ExamAttempt).where(
+        select(
+            func.sum(case((review_attempts != 0, review_attempts), else_=review_hits + review_errors)),
+            func.sum(review_hits),
+        ).where(ReviewItem.child_id == child_id),
+        select(func.sum(QuizAttempt.total_questions), func.sum(QuizAttempt.score)).where(
+            QuizAttempt.child_id == child_id
+        ),
+        select(func.sum(ExamAttempt.question_count), func.sum(ExamAttempt.correct_count)).where(
             ExamAttempt.child_id == child_id,
             ExamAttempt.status == "finished",
-        )
-    ).all()
-    for attempt in exam_attempts:
-        answered += attempt.question_count or 0
-        correct += attempt.correct_count or 0
-
-    # The two question banks keep their own counters per row, so a sum is enough
-    # and there is no need to pull every question the child has ever seen.
-    for model in (StudyQuestion, ProgrammingQuestion):
-        attempts, hits = session.exec(
-            select(
-                func.coalesce(func.sum(model.attempt_count), 0),
-                func.coalesce(func.sum(model.correct_count), 0),
-            ).where(model.child_id == child_id)
-        ).one()
+        ),
+        *(
+            select(func.sum(model.attempt_count), func.sum(model.correct_count)).where(
+                model.child_id == child_id
+            )
+            for model in (StudyQuestion, ProgrammingQuestion)
+        ),
+    ]
+    answered = 0
+    correct = 0
+    for statement in totals:
+        attempts, hits = session.exec(statement).one()
         answered += int(attempts or 0)
         correct += int(hits or 0)
 
@@ -1609,18 +1625,21 @@ def compute_automatic_child_level(questions_answered: int, accuracy: float) -> i
     return max(MIN_CHILD_LEVEL, min(MAX_CHILD_LEVEL, level))
 
 
-def compute_and_update_child_level(session: Session, child: ChildProfile) -> int:
+def compute_and_update_child_level(
+    session: Session, child: ChildProfile, answered: tuple[int, int] | None = None
+) -> int:
     """Resolve the child's level, persisting it when it changed.
 
     A manual level (child.level_override) always wins: once the child or the
     parent pins a level, the automatic ladder stops moving it until they switch
     back to automatic. Otherwise the level follows how many questions the child
-    has answered — see compute_automatic_child_level.
+    has answered — see compute_automatic_child_level. `answered` spares the
+    count for a caller that already has it.
     """
     if child.level_override is not None:
         level = max(MIN_CHILD_LEVEL, min(MAX_CHILD_LEVEL, child.level_override))
     else:
-        questions_answered, correct_answers = count_child_answered_questions(
+        questions_answered, correct_answers = answered or count_child_answered_questions(
             session=session, child_id=child.id or 0
         )
         accuracy = (correct_answers / questions_answered) if questions_answered else 0.0
@@ -1860,6 +1879,9 @@ def auto_generate_lesson_for_child(session: Session, child: ChildProfile) -> Les
             base_language=child.base_language,
             ai_config=ai_config,
         )
+    except HTTPException:
+        # Out of credit already says what happened.
+        raise
     except Exception as exc:
         raise HTTPException(
             status_code=502,
@@ -2234,9 +2256,7 @@ def build_progress_for_child(session: Session, child: ChildProfile) -> ProgressS
         if progress.lesson_id in accessible_lesson_ids
     ]
 
-    vocabulary_learned = 0
-    for lesson_id in completed_lesson_ids:
-        vocabulary_learned += len(get_lesson_items(session=session, lesson_id=lesson_id))
+    vocabulary_learned = count_lesson_items(session, completed_lesson_ids)
 
     review_items = session.exec(
         select(ReviewItem).where(
@@ -4280,7 +4300,7 @@ def build_level_analysis(session: Session, child: ChildProfile) -> LevelAnalysis
         p for p in get_child_completed_lesson_map(session=session, child_id=child.id or 0).values()
         if p.is_completed
     ]
-    vocab = sum(len(get_lesson_items(session=session, lesson_id=p.lesson_id)) for p in completed if p.lesson_id)
+    vocab = count_lesson_items(session, (p.lesson_id for p in completed if p.lesson_id))
 
     questions_answered, correct_answers = count_child_answered_questions(
         session=session, child_id=child.id or 0
@@ -4288,10 +4308,13 @@ def build_level_analysis(session: Session, child: ChildProfile) -> LevelAnalysis
     accuracy = round(correct_answers / questions_answered, 3) if questions_answered else 0.0
 
     # avg review difficulty
-    review_items = session.exec(select(ReviewItem).where(ReviewItem.child_id == child.id)).all()
-    avg_diff = round(sum(r.difficulty_score for r in review_items) / len(review_items), 2) if review_items else 0.0
+    avg_diff = round(float(session.exec(
+        select(func.avg(ReviewItem.difficulty_score)).where(ReviewItem.child_id == child.id)
+    ).one() or 0.0), 2)
 
-    level = compute_and_update_child_level(session=session, child=child)
+    level = compute_and_update_child_level(
+        session=session, child=child, answered=(questions_answered, correct_answers)
+    )
 
     return LevelAnalysisSchema(
         level=level,
@@ -4654,15 +4677,9 @@ def _reserve_objective_analysis_credit(
     if settings is None or not settings.use_global_key or user is None or user.ai_unlimited or user_is_admin(user):
         session.rollback()
         return config, None
-    reservation_date = user.ai_credits_reset_date
-    debit = session.execute(update(User).where(User.id == user_id, User.ai_credits > 0,
-                             User.ai_credits_reset_date == reservation_date)
-                            .values(ai_credits=User.ai_credits - 1)
-                            .execution_options(synchronize_session=False))
-    if debit.rowcount != 1:
-        session.rollback()
-        raise HTTPException(status_code=402, detail=NO_AI_CREDITS_DETAIL)
-    session.commit()
+    reservation_date = reserve_ai_credit(user_id, session)
+    if reservation_date is None:
+        return config, None
     answered = False
 
     def record_answer() -> None:
@@ -4670,23 +4687,14 @@ def _reserve_objective_analysis_credit(
         if answered:
             return
         answered = True
-        session.execute(update(User).where(User.id == user_id).values(
-            ai_credits_used=User.ai_credits_used + 1,
-            ai_credits_used_today=case((User.ai_credits_reset_date == reservation_date,
-                                       User.ai_credits_used_today + 1), else_=User.ai_credits_used_today),
-        ).execution_options(synchronize_session=False))
-        record_usage(session=session, user_id=user_id, kind=USAGE_AI_GENERATION,
-                     provider=config.provider, model=config.model, cost_micros=AI_GENERATION_COST_MICROS)
+        settle_ai_credit(user_id, session, reservation_date, provider=config.provider, model=config.model)
 
     def refund_before_answer() -> None:
-        if answered:
-            return
-        session.rollback()
-        session.execute(update(User).where(User.id == user_id, User.ai_credits_reset_date == reservation_date)
-                        .values(ai_credits=User.ai_credits + 1).execution_options(synchronize_session=False))
-        session.commit()
+        if not answered:
+            refund_ai_credit(user_id, session, reservation_date)
 
-    return replace(config, on_success=record_answer), refund_before_answer
+    # Already admitted as one operation: the per-call hooks must not take more.
+    return replace(config, on_start=None, on_failure=None, on_success=record_answer), refund_before_answer
 
 
 # How much work one request may take on. A long-running server can afford the
@@ -5387,6 +5395,11 @@ def _english_lesson_for_topic(session: Session, *, child: ChildProfile, topic_ke
     return lesson
 
 
+QUESTION_TOP_UP_LEASE = "study_question_top_up"
+# Longer than a request may live on the host, so it only expires on a dead worker.
+QUESTION_TOP_UP_LEASE_SECONDS = 120
+
+
 def _prefetch_study_questions_job(
     *,
     child_id: int,
@@ -5404,7 +5417,14 @@ def _prefetch_study_questions_job(
     whose provider failed should notice nothing at all.
     """
 
+    # Two answers in a row, or two tabs, ask for the same top-up. Only the first
+    # may pay for it: the others would buy a batch the topic no longer needs.
+    topic = (child_id, area, subject_name, topic_key)
+    receipt = None
     try:
+        receipt = claim_lease(engine, QUESTION_TOP_UP_LEASE, *topic, seconds=QUESTION_TOP_UP_LEASE_SECONDS)
+        if receipt is None:
+            return
         with Session(engine) as db:
             existing = _list_study_questions(
                 db,
@@ -5432,6 +5452,8 @@ def _prefetch_study_questions_job(
                 topic_key=topic_key,
             )
             existing_prompts = [question.question for question in existing]
+            # Nothing is pending: give the connection back while the provider works.
+            db.rollback()
             raw_questions = generate_study_questions(
                 area=area,
                 subject_name=subject_name,
@@ -5472,6 +5494,13 @@ def _prefetch_study_questions_job(
         logger.warning(
             "Background question top-up failed for %s/%s", subject_name, topic_key, exc_info=True
         )
+    finally:
+        if receipt is not None:
+            try:
+                release_lease(engine, QUESTION_TOP_UP_LEASE, *topic, receipt=receipt)
+            except SQLAlchemyError:
+                # It expires by itself; until then this topic just waits.
+                logger.warning("Could not release the question top-up lease", exc_info=True)
 
 
 # ── Flashcard deck (Anki-style) endpoints ─────────────────────────────────────

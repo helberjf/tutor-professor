@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dotenv import load_dotenv
 from fastapi import HTTPException, Request
-from sqlalchemy import case, text, update
+from sqlalchemy import case, or_, text, update
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm.attributes import set_committed_value
 from sqlalchemy.pool import NullPool
@@ -661,43 +661,100 @@ def refresh_daily_ai_credits(session: Session, user: User) -> None:
     today = activity_today()
     if user.ai_credits_reset_date == today:
         return
-    user.ai_credits = daily_ai_credit_limit(session, user)
-    user.ai_credits_used_today = 0
-    user.ai_credits_reset_date = today
-    session.add(user)
-    session.commit()
-
-
-def _consume_ai_credit(user_id: int, session: Session) -> None:
-    """Charge one credit for a generation the provider actually answered.
-
-    Deliberately on the request session rather than a second one: the request
-    already holds an open write transaction (the session row's last_seen_at), so
-    a separate connection would just deadlock against it on SQLite.
-
-    Committing here also commits whatever else that session has pending, which is
-    safe at this point because every caller generates first and only then builds
-    the rows it wants to store.
-    """
-
-    user = session.get(User, user_id)
-    if user is None or user.ai_unlimited or user_is_admin(user):
-        return
-    # One UPDATE that adds to the stored values, not a read-modify-write in
-    # Python: two generations finishing together each read the same balance and
-    # the second write would drop one charge.
-    session.exec(
+    # Conditional, not a read-modify-write: of two requests that open the day
+    # together, the slower one would otherwise hand back what the first spent.
+    session.execute(
         update(User)
-        .where(User.id == user_id)
+        .where(
+            User.id == user.id,
+            or_(User.ai_credits_reset_date.is_(None), User.ai_credits_reset_date != today),
+        )
         .values(
-            ai_credits=case((User.ai_credits > 0, User.ai_credits - 1), else_=0),
-            ai_credits_used=User.ai_credits_used + 1,
-            ai_credits_used_today=User.ai_credits_used_today + 1,
+            ai_credits=daily_ai_credit_limit(session, user),
+            ai_credits_used_today=0,
+            ai_credits_reset_date=today,
         )
         .execution_options(synchronize_session=False)
     )
     session.commit()
-    session.expire(user)
+    session.refresh(user)
+
+
+def reserve_ai_credit(user_id: int, session: Session) -> date | None:
+    """Take one credit before the provider is called, or raise 402.
+
+    Returns the allowance day it came from, which settle and refund need, or
+    None for an account that is not metered. One conditional UPDATE decides, so
+    however many requests arrive together only as many as there are credits pass.
+
+    Commits, which also ends the caller's transaction before the slow call. That
+    is safe because every caller generates first and only then builds its rows.
+    """
+
+    user = session.get(User, user_id)
+    if user is None or user.ai_unlimited or user_is_admin(user):
+        return None
+    refresh_daily_ai_credits(session, user)
+    reservation_date = user.ai_credits_reset_date
+    debit = session.execute(
+        update(User)
+        .where(
+            User.id == user_id,
+            User.ai_credits > 0,
+            User.ai_credits_reset_date == reservation_date,
+        )
+        .values(ai_credits=User.ai_credits - 1)
+        .execution_options(synchronize_session=False)
+    )
+    if debit.rowcount != 1:
+        session.rollback()
+        raise HTTPException(status_code=402, detail=NO_AI_CREDITS_DETAIL)
+    session.commit()
+    return reservation_date
+
+
+def refund_ai_credit(user_id: int, session: Session, reservation_date: date) -> None:
+    """Return a credit nothing was generated for.
+
+    Only within its own day: a late failure must not enlarge a fresh allowance.
+    """
+
+    session.rollback()
+    session.execute(
+        update(User)
+        .where(User.id == user_id, User.ai_credits_reset_date == reservation_date)
+        .values(ai_credits=User.ai_credits + 1)
+        .execution_options(synchronize_session=False)
+    )
+    session.commit()
+
+
+def settle_ai_credit(
+    user_id: int, session: Session, reservation_date: date | None, *, provider: str, model: str
+) -> None:
+    """Record an answered platform-key generation; its credit was already taken."""
+
+    if reservation_date is not None:
+        session.execute(
+            update(User)
+            .where(User.id == user_id)
+            .values(
+                ai_credits_used=User.ai_credits_used + 1,
+                ai_credits_used_today=case(
+                    (User.ai_credits_reset_date == reservation_date, User.ai_credits_used_today + 1),
+                    else_=User.ai_credits_used_today,
+                ),
+            )
+            .execution_options(synchronize_session=False)
+        )
+    record_usage(
+        session=session,
+        user_id=user_id,
+        kind=USAGE_AI_GENERATION,
+        provider=provider,
+        model=model,
+        cost_micros=AI_GENERATION_COST_MICROS,
+    )
 
 
 # ── Entitlements and usage ────────────────────────────────────────────────────
@@ -756,18 +813,28 @@ def _get_user_ai_config_for_user_id(user_id: int | None, session: Session) -> AI
         if config is None:
             return None
 
-        def charge_platform_key() -> None:
-            _consume_ai_credit(user_id, session)
-            record_usage(
-                session=session,
-                user_id=user_id,
-                kind=USAGE_AI_GENERATION,
-                provider=config.provider,
-                model=config.model,
-                cost_micros=AI_GENERATION_COST_MICROS,
-            )
+        # The check above only gives an early, clear answer. The reservation is
+        # what enforces the balance, once per provider call.
+        reservation_date: date | None = None
 
-        return replace(config, on_success=charge_platform_key)
+        def reserve(billing_session: Session | None = None) -> None:
+            nonlocal reservation_date
+            reservation_date = reserve_ai_credit(user_id, billing_session or session)
+
+        def refund(billing_session: Session | None = None) -> None:
+            nonlocal reservation_date
+            if reservation_date is not None:
+                refund_ai_credit(user_id, billing_session or session, reservation_date)
+                reservation_date = None
+
+        def settle() -> None:
+            nonlocal reservation_date
+            settle_ai_credit(
+                user_id, session, reservation_date, provider=config.provider, model=config.model
+            )
+            reservation_date = None
+
+        return replace(config, on_start=reserve, on_success=settle, on_failure=refund)
 
     try:
         api_key = decrypt_api_key(record.api_key_encrypted)

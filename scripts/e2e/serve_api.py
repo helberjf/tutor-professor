@@ -56,7 +56,7 @@ from typing import Literal
 from fastapi import Header, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
-from models.database import User, ChildProfile
+from models.database import User, UserAISettings, ChildProfile
 
 # The admin editor writes files: even those writes belong to this disposable run.
 shutil.copytree(api_dir / "content", root / "content")
@@ -72,6 +72,49 @@ except Exception as error:
     raise
 seed(main)
 
+# ── A deterministic AI provider ───────────────────────────────────────────────
+# Opt-in per account: everybody else keeps running without an AI key, and no
+# request leaves the process. Only the provider's HTTP call is replaced, so the
+# real balance check, metering, validation and storage still run.
+import itertools  # noqa: E402
+import json  # noqa: E402
+import time  # noqa: E402
+import deps  # noqa: E402
+
+AI_CALLS: dict[str, int] = {}
+AI_FAILS: set[str] = set()
+ai_serial = itertools.count(1)
+original_global_config = deps._get_global_ai_config
+
+
+def synthetic_key(user_id: int) -> str:
+    return f"synthetic-ai-{user_id}"
+
+
+def global_config(record=None):
+    key = synthetic_key(record.user_id) if record is not None else ""
+    if key not in AI_CALLS:
+        return original_global_config(record)
+    return deps.AIProviderConfig(provider="gemini", api_key=key, model="synthetic")
+
+
+def synthetic_provider(_service, *, config, **_kwargs) -> str:
+    AI_CALLS[config.api_key] += 1
+    # Long enough for a second tab to arrive while this one is still waiting.
+    time.sleep(2)
+    if config.api_key in AI_FAILS:
+        raise RuntimeError("Falha sintética do provedor de IA.")
+    return json.dumps({"questions": [
+        {"question": f"Pergunta sintética {next(ai_serial)}: qual frase está correta?",
+         "options": ["I am here.", "I is here.", "I are here.", "I be here."],
+         "correct_option": "I am here.", "explanation": "O sujeito I usa am."}
+        for _ in range(5)
+    ]})
+
+
+deps._get_global_ai_config = global_config
+main.PhraseGenerationService._generate_gemini_json_text = synthetic_provider
+
 
 class FixtureOptions(BaseModel):
     status: Literal["approved", "pending", "rejected"] = "approved"
@@ -80,6 +123,10 @@ class FixtureOptions(BaseModel):
     seed_grammar: bool = False
     seed_discipline: bool = False
     old_terms: bool = False
+    # Balance on the synthetic provider; None leaves the account without AI.
+    ai_credits: int | None = None
+    ai_fails: bool = False
+    completed_lessons: int = 0
 
 
 @main.app.post("/__e2e__/fixtures", include_in_schema=False)
@@ -150,10 +197,38 @@ def fixture(options: FixtureOptions, x_e2e_run: str = Header(default="")):
                                         question_key=f"synthetic-{index}", options=["Bom dia", "Obrigado", "Até mais", "Por favor"],
                                         correct_options=[correct], explanation=f"{english} significa {correct}."))
             session.commit()
+        if options.ai_credits is not None:
+            user.ai_credits = options.ai_credits
+            user.ai_daily_credit_limit = options.ai_credits
+            user.ai_credits_reset_date = main.activity_today()
+            session.add(user)
+            session.add(UserAISettings(user_id=user.id, provider="gemini", model="synthetic",
+                                       api_key_encrypted="", use_global_key=True))
+            session.commit()
+            AI_CALLS[synthetic_key(user.id)] = 0
+            if options.ai_fails:
+                AI_FAILS.add(synthetic_key(user.id))
+        if options.completed_lessons:
+            from models.database import ChildLessonProgress, Lesson, LessonItem
+            for number in range(options.completed_lessons):
+                lesson = Lesson(title=f"Concluída {number}", theme="Teste", objective="Teste", content={},
+                                child_id=child.id, level=1, target_language="English")
+                session.add(lesson)
+                session.flush()
+                session.add(ChildLessonProgress(child_id=child.id, lesson_id=lesson.id, is_completed=True))
+                for word in ("one", "two"):
+                    session.add(LessonItem(lesson_id=lesson.id, word_en=word, word_pt=word,
+                                           example_sentence_en=word, example_sentence_pt=word))
+            session.commit()
         response = Response()
         token = main.create_parent_session(response=response, session=session, user_id=user.id)
         return {"id": user.id, "email": user.email, "password": "E2e!Synthetic123",
                 "child_id": child.id, "child_name": child.name, "token": token}
+
+
+@main.app.get("/__e2e__/ai-calls/{user_id}", include_in_schema=False)
+def ai_calls(user_id: int):
+    return {"calls": AI_CALLS.get(synthetic_key(user_id), 0)}
 
 
 @main.app.get("/__e2e__/ready", include_in_schema=False)

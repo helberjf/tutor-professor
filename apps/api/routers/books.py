@@ -287,7 +287,20 @@ def generate_and_add_book_page(
         def note_provider_answer() -> None:
             nonlocal provider_answered
             provider_answered = True
-        generation_config = replace(ai_config, on_success=note_provider_answer) if ai_config else None
+        # The credit is taken and refunded on a session of its own: a commit on
+        # this one would release the lock while the page is still being written.
+        def on_billing_session(hook):
+            if hook is None:
+                return None
+            def run() -> None:
+                with Session(session.get_bind()) as billing_session:
+                    hook(billing_session)
+            return run
+        generation_config = replace(
+            ai_config, on_success=note_provider_answer,
+            on_start=on_billing_session(ai_config.on_start),
+            on_failure=on_billing_session(ai_config.on_failure),
+        ) if ai_config else None
         try:
             page_draft = book_generation_service.generate_page(
                 level=book.level, outline=payload.outline, page_number=payload.page_number,

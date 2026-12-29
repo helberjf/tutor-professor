@@ -242,6 +242,11 @@ def generate_parent_lesson(
                 base_language=child.base_language,
                 ai_config=ai_config,
             )
+        except HTTPException:
+            # Out of credit: keep what was generated before it ran out.
+            if i == 0:
+                raise
+            break
         except Exception as exc:
             if i == 0:
                 raise HTTPException(
