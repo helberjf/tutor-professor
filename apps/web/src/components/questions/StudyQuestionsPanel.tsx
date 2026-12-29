@@ -7,6 +7,7 @@ import { api, type StudyQuestion, type StudyQuestionTarget } from '@/lib/api';
 import { buildPracticeQueue, countPending } from '@/lib/question-queue';
 
 import { PracticeQuestionsModal } from './PracticeQuestionsModal';
+import { MistakeReview } from './MistakeReview';
 import { t } from '@/lib/i18n';
 
 /** Below this many unanswered questions, the topic is topped up in the background. */
@@ -146,7 +147,7 @@ export function StudyQuestionsPanel({
       });
   }
 
-  async function handleAnswer(questionId: number, selectedOption: string) {
+  async function handleAnswer(questionId: number, selectedOption: string, reviewing = false) {
     const result = await api.submitStudyQuestionAttempt(questionId, { selected_option: selectedOption });
     setQuestions((current) => {
       const updated = current.map((item) =>
@@ -161,7 +162,7 @@ export function StudyQuestionsPanel({
             }
           : item,
       );
-      topUpInBackground(countPending(updated));
+      if (!reviewing) topUpInBackground(countPending(updated));
       return updated;
     });
     return result;
@@ -250,6 +251,15 @@ export function StudyQuestionsPanel({
         </div>
       </div>
 
+      {!loadError && !loading && (
+        <MistakeReview
+          subjectName={subjectName}
+          topicTitle={topicTitle}
+          source={questions}
+          onAnswer={(id, option) => handleAnswer(id, option, true)}
+          disabled={busy}
+        />
+      )}
       {loadError && (
         <div role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
           <p>{loadError}</p>
@@ -325,6 +335,7 @@ export function StudyQuestionsPanel({
           topicTitle={topicTitle}
           questions={practiceList}
           onAnswer={handleAnswer}
+          onReviewAnswer={(id, option) => handleAnswer(id, option, true)}
           onClose={() => setPracticeOpen(false)}
         />
       )}

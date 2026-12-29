@@ -2371,6 +2371,8 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
       }),
     getTopicQuestions: (topicId: number) =>
       fetchAPI<ProgrammingQuestion[]>(`${base}/topics/${topicId}/questions`),
+    getSubjectMistakes: (subjectId: number) =>
+      fetchAPI<ProgrammingQuestion[]>(`${base}/subjects/${subjectId}/questions/mistakes`),
     /** The exam-focused sheet of one topic. Reuses the stored one unless regenerating. */
     generateTopicSummary: (topicId: number, regenerate = false) =>
       fetchAPI<TopicSummary>(`${base}/topics/${topicId}/summary?regenerate=${regenerate}`, {

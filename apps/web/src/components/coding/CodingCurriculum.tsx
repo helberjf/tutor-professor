@@ -12,6 +12,7 @@ import { SummarySheetModal } from './SummarySheetModal';
 import { printSubject } from './subject-print';
 import { t as translate } from '@/lib/i18n';
 import { useCurriculumApi, useCurriculumDisciplineName, useCurriculumTrack } from './curriculum-context';
+import { MistakeReview } from '@/components/questions/MistakeReview';
 
 // Estas quatro trocam a tela inteira pela lista de matérias, uma de cada vez, e
 // são as maiores do módulo — a leitura de um tópico sozinha carrega o realce de
@@ -794,6 +795,20 @@ export function CodingCurriculum({
               </button>
             )}
           </div>
+
+          {!loadingTopics && topics.length > 0 && (
+            <MistakeReview
+              key={subject.id}
+              subjectName={subject.name}
+              topicTitle={subject.name}
+              source={async () => {
+                const titles = new Map(topics.map((topic) => [topic.id, topic.title]));
+                const questions = await curriculum.getSubjectMistakes(subject.id);
+                return questions.map((item) => ({ ...item, topicTitle: titles.get(item.topic_id) }));
+              }}
+              onAnswer={(id, option) => curriculum.submitCodingTopicQuestionAttempt(id, { selected_option: option })}
+            />
+          )}
 
           {nextTopic && (
             <button

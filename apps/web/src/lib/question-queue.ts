@@ -34,10 +34,15 @@ export function isMastered(question: PracticeCandidate): boolean {
   return question.last_selected_option === question.correct_option;
 }
 
+/** A corrected mistake leaves this queue even if mastery still needs another success. */
+export function buildMistakeQueue<T extends PracticeCandidate>(questions: readonly T[]): T[] {
+  return sortForPractice(questions.filter((question) => practiceRank(question) === 1));
+}
+
 /** 0 never seen · 1 missed last time · 2 seen but not mastered · 3 mastered. */
 export function practiceRank(question: PracticeCandidate): number {
   if (question.attempt_count <= 0) return 0;
-  if (question.last_selected_option !== null && question.last_selected_option !== question.correct_option) {
+  if (question.last_selected_option && question.last_selected_option !== question.correct_option) {
     return 1;
   }
   return isMastered(question) ? 3 : 2;

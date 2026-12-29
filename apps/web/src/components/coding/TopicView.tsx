@@ -7,6 +7,7 @@ import { ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Cl
 import { type AIQuizQuestion, type ProgrammingFlashcard, type ProgrammingQuestion, type ProgrammingQuestionAttemptResult, type ProgrammingTopic, type TopicReadingProgress, type TopicSummary } from '@/lib/api';
 import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
 import { PracticeQuestionsModal } from '@/components/questions/PracticeQuestionsModal';
+import { MistakeReview } from '@/components/questions/MistakeReview';
 import { DeepeningMarkdown } from './DeepeningMarkdown';
 import { GuidedReadingArrow, GuidedReadingBar, GuidedReadingStart, useGuidedReading } from './GuidedReading';
 import { ReadingFontControls, useReadingFontSize } from './ReadingFontControls';
@@ -922,6 +923,16 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
             </button>
           </div>
         </div>
+        {loadedQuestionTopicId === topic.id && (
+          <MistakeReview
+            key={topic.id}
+            subjectName={subjectName}
+            topicTitle={topic.title}
+            source={questions}
+            onAnswer={handleQuestionAttempt}
+            disabled={questionActionsDisabled}
+          />
+        )}
         {questionLoadError && (
           <div role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
             <p>{questionLoadError}</p>

@@ -27,6 +27,7 @@ function open(questions, resumeFromHistory = true) {
     'react-dom': { createPortal() {} },
     'lucide-react': {},
     'react/jsx-runtime': {},
+    './PracticeResult': {},
     './use-countdown': { useCountdown: () => ({ timed: false, remaining: 0 }) },
     '@/lib/i18n': { t: (text) => text },
     '@/lib/question-format': { LONG_QUESTION_CHARS: 240 },

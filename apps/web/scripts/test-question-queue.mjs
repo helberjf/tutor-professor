@@ -21,7 +21,7 @@ const compiled = ts.transpileModule(source, {
 const module = { exports: {} };
 new Function('exports', 'module', compiled)(module.exports, module);
 
-const { isMastered, buildPracticeQueue, pendingQuestions, countPending, sortForPractice } =
+const { isMastered, buildPracticeQueue, buildMistakeQueue, pendingQuestions, countPending, sortForPractice } =
   module.exports;
 
 function question(id, overrides = {}) {
@@ -95,6 +95,18 @@ assert.deepEqual(
   sortForPractice([...sameRank].reverse()).map((item) => item.id),
   'the order must not depend on the order it came in',
 );
+
+const corrected = question(14, {
+  attempt_count: 3, error_count: 2, correct_count: 1, last_selected_option: 'certa',
+});
+assert.deepEqual(
+  buildMistakeQueue([...bank, corrected, ...sameRank, question(15, { attempt_count: 1, last_selected_option: '' })])
+    .map((item) => item.id),
+  [12, 4, 13, 11],
+  'only unresolved misses, including a lapse after mastery, ordered by errors then age',
+);
+assert.equal(countPending([corrected]), 1, 'clearing an error does not change mastery');
+assert.deepEqual(buildMistakeQueue([corrected, neverSeen, mastered]), []);
 
 // ── nothing is mutated ─────────────────────────────────────────────────────
 const original = bank.map((item) => item.id);

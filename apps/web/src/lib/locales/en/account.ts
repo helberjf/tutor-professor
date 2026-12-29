@@ -241,7 +241,7 @@ export const ACCOUNT_EN: Record<string, string> = {
   'Último estudo': 'Last study',
   'Tempo de estudo': 'Study time',
   'Questões respondidas': 'Questions answered',
-  'Acertos': 'Accuracy',
+  'Acertos': 'Correct',
   'Matérias estudadas': 'Subjects studied',
   'Simulados concluídos': 'Mock exams finished',
   'Não foi possível carregar as métricas de uso.': 'Could not load the usage metrics.',

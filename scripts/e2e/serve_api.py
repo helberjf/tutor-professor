@@ -122,6 +122,7 @@ class FixtureOptions(BaseModel):
     seed_exam: bool = False
     seed_grammar: bool = False
     seed_discipline: bool = False
+    seed_mistakes: bool = False
     old_terms: bool = False
     # Balance on the synthetic provider; None leaves the account without AI.
     ai_credits: int | None = None
@@ -185,6 +186,29 @@ def fixture(options: FixtureOptions, x_e2e_run: str = Header(default="")):
             session.flush()
             session.add(ProgrammingQuestion(topic_id=topic.id, subject_id=subject.id, child_id=child.id,
                                             question_key="folha", **quiz))
+            session.commit()
+        if options.seed_mistakes:
+            from models.database import ProgrammingSubject, ProgrammingTopic, ProgrammingQuestion
+            subject = ProgrammingSubject(child_id=child.id, name="AWS E2E")
+            session.add(subject)
+            session.flush()
+            for index, (title, correct, previous, errors) in enumerate([
+                ("Filas", "SQS", "Lambda", 1),
+                ("Funções", "Lambda", "S3", 3),
+                ("Objetos", "S3", "S3", 2),
+                ("Eventos", "EventBridge", None, 0),
+            ]):
+                topic = ProgrammingTopic(subject_id=subject.id, title=title, order_index=index)
+                session.add(topic)
+                session.flush()
+                hits = int(previous == correct)
+                session.add(ProgrammingQuestion(
+                    child_id=child.id, subject_id=subject.id, topic_id=topic.id,
+                    question=f"Serviço para {title}?", question_key=f"service-{index}",
+                    options=["SQS", "S3", "Lambda", "EventBridge"], correct_option=correct,
+                    explanation=f"Use {correct}.", attempt_count=errors + hits, error_count=errors,
+                    correct_count=hits, last_selected_option=previous,
+                ))
             session.commit()
         if options.seed_exam:
             from models.database import Exam, ExamQuestion

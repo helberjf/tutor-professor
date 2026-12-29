@@ -1949,6 +1949,34 @@ def get_coding_subject_summary(
     )
 
 
+@router.get("/subjects/{subject_id}/questions/mistakes", response_model=list[ProgrammingQuestionSchema])
+def list_subject_mistakes(
+    subject_id: int,
+    request: Request,
+    session: Session = Depends(get_session),
+) -> list[ProgrammingQuestionSchema]:
+    require_parent_session(request, session)
+    child = get_requested_child(request=request, session=session)
+    subject = _require_owned_subject(session, child, subject_id)
+    if subject_track(subject) != request_curriculum_track(request):
+        raise HTTPException(status_code=404, detail="Matéria não encontrada.")
+
+    # A later correct answer clears a mistake without erasing historical errors.
+    questions = session.exec(
+        select(ProgrammingQuestion)
+        .join(ProgrammingTopic, ProgrammingTopic.id == ProgrammingQuestion.topic_id)
+        .where(
+            ProgrammingTopic.subject_id == subject_id,
+            ProgrammingQuestion.subject_id == subject_id,
+            ProgrammingQuestion.child_id == child.id,
+            ProgrammingQuestion.attempt_count > 0,
+            ProgrammingQuestion.last_selected_option != "",
+            ProgrammingQuestion.last_selected_option != ProgrammingQuestion.correct_option,
+        )
+    ).all()
+    return [_programming_question_schema(q) for q in questions if _programming_question_has_usable_options(q)]
+
+
 @router.get("/topics/{topic_id}/questions", response_model=list[ProgrammingQuestionSchema])
 def list_topic_questions(
     topic_id: int,
