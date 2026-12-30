@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Activity, BarChart3, BookMarked, BookOpen, Bot, Brain, CalendarDays, HelpCircle, ClipboardList, CreditCard, History, Home, Languages, Library, LogIn, LogOut, Menu, NotebookPen, Play, Settings, Target, Timer, Trophy, UserPlus, X, Zap } from 'lucide-react';
+import { Activity, BarChart3, BookA, BookMarked, BookOpen, Bot, Brain, CalendarDays, HelpCircle, ClipboardList, CreditCard, History, Home, Languages, Library, LogIn, LogOut, Menu, NotebookPen, Play, Settings, Target, Timer, Trophy, UserPlus, X, Zap } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
@@ -27,6 +27,7 @@ const primaryLinks: MenuLink[] = [
 const studyLinks: MenuLink[] = [
   ...primaryLinks,
   { href: '/lesson', label: 'Idiomas', icon: Languages },
+  { href: '/words', label: 'Minhas palavras', icon: BookA },
   { href: '/session', label: 'Treino do dia', hint: 'revisões e questões, uma por vez', icon: Play },
   { href: '/quick-review', icon: Zap },
   { href: '/chat', icon: Bot },

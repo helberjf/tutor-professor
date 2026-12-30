@@ -12,6 +12,9 @@ from models.database import LessonItem, LessonQuestion, ReviewItem
 # review items carried a language was English, so that is what they answer to.
 DEFAULT_TARGET_LANGUAGE = "English"
 
+# A word the student marked as hard comes back in half the usual time.
+HARD_INTERVAL_FACTOR = 0.5
+
 
 def _utc_naive(value: datetime) -> datetime:
     if value.tzinfo is None:
@@ -36,6 +39,23 @@ def compute_review_priority(
         + min(overdue_hours, 12)
         - review_item.streak * 0.35
     )
+
+
+def is_hard_word(item: ReviewItem | LessonQuestion) -> bool:
+    return isinstance(item, ReviewItem) and item.is_hard
+
+
+def with_hard_words_first(
+    ranked: list[ReviewItem | LessonQuestion], limit: int
+) -> list[ReviewItem | LessonQuestion]:
+    """The first ``limit`` cards of ``ranked``, half of them kept for hard words.
+
+    Half and not all: with many words marked, everything else would stop being
+    reviewed. Places the hard words do not fill go to the normal order.
+    """
+    reserved = [item for item in ranked if is_hard_word(item)][: (limit + 1) // 2]
+    taken = {id(item) for item in reserved}
+    return (reserved + [item for item in ranked if id(item) not in taken])[:limit]
 
 
 def get_or_create_review_item(
@@ -63,7 +83,7 @@ def get_or_create_review_item(
         )
         session.add(review_item)
         session.flush()
-    elif review_item.word_pt != word_pt:
+    elif review_item.word_pt != word_pt and not review_item.is_custom:
         review_item.word_pt = word_pt
 
     return review_item
@@ -128,6 +148,8 @@ def register_review_attempt(
         schedule_hours = [4, 12, 24, 72, 168]
         base_hours = schedule_hours[min(review_item.streak - 1, len(schedule_hours) - 1)]
         spacing_multiplier = max(0.5, 1.15 - review_item.difficulty_score)
+        if review_item.is_hard:
+            spacing_multiplier *= HARD_INTERVAL_FACTOR
         review_item.next_review = now + timedelta(hours=base_hours * spacing_multiplier)
     else:
         review_item.error_count += 1
@@ -176,7 +198,7 @@ def get_due_review_items(
         key=lambda item: compute_review_priority(item, now=now),
         reverse=True,
     )
-    return sorted_items[:limit]
+    return with_hard_words_first(sorted_items, limit)
 
 
 def count_due_review_items(
@@ -241,6 +263,7 @@ def build_review_cards(
                 "options": options,
                 "difficulty_score": review_item.difficulty_score,
                 "error_count": review_item.error_count,
+                "is_hard": review_item.is_hard,
             }
         )
 
@@ -326,22 +349,21 @@ def build_mixed_review_cards(
         (compute_review_priority(question, now=reviewed_at), "lesson_question", question)
         for question in questions
     )
-    selected = sorted(
-        candidates,
+    candidates.sort(
         key=lambda candidate: (
             -candidate[0],
             candidate[1],
             candidate[2].id or 0,
         ),
-    )[:limit]
+    )
+    selected = with_hard_words_first([item for _, _, item in candidates], limit)
 
     rng = random.Random(child_id + len(vocabulary))
     cards: list[dict[str, object]] = []
     vocabulary_options = [item for _, item in vocabulary_by_priority]
-    for _, card_type, item in selected:
-        if card_type == "lesson_question":
+    for item in selected:
+        if isinstance(item, LessonQuestion):
             question = item
-            assert isinstance(question, LessonQuestion)
             cards.append(
                 {
                     "card_type": "lesson_question",
@@ -360,7 +382,6 @@ def build_mixed_review_cards(
             continue
 
         review_item = item
-        assert isinstance(review_item, ReviewItem)
         distractors: list[str] = []
         for candidate in vocabulary_options:
             if candidate.id == review_item.id or candidate.word_pt in distractors:
@@ -383,6 +404,7 @@ def build_mixed_review_cards(
                 "options": options,
                 "difficulty_score": review_item.difficulty_score,
                 "error_count": review_item.error_count,
+                "is_hard": review_item.is_hard,
             }
         )
 

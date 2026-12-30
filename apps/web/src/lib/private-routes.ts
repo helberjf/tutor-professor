@@ -18,6 +18,7 @@ const PRIVATE_PATH_PREFIXES = [
   '/session',
   '/study',
   '/study-log',
+  '/words',
 ];
 
 function normalizePathname(path: string) {

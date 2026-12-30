@@ -2268,7 +2268,7 @@ def build_progress_for_child(session: Session, child: ChildProfile) -> ProgressS
         item.word_en
         for item in sorted(
             review_items,
-            key=lambda review_item: compute_review_priority(review_item),
+            key=lambda review_item: (review_item.is_hard, compute_review_priority(review_item)),
             reverse=True,
         )[:3]
     ]
@@ -7049,6 +7049,7 @@ if __name__ == "__main__":
 from routers.lessons import router as lessons_router  # noqa: E402
 from routers.quiz import router as quiz_router  # noqa: E402
 from routers.review import router as review_router  # noqa: E402
+from routers.vocabulary import router as vocabulary_router  # noqa: E402
 from routers.progress import router as progress_router  # noqa: E402
 from routers.study import router as study_router  # noqa: E402
 from routers.study_log import router as study_log_router  # noqa: E402
@@ -7071,6 +7072,7 @@ from routers.client_errors import router as client_errors_router  # noqa: E402
 app.include_router(lessons_router)
 app.include_router(quiz_router)
 app.include_router(review_router)
+app.include_router(vocabulary_router)
 app.include_router(progress_router)
 app.include_router(study_router)
 app.include_router(study_log_router)

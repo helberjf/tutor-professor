@@ -55,6 +55,13 @@ O app foi pensado como um ambiente completo para aprendizado guiado, com foco em
 - Visualização do desempenho por estudante.
 - Permite entender quais temas exigem mais atenção.
 
+### 1.7 Minhas palavras
+- A tela `/words` mostra quantas palavras foram aprendidas em cada idioma, também no resumo de estudos.
+- Uma palavra conta como aprendida depois de 3 acertos seguidos na revisão. Um erro zera a contagem dela.
+- O estudante cadastra palavras próprias, com tradução e idioma, e pode editar ou excluir as que cadastrou.
+- Qualquer palavra pode ser marcada como difícil, na lista ou durante a revisão. Até metade de cada revisão
+  fica reservada para as difíceis, e elas voltam na metade do tempo.
+
 ---
 
 ## 2. Conta e perfis

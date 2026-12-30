@@ -38,6 +38,7 @@ const privatePaths = [
   '/study?tab=diverse',
   '/study-log',
   '/study-log?date=2026-09-26',
+  '/words',
 ];
 
 for (const path of privatePaths) {

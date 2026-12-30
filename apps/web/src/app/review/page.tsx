@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import { CelebrationOverlay } from '@/components/celebration';
+import { HardWordToggle } from '@/components/hard-word-toggle';
 import { StatusCard } from '@/components/status-card';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import {
@@ -811,6 +812,11 @@ export default function ReviewPage() {
           <p className="mt-4 text-center text-sm font-bold text-slate-600">
             {t("Dificuldade:")} {Math.round(card.difficulty_score * 100)}% · {tf(card.error_count === 1 ? '{count} erro anterior' : '{count} erros anteriores', { count: card.error_count })}
           </p>
+        )}
+        {card.card_type === 'vocabulary' && (
+          <div className="mt-3 flex justify-center">
+            <HardWordToggle key={card.review_item_id} id={card.review_item_id} word={card.word_en} isHard={card.is_hard} />
+          </div>
         )}
         {generationPanel}
       </div>

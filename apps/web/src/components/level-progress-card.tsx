@@ -1,19 +1,23 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { api, type LevelAnalysis, type Progress } from '@/lib/api';
+import { api, type LevelAnalysis, type Progress, type VocabularyLanguage } from '@/lib/api';
 import { t, tf } from '@/lib/i18n';
+import { studyLanguageName } from '@/lib/study-language';
 
 /** The level in the language, how far the next one is, and what was learned. */
 export function LevelProgressCard() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [level, setLevel] = useState<LevelAnalysis | null>(null);
+  const [languages, setLanguages] = useState<VocabularyLanguage[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     api.getProgress().then((data) => { if (!cancelled) setProgress(data); }).catch(() => undefined);
     api.getChildLevel().then((data) => { if (!cancelled) setLevel(data); }).catch(() => undefined);
+    api.getVocabulary({ limit: 0 }).then((data) => { if (!cancelled) setLanguages(data.languages); }).catch(() => undefined);
     return () => { cancelled = true; };
   }, []);
 
@@ -44,9 +48,20 @@ export function LevelProgressCard() {
           <div className="h-full rounded-full bg-primary-dark" style={{ width: `${next.percent}%` }} />
         </div>
       )}
-      <p className="mt-2 text-sm font-semibold text-slate-600">
-        {progress.vocabulary_learned === 1 ? t('1 palavra aprendida') : tf('{count} palavras aprendidas', { count: progress.vocabulary_learned })}
-        {' · '}
+      {languages.length > 0 && (
+        <ul aria-label={t('Palavras aprendidas por idioma')} className="mt-3 space-y-1">
+          {languages.map((row) => (
+            <li key={row.language} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm font-semibold text-slate-600">
+              <span>{studyLanguageName(row.language)}</span>
+              <span><strong className="text-slate-800">{row.learned}</strong> {tf('de {total} palavras aprendidas', { total: row.total })}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href="/words" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-primary-dark underline underline-offset-2">
+        {t('Ver minhas palavras')}
+      </Link>
+      <p className="mt-1 text-sm font-semibold text-slate-600">
         {progress.themes_completed === 1 ? t('1 tema concluído') : tf('{count} temas concluídos', { count: progress.themes_completed })}
       </p>
     </section>

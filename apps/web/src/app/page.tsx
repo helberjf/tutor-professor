@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
-  ArrowRight, BarChart3, BookMarked, Bot, Brain, CalendarDays, Check, ClipboardList, Code2, Flame, HelpCircle,
+  ArrowRight, BarChart3, BookA, BookMarked, Bot, Brain, CalendarDays, Check, ClipboardList, Code2, Flame, HelpCircle,
   Languages, Library, NotebookPen, Play, Sparkles, Target, Trophy, Zap,
 } from 'lucide-react';
 
@@ -147,6 +147,7 @@ export default function HomePage() {
       // Questions of every subject, which are answered here and not in the language quiz.
       badge: pendingQuestions === 1 ? t('1 questão') : pendingQuestions > 1 ? tf('{count} questões', { count: pendingQuestions }) : null,
     },
+    { href: cardHref('/words'), title: t('Minhas palavras'), detail: t('Cadastre palavras e veja quantas já aprendeu'), icon: BookA, tone: 'amber' },
     { href: cardHref('/books'), title: languageScreenName('/books', studyLanguage), detail: t('Leia histórias no idioma que você estuda'), icon: BookMarked, tone: 'violet' },
     { href: cardHref('/study'), title: t('Planejamento'), detail: t('Planeje e registre seu foco'), icon: CalendarDays, tone: 'teal' },
     { href: cardHref('/objectives'), title: t('Objetivos'), detail: t('Defina aonde quer chegar e acompanhe o alcance'), icon: Target, tone: 'cyan' },

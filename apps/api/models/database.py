@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from enum import Enum as PyEnum
 from typing import Optional, Dict, Any
-from sqlalchemy import Index, Text, UniqueConstraint
+from sqlalchemy import Index, Text, UniqueConstraint, text
 from sqlmodel import SQLModel, Field, JSON, Column
 
 
@@ -304,6 +304,10 @@ class ReviewItem(SQLModel, table=True):
     last_reviewed: datetime = Field(default_factory=datetime.utcnow)
     next_review: datetime = Field(default_factory=datetime.utcnow)
     child_id: Optional[int] = Field(default=None, foreign_key="childprofile.id")
+    # Marked by the student: the word is asked more often until they unmark it.
+    is_hard: bool = Field(default=False, sa_column_kwargs={"server_default": text("false")})
+    # Typed in by the student instead of coming from a lesson.
+    is_custom: bool = Field(default=False, sa_column_kwargs={"server_default": text("false")})
 
 class ChildLessonProgress(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)

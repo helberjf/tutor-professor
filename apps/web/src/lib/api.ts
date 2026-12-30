@@ -718,6 +718,43 @@ export interface VocabularyReviewCard {
   options: string[];
   difficulty_score: number;
   error_count: number;
+  /** Marked by the student to come up more often. */
+  is_hard: boolean;
+}
+
+export interface VocabularyWord {
+  id: number;
+  word_en: string;
+  word_pt: string;
+  status: 'new' | 'learning' | 'learned';
+  /** Right answers in a row; `learned_streak` of them make the word learned. */
+  streak: number;
+  error_count: number;
+  is_hard: boolean;
+  /** Added by the student, who can edit and delete it. */
+  is_custom: boolean;
+}
+
+export interface VocabularyLanguage {
+  language: string;
+  total: number;
+  learned: number;
+  hard: number;
+}
+
+export type VocabularyFilter = 'all' | 'hard' | 'learning' | 'learned' | 'custom';
+
+export interface Vocabulary {
+  /** The language of `items`. */
+  language: string;
+  /** The language the reviews ask about now. */
+  study_language: string;
+  learned_streak: number;
+  languages: VocabularyLanguage[];
+  items: VocabularyWord[];
+  /** Words that match the filter, not only the ones in `items`. */
+  total: number;
+  has_more: boolean;
 }
 
 export interface LessonQuestionReviewCard {
@@ -2477,6 +2514,21 @@ export const api = {
       method: 'POST',
     }),
   getProgress: () => fetchAPI<Progress & { study_streak_count: number }>('/api/progress'),
+  /** Words of one language, newest first. `limit: 0` brings only the counts. */
+  getVocabulary: (query: {
+    language?: string; filter?: VocabularyFilter; q?: string; before_id?: number; limit?: number;
+  } = {}) => {
+    const params = new URLSearchParams();
+    for (const [name, value] of Object.entries(query)) {
+      if (value !== undefined && value !== '') params.set(name, String(value));
+    }
+    return fetchAPI<Vocabulary>(`/api/vocabulary?${params}`);
+  },
+  addWord: (word: { word_en: string; word_pt: string; language: string; is_hard: boolean }) =>
+    fetchAPI<VocabularyWord>('/api/vocabulary', { method: 'POST', body: JSON.stringify(word) }),
+  updateWord: (id: number, change: { word_en?: string; word_pt?: string; is_hard?: boolean }) =>
+    fetchAPI<VocabularyWord>(`/api/vocabulary/${id}`, { method: 'PATCH', body: JSON.stringify(change) }),
+  deleteWord: (id: number) => fetchAPI<void>(`/api/vocabulary/${id}`, { method: 'DELETE' }),
   getChildLevel: () => fetchAPI<LevelAnalysis>('/api/child/level'),
   /** Pin the level by hand, or pass null to follow the automatic ladder again. */
   setChildLevel: (level: number | null) =>

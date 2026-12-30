@@ -33,6 +33,7 @@ export const routes: RouteCase[] = [
   { path: '/quiz', access: 'student', kind: 'quiz' },
   { path: '/review', access: 'student', heading: /Nada pendente para revisar/ },
   { path: '/quick-review', access: 'student', heading: /Nenhuma palavra para revisar/ },
+  { path: '/words', access: 'student', heading: /^Minhas palavras$/ },
   { path: '/session', access: 'student', kind: 'session' },
   { path: '/diverse', access: 'student', heading: /Crie sua primeira disciplina/, destination: '/study?tab=diverse' },
   { path: '/objectives', access: 'student', heading: /^Objetivos$/ },

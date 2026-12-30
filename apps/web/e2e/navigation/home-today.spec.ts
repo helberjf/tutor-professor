@@ -171,7 +171,7 @@ test('tudo o que o app tem continua a um toque da home', async ({ page, account 
   await expect(access.getByRole('listitem')).toHaveCount(6);
   for (const name of [/^English/, /^Revisão rápida de inglês/, /^Controle de estudos/]) await expect(access.getByRole('link', { name })).toBeVisible();
   await access.getByRole('button', { name: 'Ver tudo' }).click();
-  for (const href of ['/review', '/exams', '/quiz', '/chat', '/study?tab=diverse', '/lesson', '/session', '/quick-review', '/books', '/study', '/study-log', '/objectives', '/dashboard', '/ajuda', '/account']) {
+  for (const href of ['/review', '/exams', '/quiz', '/chat', '/study?tab=diverse', '/lesson', '/words', '/session', '/quick-review', '/books', '/study', '/study-log', '/objectives', '/dashboard', '/ajuda', '/account']) {
     await expect(access.locator(`a[href="${href}"]`), href).toHaveCount(1);
   }
   await page.addStyleTag({ content: 'nextjs-portal, .skip-link { display: none }' });

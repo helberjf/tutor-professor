@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, Brain, CheckCircle2, ChevronRight, History, Loader2, Minus, PartyPopper, Plus, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, BookA, Brain, CheckCircle2, ChevronRight, History, Loader2, Minus, PartyPopper, Plus, Sparkles, Volume2 } from 'lucide-react';
 
 import { StatusCard } from '@/components/status-card';
 import { CelebrationOverlay } from '@/components/celebration';
@@ -691,7 +691,10 @@ function LessonPageContent() {
             <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-primary-dark hover:text-primary md:text-base">
               <ArrowLeft size={20} /> {t("Sair")}
             </Link>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href="/words" className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-primary hover:text-primary">
+                <BookA size={14} /> {t("Minhas palavras")}
+              </Link>
               <Link href="/lesson/history" className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-primary hover:text-primary">
                 <History size={14} /> Anteriores
               </Link>

@@ -289,15 +289,20 @@ def _seed_sample_data(session: Session, *, user_id: int) -> None:
     session.flush()
     child_id = child.id or 0
 
-    for word_en, word_pt in _WORDS:
+    for position, (word_en, word_pt) in enumerate(_WORDS):
+        # The first three are already learned and one is marked as hard, so the
+        # word list has something to show.
+        learned = position < 3
         session.add(
             ReviewItem(
                 word_en=word_en,
                 word_pt=word_pt,
                 child_id=child_id,
-                attempt_count=3,
-                correct_count=2,
+                attempt_count=4 if learned else 3,
+                correct_count=3 if learned else 2,
                 error_count=1,
+                streak=3 if learned else 0,
+                is_hard=word_en == "journey",
                 next_review=now,
             )
         )

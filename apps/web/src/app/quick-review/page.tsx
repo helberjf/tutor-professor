@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Loader2, Volume2, XCircle, Zap } from 'lucide-react';
 
+import { HardWordToggle } from '@/components/hard-word-toggle';
 import { StatusCard } from '@/components/status-card';
 import { CelebrationOverlay } from '@/components/celebration';
 import { ApiError, api, type ReviewSession, type VocabularyReviewCard } from '@/lib/api';
@@ -197,7 +198,8 @@ export default function QuickReviewPage() {
       <StatusCard
         tone="empty"
         title={t("Nenhuma palavra para revisar")}
-        message={t("Termine uma lição primeiro. As palavras aparecerão aqui para revisão rápida.")}
+        message={t("Termine uma lição ou cadastre palavras suas. Elas aparecerão aqui para revisão rápida.")}
+        primaryAction={<Link href="/words" className="app-button bg-primary-dark hover:bg-primary-dark">{t("Cadastrar palavras")}</Link>}
         secondaryHref="/lesson"
         secondaryLabel={t("Começar uma lição")}
       />
@@ -371,6 +373,10 @@ export default function QuickReviewPage() {
               </button>
             </div>
           )}
+        </div>
+
+        <div className="mt-4 flex justify-center">
+          <HardWordToggle key={card.review_item_id} id={card.review_item_id} word={card.word_en} isHard={card.is_hard} />
         </div>
       </div>
     </main>

@@ -330,8 +330,6 @@ export const HOME_EN: Record<string, string> = {
   '{count} erros': '{count} wrong',
   '{learned} de {target} questões para o nível {next}': '{learned} of {target} questions to level {next}',
   'Progresso para o nível {level}': 'Progress to level {level}',
-  '1 palavra aprendida': '1 word learned',
-  '{count} palavras aprendidas': '{count} words learned',
   '1 tema concluído': '1 theme completed',
   '{count} temas concluídos': '{count} themes completed',
 

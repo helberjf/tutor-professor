@@ -14,6 +14,9 @@ const STUDY_LANGUAGE_NAMES: Record<string, { label: string; nativeName: string }
 
 export const DEFAULT_STUDY_LANGUAGE = 'English';
 
+/** Every language the app teaches, as the API stores it. */
+export const STUDY_LANGUAGES = Object.keys(STUDY_LANGUAGE_NAMES);
+
 function namesFor(language: string | null | undefined) {
   return STUDY_LANGUAGE_NAMES[language ?? ''] ?? null;
 }

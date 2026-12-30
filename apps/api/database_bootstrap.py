@@ -519,6 +519,7 @@ _LATER_OPTIONAL_COLUMNS = {
     "programmingsubject": {"exam_date"},
     "childprofile": {"daily_reading_goal", "daily_reading_goal_unit"},
     "studyday": {"reading_parts"},
+    "reviewitem": {"is_hard", "is_custom"},
 }
 # Whole tables that arrived after the baseline (focussession in 0045, the shared
 # collection in 0049, public disciplines in 0050). A

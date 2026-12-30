@@ -164,6 +164,7 @@ class VocabularyReviewCardSchema(BaseModel):
     options: List[str] = Field(default_factory=list)
     difficulty_score: float
     error_count: int
+    is_hard: bool = False
 
 
 class LessonQuestionReviewCardSchema(BaseModel):
@@ -226,6 +227,48 @@ class ReviewResultSchema(BaseModel):
     next_review: datetime
     error_count: int
     correct_count: int
+
+
+class VocabularyLanguageSchema(BaseModel):
+    language: str
+    total: int
+    learned: int
+    hard: int
+
+
+class VocabularyWordSchema(BaseModel):
+    id: int
+    word_en: str
+    word_pt: str
+    status: Literal["new", "learning", "learned"]
+    streak: int
+    error_count: int
+    is_hard: bool
+    is_custom: bool
+
+
+class VocabularySchema(BaseModel):
+    language: str  # the language of `items`
+    study_language: str  # the one the reviews ask about now
+    learned_streak: int
+    languages: List[VocabularyLanguageSchema] = Field(default_factory=list)
+    items: List[VocabularyWordSchema] = Field(default_factory=list)
+    total: int
+    has_more: bool
+
+
+class CreateWordSchema(BaseModel):
+    word_en: str = Field(max_length=120)
+    word_pt: str = Field(max_length=200)
+    language: Optional[str] = Field(default=None, max_length=40)
+    is_hard: bool = False
+
+
+class UpdateWordSchema(BaseModel):
+    word_en: Optional[str] = Field(default=None, max_length=120)
+    word_pt: Optional[str] = Field(default=None, max_length=200)
+    is_hard: Optional[bool] = None
+
 
 class ProgressSchema(BaseModel):
     themes_completed: int
