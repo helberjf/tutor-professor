@@ -6,6 +6,8 @@ export const HOME_EN: Record<string, string> = {
   'Para revisar hoje': 'To review today',
   'Palavras que você mais errou': 'Words you missed the most',
   'Próximas provas': 'Upcoming exams',
+  'Ver mais 1 prova': 'See 1 more exam',
+  'Ver mais {count} provas': 'See {count} more exams',
   'Nível {level}': 'Level {level}',
   'Aulas, exercícios e flashcards de código': 'Lessons, exercises and code flashcards',
   'Meu progresso': 'My progress',

@@ -11,10 +11,10 @@ import { BrandLogo } from '@/components/brand-logo';
 import { DemoButton } from '@/components/demo-access';
 import { HomeBottomNav } from '@/components/home/bottom-nav';
 import { ContinueCard } from '@/components/home/continue-card';
+import { ExamList } from '@/components/home/exam-list';
 import { FeatureGrid, type HomeFeature } from '@/components/home/feature-grid';
 import { HomeFocusTimer } from '@/components/home/focus-timer';
 import { GoalCard } from '@/components/home/goal-card';
-import { HomeRow } from '@/components/home/home-row';
 import { PerformanceCard } from '@/components/home/performance-card';
 import { SubjectList } from '@/components/home/subject-list';
 import { PublicLanding } from '@/components/public-landing';
@@ -236,22 +236,7 @@ export default function HomePage() {
             </div>
           )}
           {(exams.length > 0 || difficultWords.length > 0) && <div className="home-panels">
-            {exams.length > 0 && (
-              <section aria-labelledby="home-exams" className="home-panel">
-                <h2 id="home-exams" className="home-heading">{t('Próximas provas')}</h2>
-                <ul className="home-rows">
-                  {exams.map((item) => (
-                    <HomeRow
-                      key={item.subject_id}
-                      href="/dashboard#exam-dates"
-                      title={item.subject_name}
-                      detail={tf('{done} de {total} tópicos estudados', { done: item.topics_done, total: item.topics_total })}
-                      meta={item.days_left === 0 ? t('Hoje') : item.days_left === 1 ? t('Amanhã') : tf('{count} dias', { count: item.days_left })}
-                    />
-                  ))}
-                </ul>
-              </section>
-            )}
+            {exams.length > 0 && <ExamList exams={exams} />}
             {difficultWords.length > 0 && (
               <section aria-labelledby="para-revisar" className="home-panel">
                 <h2 id="para-revisar" className="home-heading">{t('Para revisar hoje')}</h2>

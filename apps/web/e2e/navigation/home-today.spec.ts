@@ -1,5 +1,5 @@
 import { test, expect, signIn } from '../fixtures/test';
-import { findBrokenWords, printWholePage } from '../support/overlap';
+import { findBrokenWords, findOverlaps, printWholePage } from '../support/overlap';
 
 const sizes = [
   { name: 'celular', width: 390, height: 844 },
@@ -104,6 +104,77 @@ for (const size of sizes) for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('searchbox', { name: 'Buscar matéria' }).fill('estatis');
     await expect(page.getByRole('link', { name: /^Estatística/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /^Economia/ })).toHaveCount(0);
+  });
+}
+
+/** The account of the test with this many exams marked, the nearest first. */
+async function withExams(page: import('@playwright/test').Page, count: number) {
+  await page.route('**/api/study/motivation', async route => {
+    const response = await route.fetch();
+    const exams = Array.from({ length: count }, (_, index) => ({
+      subject_id: index + 1, subject_name: `Prova ${index + 1}`, days_left: index, exam_date: '2027-04-11', topics_done: 0, topics_total: 8, topics_per_day: 1,
+    }));
+    await route.fulfill({ response, json: { ...(await response.json()), exams } });
+  });
+}
+
+for (const size of [{ name: 'celular-pequeno', width: 320, height: 568 }, ...sizes]) {
+  test(`próximas provas: cinco à vista e as outras de cinco em cinco (${size.name})`, async ({ page, account }, testInfo) => {
+    await page.setViewportSize(size);
+    await signIn(page, account);
+    await withExams(page, 14);
+    await page.goto('/');
+    const panel = page.getByRole('region', { name: 'Próximas provas' });
+    const names = panel.locator('.home-row-name');
+    const exams = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => `Prova ${from + index}`);
+    await expect(names).toHaveText(exams(1, 5));
+    // The bars that float over the page are not part of the card.
+    const print = async (state: string) => {
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+        await panel.screenshot({ path: testInfo.outputPath(`provas-${size.name}-${state}-${theme}.png`), style: 'nextjs-portal, .skip-link, header, .home-bottom-nav { display: none !important }' });
+      }
+    };
+    await print('fechado');
+
+    await panel.getByRole('button', { name: 'Ver mais 9 provas' }).click();
+    await expect(panel.getByRole('button', { name: 'Mostrar menos' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(names).toHaveText(exams(1, 10));
+    await expect(panel.getByText('Página 1 de 2')).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'Anterior' })).toBeDisabled();
+    await print('aberto');
+    expect(await findOverlaps(page)).toEqual([]);
+    expect(await findBrokenWords(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    for (const button of await panel.getByRole('button').all()) expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+    await panel.getByRole('button', { name: 'Próxima' }).click();
+    await expect(names).toHaveText([...exams(1, 5), ...exams(11, 14)]);
+    await expect(panel.getByRole('button', { name: 'Próxima' })).toBeDisabled();
+    await panel.getByRole('button', { name: 'Anterior' }).click();
+    await expect(names).toHaveText(exams(1, 10));
+
+    // Closed on the second page, it opens again from the start.
+    await panel.getByRole('button', { name: 'Próxima' }).click();
+    await panel.getByRole('button', { name: 'Mostrar menos' }).click();
+    await expect(names).toHaveText(exams(1, 5));
+    await panel.getByRole('button', { name: 'Ver mais 9 provas' }).click();
+    await expect(names).toHaveText(exams(1, 10));
+  });
+}
+
+for (const { count, more } of [{ count: 5, more: null }, { count: 6, more: 'Ver mais 1 prova' }, { count: 10, more: 'Ver mais 5 provas' }]) {
+  test(`próximas provas: com ${count} marcadas não há páginas`, async ({ page, account }) => {
+    await signIn(page, account);
+    await withExams(page, count);
+    await page.goto('/');
+    const panel = page.getByRole('region', { name: 'Próximas provas' });
+    await expect(panel.getByRole('listitem')).toHaveCount(5);
+    await expect(panel.getByRole('button')).toHaveCount(more ? 1 : 0);
+    if (!more) return;
+    await panel.getByRole('button', { name: more }).click();
+    await expect(panel.getByRole('listitem')).toHaveCount(count);
+    await expect(panel.getByRole('button')).toHaveCount(1);
   });
 }
 
