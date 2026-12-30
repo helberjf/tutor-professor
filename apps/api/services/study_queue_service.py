@@ -90,7 +90,9 @@ def select_pending_questions(
     return candidates if limit is None else candidates[:limit]
 
 
-def count_pending_questions(session: Session, child_id: int) -> int:
+def count_pending_questions(
+    session: Session, child_id: int, *, topic: tuple[str, str, str] | None = None
+) -> int:
     """How many saved questions the student has not mastered yet.
 
     Counted in SQL rather than by loading every row: the home screen asks for this
@@ -110,6 +112,12 @@ def count_pending_questions(session: Session, child_id: int) -> int:
             ),
         ),
     )
+    if topic is not None:
+        area, subject_name, topic_key = topic
+        statement = statement.where(
+            StudyQuestion.area == area, StudyQuestion.subject_name == subject_name,
+            StudyQuestion.topic_key == topic_key,
+        )
     return int(session.exec(statement).one())
 
 

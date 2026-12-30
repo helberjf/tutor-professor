@@ -376,3 +376,7 @@ com o seu PC desligado o app continua funcionando, só com voz de menor qualidad
   SQLAlchemy e cryptography junto.
 - **Um domínio próprio** (`app.` e `api.` do mesmo domínio) torna os cookies first-party e ainda dá o hostname fixo do §6. Se em algum
   momento você registrar um, é a melhoria de maior alcance por menos trabalho.
+
+## Processamento em segundo plano
+
+Consulte [Filas no Supabase e Redis na Vercel](filas-redis.md) para ativar o processamento, configurar o Cron e conferir as tarefas no banco.

@@ -156,7 +156,14 @@ def advance_exam_paper(exam_id: int, paper_id: int, request: Request,
     user_session = main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
     child_id = child.id or 0
-    _require_exam_paper(session, exam_id, paper_id, child_id)
+    paper = _require_exam_paper(session, exam_id, paper_id, child_id)
+    if main.jobs.requested(request) and paper.status != "ready":
+        return main.jobs.submit(session, "exam", user_session, child,
+                                dict(exam_id=exam_id, paper_id=paper_id), module="exams")
+    return run_exam_batch(session, user_session, child_id, exam_id, paper_id)
+
+
+def run_exam_batch(session, user_session, child_id, exam_id, paper_id):
     session.rollback()
     token = uuid.uuid4().hex
     # Claim a durable lease, then release the database transaction before any

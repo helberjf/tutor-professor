@@ -454,6 +454,7 @@ export interface StudySessionFinishResult {
 }
 
 export interface PrefetchQuestionsResult {
+  task_id?: string | null;
   scheduled: boolean;
   pending: number;
   reason: string;
@@ -2377,6 +2378,49 @@ export interface PlanContext {
  */
 export type CurriculumTrack = 'programming' | 'general';
 
+type JobOptions<T> = {
+  progress?: (value: T) => void;
+  detached?: () => boolean;
+  stop?: () => boolean;
+  previous?: T;
+};
+
+async function queuedFetch<T>(endpoint: string, init: RequestInit, options: JobOptions<T> = {}): Promise<T> {
+  // Older deployments still return their synchronous response.
+  const first = await fetchAPI<T | { task_id: string }>(endpoint + '?background=1', init);
+  if (!first || typeof first !== 'object' || !('task_id' in first)) return first as T;
+  const path = '/api/jobs/' + encodeURIComponent(first.task_id);
+  let last = options.previous;
+  let stopping = false;
+  let readFailures = 0;
+  for (let attempt = 0; attempt < 600; attempt++) {
+    if (options.stop?.() && !stopping) {
+      await fetchAPI(path + '/stop', { method: 'POST' });
+      stopping = true;
+    }
+    if (options.detached?.() && last) return last;
+    await new Promise(resolve => setTimeout(resolve, attempt < 5 ? 1500 : 4000));
+    // Polls never submit more work or retry a paid POST.
+    let job: { state: string; result: T | null };
+    try {
+      job = await fetchAPI<typeof job>(path);
+      readFailures = 0;
+    } catch (error) {
+      if (error instanceof ApiError && (error.code === 'offline' || error.code === 'parse')
+          && ++readFailures <= 3) continue;
+      throw error;
+    }
+    if (job.result !== null) {
+      last = job.result;
+      options.progress?.(job.result);
+    }
+    if (job.state === 'done' && last !== undefined) return last;
+    if (job.state === 'cancelled' && last !== undefined) return last;
+    if (job.state !== 'running' && job.state !== 'pending') break;
+  }
+  throw new Error('O acompanhamento terminou. Confira o progresso salvo antes de tentar novamente.');
+}
+
 export function curriculumBase(track: CurriculumTrack): string {
   return track === 'general' ? '/api/general' : '/api/coding';
 }
@@ -2485,7 +2529,7 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
       fetchAPI<ProgrammingFlashcard>(`${base}/subjects/${subjectId}/deck/cards`, { method: 'POST', body: JSON.stringify(payload) }),
     /** Adds the next lessons of the subject as a course, in study order; content comes when each is opened. */
     generateCourseOutline: (subjectId: number, payload: { count?: number; context?: string } = {}) =>
-      fetchAPI<ProgrammingTopic[]>(`${base}/subjects/${subjectId}/topics/generate-outline`, {
+      queuedFetch<ProgrammingTopic[]>(`${base}/subjects/${subjectId}/topics/generate-outline`, {
         method: 'POST',
         body: JSON.stringify({ count: payload.count, context: payload.context?.trim() || null }),
       }),
@@ -2674,10 +2718,10 @@ export const api = {
       body: JSON.stringify({ message, history }),
     }),
   /** `language` defaults, on the server, to the language the child studies. */
-  speak: (text: string, language?: string) =>
+  speak: (text: string, language?: string, nextText?: string) =>
     fetchAPI<SpeakResponse>('/api/audio/speak', {
       method: 'POST',
-      body: JSON.stringify({ text, language }),
+      body: JSON.stringify({ text, language, next_text: nextText?.slice(0, 300) }),
     }),
   userRegister: (payload: UserRegisterPayload) =>
     fetchAPI<UserProfile>('/api/auth/register', {
@@ -2874,7 +2918,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   generateBookPage: (bookId: number, payload: GeneratePagePayload) =>
-    fetchAPI<BookPage>(`/api/books/${bookId}/pages`, {
+    queuedFetch<BookPage>(`/api/books/${bookId}/pages`, {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -2952,8 +2996,8 @@ export const api = {
   getExamPapers: (examId: number) => fetchAPI<ExamPaper[]>(`/api/exams/${examId}/papers`),
   createExamPaper: (examId: number, payload: { count: number; context: string }) =>
     fetchAPI<ExamPaper>(`/api/exams/${examId}/papers`, { method: 'POST', body: JSON.stringify(payload) }),
-  advanceExamPaper: (examId: number, paperId: number) =>
-    fetchAPI<ExamPaper>(`/api/exams/${examId}/papers/${paperId}/advance`, { method: 'POST' }),
+  advanceExamPaper: (examId: number, paperId: number, options?: JobOptions<ExamPaper>) =>
+    queuedFetch<ExamPaper>(`/api/exams/${examId}/papers/${paperId}/advance`, { method: 'POST' }, options),
   startExamPaper: (examId: number, paperId: number) =>
     fetchAPI<ExamAttemptStart>(`/api/exams/${examId}/papers/${paperId}/attempts`, { method: 'POST' }),
   generateExamQuestions: (examId: number, payload: { mode: 'new' | 'mistakes'; count: number; context: string; attempt_id?: number }) =>
@@ -2993,6 +3037,7 @@ export const api = {
       body: JSON.stringify(target),
     }),
   /** Tops a topic up in the background so nobody waits on a spinner. */
+  getJobState: (id: string) => fetchAPI<{ state: string }>('/api/jobs/' + encodeURIComponent(id)),
   prefetchStudyQuestions: (target: StudyQuestionTarget, threshold = 3) =>
     fetchAPI<PrefetchQuestionsResult>('/api/study/questions/prefetch', {
       method: 'POST',
@@ -3085,7 +3130,7 @@ export const api = {
   getStudyLogAnalysis: (id: number) => fetchAPI<StudyLogAnalysis>(`/api/study-log/analyses/${id}`),
   /** The AI reads the period's numbers and entries; the same period again replaces the analysis. */
   createStudyLogAnalysis: (start: string, end: string) =>
-    fetchAPI<StudyLogAnalysis>('/api/study-log/analyses', { method: 'POST', body: JSON.stringify({ start, end }) }),
+    queuedFetch<StudyLogAnalysis>('/api/study-log/analyses', { method: 'POST', body: JSON.stringify({ start, end }) }),
   deleteStudyLogAnalysis: (id: number) =>
     fetchAPI<void>(`/api/study-log/analyses/${id}`, { method: 'DELETE' }),
   /** Writes the sheet (and the title and subject nobody chose); a stored one comes back as it is. */
@@ -3104,7 +3149,11 @@ export const api = {
   getObjectiveStudyOptions: () => fetchAPI<ObjectiveStudyOptions>('/api/objectives/study-options'),
   analyzeObjective: (id: number, onProgress?: (progress: ObjectiveAnalysisProgress) => void) =>
     runObjectiveAnalysis<Objective>({
-      start: () => fetchAPI<ObjectiveAnalysisJob<Objective>>(`/api/objectives/${id}/analysis-job`, { method: 'POST' }),
+      // A failed poll must never resubmit an analysis that could already be billed.
+      retryStart: false,
+      start: () => queuedFetch<ObjectiveAnalysisJob<Objective>>(
+        `/api/objectives/${id}/analysis-job`, { method: 'POST' }, { progress: onProgress },
+      ),
       step: (jobId) => fetchAPI<ObjectiveAnalysisJob<Objective>>(`/api/objectives/${id}/analysis-job/${encodeURIComponent(jobId)}/step`, { method: 'POST' }),
     }, onProgress),
   getObjectives: (options: { includeArchived?: boolean } = {}) =>

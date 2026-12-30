@@ -13,6 +13,7 @@ interface AnalysisRequests<T> {
   start: () => Promise<ObjectiveAnalysisJob<T>>;
   step: (jobId: string) => Promise<ObjectiveAnalysisJob<T>>;
   pause?: () => Promise<void>;
+  retryStart?: boolean;
 }
 
 function transientConnectionError(error: unknown): boolean {
@@ -38,7 +39,7 @@ export async function runObjectiveAnalysis<T>(
     }
   }
 
-  let job = await requestWithRetry(requests.start);
+  let job = requests.retryStart === false ? await requests.start() : await requestWithRetry(requests.start);
   let stalledPolls = 0;
   while (true) {
     onProgress?.({ completed_steps: job.completed_steps, total_steps: job.total_steps });

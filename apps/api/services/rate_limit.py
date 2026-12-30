@@ -25,6 +25,7 @@ from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
 
+from services import redis_store
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -216,15 +217,56 @@ class PostgresWindowRateLimiter:
             connection.execute(text("DELETE FROM ratelimitcounter"))
 
 
+# Keep both windows on one key so a cluster never has to run cross-slot Lua.
+_WINDOW = """
+local start = tonumber(ARGV[1])
+local width = tonumber(ARGV[2])
+local old = tonumber(redis.call('HGET',KEYS[1],'start') or '-1')
+if old < start then
+ local prev = 0
+ if old == start - width then prev = redis.call('HGET',KEYS[1],'hits') or 0 end
+ redis.call('HSET',KEYS[1],'start',start,'hits',0,'prev',prev)
+end
+local hits = redis.call('HINCRBY',KEYS[1],'hits',1)
+redis.call('EXPIRE',KEYS[1],2*width)
+return {hits,tonumber(redis.call('HGET',KEYS[1],'prev') or '0')}
+"""
+
+
+class RedisWindowRateLimiter:
+    def __init__(self, fallback):
+        self.fallback = fallback
+
+    def check(self, rule: RateLimitRule, key: str, *, now: float | None = None) -> RateLimitVerdict:
+        if rule.limit <= 0:
+            return RateLimitVerdict(True)
+        moment = time.time() if now is None else now
+        width = rule.window_seconds
+        start = int(moment // width) * width
+        try:
+            current, previous = redis_store.command(
+                "EVAL", _WINDOW, 1, redis_store.key("limit", rule.name, key), start, width
+            )
+            hits = int(current) + int(previous) * (1 - (moment - start) / width)
+        except (redis_store.Unavailable, TypeError, ValueError):
+            return self.fallback.check(rule, key, now=now)
+        if hits > rule.limit:
+            return RateLimitVerdict(False, max(1, int(start + width - moment) + 1))
+        return RateLimitVerdict(True)
+
+
 def build_rate_limiter(bind):
     """The shared limiter on Postgres, the in-process one everywhere else."""
 
     if getattr(getattr(bind, "dialect", None), "name", "") == "postgresql":
-        return PostgresWindowRateLimiter(bind)
+        fallback = PostgresWindowRateLimiter(bind)
+        return RedisWindowRateLimiter(fallback) if redis_store.configured() else fallback
     return SlidingWindowRateLimiter()
 
 
 def describe_backend(limiter=None) -> str:
+    if isinstance(limiter, RedisWindowRateLimiter):
+        return "Redis REST with PostgreSQL fallback"
     if isinstance(limiter, PostgresWindowRateLimiter):
         return "shared PostgreSQL counters (correct across instances)"
     return (

@@ -1494,7 +1494,17 @@ def generate_coding_course_outline(
     subject = session.get(ProgrammingSubject, subject_id)
     if subject is None or subject.child_id != child.id:
         raise HTTPException(status_code=404, detail="Matéria não encontrada.")
+    from services import jobs
     payload = payload or GenerateCourseOutlineSchema()
+    if jobs.requested(request):
+        module = "diverse" if request.url.path.startswith("/api/general/") else "coding"
+        return jobs.submit(session, "course", user_session, child,
+                           dict(subject_id=subject_id, payload=payload), module=module)
+    return run_course(session, user_session, subject, payload)
+
+
+def run_course(session, user_session, subject, payload):
+    subject_id = subject.id
     existing_topics = sorted(
         session.exec(select(ProgrammingTopic).where(ProgrammingTopic.subject_id == subject_id)).all(),
         key=lambda item: item.order_index,

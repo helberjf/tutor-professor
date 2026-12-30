@@ -60,6 +60,7 @@ from models.database import (
     User,
     UserAISettings,
     UserSession,
+    WorkItem,
 )
 
 
@@ -152,6 +153,12 @@ def export_account(session: Session, user: User) -> dict[str, Any]:
         "usage": _dump(
             session.exec(select(UsageRecord).where(UsageRecord.user_id == user.id)).all()
         ),
+        # What was asked and when. The contents are encrypted and temporary, and can
+        # hold a password reset link.
+        "background_tasks": [
+            task.model_dump(include={"kind", "state", "created_at", "updated_at"})
+            for task in _rows(session, WorkItem, WorkItem.user_id, [user.id])
+        ],
         "children": _dump(children),
         "lessons": _dump(lessons),
         "lesson_items": _dump(_rows(session, LessonItem, LessonItem.lesson_id, lesson_ids)),
@@ -247,6 +254,7 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
         session.flush()
         deleted[model.__name__] = deleted.get(model.__name__, 0) + len(records)
 
+    remove(WorkItem, WorkItem.user_id, [user.id])
     child_ids = child_ids_for_user(session, user.id)
     lesson_ids = [
         lesson.id for lesson in _rows(session, Lesson, Lesson.child_id, child_ids) if lesson.id

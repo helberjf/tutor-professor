@@ -93,6 +93,8 @@ TENANT_FREE_ROUTES = {
     "/api/runtime/tts-backend",
     "/api/billing/subscription",
     "/api/billing/checkout",
+    # Called by the scheduler with its own secret; it takes no id from outside.
+    "/api/internal/jobs/run",
 }
 
 # Any one of these in a route body means the route resolved its own tenant.
@@ -106,6 +108,7 @@ TENANT_RESOLVERS = (
     "_topic_for_child",
     "_require_exam",
     "_require_attempt",
+    "_owned(session, request, task_id",
 )
 
 

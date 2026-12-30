@@ -239,6 +239,13 @@ def generate_and_add_book_page(
 ) -> BookPageSchema:
     session_record = main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
+    if main.jobs.requested(request):
+        return main.jobs.submit(session, "page", session_record, child, dict(book_id=book_id, payload=payload),
+                                module="books", identity=[book_id, payload.page_number])
+    return run_book_page(session, session_record, child, book_id, payload)
+
+
+def run_book_page(session, session_record, child, book_id, payload):
     child_id, age_group = child.id, child_age_group(child)
     book = session.get(Book, book_id)
     if book is None or (book.child_id is not None and book.child_id != child_id):

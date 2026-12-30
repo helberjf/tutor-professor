@@ -296,8 +296,8 @@ async def check_one_account_lookup_per_request(client: httpx.AsyncClient) -> Non
 
 
 async def check_rate_limit_still_counts_per_account(client: httpx.AsyncClient, user_id: int) -> None:
-    original = main.AI_RATE_RULE
-    main.AI_RATE_RULE = RateLimitRule(name="ai-parallel-test", limit=2, window_seconds=60)
+    original = main.AUDIO_RATE_RULE
+    main.AUDIO_RATE_RULE = RateLimitRule(name="ai-parallel-test", limit=2, window_seconds=60)
     try:
         for attempt in (1, 2):
             assert_status(
@@ -317,7 +317,7 @@ async def check_rate_limit_still_counts_per_account(client: httpx.AsyncClient, u
             f"AI calls must be counted per account, got buckets {sorted(buckets)}",
         )
     finally:
-        main.AI_RATE_RULE = original
+        main.AUDIO_RATE_RULE = original
 
 
 async def check_parallel_burst_through_a_small_pool() -> None:

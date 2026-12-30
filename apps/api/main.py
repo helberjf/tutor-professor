@@ -472,6 +472,7 @@ from deps import (  # noqa: E402
     USER_STATUS_APPROVED,
     USER_STATUS_REJECTED,
 )
+from services import jobs  # noqa: E402
 from learning import (  # noqa: E402
     _DEFAULT_CODING_SUBJECTS,
     _delete_study_log_entry,
@@ -779,11 +780,16 @@ RATE_LIMITED_AUTH_PATHS = {
 }
 RATE_LIMITED_AI_PATHS = {
     "/api/chat",
-    "/api/audio/speak",
     "/api/parent/generate-lesson",
     # The analysis of a period of the study log.
     "/api/study-log/analyses",
 }
+
+
+AUDIO_RATE_RULE = RateLimitRule(
+    name="audio", limit=int(os.getenv("AUDIO_RATE_LIMIT", "120")),
+    window_seconds=int(os.getenv("AUDIO_RATE_WINDOW_SECONDS", "3600")),
+)
 
 
 def client_address(request: Request) -> str:
@@ -801,6 +807,8 @@ def _is_ai_request(request: Request) -> bool:
     return (
         path in RATE_LIMITED_AI_PATHS
         or "/generate" in path
+        or re.fullmatch(r"/api/exams/\d+/papers/\d+/advance", path) is not None
+        or re.fullmatch(r"/api/books/\d+/pages", path) is not None
         or path.endswith("/reading/deepen")
         or path.endswith("/summary")
         or re.fullmatch(r"/api/objectives/\d+/analyze", path) is not None
@@ -813,13 +821,13 @@ async def _rate_limit_gate(request: Request, call_next):
     key = ""
     if request.method == "POST" and path in RATE_LIMITED_AUTH_PATHS:
         rule, key = AUTH_RATE_RULE, client_address(request)
-    elif _is_ai_request(request):
+    elif _is_ai_request(request) or (request.method == "POST" and path == "/api/audio/speak"):
         # Keyed by account, so one noisy household cannot spend a shared budget,
         # and a signed-out caller falls back to their address.
         account = await request_account(request)
         user_id = account.user_id if account else None
         key = f"user:{user_id}" if user_id is not None else f"ip:{client_address(request)}"
-        rule = AI_RATE_RULE
+        rule = AUDIO_RATE_RULE if path == "/api/audio/speak" else AI_RATE_RULE
 
     if rule is not None:
         # The shared limiter writes to the database: off the event loop too.
@@ -5422,6 +5430,7 @@ def _prefetch_study_questions_job(
     topic_key: str,
     topic_title: str,
     threshold: int,
+    queued: bool = False,
 ) -> None:
     """Generate one batch for a topic running low, after the response was sent.
 
@@ -5467,6 +5476,8 @@ def _prefetch_study_questions_job(
             existing_prompts = [question.question for question in existing]
             # Nothing is pending: give the connection back while the provider works.
             db.rollback()
+            if not rate_limiter.check(AI_RATE_RULE, f"user:{user_id}").allowed:
+                raise HTTPException(429, "Limite de IA atingido.")
             raw_questions = generate_study_questions(
                 area=area,
                 subject_name=subject_name,
@@ -5504,6 +5515,8 @@ def _prefetch_study_questions_job(
             except IntegrityError:
                 db.rollback()
     except Exception:  # noqa: BLE001 - a background top-up must never escape
+        if queued:
+            raise
         logger.warning(
             "Background question top-up failed for %s/%s", subject_name, topic_key, exc_info=True
         )
@@ -5552,7 +5565,7 @@ def google_login_challenge(verifier: str) -> str:
 
 
 def issue_auth_token(
-    *, user: User, purpose: str, ttl: timedelta, session: Session, binding: str = ""
+    *, user: User, purpose: str, ttl: timedelta, session: Session, binding: str = "", commit: bool = True
 ) -> str:
     """Mint a one-time token, spending any earlier one for the same purpose.
 
@@ -5582,7 +5595,8 @@ def issue_auth_token(
             created_at=now,
         )
     )
-    session.commit()
+    if commit:
+        session.commit()
     return raw_token
 
 
@@ -5607,16 +5621,26 @@ def consume_auth_token(
     return user
 
 
+def _send_auth_message(db: Session, user: User, token: str, message: EmailMessageSpec) -> None:
+    if not jobs.enabled():
+        email_service.send(message)
+        return
+    # The one-time link and the task live or die in the same transaction.
+    jobs.enqueue(db, "email", user.id, None, dict(
+        to=message.to, subject=message.subject, body=message.body, digest=hash_auth_token(token)
+    ))
+    db.commit()
+
+
 def send_verification_email(user: User, session: Session) -> None:
     token = issue_auth_token(
         user=user,
         purpose=AUTH_TOKEN_EMAIL_VERIFICATION,
         ttl=timedelta(hours=EMAIL_VERIFICATION_TTL_HOURS),
-        session=session,
+        session=session, commit=not jobs.enabled(),
     )
     link = f"{FRONTEND_BASE_URL}/verify-email?token={token}"
-    email_service.send(
-        EmailMessageSpec(
+    _send_auth_message(session, user, token, EmailMessageSpec(
             to=user.email,
             subject="Confirme seu e-mail — Tutor Professor",
             body=(
@@ -5635,11 +5659,10 @@ def send_password_reset_email(user: User, session: Session) -> None:
         user=user,
         purpose=AUTH_TOKEN_PASSWORD_RESET,
         ttl=timedelta(minutes=PASSWORD_RESET_TTL_MINUTES),
-        session=session,
+        session=session, commit=not jobs.enabled(),
     )
     link = f"{FRONTEND_BASE_URL}/reset-password?token={token}"
-    email_service.send(
-        EmailMessageSpec(
+    _send_auth_message(session, user, token, EmailMessageSpec(
             to=user.email,
             subject="Redefinir sua senha — Tutor Professor",
             body=(
@@ -7301,3 +7324,7 @@ from routers.admin import (  # noqa: E402
     admin_create_flashcard,
     admin_delete_flashcard,
 )
+
+
+from routers.jobs import router as jobs_router  # noqa: E402
+app.include_router(jobs_router)
