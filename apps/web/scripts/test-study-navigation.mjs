@@ -28,11 +28,22 @@ const codingCurriculum = readFileSync(
 const flashcardDeck = readFileSync(resolve(root, 'src/components/coding/FlashcardDeck.tsx'), 'utf8');
 const leetCodeTrainer = readFileSync(resolve(root, 'src/components/coding/LeetCodeTrainer.tsx'), 'utf8');
 const globals = readFileSync(resolve(root, 'src/app/globals.css'), 'utf8');
+const helpPage = readFileSync(resolve(root, 'src/components/help-page-content.tsx'), 'utf8');
+const mistakeReview = readFileSync(resolve(root, 'src/components/questions/MistakeReview.tsx'), 'utf8');
 
 assert.match(navbar, /Tutor Professor/, 'navbar should show the new app name');
 assert.doesNotMatch(navbar, /Tutor de idiomas/, 'navbar should not keep the old Tutor de idiomas label');
 assert.match(layout, /title: 'Tutor Professor'/, 'browser metadata should use Tutor Professor as the app title');
 assert.match(layout, /description: 'Tutor Professor/, 'browser metadata should describe the new brand');
+
+// The help step about mistakes sent students to the language review, which does
+// not hold them. They live inside each subject, behind the button it names.
+assert.match(
+  helpPage,
+  /title: 'Revise'[^\n]*"Revisar erros da matéria"[^\n]*href: '\/study\?tab=diverse'/,
+  'the help step about mistakes should name the button and open the subjects',
+);
+assert.match(mistakeReview, /t\('Revisar erros da matéria'\)/, 'the button named in the help page should exist');
 
 // The second CTA opens the lessons page, which is where studying a language
 // starts. It used to build a queue (/session) instead: a student who came to

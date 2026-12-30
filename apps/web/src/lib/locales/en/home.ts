@@ -169,9 +169,8 @@ export const HOME_EN: Record<string, string> = {
   'No fim da aula, crie questões com IA e faça o simulado do tópico. Para misturar tópicos ou ter tempo marcado, use Simulados.':
     'At the end of the lesson, create questions with AI and take the topic test. To mix topics or run against the clock, use Practice tests.',
   'Abrir Simulados': 'Open Practice tests',
-  'O resultado mostra o gabarito, a explicação e os tópicos em que você errou. A Revisão de Erros refaz só essas questões até você acertar.':
-    'The result shows the answer key, the explanation and the topics you missed. Mistake review repeats only those questions until you get them right.',
-  'Abrir a revisão de idiomas': 'Open the language review',
+  'O resultado mostra o gabarito, a explicação e os tópicos em que você errou. Depois, abra a matéria e toque em "Revisar erros da matéria" para refazer as questões das aulas que você errou, até acertar.':
+    'The result shows the answer key, the explanation and the topics you missed. Then open the subject and tap "Review mistakes in this subject" to redo the lesson questions you missed until you get them right.',
   'Ver os planos': 'See the plans',
   'Não achou o que precisava?': 'Did not find what you needed?',
   'Questão em branco conta como erro?': 'Does a blank question count as wrong?',
