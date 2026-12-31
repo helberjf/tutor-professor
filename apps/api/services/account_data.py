@@ -247,6 +247,8 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
         session.flush()
         deleted[model.__name__] = deleted.get(model.__name__, 0) + len(records)
 
+    from models.database import WorkItem
+    remove(WorkItem, WorkItem.user_id, [user.id])
     child_ids = child_ids_for_user(session, user.id)
     lesson_ids = [
         lesson.id for lesson in _rows(session, Lesson, Lesson.child_id, child_ids) if lesson.id

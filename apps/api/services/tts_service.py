@@ -1,4 +1,6 @@
 import asyncio
+import uuid
+from services import redis_store
 import importlib
 import os
 import hashlib
@@ -127,6 +129,7 @@ class TTSService:
         # Optional shared cache, so an instance can reuse what another one
         # already synthesised. None means local-directory only.
         self.audio_store = audio_store
+        self._inflight: dict[tuple[asyncio.AbstractEventLoop, Path], asyncio.Task] = {}
         self.cache_dir = Path(cache_dir)
         try:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -212,29 +215,57 @@ class TTSService:
         text_hash = self._get_text_hash(text, plan.cache_key)
         file_path = self.cache_dir / f"{text_hash}.mp3"
 
-        if file_path.exists():
+        if file_path.is_file() and file_path.stat().st_size:
             return str(file_path)
+        loop = asyncio.get_running_loop()
+        key = (loop, file_path)
+        task = self._inflight.get(key)
+        if task is None:
+            task = loop.create_task(self._fill_cache(text, plan, file_path, kokoro_url))
+            self._inflight[key] = task
+            task.add_done_callback(lambda _: self._inflight.pop(key, None))
+        return await asyncio.shield(task)
 
-        # Somebody else may already have synthesised this exact phrase. The path
-        # is returned without a local file on purpose: the caller turns it into a
-        # URL, and the store signs that URL itself. The check is a blocking HTTP
-        # call, so it runs in a thread rather than holding up the event loop.
-        if self.audio_store is not None and await asyncio.to_thread(
-            self.audio_store.exists, file_path.name
-        ):
+    async def _fill_cache(self, text, plan, file_path, kokoro_url):
+        store = self.audio_store
+        if store is not None and await asyncio.to_thread(store.exists, file_path.name):
             return str(file_path)
-
-        if self.provider == "edge" or (self.provider == "kokoro" and plan.kokoro_voice is None):
-            # German and Russian land here under Kokoro: it has no voice for them.
-            generated = await self._generate_with_edge_tts(text, plan.edge_voice, file_path)
-        elif self.provider == "kokoro":
-            generated = await self._generate_with_kokoro(text, plan, file_path, kokoro_url)
-        else:
+        lock = redis_store.key("tts", file_path.name)
+        owner = uuid.uuid4().hex
+        held = False
+        # A lock across instances only helps if they can read the same MP3.
+        if store is not None and redis_store.configured():
+            try:
+                held = await asyncio.to_thread(redis_store.command, "SET", lock, owner, "NX", "EX", 60) == "OK"
+                if not held:
+                    for delay in (0.3, 0.7, 1.5):
+                        await asyncio.sleep(delay)
+                        if await asyncio.to_thread(store.exists, file_path.name):
+                            return str(file_path)
+                    return None  # browser voice while another instance is still generating
+            except redis_store.Unavailable:
+                pass
+        temp = file_path.with_suffix(f".{owner}.part")
+        try:
+            if held and await asyncio.to_thread(store.exists, file_path.name):
+                return str(file_path)
+            if self.provider == "edge" or (self.provider == "kokoro" and plan.kokoro_voice is None):
+                generated = await self._generate_with_edge_tts(text, plan.edge_voice, temp)
+            elif self.provider == "kokoro":
+                generated = await self._generate_with_kokoro(text, plan, temp, kokoro_url)
+            else:
+                return None
+            if not generated or not temp.stat().st_size:
+                return None
+            temp.replace(file_path)
+            await self._publish_to_store(file_path)
+            return str(file_path)
+        except OSError:
             return None
-
-        if generated:
-            await self._publish_to_store(Path(generated))
-        return generated
+        finally:
+            if held:
+                await asyncio.to_thread(redis_store.release, lock, owner)
+            temp.unlink(missing_ok=True)
 
     async def _publish_to_store(self, file_path: Path) -> None:
         """Copy a freshly synthesised file into the shared cache, best effort.
