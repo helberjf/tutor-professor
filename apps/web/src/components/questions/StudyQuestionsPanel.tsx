@@ -136,15 +136,33 @@ export function StudyQuestionsPanel({
   function topUpInBackground(remaining: number) {
     if (prefetchedRef.current || remaining > PREFETCH_THRESHOLD) return;
     prefetchedRef.current = true;
+    const requestId = loadRequestRef.current;
+    const active = () => mountedRef.current && requestId === loadRequestRef.current;
     void api
       .prefetchStudyQuestions(
         { area, subject_name: subjectName, topic_key: topicKey, topic_title: topicTitle },
         PREFETCH_THRESHOLD + 2,
       )
-      .catch(() => {
-        // A top-up nobody asked for must never surface as an error.
-        prefetchedRef.current = false;
-      });
+      .then(async ({ task_id, reason }) => {
+        if (!task_id && reason !== 'banco_proprio') return;
+        if (task_id) {
+          for (let attempt = 0; attempt < 30; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 4000));
+            if (!active()) return;
+            const { state } = await api.getJobState(task_id);
+            if (state === 'done') break;
+            if (attempt === 29 || state === 'cancelled') return;
+          }
+        }
+        if (!active()) return;
+        const fresh = await api.getStudyQuestions({ area, subject_name: subjectName, topic_key: topicKey, topic_title: topicTitle });
+        if (active()) setQuestions(current => {
+          const known = new Set(current.map(item => item.id));
+          return [...current, ...fresh.filter(item => !known.has(item.id))];
+        });
+      })
+      // A failed refresh must not trigger another paid generation.
+      .catch(() => undefined);
   }
 
   async function handleAnswer(questionId: number, selectedOption: string, reviewing = false) {
