@@ -73,7 +73,10 @@ export function CompetitionPaperDialog({ exam, activeMode, activePaperId, onClos
     if (!paper || busy) return;
     stop.current = false; setStopRequested(false); setBusy(true); setGenerating(true); setError('');
     try {
-      await generatePaperBatches(paper, (id) => api.advanceExamPaper(exam.id, id), () => stop.current, saved);
+      await generatePaperBatches(paper, (id) => api.advanceExamPaper(exam.id, id, {
+        previous: paper, progress: saved, detached: () => !mounted.current,
+        stop: () => mounted.current && stop.current,
+      }), () => stop.current, saved);
     } catch (err) {
       if (mounted.current) setError(err instanceof Error ? err.message : t('Não foi possível continuar a geração. Retome a prova salva.'));
     } finally {
