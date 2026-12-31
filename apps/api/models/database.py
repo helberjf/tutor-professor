@@ -1064,3 +1064,29 @@ class SharedLesson(SQLModel, table=True):
     use_count: int = Field(default=0)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class WorkItem(SQLModel, table=True):
+    """Durable outbox and execution state. Only ciphertext leaves the process."""
+
+    __table_args__ = (
+        Index("ix_workitem_due", "state", "available_at"),
+        Index("ix_workitem_owner", "user_id", "child_id"),
+    )
+    id: str = Field(primary_key=True, max_length=36)
+    user_id: int = Field(foreign_key="user.id")
+    child_id: Optional[int] = Field(default=None, foreign_key="childprofile.id")
+    module: Optional[str] = Field(default=None, max_length=24)
+    lane: str = Field(max_length=16)
+    kind: str = Field(max_length=24)
+    state: str = Field(default="pending", max_length=16)
+    active_key: Optional[str] = Field(default=None, unique=True, max_length=64)
+    payload: str = Field(sa_column=Column(Text, nullable=False))
+    result: Optional[str] = Field(default=None, sa_column=Column(Text))
+    attempts: int = 0
+    receipt: Optional[str] = Field(default=None, max_length=36)
+    stop_requested: bool = False
+    error_code: Optional[int] = None
+    available_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
