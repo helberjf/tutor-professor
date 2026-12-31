@@ -51,7 +51,7 @@ api_dir = Path(__file__).resolve().parents[2] / "apps" / "api"
 sys.path.insert(0, str(api_dir))
 import main  # noqa: E402
 from seed import seed  # noqa: E402
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Literal
 from fastapi import Header, HTTPException
 from pydantic import BaseModel
@@ -208,6 +208,7 @@ def fixture(options: FixtureOptions, x_e2e_run: str = Header(default="")):
                     options=["SQS", "S3", "Lambda", "EventBridge"], correct_option=correct,
                     explanation=f"Use {correct}.", attempt_count=errors + hits, error_count=errors,
                     correct_count=hits, last_selected_option=previous,
+                    next_review=datetime.utcnow() - timedelta(days=1) if index == 0 else None,
                 ))
             session.commit()
         if options.seed_exam:

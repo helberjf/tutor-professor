@@ -5,7 +5,7 @@ import json
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 
 from pydantic import ValidationError
 from sqlmodel import Session, select
@@ -50,7 +50,7 @@ class ValidatedProgrammingQuestion:
     question_key: str
 
 
-# ── SM-2 helpers ──────────────────────────────────────────────────────────────
+# ── Review priority ──────────────────────────────────────────────────────────────
 
 def compute_coding_review_priority(item: CodingReviewItem, now: datetime | None = None) -> float:
     now = now or datetime.utcnow()
@@ -66,9 +66,6 @@ def compute_coding_review_priority(item: CodingReviewItem, now: datetime | None 
     )
 
 
-_REVIEW_SCHEDULE_HOURS = [4, 12, 24, 72, 168]
-
-
 def register_coding_review_attempt(
     session: Session,
     child_id: int,
@@ -79,34 +76,13 @@ def register_coding_review_attempt(
     item = session.get(CodingReviewItem, review_item_id)
     if item is None or item.child_id != child_id:
         raise ValueError(f"CodingReviewItem {review_item_id} not found for child {child_id}")
-    now = datetime.utcnow()
-    item.last_reviewed = now
-    item.attempt_count += 1
+    fc = session.get(ProgrammingFlashcard, item.flashcard_id)
+    if not fc or fc.child_id != child_id:
+        raise ValueError("Flashcard not found")
+    config = get_or_create_deck_config(session, child_id, fc.subject_id)
     effective = rating or ("knew" if correct else "unknown")
-    if effective == "knew":
-        item.correct_count += 1
-        item.streak += 1
-        item.difficulty_score = max(
-            0.1,
-            item.difficulty_score - 0.12 - min(item.streak, 3) * 0.03,
-        )
-        base_hours = _REVIEW_SCHEDULE_HOURS[min(item.streak - 1, len(_REVIEW_SCHEDULE_HOURS) - 1)]
-        spacing_multiplier = max(0.5, 1.15 - item.difficulty_score)
-        item.next_review = now + timedelta(hours=base_hours * spacing_multiplier)
-    elif effective == "partial":
-        # Parcial/dúvida: não zera o streak nem conta acerto; fica um pouco
-        # mais difícil e volta cedo (~1/3 do intervalo de quem sabia).
-        item.difficulty_score = min(1.0, item.difficulty_score + 0.08)
-        base_hours = _REVIEW_SCHEDULE_HOURS[min(max(item.streak, 1) - 1, len(_REVIEW_SCHEDULE_HOURS) - 1)]
-        item.next_review = now + timedelta(hours=max(2.0, base_hours * 0.35))
-    else:
-        item.error_count += 1
-        item.streak = 0
-        item.difficulty_score = min(1.0, item.difficulty_score + 0.25)
-        retry_minutes = 5 if item.error_count >= 3 else 15
-        item.next_review = now + timedelta(minutes=retry_minutes)
-    session.add(item)
-    return item
+    grade = {"knew": "good", "partial": "hard", "unknown": "again"}[effective]
+    return apply_deck_attempt(session, child_id, review_item_id, grade, config)
 
 
 def build_coding_review_cards(
@@ -120,6 +96,7 @@ def build_coding_review_cards(
         select(CodingReviewItem).where(
             CodingReviewItem.child_id == child_id,
             CodingReviewItem.next_review <= now,
+            CodingReviewItem.suspended.is_(False),
         )
     ).all()
     if subject_id is not None:
@@ -233,6 +210,7 @@ def _apply_state(item: CodingReviewItem, result: fsrs_service.ScheduleResult) ->
     item.fsrs_state = state.state
     item.stability = state.stability
     item.fsrs_difficulty = state.difficulty
+    item.difficulty_score = state.difficulty / 10
     item.reps = state.reps
     item.lapses = state.lapses
     item.learning_step = state.learning_step

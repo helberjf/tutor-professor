@@ -113,4 +113,9 @@ const original = bank.map((item) => item.id);
 buildPracticeQueue(bank);
 assert.deepEqual(bank.map((item) => item.id), original, 'the caller list must not be reordered in place');
 
+const due = { ...mastered, next_review: '2000-01-01T12:00:00Z' };
+const later = { ...masteredThenMissed, next_review: '2999-01-01T12:00:00Z' };
+assert.deepEqual(buildPracticeQueue([neverSeen, later, due]), [due, neverSeen]);
+assert.deepEqual(buildMistakeQueue([later]), [later], 'an immediate correction remains optional');
+assert.equal(countPending([later]), 0);
 console.log('question queue tests passed');

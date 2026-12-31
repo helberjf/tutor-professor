@@ -194,6 +194,8 @@ def schedule(
     rating = max(AGAIN, min(EASY, int(rating)))
     card = CardState(**{**card.__dict__})
     card.reps += 1
+    previous_review = card.last_reviewed
+    card.last_reviewed = now
 
     # ── New card: initialise FSRS memory and enter the learning queue ──────────
     if card.state == STATE_NEW or card.stability <= 0:
@@ -236,8 +238,8 @@ def schedule(
 
     # ── Review: full FSRS update ───────────────────────────────────────────────
     elapsed = 0.0
-    if card.last_reviewed is not None:
-        elapsed = max((now - card.last_reviewed).total_seconds() / 86400.0, 0.0)
+    if previous_review is not None:
+        elapsed = max((now - previous_review).total_seconds() / 86400.0, 0.0)
     retr = retrievability(elapsed, card.stability)
     card.difficulty = _next_difficulty(w, card.difficulty, rating)
 

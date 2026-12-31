@@ -78,7 +78,7 @@ test('gramática preserva o erro ao recarregar e só o remove após salvar o ace
   await click('Fechar');
   await expect(review).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Praticar o que falta (2)' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Nada pendente' })).toBeDisabled();
   await expect(review).toHaveCount(0);
 });
 

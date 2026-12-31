@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ClipboardList, Loader2, RotateCcw, Sparkles } from 'lucide-react';
 
 import { api, type StudyQuestion, type StudyQuestionTarget } from '@/lib/api';
-import { buildPracticeQueue, countPending } from '@/lib/question-queue';
+import { buildPracticeQueue, countPending, isMastered } from '@/lib/question-queue';
 
 import { PracticeQuestionsModal } from './PracticeQuestionsModal';
 import { MistakeReview } from './MistakeReview';
@@ -177,10 +177,11 @@ export function StudyQuestionsPanel({
               error_count: result.error_count,
               last_selected_option: result.last_selected_option,
               last_answered_at: result.last_answered_at,
+              next_review: result.next_review,
             }
           : item,
       );
-      if (!reviewing) topUpInBackground(countPending(updated));
+      if (!reviewing) topUpInBackground(updated.filter((item) => !isMastered(item)).length);
       return updated;
     });
     return result;
@@ -205,6 +206,15 @@ export function StudyQuestionsPanel({
           field: 'border-amber-100 bg-amber-50/40 focus:border-amber-400',
         };
 
+  const [, refreshTime] = useState(0);
+  useEffect(() => {
+    const now = Date.now();
+    const next = Math.min(...questions.map((q) => q.next_review ? Date.parse(q.next_review) : Infinity)
+      .filter((time) => time > now));
+    if (!Number.isFinite(next)) return;
+    const timer = window.setTimeout(() => refreshTime(Date.now()), Math.min(next - now + 100, 86400000));
+    return () => window.clearTimeout(timer);
+  });
   const pendingCount = countPending(questions);
   function startPractice(replayAll: boolean) {
     // Keep the current question and its explanation stable while saved attempts
@@ -228,8 +238,8 @@ export function StudyQuestionsPanel({
             {!hasQuestions
               ? emptyHint || t("Gere questões de múltipla escolha para fazer o simulado desta lição.")
               : pendingCount > 0
-                ? `${pendingCount} ${pendingCount === 1 ? t("questão") : t("questões")} para praticar. Começa pelas que você ainda não respondeu ou errou.`
-                : t("Você já acertou todas duas vezes. Gere novas questões ou refaça as antigas.")}
+                ? tf('{count} para praticar. As revisões agendadas vêm primeiro.', { count: pendingCount })
+                : t("Tudo em dia. As questões voltam no horário da próxima revisão.")}
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">

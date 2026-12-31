@@ -21,9 +21,10 @@ export interface PracticeCandidate {
   error_count: number;
   last_selected_option: string | null;
   last_answered_at: string | null;
+  next_review?: string | null;
 }
 
-/** Answered right this many times, last answer included, and it retires. */
+/** Legacy fallback for unscheduled questions and bank replenishment. */
 export const MASTERY_CORRECT_COUNT = 2;
 
 export function isMastered(question: PracticeCandidate): boolean {
@@ -68,7 +69,10 @@ export function sortForPractice<T extends PracticeCandidate>(questions: readonly
 }
 
 export function pendingQuestions<T extends PracticeCandidate>(questions: readonly T[]): T[] {
-  return questions.filter((question) => !isMastered(question));
+  const now = Date.now();
+  return questions.filter((question) => question.next_review
+    ? Date.parse(question.next_review) <= now
+    : !isMastered(question));
 }
 
 /**
@@ -82,7 +86,10 @@ export function buildPracticeQueue<T extends PracticeCandidate>(
   { includeMastered = false }: { includeMastered?: boolean } = {},
 ): T[] {
   const pool = includeMastered ? [...questions] : pendingQuestions(questions);
-  return sortForPractice(pool);
+  return sortForPractice(pool).sort((a, b) =>
+    (a.next_review ? Date.parse(a.next_review) : Infinity) -
+    (b.next_review ? Date.parse(b.next_review) : Infinity),
+  );
 }
 
 /** How many of a topic's questions are still owed — what the panel counts. */

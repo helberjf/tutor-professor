@@ -38,6 +38,7 @@ from learning import (
     subject_track,
     sync_study_log_activity,
 )
+from services.review_schedule import schedule_answer, utc_due
 from models.database import (
     ChildProfile,
     CodingDay,
@@ -703,6 +704,7 @@ def _programming_question_schema(question: ProgrammingQuestion) -> ProgrammingQu
         error_count=question.error_count,
         last_selected_option=question.last_selected_option,
         last_answered_at=question.last_answered_at,
+        next_review=utc_due(question.next_review),
         created_at=question.created_at,
     )
 
@@ -853,6 +855,7 @@ def _coding_subject_metrics(
         .where(
             CodingReviewItem.child_id == child_id,
             CodingReviewItem.next_review <= datetime.utcnow(),
+            CodingReviewItem.suspended.is_(False),
             ProgrammingFlashcard.subject_id.in_(subject_ids),
         )
         .group_by(ProgrammingFlashcard.subject_id)
@@ -949,6 +952,7 @@ def _coding_subject_totals(
         .where(
             CodingReviewItem.child_id == child_id,
             CodingReviewItem.next_review <= datetime.utcnow(),
+            CodingReviewItem.suspended.is_(False),
             ProgrammingFlashcard.child_id == child_id,
             *curriculum_scope(track, discipline_id),
         )
@@ -2043,6 +2047,7 @@ def submit_topic_question_attempt(
         question.error_count = (question.error_count or 0) + 1
     question.last_selected_option = selected_option
     question.last_answered_at = answered_at
+    schedule_answer(question, correct, answered_at)
     topic = session.get(ProgrammingTopic, question.topic_id)
     add_daily_activity(
         session,
@@ -2073,6 +2078,7 @@ def submit_topic_question_attempt(
         error_count=question.error_count,
         last_selected_option=question.last_selected_option or selected_option,
         last_answered_at=question.last_answered_at or answered_at,
+        next_review=utc_due(question.next_review),
     )
 
 

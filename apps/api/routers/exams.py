@@ -14,6 +14,8 @@ from fastapi import Depends
 from fastapi import HTTPException
 from fastapi import Request
 from learning import add_daily_activity
+from services.review_schedule import schedule_answer, utc_due
+from services.daily_reviews import active_exam_questions
 from models.database import Exam
 from models.database import ExamAttempt
 from models.database import ExamAttemptAnswer
@@ -79,6 +81,42 @@ from main import (
 
 
 router = APIRouter()
+
+
+@router.post("/api/exams/review")
+def review_exam_question(payload: ExamAnswerSchema, request: Request,
+                         session: Session = Depends(get_session)) -> dict:
+    """A spaced review never modifies an exam sitting or its score."""
+    main.require_parent_session(request, session)
+    child = main.get_requested_child(request=request, session=session)
+    row = session.exec(
+        select(ExamQuestion, Exam.name).join(Exam, Exam.id == ExamQuestion.exam_id)
+        .where(Exam.child_id == child.id, ExamQuestion.id == payload.exam_question_id,
+               ExamQuestion.id.not_in(active_exam_questions(child.id)))
+        .with_for_update()
+    ).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Questão indisponível para revisão.")
+    question, name = row
+    now = datetime.utcnow()
+    if question.next_review is None or question.next_review > now:
+        raise HTTPException(status_code=409, detail="Esta questão ainda não está na hora de revisar.")
+    selected = set(payload.selected_options)
+    if len(selected) != len(question.correct_options) or not selected.issubset(question.options):
+        raise HTTPException(status_code=422, detail="Seleção inválida.")
+    correct = grade_answer(selected, question.correct_options)
+    schedule_answer(question, correct, now)
+    session.add(question)
+    add_daily_activity(session, child_id=child.id, activity_type="question",
+                       activity_title=f"Revisão: {name}", activity_id=question.id,
+                       result_score=100.0 if correct else 0.0,
+                       result_details={"area": "exam", "subject_name": name, "question": question.question,
+                                       "question_id": question.id, "correct": correct,
+                                       "selected_options": payload.selected_options})
+    result = dict(correct=question.correct_options, explanation=question.explanation,
+                  next_review=utc_due(question.next_review))
+    session.commit()
+    return result
 
 
 @router.post("/api/exams/{exam_id}/questions/generate", response_model=GenerateExamQuestionsResultSchema)
@@ -620,6 +658,11 @@ def finish_exam_attempt(
         attempt.score_percent = percent
         attempt.passed = has_passed(percent, exam.passing_percent)
         attempt.domain_breakdown = build_domain_breakdown(drawn, correct_ids)
+        for answer in answers:
+            question = questions_by_id.get(answer.exam_question_id)
+            if question and question.exam_id == exam.id and answer.selected_options:
+                schedule_answer(question, answer.correct, finished_at)
+                session.add(question)
         add_daily_activity(
             session,
             child_id=child.id or 0,

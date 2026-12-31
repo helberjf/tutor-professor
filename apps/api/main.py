@@ -41,6 +41,7 @@ from database_bootstrap import bootstrap_database
 from services.key_vault import KeyVaultError, build_key_vault, derive_fernet_key
 from services import account_data, billing_service, demo_account, experiments
 from services import exam_question_generation_service as exam_generation
+from services.review_schedule import utc_due
 from models.database import ExamPaper
 from schemas.schemas import (
     GenerateExamQuestionsSchema, GenerateExamQuestionsResultSchema,
@@ -5284,6 +5285,7 @@ def _study_question_schema(question: StudyQuestion) -> StudyQuestionSchema:
         error_count=question.error_count,
         last_selected_option=question.last_selected_option,
         last_answered_at=question.last_answered_at,
+        next_review=utc_due(question.next_review),
         created_at=question.created_at,
     )
 

@@ -8,6 +8,7 @@ import { ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Cl
 import { type AIQuizQuestion, type ProgrammingFlashcard, type ProgrammingQuestion, type ProgrammingQuestionAttemptResult, type ProgrammingTopic, type TopicReadingProgress, type TopicSummary } from '@/lib/api';
 import { speakWithBrowserVoice, stopBrowserSpeech } from '@/lib/browser-speech';
 import { PracticeQuestionsModal } from '@/components/questions/PracticeQuestionsModal';
+import { buildPracticeQueue } from '@/lib/question-queue';
 import { MistakeReview } from '@/components/questions/MistakeReview';
 import { DeepeningMarkdown } from './DeepeningMarkdown';
 import { GuidedReadingArrow, GuidedReadingBar, GuidedReadingStart, useGuidedReading } from './GuidedReading';
@@ -550,6 +551,7 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
               error_count: result.error_count,
               last_selected_option: result.last_selected_option,
               last_answered_at: result.last_answered_at,
+              next_review: result.next_review,
             }
           : item,
       ),
@@ -702,6 +704,11 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
   const statusLabel =
     topic.status === 'mastered' ? t("⭐ Dominado") : topic.status === 'studied' ? t("✅ Estudado") : t("🔘 Não iniciado");
   const flashcardCountLabel = loadedFlashcardTopicId === topic.id && !loadingFc ? flashcards.length : '—';
+  // PracticeQuestionsModal snapshots the list. Keep an explicit replay of the
+  // completed attempt available while nothing is due.
+  const pending = buildPracticeQueue(questions);
+  const resumePractice = !pending.length || !questions.some((q) => q.next_review);
+  const practiceQuestions = resumePractice ? questions : pending;
   const questionCountLabel = loadedQuestionTopicId === topic.id && !loadingQuestions ? questions.length : '—';
   const questionActionsDisabled = generating || generatingAdditionalFlashcards || generatingQuestions || loadingQuestions || loadedQuestionTopicId !== topic.id;
 
@@ -1304,8 +1311,8 @@ export function TopicView({ topic: initialTopic, subjectName, initialQuestionPra
         <PracticeQuestionsModal
           subjectName={subjectName}
           topicTitle={topic.title}
-          questions={questions}
-          resumeFromHistory
+          questions={practiceQuestions}
+          resumeFromHistory={resumePractice}
           onAnswer={handleQuestionAttempt}
           onClose={() => setQuestionPracticeOpen(false)}
         />

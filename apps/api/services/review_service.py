@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from sqlalchemy import func
 from sqlmodel import Session, select
 
+from services.review_schedule import schedule_answer
 from models.database import LessonItem, LessonQuestion, ReviewItem
 
 # What a card with no language of its own teaches. Every row written before
@@ -145,18 +146,14 @@ def register_review_attempt(
             review_item.difficulty_score - 0.12 - min(review_item.streak, 3) * 0.03,
         )
 
-        schedule_hours = [4, 12, 24, 72, 168]
-        base_hours = schedule_hours[min(review_item.streak - 1, len(schedule_hours) - 1)]
-        spacing_multiplier = max(0.5, 1.15 - review_item.difficulty_score)
-        if review_item.is_hard:
-            spacing_multiplier *= HARD_INTERVAL_FACTOR
-        review_item.next_review = now + timedelta(hours=base_hours * spacing_multiplier)
     else:
         review_item.error_count += 1
         review_item.streak = 0
         review_item.difficulty_score = min(1.0, review_item.difficulty_score + 0.25)
-        retry_minutes = 5 if review_item.error_count >= 3 else 15
-        review_item.next_review = now + timedelta(minutes=retry_minutes)
+    schedule_answer(review_item, correct, now)
+
+    if correct and review_item.is_hard:
+        review_item.next_review = now + (review_item.next_review - now) * HARD_INTERVAL_FACTOR
 
     session.add(review_item)
     return review_item

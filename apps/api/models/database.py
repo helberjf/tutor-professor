@@ -268,6 +268,7 @@ class LessonQuestion(SQLModel, table=True):
         ),
     )
 
+    review_state: Optional[dict] = Field(default=None, sa_column=Column(JSON))
     id: Optional[int] = Field(default=None, primary_key=True)
     child_id: int = Field(foreign_key="childprofile.id", index=True)
     lesson_id: int = Field(foreign_key="lesson.id", index=True)
@@ -289,6 +290,7 @@ class LessonQuestion(SQLModel, table=True):
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class ReviewItem(SQLModel, table=True):
+    review_state: Optional[dict] = Field(default=None, sa_column=Column(JSON))
     id: Optional[int] = Field(default=None, primary_key=True)
     word_en: str
     word_pt: str
@@ -506,6 +508,8 @@ class ProgrammingFlashcard(SQLModel, table=True):
 class ProgrammingQuestion(SQLModel, table=True):
     __table_args__ = (UniqueConstraint("topic_id", "question_key"),)
 
+    review_state: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    next_review: Optional[datetime] = Field(default=None)
     id: Optional[int] = Field(default=None, primary_key=True)
     topic_id: int = Field(foreign_key="programmingtopic.id", index=True)
     subject_id: int = Field(foreign_key="programmingsubject.id", index=True)
@@ -574,6 +578,8 @@ class ExamQuestion(SQLModel, table=True):
 
     __table_args__ = (UniqueConstraint("exam_id", "question_key", name="uq_examquestion_identity"),)
 
+    review_state: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    next_review: Optional[datetime] = Field(default=None)
     id: Optional[int] = Field(default=None, primary_key=True)
     exam_id: int = Field(foreign_key="exam.id", index=True)
     paper_id: Optional[int] = Field(default=None, foreign_key="exampaper.id", index=True)
@@ -649,6 +655,8 @@ class StudyQuestion(SQLModel, table=True):
         Index("ix_studyquestion_child_area_subject", "child_id", "area", "subject_name"),
     )
 
+    review_state: Optional[dict] = Field(default=None, sa_column=Column(JSON))
+    next_review: Optional[datetime] = Field(default=None)
     id: Optional[int] = Field(default=None, primary_key=True)
     child_id: int = Field(foreign_key="childprofile.id", index=True)
     # diverse | english

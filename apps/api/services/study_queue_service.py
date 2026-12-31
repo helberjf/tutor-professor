@@ -11,9 +11,7 @@ and hand back unchanged when the student comes back.
 
 Two rules matter more than the mix:
 
-* **Nothing already mastered comes back.** A question answered right twice, whose
-  last answer was also right, is done. That is `is_mastered`, and it is the same
-  rule the frontend applies in `lib/question-queue.ts`.
+* The due date wins over the old two-correct rule once a question is scheduled.
 * **The queue is a snapshot.** It is built once, stored, and replayed from the
   stored position. Rebuilding it on every visit would move the card the student
   was looking at.
@@ -36,13 +34,12 @@ DEFAULT_QUEUE_LIMIT = 12
 MAX_LESSON_CARDS = 3
 MAX_REVIEW_CARDS = 6
 
-# Answered right this many times, with the last answer also right, and the
-# question stops coming back.
+# Legacy fallback and question bank replenishment threshold.
 MASTERY_CORRECT_COUNT = 2
 
 
 def is_mastered(question: StudyQuestion) -> bool:
-    """True when the question has been answered right enough times to retire it."""
+    """Mastery for replenishing the bank, independent of the next review."""
 
     if question.correct_count < MASTERY_CORRECT_COUNT:
         return False
@@ -51,6 +48,12 @@ def is_mastered(question: StudyQuestion) -> bool:
     if question.last_selected_option is None:
         return True
     return question.last_selected_option == question.correct_option
+
+
+def is_pending(question: StudyQuestion, now: datetime) -> bool:
+    if question.next_review is not None:
+        return question.next_review <= now
+    return not is_mastered(question)
 
 
 def practice_sort_key(question: StudyQuestion) -> tuple[int, int, float, int]:
@@ -78,46 +81,59 @@ def select_pending_questions(
     *,
     limit: int | None = None,
     include_mastered: bool = False,
+    now: datetime | None = None,
 ) -> list[StudyQuestion]:
     """The questions still worth answering, hardest-owed first."""
 
+    now = now or datetime.utcnow()
     candidates = [
         question
         for question in questions
-        if include_mastered or not is_mastered(question)
+        if include_mastered or is_pending(question, now)
     ]
-    candidates.sort(key=practice_sort_key)
+    candidates.sort(key=lambda q: (q.next_review or datetime.max, practice_sort_key(q)))
     return candidates if limit is None else candidates[:limit]
 
 
-def count_pending_questions(
-    session: Session, child_id: int, *, topic: tuple[str, str, str] | None = None
-) -> int:
-    """How many saved questions the student has not mastered yet.
+def _not_mastered_filter():
+    """`is_mastered` negated, in SQL. The two must stay in step."""
 
-    Counted in SQL rather than by loading every row: the home screen asks for this
-    on every visit, and a student who has been studying for a while has hundreds of
-    questions. The condition is `is_mastered` negated, and the two must stay in
-    step — a question is still owed when it has fewer than two correct answers, or
-    when the last answer was wrong.
+    return or_(
+        StudyQuestion.correct_count < MASTERY_CORRECT_COUNT,
+        StudyQuestion.last_selected_option != StudyQuestion.correct_option,
+    )
+
+
+def _pending_filter(now: datetime):
+    return or_(
+        StudyQuestion.next_review <= now,
+        and_(StudyQuestion.next_review.is_(None), _not_mastered_filter()),
+    )
+
+
+def count_pending_questions(session: Session, child_id: int, now: datetime | None = None) -> int:
+    statement = select(func.count(StudyQuestion.id)).where(
+        StudyQuestion.child_id == child_id, _pending_filter(now or datetime.utcnow()),
+    )
+    return int(session.exec(statement).one())
+
+
+def count_unmastered_questions(session: Session, child_id: int, *, topic: tuple[str, str, str]) -> int:
+    """How many questions of a topic are not mastered yet, whatever their due date.
+
+    This is what decides whether a topic needs more questions. A question answered
+    right is scheduled for later but is still in the bank, so counting only the due
+    ones would buy a new AI batch after every correct answer.
     """
 
+    area, subject_name, topic_key = topic
     statement = select(func.count(StudyQuestion.id)).where(
         StudyQuestion.child_id == child_id,
-        or_(
-            StudyQuestion.correct_count < MASTERY_CORRECT_COUNT,
-            and_(
-                StudyQuestion.last_selected_option.is_not(None),
-                StudyQuestion.last_selected_option != StudyQuestion.correct_option,
-            ),
-        ),
+        StudyQuestion.area == area,
+        StudyQuestion.subject_name == subject_name,
+        StudyQuestion.topic_key == topic_key,
+        _not_mastered_filter(),
     )
-    if topic is not None:
-        area, subject_name, topic_key = topic
-        statement = statement.where(
-            StudyQuestion.area == area, StudyQuestion.subject_name == subject_name,
-            StudyQuestion.topic_key == topic_key,
-        )
     return int(session.exec(statement).one())
 
 
@@ -195,11 +211,12 @@ def _review_cards(
     return cards
 
 
-def _question_cards(session: Session, child_id: int, limit: int) -> list[dict[str, Any]]:
+def _question_cards(session: Session, child_id: int, limit: int, now: datetime | None) -> list[dict[str, Any]]:
     if limit <= 0:
         return []
+    now = now or datetime.utcnow()
     questions = session.exec(
-        select(StudyQuestion).where(StudyQuestion.child_id == child_id)
+        select(StudyQuestion).where(StudyQuestion.child_id == child_id, _pending_filter(now))
     ).all()
     return [
         {
@@ -212,7 +229,7 @@ def _question_cards(session: Session, child_id: int, limit: int) -> list[dict[st
             "correct_option": question.correct_option,
             "explanation": question.explanation,
         }
-        for question in select_pending_questions(questions, limit=limit)
+        for question in select_pending_questions(questions, limit=limit, now=now)
     ]
 
 
@@ -263,7 +280,7 @@ def build_study_queue(
 
     remaining = limit - len(queue)
     if remaining > 0:
-        queue.extend(_question_cards(session, child_id, remaining))
+        queue.extend(_question_cards(session, child_id, remaining, now))
 
     return queue[:limit]
 
@@ -282,6 +299,6 @@ def count_queue_sources(
         "due_review": count_due_mixed_review_items(
             session=session, child_id=child_id, now=now, target_language=target_language
         ),
-        "pending_questions": count_pending_questions(session=session, child_id=child_id),
+        "pending_questions": count_pending_questions(session=session, child_id=child_id, now=now),
         "lesson_pending": bool(lesson_pending),
     }

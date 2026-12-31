@@ -6,7 +6,7 @@ import { Check, ChevronRight, RotateCcw, Timer, X } from 'lucide-react';
 
 import { formatClock, useCountdown } from './use-countdown';
 import { PracticeResult } from './PracticeResult';
-import { t, tf } from '@/lib/i18n';
+import { getActiveLocale, t, tf } from '@/lib/i18n';
 import { LONG_QUESTION_CHARS } from '@/lib/question-format';
 
 /** Minimal shape a question needs to be practised; ProgrammingQuestion and StudyQuestion both satisfy it. */
@@ -67,6 +67,7 @@ export function PracticeQuestionsModal({
   const [inspecting, setInspecting] = useState(false);
   // Kept per question, so an answer that did not reach the server can be retried
   // later instead of holding the student on the question.
+  const [reviews, setReviews] = useState<Record<number, string>>({});
   const [unsaved, setUnsaved] = useState<Record<number, string>>({});
   const [ranOutOfTime, setRanOutOfTime] = useState(false);
   const clock = useCountdown(reviewing ? undefined : durationSeconds, !finished);
@@ -122,8 +123,13 @@ export function PracticeQuestionsModal({
     setSaving(true);
     setAnswers((current) => ({ ...current, [id]: option }));
     try {
-      if (reviewing) await onReviewAnswer(question.id, option);
-      else await onAnswer(question.id, option);
+      const result = reviewing
+        ? await onReviewAnswer(question.id, option)
+        : await onAnswer(question.id, option);
+      if (result && typeof result === 'object' && 'next_review' in result && typeof result.next_review === 'string') {
+        const date = new Date(result.next_review).toLocaleString(getActiveLocale(), { dateStyle: 'short', timeStyle: 'short' });
+        setReviews((current) => ({ ...current, [id]: date }));
+      }
       setUnsaved(({ [id]: _saved, ...rest }) => rest);
     } catch (err) {
       const message = err instanceof Error ? err.message : t("Não foi possível salvar esta tentativa nas métricas.");
@@ -157,6 +163,7 @@ export function PracticeQuestionsModal({
     setFinished(false);
     setInspecting(false);
     setUnsaved({});
+    setReviews({});
     setRanOutOfTime(false);
     elapsedRef.current = 0;
     clock.restart();
@@ -351,6 +358,7 @@ export function PracticeQuestionsModal({
                   )}
                   {!answered ? t('Você deixou em branco.') : isCorrect ? t('Correto.') : t("Ainda não.")}{' '}
                   {question.explanation}
+                  {reviews[question.id] && <p className="mt-2 text-xs">{tf('Próxima revisão em {date}', { date: reviews[question.id] })}</p>}
                 </div>
               )}
               {attemptError && (

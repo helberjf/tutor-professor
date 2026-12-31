@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { DailyReadingGoal } from '@/components/daily-reading-goal';
 import { useRouter } from 'next/navigation';
@@ -17,6 +18,12 @@ import { t } from '@/lib/i18n';
 import { useFocusTimer } from '@/hooks/use-focus-timer';
 import { formatTimer, getTodaysFocusSeconds } from '@/lib/pomodoro';
 
+// The review session comes with it, and most visits only read the summary.
+const DailyReviewPanel = dynamic(() => import('@/components/daily-review-panel').then((m) => m.DailyReviewPanel), {
+  ssr: false,
+  loading: () => <section id="daily-reviews" aria-busy="true" className="app-surface min-h-40 scroll-mt-20 rounded-3xl border border-slate-200 bg-white" />,
+});
+
 type GateState = 'loading' | 'authenticated' | 'unauthenticated' | 'server_missing';
 
 export default function DashboardPage() {
@@ -27,6 +34,7 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const { state: pomodoroState } = useFocusTimer();
   const focusReady = pomodoroState !== null;
+  const [revision, setRevision] = useState(0);
 
   // Links from the home point at a section that only exists after the load.
   useEffect(() => {
@@ -71,7 +79,7 @@ export default function DashboardPage() {
     let cancelled = false;
     let requestId = 0;
 
-    setLoading(true);
+    if (!revision) setLoading(true);
     const loadDashboard = async () => {
       const currentRequest = ++requestId;
       try {
@@ -98,7 +106,7 @@ export default function DashboardPage() {
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [gateState]);
+  }, [gateState, revision]);
 
   if (gateState === 'loading') {
     return <StatusCard tone="loading" title={t("Carregando")} message={t("Verificando acesso ao dashboard...")} />;
@@ -163,7 +171,8 @@ export default function DashboardPage() {
 
         {error && <p role="alert" className="rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
 
-        <StudyStartSection />
+        <StudyStartSection key={revision} />
+        <DailyReviewPanel onReviewed={() => setRevision((v) => v + 1)} />
 
         <LevelProgressCard />
 

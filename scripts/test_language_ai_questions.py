@@ -1039,7 +1039,8 @@ class MixedLanguageReviewTests(unittest.TestCase):
             self.assertEqual(retried.attempt_count, 2)
             self.assertEqual(retried.error_count, 1)
             self.assertEqual(retried.streak, 0)
-            self.assertEqual(retried.next_review, now + timedelta(minutes=15))
+            self.assertEqual(retried.next_review, now + timedelta(minutes=1))
+            self.assertEqual(retried.review_state["reps"], 2)
 
     def test_vocabulary_attempt_by_identifier_rejects_foreign_ownership(self) -> None:
         with Session(self.engine) as session:

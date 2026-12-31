@@ -22,6 +22,8 @@ from fastapi import Request
 from learning import add_daily_activity
 from learning import get_study_day_record
 from learning import subject_track
+from services.review_schedule import schedule_answer, utc_due
+from services.daily_reviews import daily_reviews
 from models.database import ChildProfile
 from models.database import CodingDay
 from models.database import DailyActivity
@@ -83,7 +85,7 @@ from services.study_question_service import validate_study_question_batch
 from services.study_queue_service import DEFAULT_QUEUE_LIMIT
 from services.study_queue_service import build_study_queue
 from services.study_queue_service import count_queue_sources
-from services.study_queue_service import count_pending_questions
+from services.study_queue_service import count_unmastered_questions
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 from sqlmodel import select
@@ -151,6 +153,16 @@ from main import (
 
 
 router = APIRouter()
+
+
+@router.get("/api/study/daily-reviews")
+def get_daily_reviews(request: Request, practice: bool = False,
+                      session: Session = Depends(get_session)) -> dict:
+    main.require_parent_session(request, session)
+    child = main.get_requested_child(request=request, session=session)
+    user = main.get_request_user(request=request, session=session)
+    modules = main.resolve_modules(user.enabled_modules if user else None)
+    return daily_reviews(session, child, modules, practice=practice)
 
 
 @router.get("/api/study/dashboard", response_model=StudyDashboardSchema)
@@ -1415,6 +1427,7 @@ def submit_study_question_attempt(
         question.error_count = (question.error_count or 0) + 1
     question.last_selected_option = selected_option
     question.last_answered_at = answered_at
+    schedule_answer(question, correct, answered_at)
     add_daily_activity(
         session,
         child_id=child.id or 0,
@@ -1443,6 +1456,7 @@ def submit_study_question_attempt(
         error_count=question.error_count,
         last_selected_option=question.last_selected_option or selected_option,
         last_answered_at=question.last_answered_at or answered_at,
+        next_review=utc_due(question.next_review),
     )
 
 
@@ -1619,7 +1633,7 @@ def prefetch_study_questions(
     topic_title = " ".join(payload.topic_title.split())
 
     def pending_count() -> int:
-        return count_pending_questions(session, child_id, topic=(payload.area, subject_name, topic_key))
+        return count_unmastered_questions(session, child_id, topic=(payload.area, subject_name, topic_key))
 
     pending = pending_count()
     if pending >= payload.threshold:

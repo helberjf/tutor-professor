@@ -4,11 +4,12 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Any, Iterable, Mapping
 
 from sqlmodel import Session
 
+from services.review_schedule import schedule_answer
 from models.database import LessonQuestion
 from services.ai_flashcard_service import normalize_front, sanitize_context, validate_card_batch
 
@@ -263,16 +264,11 @@ def register_lesson_question_attempt(
             0.1,
             question.difficulty_score - 0.12 - min(question.streak, 3) * 0.03,
         )
-        schedule_hours = [4, 12, 24, 72, 168]
-        base_hours = schedule_hours[min(question.streak - 1, len(schedule_hours) - 1)]
-        spacing_multiplier = max(0.5, 1.15 - question.difficulty_score)
-        question.next_review = reviewed_at + timedelta(hours=base_hours * spacing_multiplier)
     else:
         question.error_count += 1
         question.streak = 0
         question.difficulty_score = min(1.0, question.difficulty_score + 0.25)
-        retry_minutes = 5 if question.error_count >= 3 else 15
-        question.next_review = reviewed_at + timedelta(minutes=retry_minutes)
+    schedule_answer(question, correct, reviewed_at)
 
     session.add(question)
     return question

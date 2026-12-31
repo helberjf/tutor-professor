@@ -1617,6 +1617,7 @@ export interface ProgrammingQuestion {
   correct_count: number;
   error_count: number;
   last_selected_option: string | null;
+  next_review?: string | null;
   last_answered_at: string | null;
   created_at: string;
 }
@@ -1632,6 +1633,7 @@ export interface ProgrammingQuestionAttemptResult {
   correct_count: number;
   error_count: number;
   last_selected_option: string;
+  next_review?: string | null;
   last_answered_at: string;
 }
 
@@ -1795,6 +1797,7 @@ export interface StudyQuestion {
   correct_count: number;
   error_count: number;
   last_selected_option: string | null;
+  next_review?: string | null;
   last_answered_at: string | null;
   created_at: string;
 }
@@ -1813,6 +1816,7 @@ export interface StudyQuestionAttemptResult {
   correct_count: number;
   error_count: number;
   last_selected_option: string;
+  next_review?: string | null;
   last_answered_at: string;
 }
 
@@ -2542,7 +2546,39 @@ export function createCurriculumApi(base: string, disciplineId: number | null = 
 export type CurriculumApi = ReturnType<typeof createCurriculumApi>;
 
 
+export interface DailyCard {
+  kind: 'topic' | 'study' | 'exam' | 'deck' | 'vocabulary' | 'lesson_question';
+  id: number;
+  subject: string;
+  prompt: string;
+  due: string;
+  track: CurriculumTrack | '';
+  answer?: string;
+  options?: string[];
+  choose?: number;
+  correct?: string[];
+  explanation?: string;
+}
+
+export interface DailyReviews {
+  today: number;
+  overdue: number;
+  later: number;
+  available: number;
+  upcoming: string | null;
+  forecast: { date: string; count: number }[];
+  retention: { subject: string; percent: number; count: number }[];
+  hardest: { subject: string; prompt: string; difficulty: number }[];
+  cards: DailyCard[];
+}
+
 export const api = {
+  dailyReviews: (practice = false) =>
+    fetchAPI<DailyReviews>(`/api/study/daily-reviews?practice=${practice}`),
+  reviewExam: (exam_question_id: number, selected_options: string[]) =>
+    fetchAPI<{ correct: string[]; explanation: string; next_review: string }>('/api/exams/review', {
+      method: 'POST', body: JSON.stringify({ exam_question_id, selected_options }),
+    }),
   request: fetchAPI,
   getNextLesson: () => fetchAPI<Lesson>('/api/lesson/next'),
   getTodayLesson: () => fetchAPI<Lesson>('/api/lesson/today'),

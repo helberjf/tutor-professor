@@ -1175,6 +1175,7 @@ class ProgrammingQuestionAttemptResultSchema(BaseModel):
     error_count: int
     last_selected_option: str
     last_answered_at: datetime
+    next_review: Optional[datetime] = None
 
 
 # ── Exam simulado ─────────────────────────────────────────────────────────────
@@ -1406,6 +1407,7 @@ class StudyQuestionSchema(FromAttributesModel):
     error_count: int = 0
     last_selected_option: Optional[str] = None
     last_answered_at: Optional[datetime] = None
+    next_review: Optional[datetime] = None
     created_at: datetime
 
 
@@ -1451,6 +1453,7 @@ class StudyQuestionAttemptResultSchema(BaseModel):
     error_count: int
     last_selected_option: str
     last_answered_at: datetime
+    next_review: Optional[datetime] = None
 
 
 class DeepenCodingReadingRequestSchema(BaseModel):
@@ -1526,6 +1529,7 @@ class ProgrammingQuestionSchema(FromAttributesModel):
     error_count: int = 0
     last_selected_option: Optional[str] = None
     last_answered_at: Optional[datetime] = None
+    next_review: Optional[datetime] = None
     created_at: datetime
 
 
