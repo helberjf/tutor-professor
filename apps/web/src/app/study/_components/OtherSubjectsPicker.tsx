@@ -35,12 +35,18 @@ export function OtherSubjectsPicker({
   const selected = disciplines.find((item) => selectedValue === `discipline:${item.id}`);
   return (
     <div className="discipline-picker mb-6 rounded-3xl p-4 sm:p-5">
-      <label
-        htmlFor="other-subjects-picker"
-        className="mb-1 block text-sm font-black text-slate-800"
-      >
-        {translate("Disciplina")}
-      </label>
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <label htmlFor="other-subjects-picker" className="min-w-0 text-sm font-black text-slate-800">
+          {translate("Disciplina")}
+        </label>
+        <button
+          type="button"
+          onClick={onOpenRepository}
+          className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 hover:border-primary"
+        >
+          <Globe size={14} /> {translate("Repositório")}
+        </button>
+      </div>
       <p id="discipline-picker-hint" className="mb-4 text-sm font-medium text-slate-500">
         {translate("A disciplina é o grupo, como Direito ou Francês. As matérias ficam dentro dela.")}
       </p>
@@ -98,28 +104,19 @@ export function OtherSubjectsPicker({
           )}
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      {selected?.is_blocked ? (
+        <p className="mt-3 text-sm font-bold text-rose-700">{translate("Retirada do repositório pela moderação. Continua disponível para você.")}</p>
+      ) : selected && onToggleVisibility && !loading ? (
         <button
           type="button"
-          onClick={onOpenRepository}
-          className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:border-primary"
+          disabled={visibilityBusy}
+          onClick={onToggleVisibility}
+          className="mt-3 flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-bold text-slate-600 hover:bg-white disabled:opacity-50"
         >
-          <Globe size={16} /> {translate("Repositório")}
+          {visibilityBusy ? <Loader2 size={16} className="animate-spin" /> : selected.is_public ? <Globe size={16} /> : <Lock size={16} />}
+          {selected.is_public ? translate("Pública. Deixar privada") : translate("Privada. Deixar pública")}
         </button>
-        {selected?.is_blocked ? (
-          <p className="text-sm font-bold text-rose-700">{translate("Retirada do repositório pela moderação. Continua disponível para você.")}</p>
-        ) : selected && onToggleVisibility && !loading ? (
-          <button
-            type="button"
-            disabled={visibilityBusy}
-            onClick={onToggleVisibility}
-            className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-bold text-slate-600 hover:bg-white disabled:opacity-50"
-          >
-            {visibilityBusy ? <Loader2 size={16} className="animate-spin" /> : selected.is_public ? <Globe size={16} /> : <Lock size={16} />}
-            {selected.is_public ? translate("Pública. Deixar privada") : translate("Privada. Deixar pública")}
-          </button>
-        ) : null}
-      </div>
+      ) : null}
       {visibilityNote && <p role="status" className="mt-2 text-sm font-semibold text-slate-600">{visibilityNote}</p>}
     </div>
   );

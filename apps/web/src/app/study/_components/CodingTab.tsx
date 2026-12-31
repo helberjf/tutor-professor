@@ -48,11 +48,12 @@ export function CodingTab({
     >
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="order-2 min-w-0 lg:order-1">
-          <section className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* A 2x2 square on phones, with the icon above the name so four modes take less height than a list. */}
+          <section data-testid="study-modes" className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <button
               type="button"
               onClick={() => setCodingMode('reading')}
-              className={`flex min-h-16 min-w-0 items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left shadow-sm transition hover:shadow-md lg:gap-2 xl:gap-3 ${
+              className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'reading'
                   ? 'border-primary bg-primary-dark text-white shadow-sm'
                   : 'border-slate-100 bg-white/85 text-slate-600 hover:border-primary/40 hover:bg-white'
@@ -62,14 +63,14 @@ export function CodingTab({
                 <BookOpen size={22} />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-black leading-5">{t("Modo leitura")}</span>
+                <span className="block text-sm font-black leading-5 sm:text-base sm:leading-5">{t("Modo leitura")}</span>
                 <span className={`mt-0.5 hidden text-xs font-semibold leading-4 sm:block ${codingMode === 'reading' ? 'text-white/80' : 'text-slate-500'}`}>{t("Abrir aulas e tópicos")}</span>
               </span>
             </button>
             <button
               type="button"
               onClick={() => setCodingMode('flashcards')}
-              className={`flex min-h-16 min-w-0 items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left shadow-sm transition hover:shadow-md lg:gap-2 xl:gap-3 ${
+              className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'flashcards'
                   ? 'border-violet-500 bg-violet-600 text-white shadow-sm'
                   : 'border-slate-100 bg-white/85 text-slate-600 hover:border-violet-300 hover:bg-white'
@@ -79,14 +80,14 @@ export function CodingTab({
                 <Layers size={22} />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-black leading-5">{t("Modo flashcards")}</span>
+                <span className="block text-sm font-black leading-5 sm:text-base sm:leading-5">{t("Modo flashcards")}</span>
                 <span className={`mt-0.5 hidden text-xs font-semibold leading-4 sm:block ${codingMode === 'flashcards' ? 'text-white/80' : 'text-slate-500'}`}>{t("Treinar perguntas por matéria")}</span>
               </span>
             </button>
             <button
               type="button"
               onClick={() => setCodingMode('questions')}
-              className={`flex min-h-16 min-w-0 items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left shadow-sm transition hover:shadow-md lg:gap-2 xl:gap-3 ${
+              className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'questions'
                   ? 'border-amber-500 bg-amber-700 text-white shadow-sm'
                   : 'border-slate-100 bg-white/85 text-slate-600 hover:border-amber-300 hover:bg-white'
@@ -96,14 +97,14 @@ export function CodingTab({
                 <ClipboardList size={22} />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-black leading-5">{t("Modo questões")}</span>
+                <span className="block text-sm font-black leading-5 sm:text-base sm:leading-5">{t("Modo questões")}</span>
                 <span className={`mt-0.5 hidden text-xs font-semibold leading-4 sm:block ${codingMode === 'questions' ? 'text-white/80' : 'text-slate-500'}`}>{t("Treinar simulados por tópico")}</span>
               </span>
             </button>
             <button
               type="button"
               onClick={() => setCodingMode('exam')}
-              className={`flex min-h-16 min-w-0 items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left shadow-sm transition hover:shadow-md lg:gap-2 xl:gap-3 ${
+              className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'exam'
                   ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm'
                   : 'border-slate-100 bg-white/85 text-slate-600 hover:border-indigo-300 hover:bg-white'
@@ -113,7 +114,7 @@ export function CodingTab({
                 <GraduationCap size={22} />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-black leading-5">{t("Modo simulado")}</span>
+                <span className="block text-sm font-black leading-5 sm:text-base sm:leading-5">{t("Modo simulado")}</span>
                 <span className={`mt-0.5 hidden text-xs font-semibold leading-4 sm:block ${codingMode === 'exam' ? 'text-white/80' : 'text-slate-500'}`}>{t("Prova cronometrada com nota no fim")}</span>
               </span>
             </button>
