@@ -879,6 +879,7 @@ class ChatResponseSchema(BaseModel):
 
 class SpeakRequestSchema(BaseModel):
     text: str
+    next_text: Optional[str] = Field(default=None, max_length=300)
     voice: Optional[str] = None
     # Language of the text ("French", "fr"...). Omitted: the language the child
     # is studying.
@@ -1432,6 +1433,7 @@ class PrefetchStudyQuestionsSchema(EnsureStudyQuestionsSchema):
 
 
 class PrefetchStudyQuestionsResultSchema(BaseModel):
+    task_id: Optional[str] = None
     scheduled: bool
     pending: int
     reason: str = ""
