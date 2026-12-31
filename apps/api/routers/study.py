@@ -83,7 +83,7 @@ from services.study_question_service import validate_study_question_batch
 from services.study_queue_service import DEFAULT_QUEUE_LIMIT
 from services.study_queue_service import build_study_queue
 from services.study_queue_service import count_queue_sources
-from services.study_queue_service import is_mastered
+from services.study_queue_service import count_pending_questions
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 from sqlmodel import select
@@ -91,6 +91,7 @@ from typing import Literal
 from fastapi import APIRouter
 
 import main
+from services import dashboard_cache
 from main import (
     POMODORO_FOCUS_SECONDS,
     STUDY_SESSION_ACTIVE,
@@ -158,6 +159,10 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
     child = main.get_requested_child(request=request, session=session)
     child_id = child.id or 0
     today = activity_today()
+    coding_enabled = account_has_coding_enabled(request, session)
+    cache_key, cached = dashboard_cache.lookup(child, today, coding_enabled)
+    if cached is not None:
+        return cached
     today_record = get_study_day_record(session=session, child_id=child_id, target_date=today)
     recent_records = session.exec(
         select(StudyDay)
@@ -165,7 +170,6 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
         .order_by(StudyDay.study_date.desc())
         .limit(30)
     ).all()
-    coding_enabled = account_has_coding_enabled(request, session)
     streak_count, last_study_date = compute_active_study_streak(
         session=session, child_id=child_id, coding_enabled=coding_enabled
     )
@@ -176,7 +180,7 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
         coding_enabled=coding_enabled,
     )
 
-    return StudyDashboardSchema(
+    result = StudyDashboardSchema(
         today=build_study_day_schema(
             today_record, today, activity_count=activity_counts.get(today, 0)
         ),
@@ -192,6 +196,7 @@ def get_study_dashboard(request: Request, session: Session = Depends(get_session
         last_study_date=last_study_date,
         question_metrics=build_question_subject_metrics(session=session, child_id=child_id),
     )
+    return dashboard_cache.save(cache_key, result)
 
 
 # A lesson has three to five parts. Goals saved when the app counted parts are
@@ -1468,69 +1473,82 @@ def generate_study_question_batch(
         subject_name=subject_name,
         topic_key=topic_key,
     )
-    existing = _list_study_questions(
-        session,
-        child_id=child_id,
-        area=payload.area,
-        subject_name=subject_name,
-        topic_key=topic_key,
-    )
-    existing_prompts = [question.question for question in existing]
     user_context = sanitize_context(payload.context)
 
     session.rollback()
+    topic = (child_id, payload.area, subject_name, topic_key)
+    receipt = main.claim_lease(main.engine, main.QUESTION_TOP_UP_LEASE, *topic,
+                               seconds=main.QUESTION_TOP_UP_LEASE_SECONDS)
+    if receipt is None:
+        raise HTTPException(409, "Há um lote em preparação. Aguarde a atualização das questões.")
     try:
-        raw_questions = generate_study_questions(
+        # A top-up may have committed while we were validating the request.
+        existing = _list_study_questions(
+            session,
+            child_id=child_id,
             area=payload.area,
             subject_name=subject_name,
-            topic_title=topic_title,
-            source_content=source_content,
-            existing_questions=existing_prompts,
-            user_context=user_context,
-            ai_config=ai_config,
+            topic_key=topic_key,
         )
-        validated = validate_study_question_batch(
-            raw_questions,
-            expected_count=QUESTIONS_PER_BATCH,
-            existing_questions=existing_prompts,
-        )
-    except (RuntimeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-
-    now = datetime.utcnow()
-    created: list[StudyQuestion] = []
-    try:
-        for question in validated:
-            record = StudyQuestion(
-                child_id=child_id,
+        existing_prompts = [question.question for question in existing]
+        session.rollback()
+        try:
+            raw_questions = generate_study_questions(
                 area=payload.area,
                 subject_name=subject_name,
-                topic_key=topic_key,
                 topic_title=topic_title,
-                question=question.question,
-                question_key=programming_question_key(question.question),
-                options=question.options,
-                correct_option=question.correct_option,
-                explanation=question.explanation,
-                created_at=now,
+                source_content=source_content,
+                existing_questions=existing_prompts,
+                user_context=user_context,
+                ai_config=ai_config,
             )
-            session.add(record)
-            session.flush()
-            created.append(record)
-        session.commit()
-    except IntegrityError as exc:
-        session.rollback()
-        raise HTTPException(
-            status_code=409,
-            detail="Estas questões já foram salvas. Recarregue e tente novamente.",
-        ) from exc
-    except Exception:
-        session.rollback()
-        raise
+            validated = validate_study_question_batch(
+                raw_questions,
+                expected_count=QUESTIONS_PER_BATCH,
+                existing_questions=existing_prompts,
+            )
+        except (RuntimeError, ValueError) as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    for record in created:
-        session.refresh(record)
-    return [_study_question_schema(record) for record in created]
+        now = datetime.utcnow()
+        created: list[StudyQuestion] = []
+        try:
+            for question in validated:
+                record = StudyQuestion(
+                    child_id=child_id,
+                    area=payload.area,
+                    subject_name=subject_name,
+                    topic_key=topic_key,
+                    topic_title=topic_title,
+                    question=question.question,
+                    question_key=programming_question_key(question.question),
+                    options=question.options,
+                    correct_option=question.correct_option,
+                    explanation=question.explanation,
+                    created_at=now,
+                )
+                session.add(record)
+                created.append(record)
+            session.flush()
+            response = [_study_question_schema(record) for record in created]
+            session.commit()
+        except IntegrityError as exc:
+            session.rollback()
+            raise HTTPException(
+                status_code=409,
+                detail="Estas questões já foram salvas. Recarregue e tente novamente.",
+            ) from exc
+        except Exception:
+            session.rollback()
+            raise
+
+        return response
+    finally:
+        session.rollback()
+        try:
+            main.release_lease(main.engine, main.QUESTION_TOP_UP_LEASE, *topic, receipt=receipt)
+        except main.SQLAlchemyError:
+            main.logger.warning("Question lease will expire automatically")
 
 
 @router.post("/api/study/questions/ensure", response_model=list[StudyQuestionSchema])
@@ -1601,14 +1619,7 @@ def prefetch_study_questions(
     topic_title = " ".join(payload.topic_title.split())
 
     def pending_count() -> int:
-        questions = _list_study_questions(
-            session,
-            child_id=child_id,
-            area=payload.area,
-            subject_name=subject_name,
-            topic_key=topic_key,
-        )
-        return sum(0 if is_mastered(question) else 1 for question in questions)
+        return count_pending_questions(session, child_id, topic=(payload.area, subject_name, topic_key))
 
     pending = pending_count()
     if pending >= payload.threshold:
@@ -1649,6 +1660,13 @@ def prefetch_study_questions(
                 scheduled=False, pending=pending, reason="sem_credito"
             )
 
+    if main.jobs.enabled():
+        task_id = main.jobs.enqueue(session, "questions", user_id, child_id, dict(
+            session_id=session_record.id, area=payload.area, subject_name=subject_name,
+            topic_key=topic_key, topic_title=topic_title, threshold=payload.threshold,
+        ), identity=[payload.area, subject_name, topic_key])
+        session.commit()
+        return PrefetchStudyQuestionsResultSchema(scheduled=True, pending=pending, reason="gerando", task_id=task_id)
     background_tasks.add_task(
         _prefetch_study_questions_job,
         child_id=child_id,

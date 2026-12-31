@@ -70,9 +70,20 @@ async def speak_text(
     request: Request,
     session: Session = Depends(get_session),
 ) -> SpeakResponseSchema:
-    voice, language = await run_then_close(
-        session, lambda: _speech_settings(payload, request, session)
-    )
+    def settings():
+        voice, language = _speech_settings(payload, request, session)
+        if (main.jobs.enabled() and main.audio_store is not None and payload.next_text
+                and payload.next_text.strip() and payload.next_text != payload.text):
+            actor = main.require_parent_session(request, session)
+            child = main.get_requested_child(request=request, session=session)
+            if actor.user_id and not main.demo_account.demo_request.get():
+                main.jobs.enqueue(session, "audio", actor.user_id, child.id,
+                    dict(session_id=actor.id, text=payload.next_text, language=language),
+                    identity=[payload.next_text, voice, language])
+                session.commit()
+        return voice, language
+
+    voice, language = await run_then_close(session, settings)
     lang = tts_language_bcp47(language)
     audio_file = await tts_service.generate_speech(
         payload.text,

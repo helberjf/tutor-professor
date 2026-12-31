@@ -527,6 +527,13 @@ def create_study_log_analysis(
 
     user_session = main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
+    if main.jobs.requested(request):
+        _study_log_period(payload.start, payload.end)
+        return main.jobs.submit(session, "report", user_session, child, dict(payload=payload))
+    return run_report(session, user_session, child, payload)
+
+
+def run_report(session, user_session, child, payload):
     start, end = payload.start, payload.end
     _study_log_period(start, end)
     stats, entries = _study_log_period_data(session, child, start, end)

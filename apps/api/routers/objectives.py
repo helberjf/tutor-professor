@@ -219,6 +219,9 @@ def start_objective_analysis_job(objective_id: int, request: Request, session: S
     saved = objective.analysis_workflow
     if (saved and saved["status"] != "complete" and saved["signatures"] == signatures
             and saved["evidence_signature"] == evidence_signature and saved["provider_signature"] == provider_signature):
+        if main.jobs.requested(request):
+            return main.jobs.submit(session, "objective", session_record, child,
+                                    dict(objective_id=objective_id, job_id=saved["job_id"]))
         result = _analysis_job_envelope(session, objective)
         session.rollback()
         return result
@@ -232,6 +235,9 @@ def start_objective_analysis_job(objective_id: int, request: Request, session: S
                     billing=dict(user_id=user_id, mode=mode, admitted=False, reserved=False, answered=False, reservation_date=None))
     objective.analysis_workflow = workflow
     session.add(objective)
+    if main.jobs.requested(request):
+        return main.jobs.submit(session, "objective", session_record, child,
+                                dict(objective_id=objective_id, job_id=workflow["job_id"]))
     session.commit()
     return _analysis_job_envelope(session, objective)
 
@@ -242,6 +248,10 @@ def step_objective_analysis_job(objective_id: int, job_id: str, request: Request
     session_record = main.require_parent_session(request, session)
     child = main.get_requested_child(request=request, session=session)
     child_id, user_id = child.id or 0, session_record.user_id
+    return run_objective_step(session, user_id, child_id, objective_id, job_id)
+
+
+def run_objective_step(session, user_id, child_id, objective_id, job_id):
     objective = _locked_analysis_objective(session, objective_id, child_id)
     saved = objective.analysis_workflow
     if not saved or saved["job_id"] != job_id:
