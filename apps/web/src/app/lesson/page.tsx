@@ -224,7 +224,7 @@ function LessonPageContent() {
   async function playAudio(text: string, speed = audioSpeed) {
     setAudioLoading(true);
     try {
-      const data = await api.speak(text);
+      const data = await api.speak(text, undefined, lesson?.items[currentIndex + 1]?.word_en);
       await playAudioWithFallback(
         data.audio_url ? api.getAudioUrl(data.audio_url) : null,
         data.fallback_text || text,
