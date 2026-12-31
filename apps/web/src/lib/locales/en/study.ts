@@ -625,6 +625,8 @@ export const STUDY_EN: Record<string, string> = {
   "Conclua a leitura ou marque o tópico como estudado. Cada tópico conta uma vez por dia.": "Finish reading or mark the topic as studied. Each topic counts once per day.",
   "Escolha uma quantidade por dia. A mesma meta aparece no dashboard, em Objetivos e na leitura.": "Choose a daily quantity. The same goal appears on the dashboard, in Objectives and while reading.",
   "Meta do dia: {read}/{goal} tópicos": "Today's goal: {read}/{goal} topics",
+  'Leitura {done}/{total}': 'Reading {done}/{total}',
+  'Questões {done}/{total}': 'Questions {done}/{total}',
   "Falta 1 tópico para a meta de hoje.": "One topic left for today's goal.",
   "Faltam {count} tópicos para a meta de hoje.": "{count} topics left for today's goal.",
   'O servidor precisa ser atualizado para usar metas por tópicos. A meta não foi alterada.': 'The server needs an update to support topic goals. Your goal was not changed.',

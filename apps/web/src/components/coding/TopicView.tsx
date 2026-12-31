@@ -21,6 +21,7 @@ import { t, tf } from '@/lib/i18n';
 import { LONG_QUESTION_CHARS } from '@/lib/question-format';
 import { PomodoroCorner } from '@/components/pomodoro-corner';
 import { ReadingGoalBadge, useReadingGoal } from './reading-goal';
+import { ReadingStepCount } from './reading-step-count';
 import { useCurriculumApi, useCurriculumTrack } from './curriculum-context';
 
 interface Props {
@@ -1378,6 +1379,7 @@ function ReadingStudyModal({
   const readingFont = useReadingFontSize();
   const readingGoal = useReadingGoal();
   const total = steps.length;
+  const sectionCount = steps.filter((item) => item.type === 'section').length;
   const safeIndex = Math.min(Math.max(currentIndex, 0), Math.max(total - 1, 0));
   const step = steps[safeIndex];
   const progress = total > 0 ? ((safeIndex + 1) / total) * 100 : 0;
@@ -1551,7 +1553,7 @@ function ReadingStudyModal({
               <p className="text-[0.65rem] font-black uppercase tracking-widest text-primary sm:text-xs">
                 {subjectName}
                 <span className="hidden font-bold normal-case tracking-normal text-slate-500 lg:inline">
-                  {' · '}{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}
+                  {' · '}<ReadingStepCount position={safeIndex + 1} sections={sectionCount} questions={total - sectionCount} />
                 </span>
                 <ReadingGoalBadge goal={readingGoal} className="ml-2 hidden lg:inline-flex" />
               </p>
@@ -1562,11 +1564,13 @@ function ReadingStudyModal({
               >
                 {topicTitle}
               </h2>
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
-                <span>{safeIndex + 1} de {total} · {step.type === 'section' ? 'Leitura' : t("Questão")}</span>
-                <ReadingGoalBadge goal={readingGoal} />
-              </p>
             </div>
+
+            {/* On its own row, so both counts and the goal fit beside each other. */}
+            <p className="order-last mt-0.5 flex basis-full flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-slate-500 sm:mt-1 sm:text-sm lg:hidden">
+              <ReadingStepCount position={safeIndex + 1} sections={sectionCount} questions={total - sectionCount} />
+              <ReadingGoalBadge goal={readingGoal} />
+            </p>
 
             {/* Below lg the controls wrap to their own row under the title, so a
                 long title is not squeezed; close stays anchored top-right. */}
