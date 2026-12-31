@@ -20,7 +20,8 @@ test('atalho abre gramática diretamente; resposta e explicação persistem na A
   await expect(dialog.getByText('Complete: She ___ apples.', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'Fechar questões' }).click();
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Praticar o que falta (2)' })).toBeEnabled();
+  // The one answered right is scheduled for later and comes back on its review date.
+  await expect(page.getByRole('button', { name: 'Praticar o que falta (1)' })).toBeEnabled();
   const query = new URLSearchParams({ area: 'english', subject_name: 'Inglês - Gramática', topic_key: 'grammar:1' });
   const response = await request.get(`http://127.0.0.1:8100/api/study/questions?${query}`, {
     headers: { Authorization: `Bearer ${account.token}`, 'X-Child-ID': String(account.child_id) },

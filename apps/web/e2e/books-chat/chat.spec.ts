@@ -27,7 +27,7 @@ test('livro gera uma página por clique e respeita o limite [UI com provedor sim
     id: 900, title: outline.title, theme: outline.theme, level: 1, num_pages: 2,
     target_language: 'English', created_at: '2026-10-21T12:00:00', pages: [],
   } }));
-  await context.route('**/api/books/900/pages', route => {
+  await context.route('**/api/books/900/pages?*', route => {
     calls += 1;
     const data = route.request().postDataJSON();
     expect(data.page_number).toBe(calls);
