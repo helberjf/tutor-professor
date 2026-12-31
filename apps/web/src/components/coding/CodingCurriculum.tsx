@@ -71,6 +71,11 @@ interface CodingCurriculumProps {
   focusMode?: CodingFocusMode;
   initialSubjectId?: number | null;
   initialTopicId?: number | null;
+  /** Keep the page at the top when its first list loads. */
+  openAtTop?: boolean;
+  /** The subject on screen, or null on the list. Pass a stable function. */
+  onOpenSubjectChange?: (subject: ProgrammingSubject | null) => void;
+  onSubjectDeleted?: () => void;
 }
 
 const COURSE_LESSON_COUNTS = [5, 8, 10, 12];
@@ -79,6 +84,9 @@ export function CodingCurriculum({
   focusMode = 'reading',
   initialSubjectId = null,
   initialTopicId = null,
+  openAtTop = false,
+  onOpenSubjectChange,
+  onSubjectDeleted,
 }: CodingCurriculumProps) {
   const curriculum = useCurriculumApi();
   // "Outras matérias" use these same screens; only the LeetCode trainer and a
@@ -131,7 +139,15 @@ export function CodingCurriculum({
     view.type === 'subjects' ? !loading
       : view.type === 'topics' ? !loadingTopics
         : view.type !== 'topic' && view.type !== 'questionsTopic',
+    openAtTop,
   );
+
+  const openedSubject = 'subject' in view ? view.subject : null;
+  useEffect(() => {
+    if (!openedSubject) return;
+    onOpenSubjectChange?.(openedSubject);
+    return () => onOpenSubjectChange?.(null);
+  }, [openedSubject, onOpenSubjectChange]);
 
   async function openSubjectSummary(subject: ProgrammingSubject, regenerate = false) {
     setLoadingSummary(true);
@@ -405,6 +421,7 @@ export function CodingCurriculum({
     }))) return;
     try {
       await curriculum.deleteCodingSubject(id);
+      onSubjectDeleted?.();
       const nextPage = subjects.length === 1 && subjectPage.page > 1
         ? subjectPage.page - 1
         : subjectPage.page;

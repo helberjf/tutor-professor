@@ -2,7 +2,7 @@ import { test, expect, signIn } from '../fixtures/test';
 
 const shot = (name: string) => (process.env.E2E_SHOTS ? { path: `${process.env.E2E_SHOTS}/${name}.png` } : {});
 
-test('criar pergunta se é pública e exige uma resposta', async ({ page, account }) => {
+test('criar pergunta se é pública e exige uma resposta', async ({ page, api, account }) => {
   await signIn(page, account);
   await page.goto('/study?tab=diverse');
   await page.getByRole('button', { name: 'Criar nova disciplina' }).first().click();
@@ -15,17 +15,28 @@ test('criar pergunta se é pública e exige uma resposta', async ({ page, accoun
   await page.getByText('Sim, pública').click();
   await page.screenshot(shot('1-criar'));
   await create.click();
-  await expect(page.getByRole('button', { name: 'Pública. Deixar privada' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Abrir lista de disciplinas' })).toContainText('Geografia E2E');
+  const [created] = await (await api.get('/api/general/disciplines')).json();
+  expect(created).toMatchObject({ name: 'Geografia E2E', is_public: true });
+  // Nothing about it on the card until the arrow is clicked; then it goes back to private.
+  const visibility = page.getByRole('button', { name: /Deixar (pública|privada)/ });
+  await expect(visibility).toHaveCount(0);
+  await page.getByRole('button', { name: 'Mais opções' }).click();
+  await page.getByRole('button', { name: 'Pública. Deixar privada' }).click();
+  await expect(page.getByText('Agora só você vê esta disciplina.')).toBeVisible();
+  expect((await (await api.get('/api/general/disciplines')).json())[0].is_public).toBe(false);
+  await page.getByRole('button', { name: 'Mais opções' }).click();
+  await expect(visibility).toHaveCount(0);
 });
 
 test('publicar, copiar com outra conta, denunciar e moderar', async ({ page, browser, createAccount, adminAccount }) => {
   const author = await createAccount({ seed_discipline: true });
   await signIn(page, author);
   await page.goto('/study?tab=diverse');
-  const toggle = page.getByRole('button', { name: 'Privada. Deixar pública' });
   await expect(page.getByText('Folhas').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Mais opções' }).click();
   const before = await page.evaluate(() => window.scrollY);
-  await toggle.click();
+  await page.getByRole('button', { name: 'Privada. Deixar pública' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Deixar pública', exact: true }).click();
   await expect(page.getByText('Publicada no repositório.')).toBeVisible();
   expect(await page.evaluate(() => window.scrollY), 'publicar não move a tela').toBeLessThanOrEqual(before);

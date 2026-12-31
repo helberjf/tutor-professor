@@ -15,7 +15,10 @@ for (const width of [320, 360, 390, 430, 768, 1440]) {
     const picker = page.locator('.discipline-picker');
     const modes = page.getByTestId('study-modes');
     await expect(modes).toBeVisible();
-    await expect(picker.getByRole('button', { name: 'Privada. Deixar pública' })).toBeVisible();
+    // Public or private waits behind the arrow, on the same line as the other two buttons.
+    const visibility = picker.getByRole('button', { name: /Deixar (pública|privada)/ });
+    const arrow = picker.getByRole('button', { name: 'Mais opções' });
+    await expect(visibility).toHaveCount(0);
 
     // Back, Controle and the date share one line, in this order.
     const back = await box(main.getByRole('link', { name: 'Voltar', exact: true }));
@@ -46,6 +49,10 @@ for (const width of [320, 360, 390, 430, 768, 1440]) {
     expect(repository.x).toBeGreaterThan(title.x + title.width);
     expect(repository.height).toBeLessThan(create.height);
     expect(repository.width).toBeLessThan(create.width);
+    const [bin, more] = [await box(picker.getByRole('button', { name: 'Excluir disciplina' })), await box(arrow)];
+    expect(Math.abs(middle(create) - middle(more))).toBeLessThan(2);
+    expect(Math.abs(middle(bin) - middle(more))).toBeLessThan(2);
+    expect(Math.min(more.width, more.height)).toBeGreaterThanOrEqual(44);
 
     // Four modes: a 2x2 square up to tablets, one row on a computer.
     const tiles = await Promise.all((await modes.getByRole('button').all()).map(box));
@@ -67,6 +74,12 @@ for (const width of [320, 360, 390, 430, 768, 1440]) {
       await modes.getByRole('button', { name: new RegExp(`^${name}`) }).click();
       await expect(main.getByText(opened).first()).toBeVisible();
     }
+    await arrow.click();
+    await expect(visibility).toBeVisible();
+    expect(await findOverlaps(page)).toEqual([]);
+    expect(await findBrokenWords(page)).toEqual([]);
+    await arrow.click();
+    await expect(visibility).toHaveCount(0);
     await picker.getByRole('button', { name: 'Repositório', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'Repositório de disciplinas' })).toBeVisible();
   });

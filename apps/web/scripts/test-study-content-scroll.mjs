@@ -19,8 +19,11 @@ let nextFrame = 0;
 const frames = new Map();
 const calls = [];
 const target = { current: { scrollIntoView: (options) => calls.push(options) } };
+// Refs by call order, as React keeps them; the first one is the scroll target.
+let refs = [target];
+let refIndex = 0;
 const react = {
-  useRef: () => target,
+  useRef: (initial) => (refs[refIndex++] ??= { current: initial }),
   useEffect: (effect, deps) => {
     if (previousDeps && deps.every((dep, index) => Object.is(dep, previousDeps[index]))) return;
     cleanup?.();
@@ -43,8 +46,15 @@ new Function('require', 'exports', 'module', 'window', compiled)(
   }, module.exports, module, browser,
 );
 const { useStudyContentScroll } = module.exports;
-function render(destination, ready = true) {
-  assert.equal(useStudyContentScroll(destination, ready), target);
+function render(destination, ready = true, holdOpening = false) {
+  refIndex = 0;
+  assert.equal(useStudyContentScroll(destination, ready, holdOpening), target);
+}
+function mount() {
+  cleanup?.();
+  cleanup = previousDeps = undefined;
+  refs = [target];
+  calls.length = 0;
 }
 function paint() {
   const pending = [...frames.values()];
@@ -75,6 +85,29 @@ render('topic:24');
 cleanup?.();
 paint();
 assert.equal(calls.length, 2, 'unmounting must cancel a pending scroll');
+
+// The page that was just opened stays at the top; later navigation still scrolls.
+mount();
+render('subjects', false, true);
+render('subjects', true, true);
+paint();
+assert.equal(calls.length, 0, 'opening the page must not move the screen');
+render('subjects', false, true);
+render('subjects', true, true);
+paint();
+assert.equal(calls.length, 1, 'another page of the list starts at its top');
+render('topics:12', true, true);
+paint();
+render('subjects', true, true);
+paint();
+assert.equal(calls.length, 3, 'coming back to the list still scrolls to it');
+
+mount();
+render('subjects', false, true);
+render('topics:12', true, true);
+paint();
+assert.equal(calls.length, 1, 'a link to a subject goes to that subject');
+
 target.current = null;
 render('topic:25');
 assert.doesNotThrow(paint, 'a removed target must be safe');

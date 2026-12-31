@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BarChart2, BookOpen, CalendarDays, ChevronRight, Layers, Loader2, NotebookPen, Plus } from 'lucide-react';
 
 import { StatusCard } from '@/components/status-card';
 import { FocusGoalDialog } from '@/components/focus-goal-dialog';
 import { startFocusSession } from '@/lib/focus-session';
-import { ApiError, api, type StudyDashboard, type StudyDiscipline } from '@/lib/api';
+import { ApiError, api, type ProgrammingSubject, type StudyDashboard, type StudyDiscipline } from '@/lib/api';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useModules } from '@/hooks/use-modules';
 import { useStudyLanguage } from '@/hooks/use-study-language';
@@ -26,7 +26,7 @@ import {
 
 import { getLocalDateValue, getPomodoroCompletionMessage } from './_lib/study-helpers';
 import { useConfirm } from '@/components/confirm-dialog';
-import { getLastStudyDiscipline } from './_lib/discipline-resume';
+import { canOpenLastSubject, readLastSubject, toLastSubject, type LastSubject } from './_lib/last-subject';
 import { EnglishTab } from './_components/EnglishTab';
 import { CreateDisciplineModal } from './_components/CreateDisciplineModal';
 import { RepositoryModal } from './_components/RepositoryModal';
@@ -73,13 +73,18 @@ export default function StudyPage() {
     disciplineId: number | null;
     subjectId: number | null;
     topicId: number | null;
+    /** Opening the page keeps it at the top; a choice in the picker shows its list. */
+    openAtTop: boolean;
     nonce: number;
-  }>({ tab: null, disciplineId: null, subjectId: null, topicId: null, nonce: 0 });
+  }>({ tab: null, disciplineId: null, subjectId: null, topicId: null, openAtTop: true, nonce: 0 });
   // The other disciplines (null while loading) and the "Criar nova disciplina" form.
   const [disciplines, setDisciplines] = useState<StudyDiscipline[] | null>(null);
   const [disciplinesNonce, setDisciplinesNonce] = useState(0);
-  const [restoringDiscipline, setRestoringDiscipline] = useState(true);
-  const disciplineNavigationRef = useRef(0);
+  // The subject studied last, offered as a button: the page never opens it by itself.
+  const [lastSubject, setLastSubject] = useState<LastSubject | null>(null);
+  const [lastSubjectNonce, setLastSubjectNonce] = useState(0);
+  const lastSubjectRequestRef = useRef(0);
+  const [subjectIsOpen, setSubjectIsOpen] = useState(false);
   const [showCreateDiscipline, setShowCreateDiscipline] = useState(false);
   const [showRepository, setShowRepository] = useState(false);
   const [visibilityBusy, setVisibilityBusy] = useState(false);
@@ -138,16 +143,12 @@ export default function StudyPage() {
         : tab
           ? 'diverse'
           : null;
-    setRestoringDiscipline(resolvedTab === 'diverse' && !(
-      (Number.isInteger(requestedDisciplineId) && requestedDisciplineId > 0)
-      || (Number.isInteger(requestedSubjectId) && requestedSubjectId > 0)
-      || (Number.isInteger(requestedTopicId) && requestedTopicId > 0)
-    ));
     setCurriculumRequest({
       tab: resolvedTab,
       disciplineId: Number.isInteger(requestedDisciplineId) && requestedDisciplineId > 0 ? requestedDisciplineId : null,
       subjectId: Number.isInteger(requestedSubjectId) && requestedSubjectId > 0 ? requestedSubjectId : null,
       topicId: Number.isInteger(requestedTopicId) && requestedTopicId > 0 ? requestedTopicId : null,
+      openAtTop: true,
       nonce: 0,
     });
     if (requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) {
@@ -196,21 +197,38 @@ export default function StudyPage() {
     window.history.replaceState(null, '', url.toString());
   }
 
-  function requestCurriculum(tab: 'diverse' | 'coding', disciplineId: number | null, keepAddress = false) {
-    disciplineNavigationRef.current += 1;
-    setRestoringDiscipline(false);
+  function requestCurriculum(
+    tab: 'diverse' | 'coding',
+    disciplineId: number | null,
+    { subjectId = null, openAtTop = false }: { subjectId?: number | null; openAtTop?: boolean } = {},
+  ) {
     setActiveTab(tab);
     setCurriculumRequest((current) => ({
       tab,
       disciplineId,
-      subjectId: null,
+      subjectId,
       topicId: null,
+      openAtTop,
       nonce: current.nonce + 1,
     }));
-    // Going back to the last discipline is the page's idea, not the student's:
-    // the address stays what was opened.
-    if (!keepAddress) setStudyUrlTab(tab, disciplineId);
+    setStudyUrlTab(tab, disciplineId);
   }
+
+  function openLastSubject(subject: LastSubject) {
+    // The simulado lists exams, not subjects, so there is nothing to open in it.
+    if (codingMode === 'exam') setCodingMode('reading');
+    requestCurriculum(subject.tab, subject.disciplineId, { subjectId: subject.subjectId });
+  }
+
+  const handleOpenSubjectChange = useCallback((subject: ProgrammingSubject | null) => {
+    setSubjectIsOpen(subject !== null);
+    if (!subject) return;
+    // Whatever the server is still answering is older than this.
+    lastSubjectRequestRef.current += 1;
+    setLastSubject(toLastSubject(subject));
+  }, []);
+
+  const handleSubjectDeleted = useCallback(() => setLastSubjectNonce((n) => n + 1), []);
 
   function selectDiscipline(value: DisciplineSelection) {
     if (value === 'coding') {
@@ -236,6 +254,7 @@ export default function StudyPage() {
     try {
       await api.deleteStudyDiscipline(discipline.id);
       setDisciplines((current) => (current ?? []).filter((item) => item.id !== discipline.id));
+      setLastSubjectNonce((n) => n + 1);
       requestCurriculum('diverse', null);
     } catch (err) {
       await ask({
@@ -275,8 +294,6 @@ export default function StudyPage() {
   }
 
   function selectStudyTab(tab: StudyTab) {
-    disciplineNavigationRef.current += 1;
-    setRestoringDiscipline(false);
     // A deep link to ?tab=coding from before the module was switched off would
     // otherwise open a tab whose every request answers 403.
     if (tab === 'coding' && !codingEnabled) {
@@ -289,17 +306,12 @@ export default function StudyPage() {
 
   function selectDiverseOverview() {
     if (activeTab === 'coding' || activeTab === 'diverse') return;
+    // Back from another tab: what was picked in this visit is still there.
     if (curriculumRequest.tab === 'coding' && codingEnabled) {
-      requestCurriculum('coding', null);
-    } else if (curriculumRequest.tab === 'diverse' && activeDiscipline) {
-      requestCurriculum('diverse', activeDiscipline.id);
+      requestCurriculum('coding', null, { openAtTop: true });
     } else {
-      // Entering from the language/dashboard tab must restore history too,
-      // just as opening /study?tab=diverse does after a reload.
-      disciplineNavigationRef.current += 1;
-      setActiveTab('diverse');
-      setStudyUrlTab('diverse');
-      setRestoringDiscipline(true);
+      const picked = curriculumRequest.tab === 'diverse' ? activeDiscipline?.id ?? null : null;
+      requestCurriculum('diverse', picked, { openAtTop: true });
     }
   }
 
@@ -314,30 +326,27 @@ export default function StudyPage() {
     return () => { cancelled = true; };
   }, [authState.status, activeTab, disciplinesNonce]);
 
+  // ── Load the subject studied last, for its button ───────────────────────────
+  const onSubjectsTab = activeTab === 'diverse' || activeTab === 'coding';
   useEffect(() => {
-    if (!restoringDiscipline || authState.status !== 'authenticated' || loadingModules || disciplines === null) return;
-    let cancelled = false;
-    const navigation = disciplineNavigationRef.current;
+    if (authState.status !== 'authenticated' || !onSubjectsTab) return;
+    lastSubjectRequestRef.current += 1;
+    const request = lastSubjectRequestRef.current;
     api.getStudyResume('curriculum')
-      .then((resume) => {
-        if (cancelled || navigation !== disciplineNavigationRef.current) return;
-        const destination = getLastStudyDiscipline(resume, disciplines, codingEnabled);
-        if (destination) requestCurriculum(destination.tab, destination.disciplineId, true);
-      })
-      .catch(() => { /* Without history, the first available discipline stays usable. */ })
-      .finally(() => {
-        if (!cancelled && navigation === disciplineNavigationRef.current) setRestoringDiscipline(false);
-      });
-    return () => { cancelled = true; };
-  // requestCurriculum only commits a validated destination and cancels pending restoration.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authState.status, restoringDiscipline, loadingModules, codingEnabled, disciplines]);
+      .then((resume) => { if (request === lastSubjectRequestRef.current) setLastSubject(readLastSubject(resume)); })
+      .catch(() => { /* Without it the page still works; only the button is missing. */ });
+    return () => { if (request === lastSubjectRequestRef.current) lastSubjectRequestRef.current += 1; };
+  }, [authState.status, onSubjectsTab, lastSubjectNonce]);
 
   // The discipline on screen: the one asked for, else the first one there is.
   const activeDiscipline =
     disciplines?.find((discipline) => discipline.id === curriculumRequest.disciplineId)
     ?? disciplines?.[0]
     ?? null;
+  const offeredSubject =
+    lastSubject && !subjectIsOpen && disciplines !== null && canOpenLastSubject(lastSubject, disciplines, codingEnabled)
+      ? lastSubject
+      : null;
 
   // ── Load dashboard ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -631,11 +640,13 @@ export default function StudyPage() {
           <OtherSubjectsPicker
             disciplines={disciplines ?? []}
             selectedValue={
-              restoringDiscipline ? '' : activeTab === 'coding' ? 'coding' : activeDiscipline ? `discipline:${activeDiscipline.id}` : ''
+              activeTab === 'coding' ? 'coding' : activeDiscipline ? `discipline:${activeDiscipline.id}` : ''
             }
             codingEnabled={codingEnabled}
-            loading={disciplines === null || restoringDiscipline}
+            loading={disciplines === null}
             onSelect={selectDiscipline}
+            lastSubjectName={offeredSubject?.name}
+            onOpenLastSubject={offeredSubject ? () => openLastSubject(offeredSubject) : undefined}
             onCreateDiscipline={() => setShowCreateDiscipline(true)}
             onDeleteDiscipline={
               activeTab === 'diverse' && activeDiscipline ? () => void deleteDiscipline(activeDiscipline) : undefined
@@ -703,7 +714,7 @@ export default function StudyPage() {
             onSwitchPomodoro={switchPomodoro}
             onRequestNotifications={() => void requestNotifications()}
           />
-        ) : activeTab === 'diverse' && (disciplines === null || restoringDiscipline) ? (
+        ) : activeTab === 'diverse' && disciplines === null ? (
           <div className="flex min-h-[30vh] items-center justify-center">
             <Loader2 className="animate-spin text-primary" size={28} />
           </div>
@@ -736,6 +747,9 @@ export default function StudyPage() {
                 : null
             }
             initialTopicId={curriculumRequest.tab === activeTab ? curriculumRequest.topicId : null}
+            openAtTop={curriculumRequest.openAtTop}
+            onOpenSubjectChange={handleOpenSubjectChange}
+            onSubjectDeleted={handleSubjectDeleted}
             pomodoroMode={pomodoroState.mode}
             pomodoroSeconds={pomodoroState.seconds}
             pomodoroRunning={pomodoroState.running}

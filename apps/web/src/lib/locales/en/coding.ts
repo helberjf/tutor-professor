@@ -114,6 +114,7 @@ export const CODING_EN: Record<string, string> = {
   'Selecione onde continuar seus estudos.': 'Choose where to continue learning.',
   'Abrir lista de disciplinas': 'Open the discipline list',
   'Escolha uma disciplina': 'Pick a discipline',
+  'Última matéria estudada': 'Last subject studied',
   'Nenhuma disciplina ainda': 'No disciplines yet',
   'Nova disciplina': 'New discipline',
   'Criar disciplina': 'Create discipline',

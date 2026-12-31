@@ -1,11 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { BookOpen, ClipboardList, GraduationCap, Layers } from 'lucide-react';
 
 import { CodingCurriculum } from '@/components/coding/CodingCurriculum';
 import { CurriculumTrackProvider } from '@/components/coding/curriculum-context';
 import { ExamList } from '@/components/exam/ExamList';
-import type { CurriculumTrack, StudyDiscipline } from '@/lib/api';
+import type { CurriculumTrack, ProgrammingSubject, StudyDiscipline } from '@/lib/api';
 import type { PomodoroMode } from '@/lib/pomodoro';
 
 import type { CodingMode } from '../_lib/study-helpers';
@@ -21,7 +22,7 @@ import { useStudyContentScroll } from '@/hooks/use-study-content-scroll';
 // LeetCode trainer inside the curriculum shows up for programming alone.
 export function CodingTab({
   track = 'programming', discipline = null, codingMode, setCodingMode,
-  initialSubjectId, initialTopicId,
+  initialSubjectId, initialTopicId, openAtTop = false, onOpenSubjectChange, onSubjectDeleted,
   pomodoroMode, pomodoroSeconds, pomodoroRunning, todayPomodoroCount,
   notificationPermission, pomodoroMessage,
   onTogglePomodoro, onSwitchPomodoro, onRequestNotifications,
@@ -33,6 +34,10 @@ export function CodingTab({
   setCodingMode: (mode: CodingMode) => void;
   initialSubjectId: number | null;
   initialTopicId: number | null;
+  /** The page was just opened: its list loads without moving the screen. */
+  openAtTop?: boolean;
+  onOpenSubjectChange?: (subject: ProgrammingSubject | null) => void;
+  onSubjectDeleted?: () => void;
   pomodoroMode: PomodoroMode; pomodoroSeconds: number; pomodoroRunning: boolean; todayPomodoroCount: number;
   notificationPermission: NotificationPermission | 'unsupported'; pomodoroMessage: string;
   onTogglePomodoro: () => void;
@@ -40,6 +45,12 @@ export function CodingTab({
   onRequestNotifications: () => void;
 }) {
   const examRef = useStudyContentScroll<HTMLDivElement>('exam', codingMode === 'exam');
+  // Choosing a mode is asking for its list, even when the simulado took its place meanwhile.
+  const [modeChosen, setModeChosen] = useState(false);
+  function chooseMode(mode: CodingMode) {
+    setModeChosen(true);
+    setCodingMode(mode);
+  }
   return (
     <CurriculumTrackProvider
       track={track}
@@ -52,7 +63,7 @@ export function CodingTab({
           <section data-testid="study-modes" className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <button
               type="button"
-              onClick={() => setCodingMode('reading')}
+              onClick={() => chooseMode('reading')}
               className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'reading'
                   ? 'border-primary bg-primary-dark text-white shadow-sm'
@@ -69,7 +80,7 @@ export function CodingTab({
             </button>
             <button
               type="button"
-              onClick={() => setCodingMode('flashcards')}
+              onClick={() => chooseMode('flashcards')}
               className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'flashcards'
                   ? 'border-violet-500 bg-violet-600 text-white shadow-sm'
@@ -86,7 +97,7 @@ export function CodingTab({
             </button>
             <button
               type="button"
-              onClick={() => setCodingMode('questions')}
+              onClick={() => chooseMode('questions')}
               className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'questions'
                   ? 'border-amber-500 bg-amber-700 text-white shadow-sm'
@@ -103,7 +114,7 @@ export function CodingTab({
             </button>
             <button
               type="button"
-              onClick={() => setCodingMode('exam')}
+              onClick={() => chooseMode('exam')}
               className={`flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center shadow-sm transition hover:shadow-md sm:min-h-16 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:text-left lg:gap-2 xl:gap-3 ${
                 codingMode === 'exam'
                   ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm'
@@ -128,6 +139,9 @@ export function CodingTab({
               focusMode={codingMode}
               initialSubjectId={initialSubjectId}
               initialTopicId={initialTopicId}
+              openAtTop={openAtTop && !modeChosen}
+              onOpenSubjectChange={onOpenSubjectChange}
+              onSubjectDeleted={onSubjectDeleted}
             />
           )}
         </div>

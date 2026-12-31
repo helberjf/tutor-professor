@@ -33,7 +33,7 @@ assert.match(factory, /discipline_id=\$\{disciplineId\}/, 'a discipline scopes t
 // ── The study page opens the same tab for both lists ──────────────────────
 assert.match(studyPage, /track=\{activeTab === 'coding' \? 'programming' : 'general'\}/);
 assert.match(codingTab, /<CurriculumTrackProvider\s+track=\{track\}\s+disciplineId=\{discipline\?\.id \?\? null\}/);
-assert.match(codingTab, /setCodingMode\('exam'\)/, 'the simulado mode is there for every list');
+assert.match(codingTab, /chooseMode\('exam'\)/, 'the simulado mode is there for every list');
 
 // ── LeetCode only for programming ───────────────────────────────────────────
 assert.match(

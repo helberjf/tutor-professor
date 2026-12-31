@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronDown, Code2, Globe, Layers, Loader2, Lock, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronRight, Code2, Globe, History, Layers, Loader2, Lock, Plus, Trash2 } from 'lucide-react';
 
 import type { StudyDiscipline } from '@/lib/api';
 import { t as translate } from '@/lib/i18n';
@@ -16,6 +17,7 @@ export type DisciplineSelection = 'coding' | `discipline:${number}` | '';
 export function OtherSubjectsPicker({
   disciplines, selectedValue, codingEnabled, loading = false, onSelect, onCreateDiscipline, onDeleteDiscipline,
   onOpenRepository, onToggleVisibility, visibilityBusy = false, visibilityNote = '',
+  lastSubjectName = '', onOpenLastSubject,
 }: {
   disciplines: StudyDiscipline[];
   selectedValue: DisciplineSelection;
@@ -30,9 +32,16 @@ export function OtherSubjectsPicker({
   onToggleVisibility?: () => void;
   visibilityBusy?: boolean;
   visibilityNote?: string;
+  lastSubjectName?: string;
+  /** Present when there is a subject studied before to go back to. */
+  onOpenLastSubject?: () => void;
 }) {
   const empty = disciplines.length === 0 && !codingEnabled;
   const selected = disciplines.find((item) => selectedValue === `discipline:${item.id}`);
+  // Public or private is rarely changed, so it waits behind the arrow of each discipline.
+  const [optionsFor, setOptionsFor] = useState<number | null>(null);
+  const hasOptions = Boolean(selected && !selected.is_blocked && onToggleVisibility && !loading);
+  const optionsOpen = hasOptions && optionsFor === selected?.id;
   return (
     <div className="discipline-picker mb-6 rounded-3xl p-4 sm:p-5">
       <div className="mb-1 flex items-center justify-between gap-3">
@@ -87,7 +96,7 @@ export function OtherSubjectsPicker({
             type="button"
             onClick={onCreateDiscipline}
             aria-label={translate("Criar nova disciplina")}
-            className="discipline-picker-create flex min-h-12 flex-1 shrink-0 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold transition sm:flex-none"
+            className="discipline-picker-create flex min-h-12 flex-1 shrink-0 items-center justify-center gap-2 rounded-2xl px-2 text-sm font-bold transition sm:flex-none sm:px-4"
           >
             <Plus size={18} /> {translate("Nova disciplina")}
           </button>
@@ -102,22 +111,52 @@ export function OtherSubjectsPicker({
               <Trash2 size={16} />
             </button>
           )}
+          {hasOptions && (
+            <button
+              type="button"
+              onClick={() => setOptionsFor(optionsOpen ? null : selected?.id ?? null)}
+              aria-label={translate("Mais opções")}
+              title={translate("Mais opções")}
+              aria-expanded={optionsOpen}
+              aria-controls="discipline-options"
+              className="flex min-h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 bg-white text-slate-700 transition hover:border-primary"
+            >
+              <ChevronDown size={18} aria-hidden className={`transition-transform ${optionsOpen ? 'rotate-180' : ''}`} />
+            </button>
+          )}
         </div>
       </div>
       {selected?.is_blocked ? (
         <p className="mt-3 text-sm font-bold text-rose-700">{translate("Retirada do repositório pela moderação. Continua disponível para você.")}</p>
-      ) : selected && onToggleVisibility && !loading ? (
+      ) : null}
+      {optionsOpen && (
+        <div id="discipline-options" className="mt-3">
+          <button
+            type="button"
+            disabled={visibilityBusy}
+            onClick={onToggleVisibility}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:border-primary disabled:opacity-50"
+          >
+            {visibilityBusy ? <Loader2 size={16} className="animate-spin" /> : selected?.is_public ? <Globe size={16} /> : <Lock size={16} />}
+            {selected?.is_public ? translate("Pública. Deixar privada") : translate("Privada. Deixar pública")}
+          </button>
+          {visibilityNote && <p role="status" className="mt-2 text-sm font-semibold text-slate-600">{visibilityNote}</p>}
+        </div>
+      )}
+      {onOpenLastSubject && (
         <button
           type="button"
-          disabled={visibilityBusy}
-          onClick={onToggleVisibility}
-          className="mt-3 flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-bold text-slate-600 hover:bg-white disabled:opacity-50"
+          onClick={onOpenLastSubject}
+          className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-primary-dark px-4 py-2 text-left text-white transition hover:bg-sky-800"
         >
-          {visibilityBusy ? <Loader2 size={16} className="animate-spin" /> : selected.is_public ? <Globe size={16} /> : <Lock size={16} />}
-          {selected.is_public ? translate("Pública. Deixar privada") : translate("Privada. Deixar pública")}
+          <History size={20} aria-hidden className="shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-bold leading-4 text-white/85">{translate("Última matéria estudada")}</span>
+            <span title={lastSubjectName} className="block truncate text-base font-black leading-6">{lastSubjectName}</span>
+          </span>
+          <ChevronRight size={20} aria-hidden className="shrink-0" />
         </button>
-      ) : null}
-      {visibilityNote && <p role="status" className="mt-2 text-sm font-semibold text-slate-600">{visibilityNote}</p>}
+      )}
     </div>
   );
 }
